@@ -122,7 +122,7 @@ export default function DemoBuilder() {
           <div className="studio-biz">{businessOrder.map(key => { const b = businesses[key]; const Icon = b.icon; return <button key={key} type="button" aria-pressed={business === key} className={business === key ? "active" : ""} onClick={() => changeBusiness(key)}><Icon size={18} /><span>{b.label}</span>{business === key && <Check size={14} />}</button>; })}</div>
           <h2>عکس اصلی</h2>
           <div className="studio-images">
-            {content.images.map((img, i) => <button key={img.src} type="button" aria-pressed={!customImage && imageIndex === i} className={!customImage && imageIndex === i ? "active" : ""} onClick={() => { setCustomImage(null); setImageIndex(i); }} style={{ backgroundImage: `url("${img.src}")` }}><span>{img.label}</span></button>)}
+            {content.images.map((img, i) => <button key={img.src} type="button" aria-pressed={!customImage && imageIndex === i} className={!customImage && imageIndex === i ? "active" : ""} onClick={() => { setCustomImage(null); setImageIndex(i); }} style={{ backgroundImage: `url("${img.src.replace(".webp", "-thumb.webp")}")` }}><span>{img.label}</span></button>)}
             <label className={customImage ? "studio-upload-tile active" : "studio-upload-tile"}><ImagePlus size={18} /><span>{customImage ? "عکس شما" : "عکس خودت"}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => readUpload(e, "image")} /></label>
           </div>
           <h2>چیدمان صفحهٔ اول</h2>
