@@ -16,7 +16,7 @@ export function GET() {
 
 ## Hire / contact
 
-- Start a project (order form, quotes within 24 hours): ${u("/account/#new")}
+- Start a project (order form, quotes within 24 hours): ${u("/#project-brief")}
 - Email: ${site.email}
 - WhatsApp: ${site.whatsapp}
 - GitHub: ${site.github}

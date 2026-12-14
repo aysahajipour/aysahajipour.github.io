@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpLeft, Check, CheckCircle2, ClipboardCopy, LayoutDashboard, Mail, MessageCircle, Pencil, Send } from "lucide-react";
-import { ORDER_DRAFT_KEY } from "@/lib/panel/backend";
+import { panelEnabled, ORDER_DRAFT_KEY } from "@/lib/panel/backend";
 import type { OrderDraft } from "@/lib/panel/orderOptions";
 import { site } from "@/lib/site";
 import { businesses, cornerLabels, layoutLabels, surfaceLabels, type Business } from "./demoContent";
@@ -123,7 +123,7 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
       details: message.split("\n").filter(line => !line.startsWith("نام:") && !line.startsWith("تماس:")).slice(2).join("\n").trim(),
     };
     sessionStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(draft));
-    window.location.href = "/account/#new";
+    window.location.href = panelEnabled ? "/account/#new" : "/#project-brief";
   }
   async function copy() {
     try { await navigator.clipboard.writeText(message); setCopied(true); window.setTimeout(() => setCopied(false), 2200); } catch { /* clipboard unavailable */ }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpLeft, ClipboardCheck, MessagesSquare, PenLine, UserRound } from "lucide-react";
 import type { Dictionary } from "@/i18n";
 import "./order-callout.css";
+import { orderHref, panelEnabled } from "@/lib/panel/backend";
 
 const icons = [UserRound, PenLine, ClipboardCheck, MessagesSquare];
 
@@ -14,8 +15,8 @@ export default function OrderCallout({ t, note }: { t: Dictionary["order"]; note
         <h2 id="order-callout-title">{t.titleA} <em>{t.titleB}</em></h2>
         <p>{t.body}</p>
         <div className="order-callout-actions">
-          <Link prefetch={false} href="/account/#new" className="v2-primary">{t.cta} {note} <ArrowUpLeft size={18} /></Link>
-          <Link prefetch={false} href="/account/" className="v2-ghost">{t.login}</Link>
+          <Link prefetch={false} href={orderHref} className="v2-primary">{t.cta} {note} <ArrowUpLeft size={18} /></Link>
+          {panelEnabled && <Link prefetch={false} href="/account/" className="v2-ghost">{t.login}</Link>}
         </div>
       </div>
       <ol className="order-callout-steps">{t.steps.map((s, i) => {
@@ -30,5 +31,5 @@ export default function OrderCallout({ t, note }: { t: Dictionary["order"]; note
 }
 
 export function OrderFab({ label }: { label: string }) {
-  return <Link prefetch={false} href="/account/#new" className="order-fab">{label} <ArrowUpLeft size={17} /></Link>;
+  return <Link prefetch={false} href={orderHref} className="order-fab">{label} <ArrowUpLeft size={17} /></Link>;
 }

@@ -24,3 +24,11 @@ export function getBackend(): Promise<Backend> {
 
 /** Hand-off from the demo builder's order form to the panel's new-order form. */
 export const ORDER_DRAFT_KEY = "aysa-order-draft";
+
+/**
+ * Where "order a project" buttons go. In demo mode the panel keeps orders only in
+ * the visitor's browser, so they would never reach us: send people to the brief
+ * form instead, which opens WhatsApp or email with the order filled in.
+ */
+export const orderHref = panelMode === "supabase" ? "/account/#new" : "#project-brief";
+export const panelEnabled = panelMode === "supabase";
