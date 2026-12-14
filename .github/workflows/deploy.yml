@@ -32,10 +32,11 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://aysahajipour.github.io' }}
           NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
-          # Optional: connect the customer/admin panels to Supabase (both are public, RLS-protected values).
-          # Without them the panels run in demo mode (data stays in each visitor's browser).
-          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          # Customer/admin panels backend (Supabase project "aisa-site"). Both values are public by design;
+          # Row Level Security in supabase/schema.sql protects the data. Repository variables override them.
+          # Never put the secret / service_role key here.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://qmpkvzyjmegskzvqrmls.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_PlpcrslLbA-Um3dulTHo0w_lEd7UyKv' }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out
