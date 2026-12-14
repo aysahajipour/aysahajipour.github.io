@@ -80,3 +80,4 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
   .mobile-cta-wa{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #62f5a5;color:#62f5a5}
   .studio-home .v2-footer{padding-bottom:76px}
 }
+[dir=ltr] .studio-home .work-kicker{justify-content:flex-start;text-align:left}
