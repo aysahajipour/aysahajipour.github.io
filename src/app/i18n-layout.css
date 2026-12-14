@@ -88,3 +88,16 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 .studio-home :is(.real-project-card,.service-feature,.work-browser){background:linear-gradient(135deg,rgba(39,230,245,.08),rgba(173,92,255,.10)),#13203a!important}
 .studio-home .real-project-card:hover{border-color:rgba(39,230,245,.7)!important;box-shadow:var(--halo-shadow-strong)!important}
 @media(prefers-reduced-motion:no-preference){.studio-home .real-project-card{transition:transform .25s,border-color .25s,box-shadow .25s}}
+
+/* Header on mid-size screens (tablets, small laptops): seven nav links plus the actions don't fit,
+   so the links move into the menu earlier than the old 800px breakpoint and never wrap. */
+.studio-home .v2-nav{gap:clamp(18px,1.9vw,34px)}
+.studio-home .v2-nav a,.studio-home .v2-header-contact{white-space:nowrap}
+.studio-home .v2-header{gap:clamp(14px,2vw,30px)}
+@media(max-width:1279px){.studio-home .v2-nav{display:none}.studio-home .v2-mobile-nav{display:block;position:relative}}
+.studio-home .v2-mobile-nav summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid #5c7bb0;border-radius:3px;cursor:pointer}
+.studio-home .v2-mobile-nav summary::-webkit-details-marker{display:none}
+.studio-home .v2-mobile-nav nav{position:absolute;top:52px;min-width:200px;display:grid;padding:10px;box-shadow:0 18px 30px #0006}
+.studio-home .v2-mobile-nav nav a{padding:9px 8px}
+html[lang=fr] .studio-home .v2-nav{gap:clamp(14px,1.4vw,28px)}
+@media(max-width:1399px){html[lang=fr] .studio-home .v2-nav{display:none}html[lang=fr] .studio-home .v2-mobile-nav{display:block;position:relative}}
