@@ -129,6 +129,14 @@ drop trigger if exists order_messages_guard on public.order_messages;
 create trigger order_messages_guard before insert on public.order_messages
   for each row execute function public.guard_message_insert();
 
+-- ───────── API access ─────────
+-- Newer Supabase projects may not expose new tables to the Data API by default.
+-- RLS below decides which rows each user can actually touch.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles, public.orders, public.order_messages to authenticated;
+revoke all on public.profiles, public.orders, public.order_messages from anon;
+grant execute on function public.is_admin() to authenticated;
+
 -- ───────── Row level security ─────────
 alter table public.profiles enable row level security;
 alter table public.orders enable row level security;
