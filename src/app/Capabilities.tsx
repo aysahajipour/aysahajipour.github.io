@@ -27,7 +27,7 @@ export default function Capabilities({ t, tech }: { t: Dictionary["capabilities"
   const [openTech, setOpenTech] = useState<string | null>(null);
   return <section className="capabilities" id="capabilities" aria-labelledby="capabilities-title">
     <div className="v2-wrap">
-      <div className="v2-section-label"><span>05 / WHAT I CAN DO</span><span>{t.label}</span></div>
+      <div className="v2-section-label"><span aria-hidden="true">05 / WHAT I CAN DO</span><span>{t.label}</span></div>
       <div className="capabilities-heading"><div><span className="capabilities-kicker">{t.kicker}</span><h2 id="capabilities-title">{t.titleA} <em>{t.titleB}</em></h2></div><p>{t.body}</p></div>
       <div className="capabilities-grid">{capabilities.map(({ n, icon: Icon, eyebrow, title, detail, stack }) => <article className={`capability-card capability-card-${n}`} key={n}><div className="capability-card-top"><span>{n} / {eyebrow}</span><Icon size={22} strokeWidth={1.6}/></div><CapabilityVisual n={n} v={t.visual}/><h3>{title}</h3><p>{detail}</p><div className="capability-tags">{stack.map(item => <button type="button" key={item} aria-expanded={openTech === item} onClick={() => setOpenTech(current => current === item ? null : item)}>{item}</button>)}</div>{openTech && stack.includes(openTech) && <div className="capability-tech-info" role="status"><strong>{openTech}</strong><span>{tech[openTech]}</span></div>}</article>)}</div>
       <a className="capabilities-cta" href="#project-brief">{t.cta} <ArrowUpLeft size={17}/></a>

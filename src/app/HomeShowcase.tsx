@@ -21,14 +21,29 @@ export default function HomeShowcase({ t }: { t: Dictionary["showcase"] }) {
   const [index, setIndex] = useState(2);
   const reduceMotion = useReducedMotion();
   const active = items[index];
+  function onTabKey(event: React.KeyboardEvent<HTMLButtonElement>) {
+    const vertical = window.matchMedia("(min-width: 801px)").matches;
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+    const nextKeys = vertical ? ["ArrowDown"] : [rtl ? "ArrowLeft" : "ArrowRight"];
+    const prevKeys = vertical ? ["ArrowUp"] : [rtl ? "ArrowRight" : "ArrowLeft"];
+    let next = index;
+    if (nextKeys.includes(event.key)) next = (index + 1) % items.length;
+    else if (prevKeys.includes(event.key)) next = (index - 1 + items.length) % items.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = items.length - 1;
+    else return;
+    event.preventDefault();
+    setIndex(next);
+    (event.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();
+  }
   return <div className="v2-showcase showcase-redesign">
     <div className="v2-showcase-tabs" role="tablist" aria-label={t.tablistAria}>
-      {items.map((item, i) => <button key={item.slug} type="button" role="tab" aria-selected={i === index} aria-controls="showcase-panel" className={i === index ? "active" : ""} onClick={() => setIndex(i)}><span>{item.n}</span><strong>{item.label}</strong><ChevronLeft size={17}/></button>)}
+      {items.map((item, i) => <button key={item.slug} id={`showcase-tab-${item.slug}`} type="button" role="tab" aria-selected={i === index} tabIndex={i === index ? 0 : -1} aria-controls="showcase-panel" onKeyDown={onTabKey} className={i === index ? "active" : ""} onClick={() => setIndex(i)}><span>{item.n}</span><strong>{item.label}</strong><ChevronLeft size={17}/></button>)}
     </div>
-    <div className="v2-showcase-panel" id="showcase-panel" role="tabpanel" style={{ "--concept-accent": active.accent } as CSSProperties}>
+    <div className="v2-showcase-panel" id="showcase-panel" role="tabpanel" aria-labelledby={`showcase-tab-${active.slug}`} tabIndex={0} style={{ "--concept-accent": active.accent } as CSSProperties}>
       <AnimatePresence mode="wait">
         <motion.div key={active.slug} className="v2-showcase-inner" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.28, ease: "easeOut" }}>
-          <div className="concept-header"><span><i/> PIXEL / {active.eyebrow}</span><span>CONCEPT {active.n} / 06</span></div>
+          <div className="concept-header" aria-hidden="true"><span><i/> PIXEL / {active.eyebrow}</span><span>CONCEPT {active.n} / 06</span></div>
           <div className="concept-layout">
             <div className="concept-copy">
               <span className="concept-eyebrow">{t.demoLabel} / {active.label}</span>
@@ -48,7 +63,7 @@ export default function HomeShowcase({ t }: { t: Dictionary["showcase"] }) {
               <div className="concept-browser-footer"><span>{active.tags[0]}</span><span>{active.tags[1]}</span><span>{active.tags[2]}</span></div>
             </div>
           </div>
-          <div className="concept-bottom"><span>DESIGNED FOR THE BUSINESS, BUILT FOR THE PERSON.</span><span>↗ {active.n} / 06</span></div>
+          <div className="concept-bottom" aria-hidden="true"><span>DESIGNED FOR THE BUSINESS, BUILT FOR THE PERSON.</span><span>↗ {active.n} / 06</span></div>
         </motion.div>
       </AnimatePresence>
     </div>

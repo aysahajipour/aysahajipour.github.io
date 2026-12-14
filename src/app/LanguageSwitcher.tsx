@@ -13,8 +13,8 @@ export default function LanguageSwitcher({ lang, path, label, variant = "menu" }
     <span className="lang-code" aria-hidden="true">{localeMeta[l].short}</span><span>{localeMeta[l].label}</span>
   </a>);
   if (variant === "inline") return <nav className="lang-inline" aria-label={label}>{links}</nav>;
-  return <details className="lang-switch">
-    <summary aria-label={label} title={label}><Globe size={17} strokeWidth={1.8} aria-hidden="true"/><span>{localeMeta[lang].short}</span></summary>
+  return <details className="lang-switch" data-autoclose="">
+    <summary aria-label={`${localeMeta[lang].short} — ${label}`} title={label}><Globe size={17} strokeWidth={1.8} aria-hidden="true"/><span>{localeMeta[lang].short}</span></summary>
     <nav className="lang-menu" aria-label={label}>{links}</nav>
   </details>;
 }

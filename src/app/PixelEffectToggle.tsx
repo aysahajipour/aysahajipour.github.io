@@ -20,7 +20,7 @@ export default function PixelEffectToggle({ t = fa.pixelToggle }: { t?: Dictiona
     window.dispatchEvent(new CustomEvent("yeksel-pixel-enabled", { detail: next }));
   }
 
-  return <button type="button" className="pixel-effect-toggle" onClick={toggle} aria-pressed={enabled} aria-label={enabled ? t.turnOff : t.turnOn} title={enabled ? t.turnOff : t.turnOn}>
+  return <button type="button" className="pixel-effect-toggle" onClick={toggle} aria-pressed={enabled} title={enabled ? t.turnOff : t.turnOn}>
     <Sparkles size={16} strokeWidth={1.8} aria-hidden="true" />
     <span>{t.label}</span>
     <span className="pixel-effect-status">{enabled ? t.on : t.off}</span>

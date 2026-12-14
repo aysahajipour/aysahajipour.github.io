@@ -31,7 +31,7 @@ export default function BriefOptionPicker({
   const titleId = `brief-${name}-title`;
 
   return <div className={`brief-option-group brief-option-group-${variant}`}>
-    <div className="brief-option-heading"><span id={titleId}>{title}</span><small>{pickOne}</small></div>
+    <div className="brief-option-heading"><span id={titleId}>{title}</span><small className="visually-hidden">{pickOne}</small></div>
     <div className="brief-option-grid" role="radiogroup" aria-labelledby={titleId}>
       {options.map((option, index) => {
         const selected = option.value === value;

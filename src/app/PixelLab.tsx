@@ -37,7 +37,12 @@ export default function PixelLab({ t, demoHref }: { t: Dictionary["pixelLab"]; d
     }
   }, []);
 
-  function paint(index: number) { setCells(current => { const next = [...current]; next[index] = color; return next; }); }
+  /** Touch pointers stay captured by the element they started on, so find the cell under the finger instead. */
+  function paintAt(x: number, y: number) {
+    const cell = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-cell]");
+    if (cell) paint(Number(cell.dataset.cell));
+  }
+  function paint(index: number) { setCells(current => { if (current[index] === color) return current; const next = [...current]; next[index] = color; return next; }); }
   function choosePattern(next: Pattern) { setPattern(next); setCells(pixels(next, color)); }
   function chooseColor(next: string) {
     setColor(next);
@@ -47,9 +52,13 @@ export default function PixelLab({ t, demoHref }: { t: Dictionary["pixelLab"]; d
   }
 
   return <section className="pixel-lab" id="pixel-lab" aria-labelledby="pixel-lab-title">
-    <div className="v2-wrap"><div className="v2-section-label"><span>02 / PIXEL LAB</span><span>{t.label}</span></div>
+    <div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">09 / PIXEL LAB</span><span>{t.label}</span></div>
       <div className="pixel-lab-grid"><div className="pixel-lab-copy"><span className="pixel-lab-kicker"><Sparkles size={15}/> {t.kicker}</span><h2 id="pixel-lab-title">{t.titleA}<br/><em>{t.titleB}</em></h2><p>{t.body}</p><div className="pixel-lab-controls"><span>{t.choosePattern}</span><div>{(["yeksel", "spark", "heart"] as Pattern[]).map((item) => <button type="button" key={item} aria-pressed={pattern === item} className={pattern === item ? "active" : ""} onClick={() => choosePattern(item)}>{t.patterns[item]}</button>)}</div></div><div className="pixel-color-controls"><span>{t.colorHint}</span><div>{colors.map(({ value }, ci) => { const name = t.colors[ci]; return <button type="button" key={value} aria-label={name} title={name} aria-pressed={color === value} className={color === value ? "active" : ""} style={{ backgroundColor: value }} onClick={() => chooseColor(value)}/>; })}</div></div><Link href={demoHref} className="pixel-lab-link">{t.cta} <ArrowUpLeft size={18}/></Link></div>
-      <div className="pixel-lab-stage"><div className="pixel-lab-top"><span>◈ &nbsp; YEKSEL.PIXEL / PLAYGROUND</span><span>20 × 20</span></div><div className="pixel-canvas" role="img" aria-label={t.canvasAria} onPointerUp={() => { drawing.current = false; }} onPointerLeave={() => { drawing.current = false; }} onPointerCancel={() => { drawing.current = false; }}>{cells.map((value, index) => <span key={index} className={value ? "filled" : ""} style={value ? { backgroundColor: value, boxShadow: `0 0 10px ${value}55` } : undefined} onPointerDown={event => { event.preventDefault(); drawing.current = true; paint(index); }} onPointerEnter={() => { if (drawing.current) paint(index); }}/>)}</div><div className="pixel-lab-bottom"><span>◉ &nbsp; HOVER / DRAW / EXPLORE</span><button type="button" onClick={() => setCells(Array(size * size).fill(""))}><RotateCcw size={15}/> {t.clear}</button></div></div></div>
+      <div className="pixel-lab-stage"><div className="pixel-lab-top"><span>◈ &nbsp; YEKSEL.PIXEL / PLAYGROUND</span><span>20 × 20</span></div><div className="pixel-canvas" role="img" aria-label={t.canvasAria}
+        onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); drawing.current = true; paintAt(event.clientX, event.clientY); }}
+        onPointerMove={event => { if (drawing.current) paintAt(event.clientX, event.clientY); }}
+        onPointerUp={() => { drawing.current = false; }} onPointerCancel={() => { drawing.current = false; }}>
+        {cells.map((value, index) => <span key={index} data-cell={index} className={value ? "filled" : ""} style={value ? { backgroundColor: value, boxShadow: `0 0 10px ${value}55` } : undefined}/>)}</div><div className="pixel-lab-bottom"><span>◉ &nbsp; HOVER / DRAW / EXPLORE</span><button type="button" onClick={() => setCells(Array(size * size).fill(""))}><RotateCcw size={15}/> {t.clear}</button></div></div></div>
     </div>
   </section>;
 }

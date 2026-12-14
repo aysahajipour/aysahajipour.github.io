@@ -6,6 +6,7 @@ import "./globals.css";
 import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, languageAlternates, localeMeta, localePath, locales, type Locale } from "@/i18n";
 import PixelCursor from "./PixelCursor";
+import DetailsAutoClose from "./DetailsAutoClose";
 
 /** Site-wide metadata for one language; pages add their own title and canonical URL. */
 export function rootMetadata(lang: Locale): Metadata {
@@ -52,7 +53,7 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
-      <body>{children}<PixelCursor/></body>
+      <body>{children}<PixelCursor/><DetailsAutoClose/></body>
     </html>
   );
 }

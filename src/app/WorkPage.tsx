@@ -66,13 +66,13 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <a className="skip-link" href="#main-content">{t.common.skip}</a>
     <header className="work-top"><div className="v2-wrap work-top-inner">
-      <Link href={home} className="v2-logo" aria-label={t.common.homeAria}><span className="v2-logo-mark">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link>
+      <Link href={home} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link>
       <nav aria-label={w.crumbsAria} className="work-crumbs"><Link href={home}>{w.home}</Link><span aria-hidden="true">/</span><Link href={`${home}#projects`}>{t.nav.projects}</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>
       <LanguageSwitcher lang={lang} path={`/work/${project.slug}/`} label={t.common.chooseLanguage}/>
     </div></header>
     <main id="main-content">
       <section className="work-hero"><div className="v2-wrap">
-        <p className="work-kicker" dir="ltr"><span/> CASE STUDY / {project.status.includes("Production") ? "IN PRODUCTION" : "PROJECT"}</p>
+        <p className="work-kicker" dir="ltr" aria-hidden="true"><span/> CASE STUDY / {project.status.includes("Production") ? "IN PRODUCTION" : "PROJECT"}</p>
         <h1 dir="ltr">{project.name}</h1>
         <p className="work-summary">{text.summary}</p>
         <dl className="work-meta">
@@ -95,11 +95,11 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
       </div></section>
 
       <section className="work-body"><div className="v2-wrap work-grid">
-        <div><div className="v2-section-label"><span>01 / THE PROBLEM</span><span>{w.problem}</span></div><p className="work-problem">{text.problem}</p></div>
-        <div><div className="v2-section-label"><span>02 / WHAT I BUILT</span><span>{w.built}</span></div>
+        <div><div className="v2-section-label"><span aria-hidden="true">01 / THE PROBLEM</span><span>{w.problem}</span></div><p className="work-problem">{text.problem}</p></div>
+        <div><div className="v2-section-label"><span aria-hidden="true">02 / WHAT I BUILT</span><span>{w.built}</span></div>
           <ul className="work-list">{text.built.map(item => <li key={item}>{item}</li>)}</ul>
         </div>
-        <div><div className="v2-section-label"><span>03 / STACK</span><span>{w.stack}</span></div>
+        <div><div className="v2-section-label"><span aria-hidden="true">03 / STACK</span><span>{w.stack}</span></div>
           <ul className="work-stack" dir="ltr">{project.stack.map(s => <li key={s}>{s}</li>)}</ul>
         </div>
       </div></section>

@@ -8,9 +8,7 @@ import BriefOptionPicker, { type BriefOption } from "./BriefOptionPicker";
 import type { Dictionary, Locale } from "@/i18n";
 import { localeMeta } from "@/i18n/config";
 import fa from "@/i18n/dictionaries/fa";
-import "./project-brief.css";
-import "./project-brief-v2.css";
-import "./brief-option-picker.css";
+import "./brief-simple.css";
 
 const projectMarkers = ["WWW", "BAG", "FIT", "APP", "R2", "?"];
 const pageMarkers = ["?", "01", "04", "08+"];
@@ -47,7 +45,8 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
   useEffect(() => { if (isDemo) setSelectedTech(initialSelectedTech); }, [isDemo, initialSelectedTech]);
 
   const sep = t.listSeparator;
-  const line = (label: string, value: string) => `${label}: ${value}`;
+  const colon = lang === "fr" ? "\u00a0: " : ": ";
+  const line = (label: string, value: string) => `${label}${colon}${value}`;
   const message = [
     m.greeting,
     `\n— ${m.business} —`,
@@ -89,34 +88,52 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
     setOpened(true);
   }
 
-  return <section className={demoSummary ? "project-brief demo-project-brief" : "project-brief"} id={demoSummary ? "request" : "project-brief"} aria-labelledby="brief-title"><div className="v2-wrap project-brief-wrap">
-    <div className="v2-section-label"><span>09 / START A PROJECT</span><span>{t.label}</span></div>
-    <div className="project-brief-grid"><div className="project-brief-copy"><div className="project-brief-icon"><Sparkles size={22}/></div><h2 id="brief-title">{demoSummary ? <>{t.demoTitleA} <em>{t.demoTitleB}</em></> : <>{t.titleA} <em>{t.titleB}</em></>}</h2><p>{t.intro}</p><div className="project-brief-steps">{t.stepNames.map((name, i) => <span key={name}><b>0{i + 1}</b> {name}</span>)}</div><p className="brief-side-note">{demoSummary ? t.demoSideNote : t.sideNote}</p></div>
-      <form ref={formRef} className="project-brief-form" onSubmit={send}>
-        <fieldset className="brief-group"><legend><span>01</span> {t.legends[0]}</legend>
-          <BriefOptionPicker name="project-type" title={t.projectTypeTitle} pickOne={t.pickOne} value={projectType} options={projectOptions} onChange={setProjectType} variant="project"/>
-          <div className="brief-fields-two brief-business-fields">
-            <div><label htmlFor="brief-business">{t.business} <small>{t.optional}</small></label><input id="brief-business" value={business} onChange={e => setBusiness(e.target.value)} maxLength={70} placeholder={t.businessPlaceholder}/></div>
-            <div><label htmlFor="brief-industry">{t.industry} <small>{t.optional}</small></label><input id="brief-industry" value={industry} onChange={e => setIndustry(e.target.value)} maxLength={70} placeholder={t.industryPlaceholder}/></div>
-            <div><label htmlFor="brief-url">{t.existingUrl} <small>{t.ifAny}</small></label><input id="brief-url" type="url" value={existingUrl} onChange={e => setExistingUrl(e.target.value)} maxLength={180} dir="ltr" placeholder="https://example.com"/></div>
+  const isFirstChoice = (value: string, options: readonly string[]) => value === options[0];
+  const extrasCount = [business, industry, existingUrl, notes].filter(v => v.trim()).length + selectedFeatures.length + selectedTech.length
+    + [!isFirstChoice(pages, t.pages), !isFirstChoice(timeline, t.timelines), !isFirstChoice(budget, t.budgets), !isFirstChoice(contactMethod, t.contactMethods)].filter(Boolean).length;
+
+  return <section className={demoSummary ? "project-brief brief-simple demo-project-brief" : "project-brief brief-simple"} id={demoSummary ? "request" : "project-brief"} aria-labelledby="brief-title"><div className="v2-wrap">
+    <div className="v2-section-label"><span aria-hidden="true">START A PROJECT</span><span>{t.label}</span></div>
+    <div className="brief-simple-grid">
+      <div className="brief-simple-copy">
+        <h2 id="brief-title">{demoSummary ? <>{t.demoTitleA} <em>{t.demoTitleB}</em></> : <>{t.titleA} <em>{t.titleB}</em></>}</h2>
+        <p>{t.intro}</p>
+        <ol className="brief-simple-how">{t.stepNames.map((step, i) => <li key={step}><b aria-hidden="true">{i + 1}</b><span>{step}</span></li>)}</ol>
+        <p className="brief-simple-privacy"><Sparkles size={15} aria-hidden="true"/> {demoSummary ? t.demoSideNote : t.privacy}</p>
+      </div>
+      <form ref={formRef} className="brief-simple-form" onSubmit={send} noValidate={false}>
+        <BriefOptionPicker name="project-type" title={t.projectTypeTitle} value={projectType} options={projectOptions} onChange={setProjectType} variant="project" pickOne={t.pickOne}/>
+        <div className="brief-simple-field">
+          <label htmlFor="brief-goal">{t.goal}</label>
+          <textarea id="brief-goal" required minLength={10} maxLength={500} rows={3} value={goal} onChange={e => setGoal(e.target.value)} placeholder={t.goalPlaceholder}/>
+        </div>
+        <div className="brief-simple-two">
+          <div className="brief-simple-field"><label htmlFor="brief-name">{t.name}</label><input id="brief-name" required minLength={2} maxLength={70} value={name} onChange={e => setName(e.target.value)} placeholder={t.namePlaceholder} autoComplete="name"/></div>
+          <div className="brief-simple-field"><label htmlFor="brief-contact">{t.contact}</label><input id="brief-contact" required minLength={5} maxLength={100} value={contact} onChange={e => setContact(e.target.value)} placeholder={t.contactPlaceholder} autoComplete="tel" dir="auto"/></div>
+        </div>
+        <details className="brief-simple-more">
+          <summary><span>{t.extras}</span> <small>{extrasCount ? `✓ ${extrasCount}` : t.extrasHint}</small></summary>
+          <div className="brief-simple-more-body">
+            <div className="brief-simple-two">
+              <div className="brief-simple-field"><label htmlFor="brief-business">{t.business}</label><input id="brief-business" value={business} onChange={e => setBusiness(e.target.value)} maxLength={70} placeholder={t.businessPlaceholder} autoComplete="organization"/></div>
+              <div className="brief-simple-field"><label htmlFor="brief-url">{t.existingUrl}</label><input id="brief-url" type="url" value={existingUrl} onChange={e => setExistingUrl(e.target.value)} maxLength={180} dir="ltr" placeholder="https://example.com"/></div>
+            </div>
+            <div className="brief-simple-field"><strong className="brief-simple-label">{t.featuresTitle}</strong><div className="brief-chips">{t.features.map(item => <button type="button" key={item} aria-pressed={selectedFeatures.includes(item)} onClick={() => toggle(item, selectedFeatures, setSelectedFeatures)}>{selectedFeatures.includes(item) && <Check size={14} aria-hidden="true"/>} {item}</button>)}</div></div>
+            <BriefOptionPicker name="budget" title={t.budgetTitle} value={budget} options={budgetOptions} onChange={setBudget} pickOne={t.pickOne}/>
+            <BriefOptionPicker name="timeline" title={t.timelineTitle} value={timeline} options={timelineOptions} onChange={setTimeline} pickOne={t.pickOne}/>
+            <BriefOptionPicker name="pages" title={t.pagesTitle} value={pages} options={pageOptions} onChange={setPages} pickOne={t.pickOne}/>
+            <BriefOptionPicker name="contact-method" title={t.contactMethodTitle} value={contactMethod} options={contactOptions} onChange={setContactMethod} variant="contact" pickOne={t.pickOne}/>
+            <div className="brief-simple-field"><strong className="brief-simple-label">{t.techTitle}</strong><div className="brief-chips" dir="ltr">{requestedTechOptions.map(item => <button type="button" key={item} aria-pressed={selectedTech.includes(item)} onClick={() => toggle(item, selectedTech, setSelectedTech)}>{item}</button>)}</div></div>
+            <div className="brief-simple-field"><label htmlFor="brief-notes">{t.notes}</label><textarea id="brief-notes" maxLength={700} rows={3} value={notes} onChange={e => setNotes(e.target.value)} placeholder={t.notesPlaceholder}/></div>
           </div>
-        </fieldset>
-        <fieldset className="brief-group brief-goals"><legend><span>02</span> {t.legends[1]}</legend><label htmlFor="brief-goal">{t.goal}</label><textarea id="brief-goal" required minLength={10} maxLength={500} rows={3} value={goal} onChange={e => setGoal(e.target.value)} placeholder={t.goalPlaceholder}/><div className="brief-choice-group"><strong>{t.featuresTitle} <small>{t.optional}</small></strong><div className="project-priorities">{t.features.map(item => <button type="button" key={item} aria-pressed={selectedFeatures.includes(item)} className={selectedFeatures.includes(item) ? "selected" : ""} onClick={() => toggle(item, selectedFeatures, setSelectedFeatures)}>{selectedFeatures.includes(item) && <Check size={13}/>} {item}</button>)}</div></div></fieldset>
-        <fieldset className="brief-group brief-scope"><legend><span>03</span> {t.legends[2]}</legend>
-          <div className="brief-picker-grid">
-            <BriefOptionPicker name="pages" title={t.pagesTitle} pickOne={t.pickOne} value={pages} options={pageOptions} onChange={setPages}/>
-            <BriefOptionPicker name="timeline" title={t.timelineTitle} pickOne={t.pickOne} value={timeline} options={timelineOptions} onChange={setTimeline}/>
-            <BriefOptionPicker name="budget" title={t.budgetTitle} pickOne={t.pickOne} value={budget} options={budgetOptions} onChange={setBudget}/>
-          </div>
-        </fieldset>
-        <details className="brief-extras"><summary>{t.extras} <small>{t.extrasHint}</small></summary><div className="brief-extras-content"><div className="brief-extra-field"><label htmlFor="brief-notes">{t.notes}</label><textarea id="brief-notes" maxLength={700} rows={3} value={notes} onChange={e => setNotes(e.target.value)} placeholder={t.notesPlaceholder}/></div><div className="brief-extra-field brief-extra-tech"><strong>{t.techTitle}</strong><div className="project-priorities brief-tech-options">{requestedTechOptions.map(item => <button type="button" key={item} aria-pressed={selectedTech.includes(item)} className={selectedTech.includes(item) ? "selected" : ""} onClick={() => toggle(item, selectedTech, setSelectedTech)}>{item}</button>)}</div></div></div></details>
-        <fieldset className="brief-group"><legend><span>04</span> {t.legends[3]}</legend>
-          <div className="brief-fields-two"><div><label htmlFor="brief-name">{t.name}</label><input id="brief-name" required minLength={2} maxLength={70} value={name} onChange={e => setName(e.target.value)} placeholder={t.namePlaceholder} autoComplete="name"/></div><div><label htmlFor="brief-contact">{t.contact}</label><input id="brief-contact" required minLength={5} maxLength={100} value={contact} onChange={e => setContact(e.target.value)} placeholder={t.contactPlaceholder}/></div></div>
-          <BriefOptionPicker name="contact-method" title={t.contactMethodTitle} pickOne={t.pickOne} value={contactMethod} options={contactOptions} onChange={setContactMethod} variant="contact"/>
-        </fieldset>
-        <div className="project-brief-actions"><button type="submit">{t.sendWhatsapp} <MessageCircle size={18}/></button><button type="button" className="brief-email-action" onClick={sendEmail}>{t.sendEmail} <Mail size={16}/></button></div>
-        {opened && <p className="project-brief-notice">{t.opened}</p>}
-        <p className="project-brief-privacy">{t.privacy}</p>
-      </form></div>
+        </details>
+        <div className="brief-simple-actions">
+          <button type="submit" className="brief-simple-send">{t.sendWhatsapp} <MessageCircle size={18} aria-hidden="true"/></button>
+          <button type="button" className="brief-simple-email" onClick={sendEmail}>{t.sendEmail} <Mail size={16} aria-hidden="true"/></button>
+        </div>
+        <p className="brief-simple-hint">{t.sideNote}</p>
+        {opened && <p className="brief-simple-notice" role="status">{t.opened}</p>}
+      </form>
+    </div>
   </div></section>;
 }
