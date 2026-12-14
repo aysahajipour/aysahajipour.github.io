@@ -38,9 +38,10 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 .not-found-grid p{margin:0;color:var(--brand-muted)}
 
 /* Header on small screens: the menu holds "start a project", so the bar keeps only logo, language and menu. */
-.v2-mobile-nav nav{left:auto!important;inset-inline-end:0;z-index:60}
+.v2-mobile-nav nav{inset-inline-end:0;inset-inline-start:auto;z-index:60}
 .v2-mobile-nav nav a{min-height:44px;display:flex;align-items:center;font-size:15px!important}
 @media(max-width:640px){.studio-home .v2-header-contact{display:none}.studio-home .v2-header-actions{gap:8px}}
 @media(max-width:420px){.studio-home .pixel-effect-toggle{display:none}.studio-home .v2-header{gap:12px}}
 @media(hover:none){.pixel-effect-toggle{display:none}}
 .fa-badge{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:20px;font:700 10px/1 var(--font-label);letter-spacing:.04em;opacity:.75}
+@media(max-width:900px){.studio-home .v2-header .lang-switch,.work-top-inner .lang-switch{position:static}.studio-home .v2-header .lang-menu,.work-top-inner .lang-menu{inset-inline-start:auto;inset-inline-end:0;top:calc(100% - 6px)}.work-top-inner{position:relative}}
