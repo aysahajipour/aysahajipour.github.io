@@ -20,7 +20,7 @@ const en: Dictionary = {
     chooseLanguage: "Choose language",
     persianOnly: "in Persian",
   },
-  nav: { projects: "Work", demos: "Demos", pixelLab: "Pixel lab", services: "Services", capabilities: "Skills", approach: "Process", about: "About", contact: "Contact", start: "Start a project" },
+  nav: { projects: "Work", demos: "Demos", pixelLab: "Pixel lab", services: "Services", capabilities: "Skills", approach: "Process", about: "About", contact: "Contact", start: "Order a project" },
   pixelToggle: { label: "Pixel effect", on: "On", off: "Off", turnOff: "Turn off the pixel cursor effect", turnOn: "Turn on the pixel cursor effect" },
   hero: {
     seeWork: "See my work",
@@ -175,9 +175,9 @@ const en: Dictionary = {
     githubLink: "See my GitHub",
   },
   brief: {
-    label: "— Project request",
-    titleA: "Put your idea",
-    titleB: "on the table.",
+    label: "— Order a project",
+    titleA: "Order your project",
+    titleB: "in two minutes.",
     demoTitleA: "Turn your demo",
     demoTitleB: "into a project.",
     intro: "Only three things are required: what you need, what it is for, and how to reach you. The rest is optional.",
@@ -224,8 +224,8 @@ const en: Dictionary = {
     contactPlaceholder: "How to reach you",
     contactMethodTitle: "How would you like me to contact you?",
     contactMethods: ["WhatsApp", "Phone call", "Email", "Telegram"],
-    sendWhatsapp: "Send details on WhatsApp",
-    sendEmail: "Send by email",
+    sendWhatsapp: "Send order on WhatsApp",
+    sendEmail: "Send order by email",
     opened: "Your message is ready; please finish sending it in WhatsApp or your email app.",
     privacy: "Nothing you enter is stored on this site.",
     emailSubject: "Website design and development request",
@@ -323,8 +323,8 @@ const en: Dictionary = {
       seo: ["Pages are server-rendered, so search engines see the full text, products and links without running JavaScript.", "Titles and meta descriptions built on buyers’ real search terms (saffron, dates, pistachios, carpets), with canonical URLs and Open Graph tags for sharing.", "More than 15 product buying guides (/buy/…), plus a blog and importer guides, to capture “buy from Iran” searches.", "An interface in five languages (English, Arabic, Russian, Chinese and Persian) for buyers in different countries.", "The Persian site asllmarket.ir publishes how-to articles and trust pages (such as “What is AsllMarket” and a legitimacy review) to attract suppliers from Google.", "Monitoring with Google Search Console and Google Analytics, and running Google Ads and Telegram campaigns."],
     },
     vitmeet: {
-      role: "Built the whole product: app, admin panel and monitoring panel",
-      summary: "A product I built from scratch to launch and still run and maintain in production, with a full admin panel and a service-monitoring panel.",
+      role: "Built the whole product: chat app, admin panel and monitoring panel",
+      summary: "A ChatGPT-style AI assistant that runs entirely on-premises: the models run on the organisation’s own servers and data never leaves it. I built it from scratch to launch and still run and maintain it, with an admin panel and a monitoring panel.",
       problem: "A real product is more than an interface: the team has to manage users and content and see the health of its services. VitMeet was built with that in mind from day one.",
       built: [
         "The main app, built with React and a custom back end.",

@@ -20,7 +20,7 @@ const fr: Dictionary = {
     chooseLanguage: "Choisir la langue",
     persianOnly: "en persan",
   },
-  nav: { projects: "Réalisations", demos: "Démos", pixelLab: "Labo pixel", services: "Services", capabilities: "Compétences", approach: "Méthode", about: "À propos", contact: "Contact", start: "Démarrer un projet" },
+  nav: { projects: "Réalisations", demos: "Démos", pixelLab: "Labo pixel", services: "Services", capabilities: "Compétences", approach: "Méthode", about: "À propos", contact: "Contact", start: "Commander un projet" },
   pixelToggle: { label: "Effet pixel", on: "Activé", off: "Désactivé", turnOff: "Désactiver l’effet de curseur pixel", turnOn: "Activer l’effet de curseur pixel" },
   hero: {
     seeWork: "Voir mes réalisations",
@@ -175,9 +175,9 @@ const fr: Dictionary = {
     githubLink: "Voir mon GitHub",
   },
   brief: {
-    label: "— Demande de projet",
-    titleA: "Mettez votre idée",
-    titleB: "sur la table.",
+    label: "— Commander un projet",
+    titleA: "Commandez votre projet",
+    titleB: "en deux minutes.",
     demoTitleA: "Transformez votre démo",
     demoTitleB: "en projet.",
     intro: "Trois choses suffisent : ce dont vous avez besoin, à quoi cela doit servir et comment vous joindre. Le reste est facultatif.",
@@ -224,8 +224,8 @@ const fr: Dictionary = {
     contactPlaceholder: "Comment vous joindre",
     contactMethodTitle: "Comment souhaitez-vous que je vous contacte ?",
     contactMethods: ["WhatsApp", "Appel téléphonique", "E-mail", "Telegram"],
-    sendWhatsapp: "Envoyer les détails sur WhatsApp",
-    sendEmail: "Envoyer par e-mail",
+    sendWhatsapp: "Envoyer la commande sur WhatsApp",
+    sendEmail: "Envoyer la commande par e-mail",
     opened: "Votre message est prêt ; terminez l’envoi dans WhatsApp ou votre application de messagerie.",
     privacy: "Rien de ce que vous saisissez n’est enregistré sur ce site.",
     emailSubject: "Demande de conception et développement de site web",
@@ -323,8 +323,8 @@ const fr: Dictionary = {
       seo: ["Les pages sont rendues côté serveur : les moteurs de recherche voient le texte complet, les produits et les liens sans exécuter de JavaScript.", "Titres et méta-descriptions construits sur les vraies recherches des acheteurs (safran, dattes, pistaches, tapis), avec URL canoniques et balises Open Graph pour le partage.", "Plus de 15 guides d’achat produit (/buy/…), un blog et des guides pour importateurs afin de capter les recherches « acheter en Iran ».", "Une interface en cinq langues (anglais, arabe, russe, chinois et persan) pour les acheteurs de différents pays.", "Le site persan asllmarket.ir publie des articles pratiques et des pages de confiance (comme « Qu’est-ce qu’AsllMarket » et une vérification de fiabilité) pour attirer des fournisseurs depuis Google.", "Suivi avec Google Search Console et Google Analytics, et campagnes Google Ads et Telegram."],
     },
     vitmeet: {
-      role: "Construction de tout le produit : application, panneau d’administration et panneau de supervision",
-      summary: "Un produit que j’ai construit de zéro jusqu’au lancement et que j’exploite et maintiens toujours en production, avec un panneau d’administration complet et un panneau de supervision des services.",
+      role: "Construction de tout le produit : application de chat, panneau d’administration et panneau de supervision",
+      summary: "Un assistant IA de type ChatGPT entièrement local : les modèles tournent sur les propres serveurs de l’organisation et les données n’en sortent jamais. Je l’ai construit de zéro jusqu’au lancement et je l’exploite et le maintiens toujours, avec un panneau d’administration et un panneau de supervision.",
       problem: "Un vrai produit, c’est plus qu’une interface : l’équipe doit gérer les utilisateurs et le contenu, et voir l’état de ses services. VitMeet a été pensé ainsi dès le premier jour.",
       built: [
         "L’application principale, construite avec React et un back end sur mesure.",
