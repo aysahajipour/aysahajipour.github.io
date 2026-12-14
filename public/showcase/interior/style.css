@@ -728,3 +728,20 @@ textarea.field-input { resize: vertical; min-height: 6rem; }
   .work { animation: none; }
   .work-btn:hover .work-media img, .work-btn:hover .work-media .comp { transform: none; }
 }
+
+/* Gallery tiles cropped from the illustrations (zoom uses `scale`, so the hover transform still works) */
+.crop-z-stools { object-position: 30% 90%; scale: 1.5; transform-origin: 30% 85%; }
+.crop-z-swatches { object-position: 10% 30%; scale: 1.7; transform-origin: 8% 22%; }
+.crop-z-olive { object-position: 40% 30%; scale: 1.6; transform-origin: 42% 28%; }
+.crop-z-plan { object-position: 45% 45%; scale: 1.6; transform-origin: 48% 45%; }
+.crop-z-wood { object-position: 20% 85%; scale: 1.7; transform-origin: 15% 90%; }
+.crop-z-shelf { object-position: 5% 10%; scale: 1.8; transform-origin: 4% 12%; }
+.work-media { overflow: hidden; }
+
+/* critic pass: keep hero copy off the busy art */
+.hero-media::after { background: linear-gradient(to left, rgb(239 230 216 / .9) 0%, rgb(239 230 216 / .78) 46%, rgb(239 230 216 / 0) 64%); }
+@media (max-width: 60rem) {
+  .hero-media::after { background: linear-gradient(to top, rgb(236 227 213 / 0.9), rgb(236 227 213 / 0) 30%); }
+  .hero-facts { transform: none; margin-top: 1.5rem; }
+  .process-media { aspect-ratio: 1 / 1; max-height: 360px; }
+}

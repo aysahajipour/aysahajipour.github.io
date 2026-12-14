@@ -856,3 +856,9 @@ p { text-wrap: pretty; }
   .lawyer:hover, .article:hover { transform: none; }
 }
 .wizard { scroll-margin-top: var(--anchor-offset); }
+
+/* critic pass: keep the hero paragraph off the scales and skyline */
+@media (min-width: 1021px) {
+  .hero-shade { background: linear-gradient(270deg, rgba(21,32,58,.96) 0%, rgba(21,32,58,.9) 48%, rgba(21,32,58,.3) 66%, rgba(21,32,58,0) 80%), linear-gradient(0deg, rgba(21,32,58,.85) 0%, rgba(21,32,58,0) 32%); }
+}
+.article .art-hero-crop { object-position: 22% 55%; scale: 1.5; transform-origin: 20% 60%; }

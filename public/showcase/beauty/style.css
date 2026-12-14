@@ -2694,3 +2694,9 @@ input:checked + .check-box,
     transform: none;
   }
 }
+
+/* critic pass: hair tab shows the brushes and tools instead of repeating the hero chair */
+.crop-hair { object-position: 12% 40%; }
+@media (max-width: 52rem) {
+  .menu-figure-cap { inset-inline: .75rem auto; max-width: 60%; padding: .5rem .75rem; bottom: .75rem; }
+}

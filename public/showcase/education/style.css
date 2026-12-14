@@ -1234,3 +1234,10 @@ a { text-underline-offset: 0.25em; }
 @media (max-width: 560px) {
   .teacher > .teacher-tags, .teacher > p:last-child { grid-column: 1 / -1; }
 }
+
+/* critic pass: stronger scrim behind hero copy on desktop */
+@media (min-width: 821px) {
+  .hero-media::after { background: linear-gradient(to left, rgb(11 58 69 / .92) 0%, rgb(11 58 69 / .85) 46%, rgb(11 58 69 / 0) 68%); }
+  .hero-img { object-position: 0% 50%; }
+}
+.live-pill { top: auto; bottom: 18px; }
