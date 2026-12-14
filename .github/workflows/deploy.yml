@@ -27,7 +27,11 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
-          NEXT_PUBLIC_SITE_URL: https://aysahajipour.github.io
+          # After connecting a custom domain, set the repository variable SITE_URL
+          # (Settings → Secrets and variables → Actions → Variables), e.g. https://example.ir
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://aysahajipour.github.io' }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out

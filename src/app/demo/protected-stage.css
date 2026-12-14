@@ -1,0 +1,38 @@
+.ps{position:relative;display:flex;justify-content:center;width:100%}
+.ps-frame{position:relative;width:100%;border-radius:18px;overflow:hidden;background:#0b111f;border:1px solid #3a5178;box-shadow:0 40px 90px -40px #000c,0 0 0 6px #ffffff08}
+.ps-mobile .ps-frame{width:390px;max-width:100%;border-radius:34px;border:8px solid #0b111f;box-shadow:0 40px 90px -40px #000c,0 0 0 1px #3a5178}
+.ps-chrome{display:flex;align-items:center;gap:14px;height:40px;padding:0 14px;background:#101a2e;border-bottom:1px solid #2b3d5c;color:#9fb3d1;font-size:12px}
+.ps-dots{display:flex;gap:6px}
+.ps-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.ps-dots i:nth-child(2){background:#febc2e}
+.ps-dots i:nth-child(3){background:#28c840}
+.ps-url{display:inline-flex;align-items:center;gap:6px;flex:1;justify-content:center;height:26px;margin-inline-end:40px;border-radius:8px;background:#0b1322;direction:rtl;overflow:hidden;white-space:nowrap}
+.ps-mobile .ps-dots{display:none}
+.ps-mobile .ps-url{margin:0}
+
+.ps-scroll{height:min(78vh,760px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4a5f86 transparent}
+.ps-mobile .ps-scroll{height:min(76vh,720px)}
+.ps-content{position:relative;transition:filter .25s ease}
+
+/* Protection: nothing inside the stage can be selected, dragged, long-pressed or printed. */
+.ps-content,.ps-content *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+/* One large, faint mark fixed over the visible area: it stays in every capture while the page scrolls under it. */
+.ps-viewport{position:relative}
+.ps-mark{position:absolute;inset:0;z-index:50;pointer-events:none;background:center/min(82%,760px) auto no-repeat;opacity:.6}
+
+.ps-ribbon{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(90deg,#27e6f5,#ad5cff);color:#081525;font-size:12.5px;font-weight:700}
+.ps-ribbon b{display:inline-block;margin-inline-end:8px;padding:1px 8px;border-radius:4px;background:#081525;color:#27e6f5;letter-spacing:.08em;font-size:11px}
+.ps-ribbon a{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 14px;border-radius:999px;background:#081525;color:#fff}
+.ps-mobile .ps-ribbon{flex-direction:column;align-items:stretch;text-align:center}
+.ps-mobile .ps-ribbon a{justify-content:center}
+
+.ps-shielded .ps-content,.ps-shielded .ps-mark{filter:blur(22px) saturate(.6)}
+.ps-tampered .ps-content{visibility:hidden}
+.ps-shield{position:absolute;inset:40px 0 0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:min(22vh,180px)!important;gap:10px;padding:30px;text-align:center;background:#0b111fb8;color:#f1f7ff;backdrop-filter:blur(6px)}
+.ps-shield svg{color:#27e6f5}
+.ps-shield strong{font-size:22px}
+.ps-shield p{max-width:420px;margin:0;color:#c4d3ea;font-size:14px;line-height:1.9}
+.ps-order{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:11px 22px;border-radius:999px;background:#27e6f5;color:#081525;font-weight:800}
+
+@media (max-width:600px){.ps-scroll{height:70vh}.ps-ribbon{flex-direction:column;align-items:stretch;text-align:center}.ps-ribbon a{justify-content:center}}
+@media print{.ps{display:none!important}}
