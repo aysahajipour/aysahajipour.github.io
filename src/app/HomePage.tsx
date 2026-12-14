@@ -25,6 +25,7 @@ import "./neon-theme.css";
 import "./typography-polish.css";
 import "./homepage-polish.css";
 import "./i18n-layout.css";
+import "./color-system.css";
 
 export default function HomePage({ lang }: { lang: Locale }) {
   const t = getDictionary(lang);
