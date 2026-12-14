@@ -37,7 +37,7 @@ function drawMark(brand: string, code: string) {
   ctx.strokeStyle = "rgba(0,0,0,0.14)";
   ctx.strokeText("نسخهٔ نمایشی", 0, -24);
   ctx.font = "700 24px 'Vazirmatn Variable', Tahoma, sans-serif";
-  ctx.fillText(`AYSA / DEV  •  ${brand.slice(0, 24)}  •  ${code}`, 0, 64);
+  ctx.fillText(`AISA / DEV  •  ${brand.slice(0, 24)}  •  ${code}`, 0, 64);
   return canvas.toDataURL("image/png");
 }
 

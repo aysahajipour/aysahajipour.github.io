@@ -40,7 +40,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   return <div className="studio-home work-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <header className="work-top"><div className="v2-wrap work-top-inner">
-      <Link href="/" className="v2-logo" aria-label="صفحه اصلی آیسا حاجی‌پور"><span className="v2-logo-mark">A<span>✳</span></span><span>AYSA<br/>HAJIPOUR</span></Link>
+      <Link href="/" className="v2-logo" aria-label="صفحه اصلی آیسا حاجی‌پور"><span className="v2-logo-mark">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link>
       <nav aria-label="مسیر صفحه" className="work-crumbs"><Link href="/">خانه</Link><span>/</span><Link href="/#projects">نمونه‌کارها</Link><span>/</span><span aria-current="page">{project.name}</span></nav>
     </div></header>
     <main>
