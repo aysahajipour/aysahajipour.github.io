@@ -43,7 +43,7 @@ export const resume = {
 
 export const resumeUi = {
   label: t("— رزومه", "— Resume"),
-  nav: t("رزومه", "Resume"),
+  nav: { ...t("رزومه", "Resume"), fr: "CV", ar: "السيرة الذاتية" },
   languages: t("زبان‌ها", "Languages"),
   experience: t("سابقهٔ کاری", "Experience"),
   projects: t("پروژه‌های منتخب", "Selected projects"),
