@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowUpLeft, Check, Copy, ImagePlus, LayoutTemplate, Monitor, Palette, RotateCcw, Smartphone, Sparkles, Type, Upload, Wrench, X } from "lucide-react";
@@ -8,11 +8,10 @@ import SitePreview, { type PreviewConfig } from "./SitePreview";
 import ProtectedStage from "./ProtectedStage";
 import PixelEffectToggle from "@/app/PixelEffectToggle";
 import TechPreferencePicker from "./TechPreferencePicker";
-import ProjectBrief from "@/app/ProjectBrief";
+import DemoOrder from "./DemoOrder";
 import { requestedTechOptions } from "@/lib/tech";
 import { accentPresets, businesses, businessOrder, cornerLabels, layoutLabels, surfaceLabels, type Business, type Corners, type HeroLayout, type Surface } from "./demoContent";
 import "./studio.css";
-import "./demo-project-brief.css";
 
 type Tab = "template" | "brand" | "text" | "tech";
 const tabs: { id: Tab; label: string; icon: typeof Palette }[] = [
@@ -76,18 +75,6 @@ export default function DemoBuilder() {
     customImage: customImage?.url || null,
     logo: logo?.url || null,
   };
-
-  const demoSummary = useMemo(() => [
-    `نوع کسب‌وکار: ${content.label}`,
-    `نام برند: ${config.brand}`,
-    `تیتر: ${config.headline}`,
-    `دکمهٔ اصلی: ${config.cta}`,
-    `رنگ شاخص: ${config.accent}`,
-    `چیدمان: ${layoutLabels[config.layout]} • زمینه: ${surfaceLabels[config.surface]} • گوشه‌ها: ${cornerLabels[config.corners]}`,
-    `شهر: ${config.city || "—"}`,
-    `فناوری‌های ترجیحی: ${selectedTech.length ? selectedTech.join("، ") : "انتخاب نشده"}`,
-    `لوگو/عکس اختصاصی: ${[logo && "لوگو", customImage && "عکس"].filter(Boolean).join(" و ") || "ندارد"} (فایل‌ها در مرورگر می‌مانند و ارسال نمی‌شوند)`,
-  ].join("\n"), [content, config.brand, config.headline, config.cta, config.accent, config.layout, config.surface, config.corners, config.city, selectedTech, logo, customImage]);
 
   function changeBusiness(next: Business) { setBusiness(next); setImageIndex(0); setCustomImage(null); setAccent(null); setLayout(null); setSurface(null); }
   function setText(key: keyof Texts, value: string) { setTexts(prev => ({ ...prev, [key]: value })); }
@@ -192,7 +179,7 @@ export default function DemoBuilder() {
       </section>
     </div>
 
-    <ProjectBrief demoSummary={demoSummary} initialSelectedTech={selectedTech} />
+    <DemoOrder config={config} tech={selectedTech} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} />
     <footer className="studio-footer"><Link href="/">AYSA / DEV</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
   </main>;
 }
