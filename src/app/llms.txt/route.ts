@@ -22,6 +22,7 @@ export function GET() {
 - Email: ${site.email}
 - WhatsApp: ${site.whatsapp}
 ${site.telegram ? `- Telegram: ${site.telegram}\n` : ""}- GitHub: ${site.github}
+- Karlancer (Iranian freelance platform): ${site.karlancer}
 - Services and starting prices (English): ${u("/services/")}
 - Resume and experience: ${u("/en/#resume")}
 
