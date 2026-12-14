@@ -39,7 +39,7 @@ ul,ol{padding:0;list-style:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none;pointer-events:none}
-.demo-mark{position:fixed;inset:0;z-index:80;pointer-events:none;background-repeat:repeat;background-size:440px 250px;opacity:.85}
+.demo-mark{position:fixed;inset:0;z-index:80;pointer-events:none;background:center/min(82vw,760px) auto no-repeat;opacity:.6}
 .demo-shield{position:fixed;inset:0;z-index:95;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#0b111fcc;color:#f1f7ff;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .demo-shield strong{font-size:1.35rem}
 .demo-shield p{max-width:420px;color:#c4d3ea}

@@ -16,8 +16,9 @@
 
 /* Protection: nothing inside the stage can be selected, dragged, long-pressed or printed. */
 .ps-content,.ps-content *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
-.ps-mark{position:absolute;inset:0;z-index:50;pointer-events:none;background-repeat:repeat;background-size:440px 250px;opacity:.9;mix-blend-mode:normal}
-.ps-mark::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-23deg,transparent 0 220px,#ffffff10 220px 222px,transparent 222px 440px)}
+/* One large, faint mark fixed over the visible area: it stays in every capture while the page scrolls under it. */
+.ps-viewport{position:relative}
+.ps-mark{position:absolute;inset:0;z-index:50;pointer-events:none;background:center/min(82%,760px) auto no-repeat;opacity:.6}
 
 .ps-ribbon{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(90deg,#27e6f5,#ad5cff);color:#081525;font-size:12.5px;font-weight:700}
 .ps-ribbon b{display:inline-block;margin-inline-end:8px;padding:1px 8px;border-radius:4px;background:#081525;color:#27e6f5;letter-spacing:.08em;font-size:11px}
@@ -25,7 +26,7 @@
 .ps-mobile .ps-ribbon{flex-direction:column;align-items:stretch;text-align:center}
 .ps-mobile .ps-ribbon a{justify-content:center}
 
-.ps-shielded .ps-content{filter:blur(22px) saturate(.6)}
+.ps-shielded .ps-content,.ps-shielded .ps-mark{filter:blur(22px) saturate(.6)}
 .ps-tampered .ps-content{visibility:hidden}
 .ps-shield{position:absolute;inset:40px 0 0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:min(22vh,180px)!important;gap:10px;padding:30px;text-align:center;background:#0b111fb8;color:#f1f7ff;backdrop-filter:blur(6px)}
 .ps-shield svg{color:#27e6f5}

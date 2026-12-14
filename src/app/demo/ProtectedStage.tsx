@@ -13,31 +13,31 @@ const messages: Record<Reason, { title: string; text: string }> = {
   tamper: { title: "نشان پیش‌نمایش تغییر کرده است", text: "پیش‌نمایش بدون نشان «نسخهٔ نمایشی» نمایش داده نمی‌شود. صفحه را دوباره بارگذاری کنید." },
 };
 
-/** Draws one watermark tile with the page's own font, then hands it to CSS as a data: URL (allowed by the CSP). */
-function drawTile(brand: string, code: string) {
+/** Draws the single, large, faint watermark with the page's own font and hands it to CSS as a data: URL (allowed by the CSP). */
+function drawMark(brand: string, code: string) {
   const canvas = document.createElement("canvas");
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  const w = 440, h = 250;
+  const w = 900, h = 420;
   canvas.width = w * ratio; canvas.height = h * ratio;
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
   ctx.scale(ratio, ratio);
   ctx.translate(w / 2, h / 2);
-  ctx.rotate(-0.4);
+  ctx.rotate(-0.22);
   ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
   ctx.direction = "rtl";
-  const lines: [string, string, number][] = [
-    ["نسخهٔ نمایشی — غیرقابل استفاده", "800 22px 'Vazirmatn Variable', Tahoma, sans-serif", -14],
-    [`AYSA / DEV  •  ${brand.slice(0, 22)}  •  ${code}`, "700 13px 'Vazirmatn Variable', Tahoma, sans-serif", 16],
-  ];
-  for (const [text, font, y] of lines) {
-    ctx.font = font;
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = "rgba(0,0,0,0.30)";
-    ctx.strokeText(text, 0, y);
-    ctx.fillStyle = "rgba(255,255,255,0.62)";
-    ctx.fillText(text, 0, y);
-  }
+  ctx.shadowColor = "rgba(0,0,0,0.22)";
+  ctx.shadowBlur = 12;
+  ctx.fillStyle = "rgba(255,255,255,0.5)";
+  ctx.font = "900 104px 'Vazirmatn Variable', Tahoma, sans-serif";
+  ctx.fillText("نسخهٔ نمایشی", 0, -24);
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "rgba(0,0,0,0.14)";
+  ctx.strokeText("نسخهٔ نمایشی", 0, -24);
+  ctx.font = "700 24px 'Vazirmatn Variable', Tahoma, sans-serif";
+  ctx.fillText(`AYSA / DEV  •  ${brand.slice(0, 24)}  •  ${code}`, 0, 64);
   return canvas.toDataURL("image/png");
 }
 
@@ -72,7 +72,7 @@ export default function ProtectedStage({ brand, device, children }: { brand: str
   useEffect(() => {
     if (!code) return;
     let alive = true;
-    const paint = () => { if (alive) setTile(drawTile(brand || "DEMO", code)); };
+    const paint = () => { if (alive) setTile(drawMark(brand || "DEMO", code)); };
     paint();
     document.fonts?.ready.then(paint);
     return () => { alive = false; };
@@ -133,11 +133,11 @@ export default function ProtectedStage({ brand, device, children }: { brand: str
   return <div ref={stageRef} className={`ps ps-${device}${reason ? " ps-shielded" : ""}${reason === "tamper" ? " ps-tampered" : ""}`} onPointerDown={() => { if (reasonRef.current === "away") release(); }}>
     <div className="ps-frame">
       <div className="ps-chrome" aria-hidden="true"><span className="ps-dots"><i /><i /><i /></span><span className="ps-url"><ShieldCheck size={12} /> {brand ? `${brand} — ` : ""}نسخهٔ نمایشی</span></div>
-      <div className="ps-scroll" tabIndex={0} aria-label="پیش‌نمایش زندهٔ سایت">
-        <div className="ps-content">
-          {children}
-          <div ref={markRef} className="ps-mark" aria-hidden="true" style={tile ? { backgroundImage: `url("${tile}")` } : undefined} />
+      <div className="ps-viewport">
+        <div className="ps-scroll" tabIndex={0} aria-label="پیش‌نمایش زندهٔ سایت">
+          <div className="ps-content">{children}</div>
         </div>
+        <div ref={markRef} className="ps-mark" aria-hidden="true" style={tile ? { backgroundImage: `url("${tile}")` } : undefined} />
       </div>
       <div className="ps-ribbon"><span><b>DEMO</b> این صفحه فقط برای دیدن است؛ ذخیره، چاپ و استفاده از آن ممکن نیست.</span><a href="#request">سفارش همین طرح <ArrowUpLeft size={15} /></a></div>
       {msg && <div className="ps-shield" role="alert">

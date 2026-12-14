@@ -37,19 +37,20 @@
 
     const paint = () => {
       const canvas = document.createElement("canvas");
-      const r = Math.min(window.devicePixelRatio || 1, 2), w = 440, h = 250;
+      const r = Math.min(window.devicePixelRatio || 1, 2), w = 900, h = 420;
       canvas.width = w * r; canvas.height = h * r;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      ctx.scale(r, r); ctx.translate(w / 2, h / 2); ctx.rotate(-0.4);
-      ctx.textAlign = "center"; ctx.direction = "rtl";
-      [["نسخهٔ نمایشی — غیرقابل استفاده", "800 22px Vazirmatn, Tahoma, sans-serif", -14],
-       ["AYSA / DEV  •  DEMO  •  " + location.pathname.split("/").filter(Boolean).slice(-2, -1)[0], "700 13px Vazirmatn, Tahoma, sans-serif", 16]]
-        .forEach(([text, font, y]) => {
-          ctx.font = font; ctx.lineWidth = 3;
-          ctx.strokeStyle = "rgba(0,0,0,0.28)"; ctx.strokeText(text, 0, y);
-          ctx.fillStyle = "rgba(255,255,255,0.6)"; ctx.fillText(text, 0, y);
-        });
+      ctx.scale(r, r); ctx.translate(w / 2, h / 2); ctx.rotate(-0.22);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "rtl";
+      ctx.shadowColor = "rgba(0,0,0,0.22)"; ctx.shadowBlur = 12;
+      ctx.fillStyle = "rgba(255,255,255,0.5)";
+      ctx.font = "900 104px Vazirmatn, Tahoma, sans-serif";
+      ctx.fillText("نسخهٔ نمایشی", 0, -24);
+      ctx.shadowBlur = 0; ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(0,0,0,0.14)";
+      ctx.strokeText("نسخهٔ نمایشی", 0, -24);
+      ctx.font = "700 24px Vazirmatn, Tahoma, sans-serif";
+      ctx.fillText("AYSA / DEV  •  DEMO", 0, 64);
       mark.style.backgroundImage = 'url("' + canvas.toDataURL("image/png") + '")';
     };
     paint();
