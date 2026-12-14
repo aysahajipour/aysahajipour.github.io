@@ -1,13 +1,11 @@
 /**
- * Public resume content (from the owner's freelance resume). Only what a
- * public freelance CV normally shows: no address, ID or birth date.
+ * Public resume content (from the owner's freelance resume). Owner asked:
+ * no education and no downloadable file on the site.
  * Strings are { fa, en } so other locales can be added.
  */
 import type { Text } from "./skills";
 
 const t = (fa: string, en: string): Text => ({ fa, en });
-
-export const resumePdf = "/resume/Aisa_Hajipour_Resume.pdf";
 
 export const resume = {
   headline: t("مهندس بک‌اند و زیرساخت هوش مصنوعی · توسعه‌دهندهٔ فول‌استک", "Backend & AI Infrastructure Engineer · Full-Stack Developer"),
@@ -37,19 +35,16 @@ export const resume = {
     { name: "LLM Benchmark Framework", stack: "Python · LLM evaluation", body: t("ابزار سنجش سرعت، ظرفیت و رفتار مدل‌ها در تنظیمات مختلف سرور، برای انتخاب درست مدل و سخت‌افزار.", "Tooling to measure latency, throughput and inference behaviour across models and serving setups to guide model and hardware choices.") },
   ],
   languages: [
-    { name: t("انگلیسی", "English"), level: t("حرفه‌ای (IELTS 7.0)", "Professional (IELTS 7.0)") },
+    { name: t("انگلیسی", "English"), level: t("تسلط کاری حرفه‌ای (IELTS 7.0)", "Professional working proficiency (IELTS 7.0)") },
     { name: t("فارسی", "Persian"), level: t("زبان مادری", "Native") },
     { name: t("فرانسوی", "French"), level: t("مسلط", "Fluent") },
   ],
-  education: t("کارشناسی معماری، دانشگاه آزاد اسلامی واحد تهران شمال", "B.Arch, Islamic Azad University, Tehran North Branch"),
 };
 
 export const resumeUi = {
   label: t("— رزومه", "— Resume"),
   nav: t("رزومه", "Resume"),
-  download: t("دانلود رزومهٔ کامل (PDF، انگلیسی)", "Download full resume (PDF)"),
   languages: t("زبان‌ها", "Languages"),
-  education: t("تحصیلات", "Education"),
   experience: t("سابقهٔ کاری", "Experience"),
   projects: t("پروژه‌های منتخب", "Selected projects"),
   skillsLink: t("همهٔ مهارت‌ها با توضیح ساده", "All skills, explained simply"),

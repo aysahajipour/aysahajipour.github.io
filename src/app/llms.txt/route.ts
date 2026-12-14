@@ -21,7 +21,7 @@ export function GET() {
 - WhatsApp: ${site.whatsapp}
 - GitHub: ${site.github}
 - Services and starting prices (English): ${u("/services/")}
-- Resume (PDF, English): ${u("/resume/Aisa_Hajipour_Resume.pdf")}
+- Resume and experience: ${u("/en/#resume")}
 
 ## Services
 
