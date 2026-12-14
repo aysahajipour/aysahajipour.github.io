@@ -32,25 +32,25 @@
     const shield = document.createElement("div");
     shield.className = "demo-shield";
     shield.setAttribute("role", "alert");
-    shield.innerHTML = '<strong>پیش‌نمایش موقتاً پنهان شد</strong><p>این صفحه نسخهٔ نمایشی است و برای ذخیره یا ثبت تصویر در نظر گرفته نشده.</p><a href="../../demo/#request">سفارش سایت مشابه</a>';
+    shield.innerHTML = '<strong>پیش‌نمایش موقتاً پنهان شد</strong><p>این صفحه پیش‌نمایش طراحی AISA STUDIO است و برای ذخیره یا ثبت تصویر در نظر گرفته نشده.</p><a href="../../demo/#request">سفارش سایت مشابه</a>';
     document.body.append(mark, shield);
 
     const paint = () => {
       const canvas = document.createElement("canvas");
-      const r = Math.min(window.devicePixelRatio || 1, 2), w = 900, h = 420;
+      const r = Math.min(window.devicePixelRatio || 1, 2), w = 760, h = 260;
       canvas.width = w * r; canvas.height = h * r;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      ctx.scale(r, r); ctx.translate(w / 2, h / 2); ctx.rotate(-0.22);
-      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "rtl";
-      ctx.shadowColor = "rgba(0,0,0,0.22)"; ctx.shadowBlur = 12;
-      ctx.fillStyle = "rgba(255,255,255,0.5)";
-      ctx.font = "900 104px Vazirmatn, Tahoma, sans-serif";
-      ctx.fillText("نسخهٔ نمایشی", 0, -24);
-      ctx.shadowBlur = 0; ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(0,0,0,0.14)";
-      ctx.strokeText("نسخهٔ نمایشی", 0, -24);
-      ctx.font = "700 24px Vazirmatn, Tahoma, sans-serif";
-      ctx.fillText("AYSA / DEV  •  DEMO", 0, 64);
+      ctx.scale(r, r); ctx.translate(w / 2, h / 2);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(0,0,0,0.18)"; ctx.shadowBlur = 10;
+      ctx.fillStyle = ctx.strokeStyle = "rgba(255,255,255,0.55)";
+      const spaced = (t) => t.split("").join("\u200A\u2009");
+      ctx.font = "250 68px Vazirmatn, 'Helvetica Neue', Arial, sans-serif";
+      ctx.fillText(spaced("PREVIEW"), 0, -30);
+      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-70, 26); ctx.lineTo(70, 26); ctx.stroke();
+      ctx.font = "600 14px Vazirmatn, 'Helvetica Neue', Arial, sans-serif";
+      ctx.fillText(spaced("AISA STUDIO"), 0, 56);
       mark.style.backgroundImage = 'url("' + canvas.toDataURL("image/png") + '")';
     };
     paint();
@@ -81,7 +81,7 @@
     protect();
     const bar = document.querySelector(".demo-bar");
     if (!bar) document.body.insertAdjacentHTML("afterbegin",
-      '<div class="demo-bar"><span>این یک دموی نمایشی است؛ محتوا و اطلاعات تماس فرضی‌اند.</span><a href="../../#project-brief">همین سبک را برای من بساز</a></div>');
+      '<div class="demo-bar"><span>نمونه‌کار طراحی AISA STUDIO؛ محتوا و اطلاعات تماس نمونه‌اند.</span><a href="../../#project-brief">همین سبک را برای من بساز</a></div>');
 
     document.querySelectorAll("[data-nav-toggle]").forEach((btn) => {
       const target = document.getElementById(btn.getAttribute("aria-controls"));

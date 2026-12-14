@@ -18,11 +18,11 @@
 .ps-content,.ps-content *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 /* One large, faint mark fixed over the visible area: it stays in every capture while the page scrolls under it. */
 .ps-viewport{position:relative}
-.ps-mark{position:absolute;inset:0;z-index:50;pointer-events:none;background:center/min(82%,760px) auto no-repeat;opacity:.6}
+.ps-mark{position:absolute;inset:0;z-index:50;pointer-events:none;background:center/min(64%,560px) auto no-repeat;opacity:.6}
 
-.ps-ribbon{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(90deg,#27e6f5,#ad5cff);color:#081525;font-size:12.5px;font-weight:700}
-.ps-ribbon b{display:inline-block;margin-inline-end:8px;padding:1px 8px;border-radius:4px;background:#081525;color:#27e6f5;letter-spacing:.08em;font-size:11px}
-.ps-ribbon a{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 14px;border-radius:999px;background:#081525;color:#fff}
+.ps-ribbon{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0b1322;border-top:1px solid #22345a;color:#b9c8df;font-size:13px;font-weight:500}
+.ps-ribbon b{font-weight:700;color:#eef4ff;letter-spacing:.14em;font-size:11.5px;direction:ltr;display:inline-block}
+.ps-ribbon a{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 16px;border-radius:999px;background:linear-gradient(90deg,#27e6f5,#7c8cff);color:#071225;font-weight:800}
 .ps-mobile .ps-ribbon{flex-direction:column;align-items:stretch;text-align:center}
 .ps-mobile .ps-ribbon a{justify-content:center}
 
