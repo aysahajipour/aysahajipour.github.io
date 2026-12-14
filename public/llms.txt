@@ -12,10 +12,10 @@ Aysa Hajipour is a full-stack web and AI developer based in Iran who builds cust
 - اتصال هوش مصنوعی: چت‌بات، جست‌وجوی معنایی، RAG و خودکارسازی با مدل‌های زبانی.
 - سرعت و سئوی فنی: Core Web Vitals، متادیتا، دادهٔ ساختاری و نقشهٔ سایت.
 
-## تجربه / Experience
+## نمونه‌کارها / Case studies
 
-- VitMeet: توسعه از اپلیکیشن تا پنل مدیریت و پایش.
-- AsllMarket: توسعه و نگهداری.
+- [AsllMarket](/work/asllmarket/): بازارگاه B2B صادراتی (https://asllmarket.com/) با پرداخت امانی، ترجمهٔ هوش مصنوعی و جست‌وجو؛ Go، PostgreSQL، LLM، Docker.
+- [VitMeet](/work/vitmeet/): ساخت کامل اپلیکیشن، پنل مدیریت و پنل پایش؛ در حال اجرا در محیط واقعی.
 
 ## صفحه‌ها / Pages
 
