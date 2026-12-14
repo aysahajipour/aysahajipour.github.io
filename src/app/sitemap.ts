@@ -23,5 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized("/", 1),
     ...projects.flatMap(p => localized(`/work/${p.slug}/`, 0.8)),
     { url: `${site.url}/demo/`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${site.url}/privacy/`, lastModified, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${site.url}/terms/`, lastModified, changeFrequency: "yearly", priority: 0.2 },
   ];
 }
