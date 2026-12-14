@@ -726,7 +726,11 @@ select {
     justify-self: end;
     width: min(100%, 520px);
     margin-inline-end: max(var(--gutter), calc((100% - var(--max)) / 2));
-    padding: 0;
+    padding: 28px 30px;
+    border-radius: 18px;
+    background: rgba(247, 243, 234, 0.9);
+    box-shadow: 0 20px 50px -30px rgba(23, 63, 61, 0.45);
+    backdrop-filter: blur(4px);
   }
 }
 
