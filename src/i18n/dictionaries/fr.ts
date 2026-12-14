@@ -276,6 +276,21 @@ const fr: Dictionary = {
     demoFirst: "Voir d’abord une démo",
     whatsapp: "Écrivez-moi sur WhatsApp",
   },
+  order: {
+    label: "Commander en ligne",
+    titleA: "Passez commande,",
+    titleB: "suivez chaque étape.",
+    body: "Commandez depuis votre espace client, recevez une estimation du délai et du coût, puis suivez l’avancement et les messages au même endroit jusqu’à la livraison.",
+    cta: "Passer commande",
+    login: "Accéder à l’espace client",
+    account: "Connexion / espace client",
+    steps: [
+      { title: "Créez un compte", text: "Avec votre e-mail, en moins d’une minute." },
+      { title: "Envoyez votre commande", text: "Type de projet, fonctionnalités et budget en trois étapes." },
+      { title: "Recevez une estimation", text: "Délai et coût s’affichent dans votre espace ; vous validez." },
+      { title: "Suivez l’avancement", text: "Chaque étape et chaque message restent accessibles." },
+    ],
+  },
   footer: { rights: "Conçu et réalisé avec soin.", top: "Retour en haut ↑" },
   notFound: {
     title: "Page introuvable",

@@ -276,6 +276,21 @@ const en: Dictionary = {
     demoFirst: "See a demo first",
     whatsapp: "Message me on WhatsApp",
   },
+  order: {
+    label: "Order online",
+    titleA: "Place your order,",
+    titleB: "track every step.",
+    body: "Order from your client panel, get a time and cost estimate, and follow progress and messages in one place until delivery.",
+    cta: "Place an order",
+    login: "Sign in to client panel",
+    account: "Sign in / client panel",
+    steps: [
+      { title: "Create an account", text: "With your email, in under a minute." },
+      { title: "Submit your order", text: "Pick project type, features and budget in three short steps." },
+      { title: "Get an estimate", text: "See time and cost in your panel and approve it." },
+      { title: "Track progress", text: "Every status change and message stays in one place." },
+    ],
+  },
   footer: { rights: "Designed and built with care.", top: "Back to top ↑" },
   notFound: {
     title: "Page not found",

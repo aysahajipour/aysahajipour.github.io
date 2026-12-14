@@ -1,0 +1,91 @@
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { PanelError, type Backend, type Message, type Order, type Profile, type ProfileWithCount } from "./types";
+
+const errorText: Record<string, string> = {
+  "Invalid login credentials": "ایمیل یا رمز عبور درست نیست.",
+  "Email not confirmed": "ایمیلت هنوز تأیید نشده؛ لینک تأیید را در صندوق ایمیل بزن.",
+  "User already registered": "با این ایمیل قبلاً ثبت‌نام شده است. وارد شو یا رمز را بازیابی کن.",
+};
+
+function fail(error: { message: string } | null): void {
+  if (!error) return;
+  const known = Object.entries(errorText).find(([k]) => error.message.includes(k));
+  if (known) throw new PanelError(known[1]);
+  if (/rate limit/i.test(error.message)) throw new PanelError("تعداد درخواست‌ها زیاد بود؛ چند دقیقهٔ دیگر دوباره امتحان کن.");
+  if (/password/i.test(error.message)) throw new PanelError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
+  if (/fetch|network/i.test(error.message)) throw new PanelError("اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.");
+  throw new PanelError(error.message);
+}
+
+export function createSupabaseBackend(url: string, key: string, accountUrl: string): Backend {
+  const sb: SupabaseClient = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true } });
+
+  async function uid() {
+    const { data } = await sb.auth.getSession();
+    const id = data.session?.user.id;
+    if (!id) throw new PanelError("لطفاً دوباره وارد شو.");
+    return id;
+  }
+
+  return {
+    mode: "supabase",
+    async getProfile() {
+      const { data } = await sb.auth.getSession();
+      const user = data.session?.user;
+      if (!user) return null;
+      const res = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+      fail(res.error);
+      return (res.data as Profile | null) ?? { id: user.id, email: user.email ?? "", full_name: "", phone: "", role: "customer", created_at: user.created_at };
+    },
+    onAuthChange(cb) {
+      const { data } = sb.auth.onAuthStateChange(() => cb());
+      return () => data.subscription.unsubscribe();
+    },
+    async signUp({ email, password, full_name, phone }) {
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, phone }, emailRedirectTo: accountUrl } });
+      fail(error);
+      return { needsConfirm: !data.session };
+    },
+    async signIn(email, password) { fail((await sb.auth.signInWithPassword({ email, password })).error); },
+    async signOut() { fail((await sb.auth.signOut()).error); },
+    async requestPasswordReset(email) { fail((await sb.auth.resetPasswordForEmail(email, { redirectTo: `${accountUrl}?tab=profile` })).error); },
+    async updatePassword(password) { fail((await sb.auth.updateUser({ password })).error); },
+    async updateProfile(patch) { fail((await sb.from("profiles").update(patch).eq("id", await uid())).error); },
+
+    async myOrders() {
+      const res = await sb.from("orders").select("*").eq("user_id", await uid()).order("created_at", { ascending: false });
+      fail(res.error);
+      return (res.data ?? []) as Order[];
+    },
+    async createOrder(order) {
+      const res = await sb.from("orders").insert({ ...order, user_id: await uid() }).select("*").single();
+      fail(res.error);
+      return res.data as Order;
+    },
+    async cancelOrder(id) { fail((await sb.from("orders").update({ status: "cancelled" }).eq("id", id)).error); },
+    async messages(orderId) {
+      const res = await sb.from("order_messages").select("*").eq("order_id", orderId).order("created_at");
+      fail(res.error);
+      return (res.data ?? []) as Message[];
+    },
+    async sendMessage(orderId, body) {
+      fail((await sb.from("order_messages").insert({ order_id: orderId, body, sender_id: await uid() })).error);
+    },
+
+    async adminOrders() {
+      const res = await sb.from("orders").select("*, customer:profiles(full_name,email,phone)").order("created_at", { ascending: false });
+      fail(res.error);
+      return (res.data ?? []) as Order[];
+    },
+    async adminUpdateOrder(id, patch) { fail((await sb.from("orders").update(patch).eq("id", id)).error); },
+    async adminUsers() {
+      const res = await sb.from("profiles").select("*, orders(count)").order("created_at", { ascending: false });
+      fail(res.error);
+      return (res.data ?? []).map((row: Profile & { orders?: { count: number }[] }) => {
+        const { orders, ...profile } = row;
+        return { ...profile, order_count: orders?.[0]?.count ?? 0 } as ProfileWithCount;
+      });
+    },
+    async adminSetRole(userId, role) { fail((await sb.from("profiles").update({ role }).eq("id", userId)).error); },
+  };
+}
