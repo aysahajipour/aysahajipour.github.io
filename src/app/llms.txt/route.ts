@@ -11,7 +11,7 @@ export const dynamic = "force-static";
  */
 export function GET() {
   const u = (path: string) => `${site.url}${path}`;
-  const starter = packages.en.items.map(p => `- ${p.name}: from ${formatUsd(p.fromUsd)} (${p.time.toLowerCase()}). ${p.summary} Includes: ${p.includes.join("; ")}.`).join("\n");
+  const starter = packages.en.items.map(p => `- ${p.name}: from ${formatUsd(p.fromUsd)} (${p.time.toLowerCase()}). ${p.summary} Includes: ${p.includes.join("; ")}.`).join("\n") + `\n- ${packages.en.custom.name}: ${packages.en.custom.price.toLowerCase()}. ${packages.en.custom.summary} Examples: ${packages.en.custom.includes.slice(0, 3).join("; ")}.`;
   const body = `# Aisa Hajipour (آیسا حاجی‌پور)
 
 > Freelance backend & AI infrastructure engineer and full-stack developer based in Iran (UTC+3:30), working remotely with clients worldwide in English, French and Persian. Builds custom websites, web apps, REST APIs, LLM chatbots (RAG) and self-hosted AI (vLLM), and deploys and runs them in production.
@@ -35,9 +35,9 @@ ${starter}
 
 - AI chatbot on your data (RAG over documents, website or FAQ; OpenAI, Claude or open-source models). From $250.
 - Add AI to an existing product (summaries, translation, classification, smart search, with output validation and retries). From $200.
-- Self-hosted LLM setup: open models on your own GPUs behind an OpenAI-compatible API (vLLM, API keys, rate limits, load balancing, Prometheus). From $400.
+- Self-hosted LLM setup: open models on your own GPUs behind an OpenAI-compatible API (vLLM, API keys, rate limits, load balancing, Prometheus). Quote after review.
 - Backend & REST API (ASP.NET Core, Go, FastAPI or Node.js; auth, database, payments, Docker deployment). From $300.
-- Full-stack MVP (React/TypeScript frontend, backend, database, auth, admin and monitoring panels). From $800.
+- Full-stack MVP (React/TypeScript frontend, backend, database, auth, admin and monitoring panels). Quote after review.
 - Custom business websites and online shops (Next.js, technical SEO, Core Web Vitals).
 - Telegram bots and automation; deployment, fixing and maintenance (Docker, Linux/VPS).
 

@@ -18,7 +18,17 @@ export default function StarterPackages({ lang }: { lang: Locale }) {
       <p className="v2-package-summary">{item.summary}</p>
       <ul>{item.includes.map(x => <li key={x}><Check size={15} aria-hidden="true"/>{x}</li>)}</ul>
       <a href="#project-brief" className="v2-package-cta">{p.cta} <ArrowDownLeft size={16} aria-hidden="true"/></a>
-    </article>)}</div>
+    </article>)}
+      <article className="v2-package v2-package-custom">
+        <span className="v2-package-n" aria-hidden="true">0{p.items.length + 1}</span>
+        <h3>{p.custom.name}</h3>
+        <p className="v2-package-price"><strong>{p.custom.price}</strong></p>
+        <p className="v2-package-time">{p.custom.time}</p>
+        <p className="v2-package-summary">{p.custom.summary}</p>
+        <ul>{p.custom.includes.map(x => <li key={x}><Check size={15} aria-hidden="true"/>{x}</li>)}</ul>
+        <a href="#project-brief" className="v2-package-cta">{p.custom.cta} <ArrowDownLeft size={16} aria-hidden="true"/></a>
+      </article>
+    </div>
     <p className="v2-packages-note">{p.note}</p>
   </div></section>;
 }
