@@ -1,0 +1,73 @@
+import Link from "next/link";
+import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, Menu, MessageCircle, Zap } from "lucide-react";
+import { sameAs, site } from "@/lib/site";
+import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
+import HomeShowcase from "./HomeShowcase";
+import PixelLab from "./PixelLab";
+import ProjectBrief from "./ProjectBrief";
+import HeroCodeWindow from "./HeroCodeWindow";
+import InfiniteMarquee from "./InfiniteMarquee";
+import Capabilities from "./Capabilities";
+import IntroStory from "./IntroStory";
+import PixelEffectToggle from "./PixelEffectToggle";
+import ServicesShowcase from "./ServicesShowcase";
+import RealProjects from "./RealProjects";
+import LanguageSwitcher from "./LanguageSwitcher";
+import LocalePreference from "./LocalePreference";
+import "./home-v2.css";
+import "./hero-code.css";
+import "./brand-theme.css";
+import "./neon-theme.css";
+import "./typography-polish.css";
+import "./homepage-polish.css";
+import "./i18n-layout.css";
+
+export default function HomePage({ lang }: { lang: Locale }) {
+  const t = getDictionary(lang);
+  const home = `${site.url}${localePath(lang, "/")}`;
+  const inLanguage = localeMeta[lang].bcp47;
+  const demoHref = "/demo/";
+  const person = `${site.url}/#person`;
+  const structuredData = { "@context": "https://schema.org", "@graph": [
+    { "@type": "Person", "@id": person, name: site.name, alternateName: site.nameEn, url: `${site.url}/`, image: `${site.url}/opengraph-image.png`, email: `mailto:${site.email}`, telephone: site.phoneIntl, sameAs, jobTitle: t.meta.jobTitle, description: t.meta.description, knowsLanguage: site.languages, address: { "@type": "PostalAddress", addressCountry: "IR" }, knowsAbout: ["Web design", "Web development", "React", "Next.js", "TypeScript", "Node.js", "ASP.NET Core", "Python", "API development", "AI integration", "Technical SEO", "Core Web Vitals"] },
+    { "@type": "ProfessionalService", "@id": `${site.url}/#service`, name: `${t.meta.name} — ${t.meta.serviceName}`, url: `${site.url}/`, image: `${site.url}/opengraph-image.png`, description: t.meta.description, founder: { "@id": person }, email: site.email, telephone: site.phoneIntl, areaServed: site.areaServed, availableLanguage: ["Persian", "English"], priceRange: "$$", sameAs,
+      hasOfferCatalog: { "@type": "OfferCatalog", name: t.meta.servicesCatalog, itemListElement: t.schemaServices.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.description, provider: { "@id": person } } })) } },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, alternateName: site.nameEn, url: `${site.url}/`, inLanguage: ["fa-IR", "en", "fr", "ar"], publisher: { "@id": person }, about: { "@id": person } },
+    { "@type": "ProfilePage", "@id": `${home}#profile`, url: home, name: `${t.meta.name} | ${t.meta.titleSuffix}`, inLanguage, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: { "@id": person } },
+    { "@type": "FAQPage", "@id": `${home}#faq`, inLanguage, mainEntity: t.faq.items.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  ] };
+  const n = t.nav;
+  const demoNote = t.common.persianOnly ? <small className="lang-note">({t.common.persianOnly})</small> : null;
+  return <main className="studio-home" id="top">
+    {lang === "fa" && <LocalePreference lang={lang} path="/"/>}
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+    <a className="skip-link" href="#main-content">{t.common.skip}</a>
+    <div className="v2-dark-top">
+      <header className="v2-header v2-wrap">
+        <Link href={localePath(lang, "/")} className="v2-logo" aria-label={t.common.homeAria}><span className="v2-logo-mark">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link>
+        <nav className="v2-nav" aria-label={t.common.mainNav}><a href="#projects">{n.projects}</a><a href="#work">{n.demos}</a><a href="#pixel-lab">{n.pixelLab}</a><a href="#services">{n.services}</a><a href="#capabilities">{n.capabilities}</a><a href="#about">{n.about}</a></nav>
+        <div className="v2-header-actions">
+          <LanguageSwitcher lang={lang} path="/" label={t.common.chooseLanguage}/>
+          <PixelEffectToggle t={t.pixelToggle}/>
+          <a href="#project-brief" className="v2-header-contact">{n.start} <ArrowUpLeft size={17}/></a>
+          <details className="v2-mobile-nav"><summary aria-label={t.common.openMenu}><Menu size={22}/></summary><nav aria-label={t.common.mobileNav}><a href="#projects">{n.projects}</a><a href="#work">{n.demos}</a><a href="#pixel-lab">{n.pixelLab}</a><a href="#services">{n.services}</a><a href="#capabilities">{n.capabilities}</a><a href="#approach">{n.approach}</a><a href="#about">{n.about}</a><a href="#contact">{n.contact}</a><a href="#project-brief" className="v2-mobile-nav-cta">{n.start}</a></nav></details>
+        </div>
+      </header>
+      <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker"><span className="v2-live-dot"/> FULL-STACK DEVELOPER / WEB + AI <span>— 2026</span></div><h1>{t.hero.titleA} <em>{t.hero.titleB}</em></h1><p><strong>{t.meta.name}</strong> {t.hero.introAfterName}</p><div className="v2-hero-buttons"><Link href={demoHref} className="v2-primary">{t.hero.primary} {demoNote}<ArrowUpLeft size={18}/></Link><a href="#work" className="v2-ghost">{t.hero.secondary} <ArrowDownLeft size={17}/></a></div><div className="v2-hero-availability"><span className="v2-availability-icon"><Check size={14}/></span><span>{t.hero.availability}</span></div></div><div className="v2-hero-art"><HeroCodeWindow t={t.hero}/></div><div className="v2-hero-side">SCROLL TO EXPLORE <ArrowDownLeft size={15}/></div></section>
+    </div>
+    <InfiniteMarquee label={t.marqueeAria}/>
+    <IntroStory t={t.intro}/>
+    <PixelLab t={t.pixelLab} demoHref={demoHref}/>
+    <section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span>03 / INTERACTIVE CONCEPTS</span><span>{t.work.label}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><HomeShowcase t={t.showcase}/></div></section>
+    <RealProjects lang={lang}/>
+    <ServicesShowcase t={t.services}/>
+    <Capabilities t={t.capabilities} tech={t.tech}/>
+    <section className="v2-tech"><div className="v2-wrap v2-tech-grid"><div className="v2-tech-copy"><div className="v2-section-label"><span>06 / THE CRAFT</span><span>{t.craft.label}</span></div><h2>{t.craft.titleA} <em>{t.craft.titleB}</em></h2><p>{t.craft.body}</p><div className="v2-tech-tags" dir="ltr"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>API</span><span>SEO</span></div></div><div className="v2-tech-visual" aria-hidden="true"><div className="v2-code-window"><div><span/><span/><span/><small>experience.tsx</small></div><pre><code><span className="tok-purple">const</span> <span className="tok-yellow">website</span> = {`{`}{'\n'}  <span className="tok-green">strategy</span>: <span className="tok-orange">"clear"</span>,{'\n'}  <span className="tok-green">design</span>: <span className="tok-orange">"distinctive"</span>,{'\n'}  <span className="tok-green">code</span>: <span className="tok-orange">"built to last"</span>{'\n'}{`}`};{'\n\n'}<span className="tok-purple">return</span> website.<span className="tok-yellow">makeAnImpact</span>();</code></pre><div className="v2-code-status"><span/> ALL SYSTEMS READY</div></div><div className="v2-tech-float"><Zap size={20}/><span>PERFORMANCE<br/>MATTERS</span></div></div></div></section>
+    <section className="v2-approach v2-wrap" id="approach"><div className="v2-section-label"><span>07 / THE PROCESS</span><span>{t.approach.label}</span></div><h2>{t.approach.titleA} <em>{t.approach.titleB}</em></h2><div className="v2-steps">{t.approach.steps.map((step, i) => <article key={step.title}><span>0{i + 1}</span><div className="v2-step-rule"/><h3>{step.title}</h3><p>{step.body}</p></article>)}</div></section>
+    <section className="v2-about" id="about"><div className="v2-wrap v2-about-grid"><div className="v2-about-graphic about-code-card" aria-hidden="true"><div className="about-code-top"><span><i/><i/><i/></span><small>about.aisa.ts</small><b>↗</b></div><div className="about-code-body"><span className="about-code-line"><small>01</small><code><em>const</em> developer = &#123;</code></span><span className="about-code-line"><small>02</small><code>&nbsp;&nbsp;role: <strong>"Full-Stack Developer"</strong>,</code></span><span className="about-code-line"><small>03</small><code>&nbsp;&nbsp;focus: <strong>"Backend + AI"</strong>,</code></span><span className="about-code-line"><small>04</small><code>&nbsp;&nbsp;work: [<strong>"VitMeet"</strong>, <strong>"AsllMarket"</strong>],</code></span><span className="about-code-line"><small>05</small><code>&nbsp;&nbsp;approach: <strong>"build → ship → improve"</strong></code></span><span className="about-code-line"><small>06</small><code>&#125;;</code></span></div><div className="about-code-foot"><span><i/> AVAILABLE FOR NEW PROJECTS</span><span>FA / EN</span></div></div><div className="v2-about-copy"><div className="v2-section-label"><span>08 / THE PERSON BEHIND IT</span><span>{t.about.label}</span></div><h2>{t.about.titleA} <em>{t.about.titleB}</em></h2><p>{t.about.p1}</p><p>{t.about.p2}</p><div className="v2-about-links"><a href="#projects" className="v2-inline-link">{t.about.projectsLink} <ArrowUpLeft size={18}/></a><a href={site.github} target="_blank" rel="noopener noreferrer" className="v2-inline-link">{t.about.githubLink} <Github size={18}/></a></div></div></div></section>
+    <ProjectBrief t={t.brief} lang={lang}/>
+    <section className="v2-faq v2-wrap" id="faq"><div className="v2-section-label"><span>10 / BEFORE WE BEGIN</span><span>{t.faq.label}</span></div><div className="v2-faq-grid"><div><h2>{t.faq.titleA} <em>{t.faq.titleB}</em></h2><p>{t.faq.body}</p></div><div className="v2-faq-list">{t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
+    <section className="v2-contact" id="contact"><div className="v2-wrap"><div className="v2-section-label"><span>11 / LET'S MAKE IT REAL</span><span>{t.contact.label}</span></div><h2>{t.contact.titleA} <em>{t.contact.titleB}</em></h2><p>{t.contact.body}</p><div className="v2-contact-actions"><Link href={demoHref} className="v2-primary">{t.contact.demoFirst} {demoNote}<ArrowUpLeft size={18}/></Link><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="v2-contact-whatsapp">{t.contact.whatsapp} <MessageCircle size={19}/></a></div><div className="v2-contact-info"><a href={`mailto:${site.email}`}>{site.email} <ArrowUpLeft size={17}/></a><a href={`tel:${site.phoneIntl}`} dir="ltr">{lang === "fa" ? site.phone : site.phoneIntl}</a><a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB <ExternalLink size={16}/></a></div></div></section>
+    <footer className="v2-footer"><div className="v2-wrap"><Link href={localePath(lang, "/")} className="v2-logo" aria-label={t.common.homeAria}><span className="v2-logo-mark">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link><LanguageSwitcher lang={lang} path="/" label={t.common.chooseLanguage} variant="inline"/><span>© {new Date().getFullYear()} {t.footer.rights}</span><a href="#top">{t.footer.top}</a></div></footer>
+  </main>;
+}

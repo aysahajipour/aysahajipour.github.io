@@ -8,8 +8,8 @@ function Group({ duplicate = false }: { duplicate?: boolean }) {
   </span>;
 }
 
-export default function InfiniteMarquee() {
-  return <div className="v2-marquee infinite-marquee" aria-label="طراحی، توسعه، تجربه، React، عملکرد و سئو">
+export default function InfiniteMarquee({ label }: { label: string }) {
+  return <div className="v2-marquee infinite-marquee" role="img" aria-label={label}>
     <div className="marquee-track"><Group/><Group duplicate/></div>
   </div>;
 }

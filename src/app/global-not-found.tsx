@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import "@fontsource-variable/vazirmatn";
+import "@fontsource-variable/manrope";
+import "./globals.css";
+import "./home-v2.css";
+import "./brand-theme.css";
+import "./i18n-layout.css";
+import { getDictionary, localeMeta, localePath, locales } from "@/i18n";
+
+export const metadata: Metadata = { title: "404 — صفحه پیدا نشد / Page not found", robots: { index: false, follow: true } };
+
+// One static 404 serves every language, so it shows the message in all four.
+export default function GlobalNotFound() {
+  return <html lang="fa" dir="rtl"><body>
+    <main className="studio-home not-found-page">
+      <p dir="ltr" className="not-found-code">ERROR / 404</p>
+      <div className="not-found-grid">
+        {locales.map(lang => { const t = getDictionary(lang).notFound; return <section key={lang} lang={lang} dir={localeMeta[lang].dir}>
+          <h1>{t.headingA} <em>{t.headingB}</em></h1>
+          <p>{t.body}</p>
+          <a href={localePath(lang, "/")} className="v2-primary">{t.home}</a>
+        </section>; })}
+      </div>
+    </main>
+  </body></html>;
+}
