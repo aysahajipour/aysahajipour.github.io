@@ -21,6 +21,7 @@ export function GET() {
 - WhatsApp: ${site.whatsapp}
 - GitHub: ${site.github}
 - Services and starting prices (English): ${u("/services/")}
+- Resume (PDF, English): ${u("/resume/Aisa_Hajipour_Resume.pdf")}
 
 ## Services
 
@@ -40,7 +41,7 @@ export function GET() {
 
 ## Skills
 
-C#, ASP.NET Core 8, Python, FastAPI, Go, Node.js, TypeScript, React, Next.js, PostgreSQL, SQL Server, Redis, Docker, Linux, Prometheus, vLLM, OpenAI-compatible APIs, RAG, embeddings, LLM evaluation, technical SEO.
+C#, ASP.NET Core 8, Python, FastAPI, Go, Node.js, TypeScript, React, Next.js, PostgreSQL, SQL Server, Redis, Docker, Linux, Prometheus, vLLM, OpenAI-compatible APIs, RAG, embeddings, LLM evaluation, technical SEO. Every skill is explained in plain language for non-technical readers at ${u("/en/#capabilities")}.
 
 ## Pages
 
