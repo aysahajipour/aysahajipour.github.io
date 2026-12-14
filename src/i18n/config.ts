@@ -23,6 +23,7 @@ export function localePath(lang: Locale, path = "/") {
 export function languageAlternates(path: string) {
   return {
     ...Object.fromEntries(locales.map(l => [localeMeta[l].bcp47, localePath(l, path)])),
-    "x-default": localePath(defaultLocale, path),
+    // International visitors (the target audience for x-default) get English.
+    "x-default": localePath("en", path),
   };
 }

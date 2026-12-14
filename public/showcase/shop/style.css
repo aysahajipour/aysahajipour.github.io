@@ -339,6 +339,8 @@ html.modal-open {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .field {
@@ -351,6 +353,14 @@ html.modal-open {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.field--inline input,
+.field--inline select {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .field label {

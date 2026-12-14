@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpLeft, Check, CheckCircle2, ClipboardCopy, Mail, MessageCircle, Pencil, Send } from "lucide-react";
+import { ArrowUpLeft, Check, CheckCircle2, ClipboardCopy, LayoutDashboard, Mail, MessageCircle, Pencil, Send } from "lucide-react";
+import { panelEnabled, ORDER_DRAFT_KEY } from "@/lib/panel/backend";
+import type { OrderDraft } from "@/lib/panel/orderOptions";
 import { site } from "@/lib/site";
 import { businesses, cornerLabels, layoutLabels, surfaceLabels, type Business } from "./demoContent";
 import type { PreviewConfig } from "./SitePreview";
@@ -24,13 +26,14 @@ const t = {
   name: "نام شما",
   contact: "شماره موبایل یا ایمیل",
   method: "از کدام راه پیام بدهم؟",
+  sendPanel: "ثبت در پنل و پیگیری سفارش",
   sendWhatsapp: "ارسال در واتساپ",
   sendEmail: "ارسال با ایمیل",
   copy: "کپی متن",
   copied: "کپی شد",
   doneTitle: "پیام آماده شد",
   doneText: "اگر پنجرهٔ واتساپ یا ایمیل باز شد، دکمهٔ ارسال را آنجا بزن تا درخواستت برسد. بعد از دریافت، برای هماهنگی جزئیات و برآورد زمان و هزینه با تو تماس می‌گیرم.",
-  privacy: "اطلاعات این فرم در سایت ذخیره نمی‌شود و فقط در پیام تو ارسال می‌شود.",
+  privacy: "با «ثبت در پنل» سفارش در حساب کاربری‌ات ذخیره می‌شود و وضعیتش را همان‌جا می‌بینی؛ با واتساپ یا ایمیل فقط در پیام تو ارسال می‌شود.",
   required: "این مورد لازم است",
 };
 
@@ -109,6 +112,19 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
     }
     setDone(true);
   }
+  /** Hands the design to the customer panel, where the order is saved and tracked. */
+  function sendToPanel() {
+    const draft: OrderDraft = {
+      title: config.brand ? `${content.label}: ${config.brand}` : content.label,
+      project_type: pkg === "platform" ? "سایت رزرو یا نوبت‌دهی" : "سایت معرفی کسب‌وکار",
+      package: packages.find(p => p.id === pkg)?.title,
+      features,
+      budget: budget === budgets[0] ? "پس از بررسی مشخص شود" : `${budget} تومان`,
+      details: message.split("\n").filter(line => !line.startsWith("نام:") && !line.startsWith("تماس:")).slice(2).join("\n").trim(),
+    };
+    sessionStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(draft));
+    window.location.href = panelEnabled ? "/account/#new" : "/#project-brief";
+  }
   async function copy() {
     try { await navigator.clipboard.writeText(message); setCopied(true); window.setTimeout(() => setCopied(false), 2200); } catch { /* clipboard unavailable */ }
   }
@@ -175,7 +191,8 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
             </div>
             <details className="order-preview"><summary>متن پیامی که ارسال می‌شود</summary><pre>{message}</pre></details>
             <div className="order-actions">
-              <button type="button" className="order-primary order-send" onClick={() => send("whatsapp")}><MessageCircle size={18} /> {t.sendWhatsapp}</button>
+              <button type="button" className="order-primary order-send" onClick={sendToPanel}><LayoutDashboard size={18} /> {t.sendPanel}</button>
+              <button type="button" className="order-ghost" onClick={() => send("whatsapp")}><MessageCircle size={18} /> {t.sendWhatsapp}</button>
               <button type="button" className="order-ghost" onClick={() => send("email")}><Mail size={16} /> {t.sendEmail}</button>
               <button type="button" className="order-ghost" onClick={copy}><ClipboardCopy size={16} /> {copied ? t.copied : t.copy}</button>
             </div>

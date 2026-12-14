@@ -29,6 +29,15 @@ function localized(project: Project, lang: Locale) {
   };
 }
 
+/** Search engines show about 155 characters; cut a long summary at a sentence or word boundary. */
+function metaDescription(text: string, max = 158) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("؛"), cut.lastIndexOf(": "), cut.lastIndexOf("، "));
+  if (sentence > 90) return cut.slice(0, sentence + 1).trim();
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+}
+
 export function workMetadata(lang: Locale, slug: string): Metadata {
   const project = getProject(slug);
   if (!project) return {};
@@ -38,12 +47,13 @@ export function workMetadata(lang: Locale, slug: string): Metadata {
   const path = `/work/${project.slug}/`;
   const url = localePath(lang, path);
   const image = project.image?.src || "/opengraph-image.png";
+  const description = metaDescription(text.summary);
   return {
     title,
-    description: text.summary,
+    description,
     alternates: { canonical: url, languages: languageAlternates(path) },
-    openGraph: { type: "article", locale: localeMeta[lang].og, url, title, description: text.summary, images: [{ url: image }] },
-    twitter: { card: "summary_large_image", title, description: text.summary, images: [image] },
+    openGraph: { type: "article", locale: localeMeta[lang].og, url, title, description, images: [{ url: image }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
@@ -68,7 +78,7 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <a className="skip-link" href="#main-content">{t.common.skip}</a>
     <header className="work-top"><div className="v2-wrap work-top-inner">
-      <Link href={home} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link>
+      <Link href={home} className="v2-logo" aria-label={t.common.homeAria}><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link>
       <nav aria-label={w.crumbsAria} className="work-crumbs"><Link href={home}>{w.home}</Link><span aria-hidden="true">/</span><Link href={`${home}#projects`}>{t.nav.projects}</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>
       <LanguageSwitcher lang={lang} path={`/work/${project.slug}/`} label={t.common.chooseLanguage}/>
     </div></header>

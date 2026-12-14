@@ -81,3 +81,10 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
   .studio-home .v2-footer{padding-bottom:76px}
 }
 [dir=ltr] .studio-home .work-kicker{justify-content:flex-start;text-align:left}
+
+/* Glow halo (same as the order box) for the few boxes that matter most: real projects, the chosen service, the order form and case-study screenshots. */
+:root{--halo-border:rgba(39,230,245,.4);--halo-shadow:0 40px 90px -50px rgba(39,230,245,.6);--halo-shadow-strong:0 44px 100px -44px rgba(39,230,245,.8)}
+.studio-home :is(.real-project-card,.service-feature,.brief-simple-form,.work-browser){border:1px solid var(--halo-border)!important;border-radius:20px;box-shadow:var(--halo-shadow)!important}
+.studio-home :is(.real-project-card,.service-feature,.work-browser){background:linear-gradient(135deg,rgba(39,230,245,.08),rgba(173,92,255,.10)),#13203a!important}
+.studio-home .real-project-card:hover{border-color:rgba(39,230,245,.7)!important;box-shadow:var(--halo-shadow-strong)!important}
+@media(prefers-reduced-motion:no-preference){.studio-home .real-project-card{transition:transform .25s,border-color .25s,box-shadow .25s}}

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/demo/" },
-  openGraph: { url: "/demo/", title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
+  openGraph: { type: "website", locale: "fa_IR", url: "/demo/", title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
   robots: { index: true, follow: true },
 };

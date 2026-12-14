@@ -1,0 +1,34 @@
+import { createLocalBackend } from "./local";
+import type { Backend } from "./types";
+
+/**
+ * With NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY set at build
+ * time the panels use Supabase (see supabase/schema.sql); otherwise they run in
+ * demo mode, with data kept only in the visitor's browser.
+ */
+export const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") || "";
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+export const panelMode: Backend["mode"] = supabaseUrl && supabaseKey ? "supabase" : "local";
+
+let instance: Promise<Backend> | null = null;
+
+/** Browser-only: one shared client for both panels. The Supabase SDK loads only when configured. */
+export function getBackend(): Promise<Backend> {
+  if (!instance) {
+    instance = panelMode === "supabase"
+      ? import("./supabase").then(m => m.createSupabaseBackend(supabaseUrl, supabaseKey, `${window.location.origin}/account/`))
+      : Promise.resolve(createLocalBackend());
+  }
+  return instance;
+}
+
+/** Hand-off from the demo builder's order form to the panel's new-order form. */
+export const ORDER_DRAFT_KEY = "aysa-order-draft";
+
+/**
+ * Where "order a project" buttons go. In demo mode the panel keeps orders only in
+ * the visitor's browser, so they would never reach us: send people to the brief
+ * form instead, which opens WhatsApp or email with the order filled in.
+ */
+export const orderHref = panelMode === "supabase" ? "/account/#new" : "#project-brief";
+export const panelEnabled = panelMode === "supabase";

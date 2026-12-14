@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/vazirmatn";
+import "./vazirmatn.css";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
@@ -51,6 +51,7 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
     <html lang={lang} dir={localeMeta[lang].dir}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
+        {localeMeta[lang].dir === "rtl" && <link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
       <body>{children}<PixelCursor/><DetailsAutoClose/></body>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/vazirmatn";
+import "./vazirmatn.css";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 import "./home-v2.css";
