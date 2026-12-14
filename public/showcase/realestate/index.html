@@ -48,7 +48,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">خانه‌ای که از آن، شهر را قشنگ می‌بینی</h1>
+          <h1 id="hero-title">خانه‌ای که از آن، <span class="keep">شهر را قشنگ می‌بینی</span></h1>
           <p class="hero-lead">
             از سال ۱۳۸۴ ملک‌های شمال تهران و ساحل خزر را با سند و پروانه‌ی بررسی‌شده،
             قیمت شفاف و بازدید همراه با مشاور معرفی می‌کنیم. ملک‌ها را در ساعت‌های مختلف روز ببینید؛
@@ -58,6 +58,11 @@
             <a class="btn btn-primary" href="#listings">مشاهده فهرست ملک‌ها</a>
             <a class="btn btn-quiet" href="#calc">قسط ماهانه‌ام چقدر می‌شود؟</a>
           </div>
+          <dl class="hero-stats">
+            <div><dt>سال تجربه</dt><dd class="num">۲۰</dd></div>
+            <div><dt>معامله‌ی موفق</dt><dd class="num">۱٬۸۴۰</dd></div>
+            <div><dt>رضایت مشتری</dt><dd class="num">۹۶٪</dd></div>
+          </dl>
         </div>
 
         <figure class="hero-view" id="hero-view">
@@ -71,32 +76,34 @@
             <img src="../../demos/cartoon/realestate-2.webp" width="1200" height="900"
                  alt="تصویرسازی نشیمن روشن با پنجره‌های بلند رو به شهر در نور غروب"
                  data-slide="2" loading="lazy" aria-hidden="true">
-          </div>
 
-          <div class="hero-dial" role="group" aria-label="ساعت بازدید از ملک">
-            <button type="button" class="dial-btn" data-dial="0" aria-pressed="true">
-              <span class="dial-dot dial-dot-dusk" aria-hidden="true"></span>
-              <span class="dial-time">غروب، ۱۸:۳۰</span>
-              <span class="dial-place">نیاوران</span>
-            </button>
-            <button type="button" class="dial-btn" data-dial="1" aria-pressed="false">
-              <span class="dial-dot dial-dot-blue" aria-hidden="true"></span>
-              <span class="dial-time">سرشب، ۲۰:۰۰</span>
-              <span class="dial-place">زعفرانیه</span>
-            </button>
-            <button type="button" class="dial-btn" data-dial="2" aria-pressed="false">
-              <span class="dial-dot dial-dot-night" aria-hidden="true"></span>
-              <span class="dial-time">شب، ۲۱:۳۰</span>
-              <span class="dial-place">نوشهر</span>
-            </button>
+            <div class="hero-dial" id="hero-dial" role="group" aria-label="ساعت بازدید از ملک" style="--i:0">
+              <span class="dial-thumb" aria-hidden="true"></span>
+              <button type="button" class="dial-btn" data-dial="0" aria-pressed="true">
+                <span class="dial-dot dial-dot-dusk" aria-hidden="true"></span>
+                <span>غروب <span class="dial-time num">۱۸:۳۰</span></span>
+              </button>
+              <button type="button" class="dial-btn" data-dial="1" aria-pressed="false">
+                <span class="dial-dot dial-dot-blue" aria-hidden="true"></span>
+                <span>سرشب <span class="dial-time num">۲۰:۰۰</span></span>
+              </button>
+              <button type="button" class="dial-btn" data-dial="2" aria-pressed="false">
+                <span class="dial-dot dial-dot-night" aria-hidden="true"></span>
+                <span>شب <span class="dial-time num">۲۱:۳۰</span></span>
+              </button>
+            </div>
           </div>
 
           <figcaption class="hero-caption" aria-live="polite">
             <span class="hero-caption-text">
+              <span class="hero-place" id="hero-place"></span>
               <strong id="hero-title-text"></strong>
-              <span id="hero-price-text"></span>
+              <span class="hero-price num" id="hero-price-text"></span>
             </span>
-            <button type="button" class="link-btn" id="hero-open">مشاهده جزئیات ملک</button>
+            <button type="button" class="btn btn-ghost-amber" id="hero-open">
+              جزئیات ملک
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
           </figcaption>
         </figure>
       </div>
@@ -104,7 +111,10 @@
 
     <section class="finder" id="listings" aria-labelledby="listings-title">
       <div class="wrap">
-        <h2 id="listings-title">فهرست ملک‌ها</h2>
+        <div class="section-head">
+          <p class="eyebrow">فایل‌های بررسی‌شده‌ی این هفته</p>
+          <h2 id="listings-title">فهرست ملک‌ها</h2>
+        </div>
 
         <form class="filters" id="filters" novalidate>
           <div class="sheet">
@@ -124,7 +134,7 @@
 
             <div class="cell">
               <label class="cell-label" for="f-type">نوع ملک</label>
-              <select id="f-type" name="type">
+              <select id="f-type" name="type" class="select">
                 <option value="all">همه‌ی انواع</option>
                 <option value="apartment">آپارتمان</option>
                 <option value="villa">ویلا و باغ</option>
@@ -135,14 +145,14 @@
 
             <div class="cell">
               <label class="cell-label" for="f-hood">محله</label>
-              <select id="f-hood" name="hood">
+              <select id="f-hood" name="hood" class="select">
                 <option value="all">همه‌ی محله‌ها</option>
               </select>
             </div>
 
             <div class="cell">
               <label class="cell-label" for="f-rooms">حداقل اتاق خواب</label>
-              <select id="f-rooms" name="rooms">
+              <select id="f-rooms" name="rooms" class="select">
                 <option value="0">فرقی ندارد</option>
                 <option value="1">۱ یا بیشتر</option>
                 <option value="2">۲ یا بیشتر</option>
@@ -156,20 +166,27 @@
                 <label class="cell-label" for="f-price" id="f-price-label">سقف قیمت</label>
                 <output class="price-out num" id="f-price-out" for="f-price">۱۲۰ میلیارد تومان</output>
               </div>
-              <input type="range" id="f-price" name="price" min="2" max="120" step="1" value="120">
+              <input type="range" class="range" id="f-price" name="price" min="2" max="200" step="1" value="120">
+              <div class="range-scale num" aria-hidden="true"><span id="f-price-min">۲</span><span id="f-price-max">۲۰۰ میلیارد</span></div>
             </div>
           </div>
 
           <div class="toolbar">
-            <p class="count" id="result-count" role="status" aria-live="polite"></p>
+            <div class="toolbar-count">
+              <p class="count" id="result-count" role="status" aria-live="polite"></p>
+              <button type="button" class="clear-btn" id="clear-filters">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                پاک کردن
+              </button>
+            </div>
             <div class="toolbar-tools">
               <label class="fav-filter">
-                <input type="checkbox" id="f-favs" name="favs">
-                <span>فقط ذخیره‌شده‌ها <span class="num" id="fav-count">(۰)</span></span>
+                <input type="checkbox" class="check" id="f-favs" name="favs">
+                <span>فقط ذخیره‌شده‌ها <span class="num fav-count" id="fav-count">۰</span></span>
               </label>
               <div class="sort">
                 <label for="f-sort">مرتب‌سازی</label>
-                <select id="f-sort" name="sort">
+                <select id="f-sort" name="sort" class="select select-sm">
                   <option value="featured">پیشنهاد دفتر</option>
                   <option value="price-asc">ارزان‌ترین</option>
                   <option value="price-desc">گران‌ترین</option>
@@ -180,9 +197,17 @@
           </div>
         </form>
 
-        <ul class="ledger" id="ledger"></ul>
+        <ul class="cards" id="ledger"></ul>
 
         <div class="empty" id="empty" hidden>
+          <svg class="empty-art" width="120" height="96" viewBox="0 0 120 96" aria-hidden="true">
+            <defs><linearGradient id="empty-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c98a"/><stop offset="1" stop-color="#e29a3b"/></linearGradient></defs>
+            <ellipse cx="60" cy="88" rx="44" ry="6" fill="#23404a" opacity=".12"/>
+            <path d="M22 84V44l38-26 38 26v40z" fill="#fff" stroke="#23404a" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M48 84V60h24v24" fill="url(#empty-g)" stroke="#23404a" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="84" cy="34" r="13" fill="#fbfbf9" stroke="#23404a" stroke-width="2.5"/>
+            <path d="M93.5 43.5L104 54" stroke="#23404a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
           <h3 id="empty-title">ملکی با این مشخصات پیدا نشد</h3>
           <p id="empty-text">سقف قیمت را کمی بالاتر ببرید یا محله و نوع ملک را عوض کنید.</p>
           <button type="button" class="btn btn-primary" id="reset-filters">پاک‌کردن همه‌ی فیلترها</button>
@@ -191,62 +216,83 @@
     </section>
 
     <section class="method" id="method" aria-labelledby="method-title">
-      <div class="wrap method-grid">
+      <div class="wrap">
         <div class="method-intro">
-          <h2 id="method-title">پیش از آنکه ملکی را به شما نشان بدهیم</h2>
+          <div>
+            <p class="eyebrow eyebrow-light">روش کار دفتر</p>
+            <h2 id="method-title">پیش از آنکه ملکی را به شما نشان بدهیم</h2>
+          </div>
           <p>
             هر فایل پیش از ورود به فهرست از دفتر ما رد می‌شود. چیزی که اینجا می‌بینید
             یعنی کسی آن را متر کرده، سند را دیده و با مالک روی قیمت حرف زده است.
           </p>
         </div>
-        <dl class="method-list">
-          <div>
-            <dt>سند، پایان‌کار و بدهی‌ها</dt>
-            <dd>استعلام سند، پروانه، پایان‌کار و عوارض شهرداری را خودمان می‌گیریم و کپی آن را همراه فایل به شما می‌دهیم.</dd>
-          </div>
-          <div>
-            <dt>بازدید همراه با مشاور</dt>
-            <dd>بازدید در دو نوبت روز و غروب هماهنگ می‌شود تا نور، سروصدا و ترافیک محله را با چشم خودتان ببینید.</dd>
-          </div>
-          <div>
-            <dt>قرارداد و تحویل</dt>
-            <dd>مبایعه‌نامه را با حضور وکیل دفتر می‌نویسیم و تا روز انتقال سند و تحویل کلید کنار شما می‌مانیم.</dd>
-          </div>
-        </dl>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num num" aria-hidden="true">۱</span>
+            <h3>سند، پایان‌کار و بدهی‌ها</h3>
+            <p>استعلام سند، پروانه، پایان‌کار و عوارض شهرداری را خودمان می‌گیریم و کپی آن را همراه فایل به شما می‌دهیم.</p>
+          </li>
+          <li class="step">
+            <span class="step-num num" aria-hidden="true">۲</span>
+            <h3>بازدید همراه با مشاور</h3>
+            <p>بازدید در دو نوبت روز و غروب هماهنگ می‌شود تا نور، سروصدا و ترافیک محله را با چشم خودتان ببینید.</p>
+          </li>
+          <li class="step">
+            <span class="step-num num" aria-hidden="true">۳</span>
+            <h3>قرارداد و تحویل</h3>
+            <p>مبایعه‌نامه را با حضور وکیل دفتر می‌نویسیم و تا روز انتقال سند و تحویل کلید کنار شما می‌مانیم.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section class="calc" id="calc" aria-labelledby="calc-title">
       <div class="wrap calc-grid">
         <div class="calc-form">
+          <p class="eyebrow">برنامه‌ریزی مالی</p>
           <h2 id="calc-title">محاسبه‌گر قسط وام مسکن</h2>
           <p class="calc-note">
             قسط ماهانه با فرمول اقساط مساوی (آنوئیته) حساب می‌شود. نرخ و سقف وام هر بانک
             متفاوت است؛ این عدد برآوردی برای تصمیم‌گیری است.
           </p>
 
-          <form id="calc-form" novalidate>
+          <form id="calc-form" class="calc-fields" novalidate>
             <div class="field">
-              <label for="c-price">قیمت ملک (میلیون تومان)</label>
-              <input id="c-price" name="price" type="text" inputmode="numeric" autocomplete="off" value="۲۰٬۰۰۰" aria-describedby="c-price-err">
+              <label for="c-price">قیمت ملک</label>
+              <div class="affix">
+                <input id="c-price" name="price" type="text" inputmode="numeric" autocomplete="off" value="۲۰٬۰۰۰" aria-describedby="c-price-unit c-price-err">
+                <span class="affix-unit" id="c-price-unit">میلیون تومان</span>
+              </div>
               <p class="field-err" id="c-price-err"></p>
             </div>
             <div class="field">
-              <label for="c-down">پیش‌پرداخت (میلیون تومان)</label>
-              <input id="c-down" name="down" type="text" inputmode="numeric" autocomplete="off" value="۶٬۰۰۰" aria-describedby="c-down-err">
+              <label for="c-down">پیش‌پرداخت</label>
+              <div class="affix">
+                <input id="c-down" name="down" type="text" inputmode="numeric" autocomplete="off" value="۶٬۰۰۰" aria-describedby="c-down-unit c-down-err">
+                <span class="affix-unit" id="c-down-unit">میلیون تومان</span>
+              </div>
               <p class="field-err" id="c-down-err"></p>
             </div>
-            <div class="field">
+            <div class="field field-wide">
               <div class="cell-row">
                 <label for="c-years">مدت بازپرداخت</label>
-                <output class="num" id="c-years-out" for="c-years">۱۰ سال</output>
+                <output class="chip num" id="c-years-out" for="c-years">۱۰ سال</output>
               </div>
-              <input id="c-years" name="years" type="range" min="1" max="25" step="1" value="10">
+              <input id="c-years" class="range" name="years" type="range" min="1" max="25" step="1" value="10">
+              <div class="range-scale num" aria-hidden="true"><span>۱ سال</span><span>۲۵ سال</span></div>
             </div>
             <div class="field">
-              <label for="c-rate">نرخ سود سالانه (درصد)</label>
-              <input id="c-rate" name="rate" type="text" inputmode="decimal" autocomplete="off" value="۲۳" aria-describedby="c-rate-err">
+              <label for="c-rate">نرخ سود سالانه</label>
+              <div class="affix">
+                <input id="c-rate" name="rate" type="text" inputmode="decimal" autocomplete="off" value="۲۳" aria-describedby="c-rate-unit c-rate-err">
+                <span class="affix-unit" id="c-rate-unit">٪</span>
+              </div>
               <p class="field-err" id="c-rate-err"></p>
+            </div>
+            <div class="field">
+              <span class="field-label">سهم پیش‌پرداخت</span>
+              <p class="down-share num" id="r-share">۳۰٪ از قیمت ملک</p>
             </div>
           </form>
         </div>
@@ -254,23 +300,31 @@
         <div class="calc-result" aria-live="polite">
           <p class="result-label">قسط ماهانه</p>
           <p class="result-main num" id="r-monthly">—</p>
-          <div class="split" aria-hidden="true">
-            <span class="split-principal" id="r-bar"></span>
+          <div class="result-chart">
+            <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="48" class="donut-track"/>
+              <circle cx="60" cy="60" r="48" class="donut-principal" id="r-donut" pathLength="100" stroke-dasharray="0 100"/>
+            </svg>
+            <div class="donut-center">
+              <span class="num" id="r-pct">—</span>
+              <small>اصل وام</small>
+            </div>
+            <ul class="legend">
+              <li><span class="key key-principal" aria-hidden="true"></span>اصل وام <strong class="num" id="r-loan">—</strong></li>
+              <li><span class="key key-interest" aria-hidden="true"></span>سود کل دوره <strong class="num" id="r-interest">—</strong></li>
+            </ul>
           </div>
           <dl class="result-list">
-            <div>
-              <dt>مبلغ وام</dt>
-              <dd class="num" id="r-loan">—</dd>
-            </div>
             <div>
               <dt>مجموع بازپرداخت</dt>
               <dd class="num" id="r-total">—</dd>
             </div>
             <div>
-              <dt>سود پرداختی در کل دوره</dt>
-              <dd class="num" id="r-interest">—</dd>
+              <dt>تعداد اقساط</dt>
+              <dd class="num" id="r-count">—</dd>
             </div>
           </dl>
+          <a class="btn btn-primary btn-block" href="#contact">مشاوره‌ی رایگان وام با کارشناس دفتر</a>
         </div>
       </div>
     </section>
@@ -278,16 +332,55 @@
 
   <footer class="site-footer" id="contact">
     <div class="wrap footer-grid">
-      <div>
-        <p class="footer-brand">بام‌نگار</p>
-        <p class="footer-text">مشاوران املاک شمال تهران، از ۱۳۸۴</p>
+      <div class="footer-col footer-about">
+        <a class="brand" href="#top" aria-label="بام‌نگار، بازگشت به بالای صفحه">
+          <svg class="brand-mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <path d="M3 29V15L17 5l14 10v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M11 29V19h12v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M3 29h28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">بام‌نگار</span>
+        </a>
+        <p class="footer-text">مشاوران املاک شمال تهران و ساحل خزر، از ۱۳۸۴. هر فایل با سند بررسی‌شده و بازدید همراه مشاور.</p>
+        <ul class="social" aria-label="شبکه‌های اجتماعی">
+          <li><a href="#contact" aria-label="اینستاگرام بام‌نگار"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></li>
+          <li><a href="#contact" aria-label="تلگرام بام‌نگار"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 13l8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a></li>
+          <li><a href="#contact" aria-label="واتس‌اپ بام‌نگار"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.4 2.2 2.3 4.3 5.3 5l1-1.4-1.8-.9-.8.8c-1-.5-1.8-1.3-2.3-2.3l.8-.8-.9-1.8z" fill="currentColor"/></svg></a></li>
+          <li><a href="#contact" aria-label="لینکدین بام‌نگار"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a></li>
+        </ul>
       </div>
-      <address class="footer-text">
-        زعفرانیه، بلوار مقدس اردبیلی، پلاک ۱۲، طبقه سوم<br>
-        تلفن: <span class="num" dir="ltr">۰۲۱-۲۲۰۰۰۰۰۰</span><br>
-        شنبه تا پنجشنبه، ۹ صبح تا ۷ عصر
-      </address>
-      <p class="footer-text footer-demo">نمونه‌کار نمایشی؛ ملک‌ها، قیمت‌ها و اطلاعات تماس فرضی هستند.</p>
+
+      <div class="footer-col">
+        <h2 class="footer-title">دفتر مرکزی</h2>
+        <address class="footer-text">
+          زعفرانیه، بلوار مقدس اردبیلی، پلاک ۱۲، طبقه‌ی سوم<br>
+          <a class="footer-link num" href="#contact" dir="ltr">۰۲۱-۲۲۰۴ ۱۸۶۰</a><br>
+          <a class="footer-link" href="#contact">info@bamnegar.example</a>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">ساعت کاری</h2>
+        <ul class="hours">
+          <li><span>شنبه تا چهارشنبه</span><span class="num">۹ تا ۱۹</span></li>
+          <li><span>پنجشنبه</span><span class="num">۹ تا ۱۴</span></li>
+          <li><span>بازدید غروب</span><span>با هماهنگی</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">دسترسی سریع</h2>
+        <ul class="footer-links">
+          <li><a href="#listings">فهرست ملک‌ها</a></li>
+          <li><a href="#method">روش کار دفتر</a></li>
+          <li><a href="#calc">محاسبه‌گر قسط وام</a></li>
+          <li><a href="#top">بازگشت به بالا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© <span class="num">۱۴۰۵</span> بام‌نگار. همه‌ی حقوق محفوظ است.</p>
+      <p class="footer-demo">نمونه‌کار نمایشی؛ ملک‌ها، قیمت‌ها و اطلاعات تماس فرضی هستند.</p>
     </div>
   </footer>
 
@@ -336,7 +429,7 @@
           </div>
           <div class="field">
             <label for="k-time">زمان مناسب تماس</label>
-            <select id="k-time" name="time">
+            <select id="k-time" name="time" class="select">
               <option value="any">هر ساعتی</option>
               <option value="morning">صبح</option>
               <option value="afternoon">بعدازظهر</option>

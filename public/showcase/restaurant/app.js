@@ -5,7 +5,6 @@
   const TIMEZONE = "Asia/Tehran";
   const MAX_GUESTS = 12;
   const MIN_GUESTS = 1;
-  const BOOKING_WINDOW_DAYS = 60;
   const LAST_SEATING_BEFORE_CLOSE = 60; // minutes
   const SLOT_LEAD_TIME = 30; // minutes from now, for same-day bookings
 
@@ -14,48 +13,95 @@
 
   /* ---------- Content ---------- */
 
+  const IMG = "../../demos/cartoon/";
   const MENU = [
     {
       id: "starters",
       title: "پیش‌غذا",
+      featured: {
+        name: "سینی انار و گردو",
+        desc: "دانه‌ی انار ساوه، گردوی تازه‌ی تویسرکان، گلپر و نمک دریا؛ پیش‌درآمد سفره برای دو نفر.",
+        price: 265000,
+        img: "restaurant-3.webp", pos: "8% 88%", zoom: 2.4,
+        tags: ["veg"]
+      },
       dishes: [
-        { name: "کشک بادمجان", desc: "بادمجان کبابی، کشک محلی، پیازداغ، نعنادagh و گردو.", price: 285000 },
-        { name: "ماست موسیر با انار", desc: "ماست آبکشی‌شده، موسیر ترشی‌شده، دانه‌ی انار و نان تافتون.", price: 185000 },
-        { name: "میرزاقاسمی", desc: "بادمجان دودی، گوجه، سیر و تخم‌مرغ محلی؛ سرو با نان سنگک.", price: 245000 },
-        { name: "سالاد شیرازی خرد", desc: "خیار و گوجه‌ی ریز، پیاز سفید، آب‌غوره و نعنای خشک.", price: 165000 }
+        { name: "کشک بادمجان", desc: "بادمجان کبابی، کشک محلی، پیازداغ، نعناداغ و گردو.", price: 285000, tags: ["veg"] },
+        { name: "ماست موسیر با انار", desc: "ماست آبکشی‌شده، موسیر ترشی‌شده، دانه‌ی انار و نان تافتون.", price: 185000, tags: ["veg"] },
+        { name: "میرزاقاسمی", desc: "بادمجان دودی، گوجه، سیر و تخم‌مرغ محلی؛ سرو با نان سنگک.", price: 245000, tags: ["veg", "smoke"] },
+        { name: "سالاد شیرازی خرد", desc: "خیار و گوجه‌ی ریز، پیاز سفید، آب‌غوره و نعنای خشک.", price: 165000, tags: ["veg"] },
+        { name: "زیتون پرورده‌ی رودبار", desc: "زیتون سبز، رب انار، گردوی ساییده و گلپر.", price: 210000, tags: ["veg"] },
+        { name: "حلیم بادمجان", desc: "بادمجان و گوشت ریش‌ریش، کشک و نعناداغ؛ گرم و غلیظ.", price: 295000 },
+        { name: "کوکوی سبزی", desc: "سبزی تازه‌ی معطر، زرشک و گردو؛ کنار ماست و سبزی خوردن.", price: 225000, tags: ["veg"] }
       ]
     },
     {
       id: "mains",
       title: "خوراک اصلی",
+      featured: {
+        name: "چلوکباب ترنج",
+        desc: "یک سیخ کوبیده و یک سیخ برگ روی زغال بلوط، پلوی زعفرانی با زرشک، گوجه‌ی کبابی و ریحان تازه.",
+        price: 920000,
+        img: "restaurant-hero.webp", pos: "36% 70%", zoom: 1.9,
+        tags: ["chef"]
+      },
       dishes: [
-        { name: "ماهیچه‌ی بره با زرشک‌پلو", desc: "شش ساعت در دیگ دم‌کشیده، با ته‌دیگ زعفرانی و پسته.", price: 890000, tag: "پیشنهاد سرآشپز" },
-        { name: "کوبیده‌ی گوسفندی", desc: "دو سیخ روی زغال بلوط، برنج زعفرانی، گوجه‌ی کبابی و پیاز سماق‌زده.", price: 485000 },
-        { name: "شیرین‌پلوی ترنج", desc: "رشته‌های برنج زعفرانی، مروارید انار، زرشک، پسته و شیشه‌ی شکر.", price: 380000 },
+        { name: "ماهیچه‌ی بره با زرشک‌پلو", desc: "شش ساعت در دیگ دم‌کشیده، با ته‌دیگ زعفرانی و پسته.", price: 890000, tags: ["chef"] },
+        { name: "کوبیده‌ی گوسفندی", desc: "دو سیخ روی زغال بلوط، برنج زعفرانی، گوجه‌ی کبابی و پیاز سماق‌زده.", price: 485000, tags: ["smoke"] },
+        { name: "جوجه‌کباب ترش", desc: "ران مرغ خوابانده در رب انار، گردو و گلپر به سبک گیلان.", price: 445000, tags: ["hot"] },
         { name: "فسنجان گیلانی", desc: "مرغ در سس گردوی تفت‌داده و رب انار، کنار برنج کته.", price: 520000 },
-        { name: "ته‌چین مرغ", desc: "مرغ زعفرانی، ماست و برنج، پخته در فر هیزمی تا طلایی.", price: 460000 }
+        { name: "شیرین‌پلوی ترنج", desc: "برنج زعفرانی، خلال پرتقال، زرشک، پسته و بادام.", price: 380000 },
+        { name: "ته‌چین مرغ", desc: "مرغ زعفرانی، ماست و برنج، پخته در فر هیزمی تا طلایی.", price: 460000 },
+        { name: "قلیه‌ماهی بوشهری", desc: "ماهی شیر، تمر هندی، گشنیز و فلفل تازه؛ با کته.", price: 610000, tags: ["hot"] },
+        { name: "خورش بادمجان و غوره", desc: "بادمجان سرخ‌شده، غوره و گوجه، بدون گوشت؛ با پلوی کته.", price: 395000, tags: ["veg"] }
       ]
     },
     {
       id: "desserts",
       title: "دسر",
+      featured: {
+        name: "انار دون‌شده با گلاب",
+        desc: "انار ترش و شیرین، چند قطره گلاب قمصر، گلپر و پودر پسته؛ سبک و خنک، بعد از کباب.",
+        price: 155000,
+        img: "restaurant-3.webp", pos: "6% 6%", zoom: 2.6,
+        tags: ["veg"]
+      },
       dishes: [
-        { name: "فالوده‌ی شیرازی", desc: "رشته‌های نازک فالوده، یخ‌خرد، شربت گل‌سرخ و لیموی تازه.", price: 175000 },
-        { name: "بستنی زعفرانی", desc: "با شیر محلی و زعفران قائنات، سرو با خامه و پسته.", price: 195000 },
-        { name: "حلوای هویج و هل", desc: "گرم سرو می‌شود، با گلاب و تکه‌های بادام.", price: 165000 }
+        { name: "فالوده‌ی شیرازی", desc: "رشته‌های نازک فالوده، یخ‌خرد، شربت گل‌سرخ و لیموی تازه.", price: 175000, tags: ["veg"] },
+        { name: "بستنی زعفرانی", desc: "با شیر محلی و زعفران قائنات، سرو با خامه و پسته.", price: 195000, tags: ["veg"] },
+        { name: "حلوای هویج و هل", desc: "گرم سرو می‌شود، با گلاب و تکه‌های بادام.", price: 165000, tags: ["veg"] },
+        { name: "شله‌زرد", desc: "برنج، زعفران و گلاب؛ با دارچین و خلال بادام.", price: 145000, tags: ["veg"] },
+        { name: "باقلوای یزدی", desc: "لایه‌های نازک، مغز پسته و بادام، شربت هل.", price: 185000, tags: ["veg"] },
+        { name: "فرنی گلاب", desc: "آرد برنج و شیر، با شربت گل‌سرخ و پودر پسته.", price: 135000, tags: ["veg"] }
       ]
     },
     {
       id: "drinks",
       title: "نوشیدنی",
+      featured: {
+        name: "چای ذغالی ترنج",
+        desc: "چای لاهیجان دم‌کشیده در سماور مسی کنار زغال، با نبات زعفرانی و یک تکه‌ی گز.",
+        price: 85000,
+        img: "restaurant-hero.webp", pos: "8% 50%", zoom: 2.4,
+        tags: []
+      },
       dishes: [
         { name: "دوغ محلی", desc: "با نعنای تازه و گل‌محمدی؛ بدون گاز.", price: 75000 },
         { name: "شربت سکنجبین", desc: "سرکه، عسل و نعنا، سرد و با یخ.", price: 95000 },
-        { name: "چای ذغالی", desc: "دمنوش در سماور مسی، با نبات زعفرانی.", price: 85000 },
-        { name: "قهوه‌ی ترک", desc: "با هل، همراه یک تکه‌ راحت‌الحلقوم.", price: 110000 }
+        { name: "شربت بهارنارنج", desc: "عرق بهارنارنج، لیموی تازه و دانه‌ی ریحان.", price: 105000 },
+        { name: "دمنوش گل‌گاوزبان", desc: "با لیمو عمانی و نبات؛ گرم و آرام‌بخش.", price: 90000 },
+        { name: "قهوه‌ی ترک", desc: "با هل، همراه یک تکه راحت‌الحلقوم.", price: 110000 },
+        { name: "آب انار تازه", desc: "فشرده‌شده هنگام سفارش، با کمی گلپر به انتخاب شما.", price: 140000 }
       ]
     }
   ];
+
+  const TAGS = {
+    veg: { label: "گیاهی", icon: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/>' },
+    hot: { label: "تند", icon: '<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 1.5-2 1.5-3 2 2 2.5 4 2.5 7 0 3-2 6-6 6Z"/>' },
+    smoke: { label: "روی زغال", icon: '<path d="M7 20h10M8 16h8l1-4H7Z"/><path d="M10 9c0-2 2-2 2-4M14 9c0-2 2-2 2-4"/>' },
+    chef: { label: "پیشنهاد سرآشپز", icon: '<path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 15.8 7.4 18.3l.9-5.2-3.8-3.6 5.2-.7Z"/>' }
+  };
 
   // Week starts on Saturday. Times are minutes from midnight; 1440 means midnight.
   const HOURS = [
@@ -148,30 +194,56 @@
     return (parseDateKey(key).getUTCDay() + 1) % 7;
   }
 
-  function formatLongDate(key) {
-    return new Intl.DateTimeFormat("fa-IR", {
-      timeZone: "UTC",
-      weekday: "long",
-      day: "numeric",
-      month: "long"
-    }).format(parseDateKey(key));
-  }
-
   /* ---------- Menu tabs ---------- */
+
+  function renderTags(tags) {
+    const wrap = el("span", "tags");
+    (tags || []).forEach((key) => {
+      const tag = TAGS[key];
+      if (!tag) return;
+      const chip = el("span", "tag tag--" + key);
+      chip.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + tag.icon + "</svg>";
+      chip.append(document.createTextNode(tag.label));
+      wrap.append(chip);
+    });
+    return wrap;
+  }
 
   function renderDish(dish) {
     const item = el("li", "dish");
     const head = el("div", "dish__head");
     head.append(el("h3", "dish__name", dish.name));
-    if (dish.tag) head.append(el("span", "dish__tag", dish.tag));
-    head.append(el("span", "dish__leader"));
-    head.append(el("span", "dish__price num", window.fa.toman(dish.price)));
+    const leader = el("span", "dish__leader");
+    leader.setAttribute("aria-hidden", "true");
+    head.append(leader, el("span", "dish__price num", window.fa.toman(dish.price)));
     item.append(head, el("p", "dish__desc", dish.desc));
-    item.querySelector(".dish__leader").setAttribute("aria-hidden", "true");
+    if (dish.tags && dish.tags.length) item.append(renderTags(dish.tags));
     return item;
   }
 
+  function renderFeatured(dish) {
+    const card = el("article", "feature");
+    const media = el("div", "feature__media");
+    media.style.setProperty("--img", 'url("' + IMG + dish.img + '")');
+    media.style.setProperty("--pos", dish.pos);
+    media.style.setProperty("--zoom", dish.zoom);
+    media.setAttribute("role", "img");
+    media.setAttribute("aria-label", "تصویرسازی " + dish.name);
+    const body = el("div", "feature__body");
+    body.append(el("p", "feature__kicker", "انتخاب ویژه‌ی این بخش"));
+    body.append(el("h3", "feature__name", dish.name));
+    body.append(el("p", "feature__desc", dish.desc));
+    const foot = el("div", "feature__foot");
+    foot.append(el("span", "feature__price num", window.fa.toman(dish.price)));
+    foot.append(renderTags(dish.tags));
+    body.append(foot);
+    card.append(media, body);
+    return card;
+  }
+
   function renderMenu(tablist, panels) {
+    const skeleton = panels.querySelector("[data-skeleton]");
+    if (skeleton) skeleton.remove();
     MENU.forEach((category, index) => {
       const selected = index === 0;
 
@@ -189,6 +261,7 @@
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", tab.id);
       panel.hidden = !selected;
+      if (category.featured) panel.append(renderFeatured(category.featured));
       const list = el("ul", "dishes");
       category.dishes.forEach((dish) => list.append(renderDish(dish)));
       panel.append(list);
@@ -239,12 +312,6 @@
 
   /* ---------- Opening hours and live status ---------- */
 
-  function formatShifts(shifts) {
-    return shifts
-      .map(([open, close]) => formatMinutes(open) + " تا " + formatMinutes(close))
-      .join(" و ");
-  }
-
   function renderHours() {
     const body = document.querySelector("[data-hours]");
     if (!body) return;
@@ -253,7 +320,11 @@
       row.dataset.day = String(index);
       row.append(el("th", "", entry.day));
       row.lastChild.scope = "row";
-      row.append(el("td", "num", formatShifts(entry.shifts)));
+      const cell = el("td", "num");
+      entry.shifts.forEach(([open, close]) => {
+        cell.append(el("span", "shift", formatMinutes(open) + " تا " + formatMinutes(close)));
+      });
+      row.append(cell);
       body.append(row);
     });
   }
@@ -311,19 +382,52 @@
 
   /* ---------- Reservation ---------- */
 
+  const DAY_STRIP_LENGTH = 10;
+
+  function jalaliParts(key) {
+    const parts = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+      timeZone: "UTC",
+      weekday: "short",
+      day: "numeric",
+      month: "long"
+    }).formatToParts(parseDateKey(key));
+    const get = (type) => (parts.find((p) => p.type === type) || {}).value || "";
+    return { weekday: get("weekday"), day: get("day"), month: get("month") };
+  }
+
+  function formatLongDate(key) {
+    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+      timeZone: "UTC",
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    }).format(parseDateKey(key));
+  }
+
   function initBooking() {
     const form = document.getElementById("booking-form");
     if (!form) return;
 
-    const dateInput = form.elements.date;
     const nameInput = form.elements.name;
     const phoneInput = form.elements.phone;
     const guestsOutput = form.querySelector("[data-guests]");
     const stepButtons = form.querySelectorAll("[data-step]");
     const slotsHost = form.querySelector("[data-slots]");
+    const daysHost = form.querySelector("[data-days]");
     const dateHint = form.querySelector("[data-date-hint]");
+    const liveSummary = form.querySelector("[data-live-summary]");
     const done = document.querySelector("[data-done]");
     let guests = 2;
+
+    function selectedDate() {
+      const input = form.querySelector('input[name="date"]:checked');
+      return input ? input.value : "";
+    }
+
+    function selectedTime() {
+      const input = form.querySelector('input[name="time"]:checked');
+      return input ? input.value : "";
+    }
 
     /* Guests stepper */
 
@@ -334,6 +438,7 @@
         const blocked = (step < 0 && guests <= MIN_GUESTS) || (step > 0 && guests >= MAX_GUESTS);
         btn.setAttribute("aria-disabled", String(blocked));
       });
+      updateLiveSummary();
     }
 
     stepButtons.forEach((btn) => {
@@ -344,24 +449,7 @@
       });
     });
 
-    /* Time slots */
-
-    function renderSlots() {
-      SLOT_GROUPS.forEach((group) => {
-        const row = el("div", "slots__row");
-        row.append(el("span", "slots__name", group.name));
-        group.times.forEach((time) => {
-          const label = el("label", "slot");
-          const input = el("input", "slot__input");
-          input.type = "radio";
-          input.name = "time";
-          input.value = time;
-          label.append(input, el("span", "slot__text num", toFaDigits(time)));
-          row.append(label);
-        });
-        slotsHost.append(row);
-      });
-    }
+    /* Day strip: the next ten days as Jalali cards */
 
     function isSlotAvailable(time, dateKey, now) {
       const start = timeToMinutes(time);
@@ -373,39 +461,113 @@
       return dateKey !== now.dateKey || start >= now.minutes + SLOT_LEAD_TIME;
     }
 
-    function refreshSlots() {
+    function dayHasSlot(key, now) {
+      return SLOT_GROUPS.some((group) => group.times.some((t) => isSlotAvailable(t, key, now)));
+    }
+
+    function renderDays() {
       const now = getTehranNow();
-      const dateKey = dateInput.value;
-      slotsHost.querySelectorAll(".slot__input").forEach((input) => {
-        const available = !dateKey || isSlotAvailable(input.value, dateKey, now);
-        input.disabled = !available;
-        if (!available) input.checked = false;
+      daysHost.textContent = "";
+      let firstOpen = "";
+      for (let i = 0; i < DAY_STRIP_LENGTH; i += 1) {
+        const key = addDays(now.dateKey, i);
+        const parts = jalaliParts(key);
+        const open = dayHasSlot(key, now);
+        if (open && !firstOpen) firstOpen = key;
+
+        const label = el("label", "day");
+        const input = el("input", "day__input");
+        input.type = "radio";
+        input.name = "date";
+        input.value = key;
+        input.disabled = !open;
+        input.setAttribute("aria-label", (i === 0 ? "امروز، " : i === 1 ? "فردا، " : "") + formatLongDate(key) + (open ? "" : "، تکمیل"));
+        const card = el("span", "day__card");
+        card.setAttribute("aria-hidden", "true");
+        card.append(
+          el("span", "day__weekday", i === 0 ? "امروز" : i === 1 ? "فردا" : parts.weekday),
+          el("span", "day__num num", parts.day),
+          el("span", "day__month", open ? parts.month : "تکمیل")
+        );
+        label.append(input, card);
+        daysHost.append(label);
+      }
+      const first = daysHost.querySelector('input[value="' + firstOpen + '"]');
+      if (first) first.checked = true;
+    }
+
+    /* Time slots */
+
+    function renderSlots() {
+      slotsHost.textContent = "";
+      SLOT_GROUPS.forEach((group) => {
+        const row = el("div", "slots__row");
+        row.dataset.group = group.name;
+        row.append(el("span", "slots__name", group.name));
+        const list = el("div", "slots__list");
+        group.times.forEach((time) => {
+          const label = el("label", "slot");
+          const input = el("input", "slot__input");
+          input.type = "radio";
+          input.name = "time";
+          input.value = time;
+          const text = el("span", "slot__text");
+          text.append(el("span", "slot__time num", toFaDigits(time)), el("span", "slot__state", "تمام شد"));
+          label.append(input, text);
+          list.append(label);
+        });
+        row.append(list, el("p", "slots__empty", ""));
+        slotsHost.append(row);
       });
     }
 
-    function refreshDateHint() {
-      dateHint.textContent = dateInput.value ? formatLongDate(dateInput.value) : "";
-    }
-
-    function setDateLimits() {
-      const today = getTehranNow().dateKey;
-      dateInput.min = today;
-      dateInput.max = addDays(today, BOOKING_WINDOW_DAYS);
-    }
-
-    // Default to today if a slot is still bookable, otherwise tomorrow.
-    function setDefaultDate() {
+    function refreshSlots() {
       const now = getTehranNow();
-      const todayHasSlot = SLOT_GROUPS.some((group) =>
-        group.times.some((time) => isSlotAvailable(time, now.dateKey, now))
-      );
-      dateInput.value = todayHasSlot ? now.dateKey : addDays(now.dateKey, 1);
+      const dateKey = selectedDate();
+      const isToday = dateKey === now.dateKey;
+      slotsHost.querySelectorAll(".slots__row").forEach((row) => {
+        let openCount = 0;
+        row.querySelectorAll(".slot__input").forEach((input) => {
+          const available = !!dateKey && isSlotAvailable(input.value, dateKey, now);
+          input.disabled = !available;
+          input.closest(".slot").classList.toggle("slot--gone", !available);
+          if (!available) input.checked = false;
+          if (available) openCount += 1;
+        });
+        row.classList.toggle("slots__row--closed", openCount === 0);
+        row.querySelector(".slots__empty").textContent = openCount
+          ? ""
+          : (isToday ? row.dataset.group + "ِ امروز تمام شده؛ روز دیگری را امتحان کنید." : "در این روز سرو نمی‌شود.");
+      });
+      updateLiveSummary();
     }
 
-    dateInput.addEventListener("change", () => {
+    function refreshDateHint() {
+      const key = selectedDate();
+      dateHint.textContent = key ? formatLongDate(key) : "";
+    }
+
+    function updateLiveSummary() {
+      const key = selectedDate();
+      const time = selectedTime();
+      if (!liveSummary) return;
+      if (!key) {
+        liveSummary.textContent = "";
+        return;
+      }
+      const parts = jalaliParts(key);
+      liveSummary.textContent =
+        parts.weekday + " " + parts.day + " " + parts.month + "، " + toFaDigits(guests) + " نفر" +
+        (time ? "، ساعت " + toFaDigits(time) : "؛ ساعت را انتخاب کنید");
+    }
+
+    daysHost.addEventListener("change", () => {
       refreshDateHint();
       refreshSlots();
+      if (!form.querySelector('[data-error="date"]').hidden) showError("date", validators.date());
     });
+
+    slotsHost.addEventListener("change", updateLiveSummary);
 
     /* Validation */
 
@@ -413,16 +575,22 @@
       return toLatinDigits(value).replace(/[\s\-()]/g, "");
     }
 
+    // Show typed Latin digits as Persian digits.
+    phoneInput.addEventListener("input", () => {
+      const pos = phoneInput.selectionStart;
+      const next = toFaDigits(phoneInput.value);
+      if (next !== phoneInput.value) {
+        phoneInput.value = next;
+        phoneInput.setSelectionRange(pos, pos);
+      }
+    });
+
     const validators = {
       date() {
-        const value = dateInput.value;
-        if (!value) return "تاریخ رزرو را انتخاب کنید.";
-        if (value < dateInput.min) return "تاریخ گذشته قابل رزرو نیست.";
-        if (value > dateInput.max) return "رزرو تا " + toFaDigits(BOOKING_WINDOW_DAYS) + " روز آینده امکان‌پذیر است.";
-        return "";
+        return selectedDate() ? "" : "یک روز را انتخاب کنید.";
       },
       time() {
-        return form.querySelector('input[name="time"]:checked') ? "" : "یکی از ساعت‌ها را انتخاب کنید.";
+        return selectedTime() ? "" : "یکی از ساعت‌ها را انتخاب کنید.";
       },
       name() {
         return nameInput.value.trim().length >= 2 ? "" : "نام خود را وارد کنید.";
@@ -437,7 +605,7 @@
     };
 
     const fields = {
-      date: dateInput,
+      date: daysHost.closest("fieldset"),
       time: slotsHost.closest("fieldset"),
       name: nameInput,
       phone: phoneInput
@@ -448,7 +616,10 @@
       box.textContent = message;
       box.hidden = !message;
       const field = fields[key];
-      if (key === "time") return;
+      if (key === "time" || key === "date") {
+        field.classList.toggle("is-invalid", !!message);
+        return;
+      }
       if (message) field.setAttribute("aria-invalid", "true");
       else field.removeAttribute("aria-invalid");
     }
@@ -459,7 +630,9 @@
         const message = validators[key]();
         showError(key, message);
         if (message && !firstInvalid) {
-          firstInvalid = key === "time" ? form.querySelector('input[name="time"]:not(:disabled)') : fields[key];
+          if (key === "time") firstInvalid = form.querySelector('input[name="time"]:not(:disabled)');
+          else if (key === "date") firstInvalid = form.querySelector('input[name="date"]:not(:disabled)');
+          else firstInvalid = fields[key];
         }
       });
       return firstInvalid;
@@ -508,33 +681,40 @@
         firstInvalid.focus();
         return;
       }
-      showSuccess({
-        date: dateInput.value,
-        time: form.querySelector('input[name="time"]:checked').value,
-        guests,
-        name: nameInput.value
-      });
+      const submit = form.querySelector(".booking__submit");
+      submit.classList.add("is-loading");
+      submit.disabled = true;
+      setTimeout(() => {
+        submit.classList.remove("is-loading");
+        submit.disabled = false;
+        showSuccess({
+          date: selectedDate(),
+          time: selectedTime(),
+          guests,
+          name: nameInput.value
+        });
+      }, 700);
     });
 
-    done.querySelector("[data-reset]").addEventListener("click", () => {
-      form.reset();
+    function resetAll() {
       guests = 2;
-      setDateLimits();
-      setDefaultDate();
+      renderDays();
       renderGuests();
       refreshDateHint();
       refreshSlots();
+    }
+
+    done.querySelector("[data-reset]").addEventListener("click", () => {
+      form.reset();
+      resetAll();
       done.hidden = true;
       form.hidden = false;
-      dateInput.focus();
+      const first = form.querySelector('input[name="date"]:checked');
+      if (first) first.focus();
     });
 
     renderSlots();
-    setDateLimits();
-    setDefaultDate();
-    renderGuests();
-    refreshDateHint();
-    refreshSlots();
+    resetAll();
   }
 
   /* ---------- Mobile nav: Escape closes it (toggle logic lives in base.js) ---------- */

@@ -369,160 +369,50 @@ function saveFavs() {
 
 const favs = loadFavs();
 
-/* ---------- inline architectural illustrations ---------- */
+/* ---------- painted photos: three illustrations, each listing gets its own crop ---------- */
 
-const SKIES = {
-  dusk: {
-    top: "#44507a", bottom: "#f0a979", far: "#8a7490", near: "#5e5470", sun: "#ffd9a3",
-    ground: "#4a4a5a", plot: "#66705c", wall: "#d7b99a", wall2: "#a98a73", glass: "#2c3556", lit: "#ffd596", litOn: true
-  },
-  day: {
-    top: "#9cc0e4", bottom: "#f7efe0", far: "#b4c4d2", near: "#8fa4b8", sun: "#fff4d6",
-    ground: "#b9ad94", plot: "#a9b78c", wall: "#e7dcc6", wall2: "#c7b89b", glass: "#3a5075", lit: "#bcd3ea", litOn: false
-  },
-  night: {
-    top: "#10192e", bottom: "#3c4c7c", far: "#2a3760", near: "#1d2848", sun: "#e9edf9",
-    ground: "#1b2338", plot: "#27363a", wall: "#7c829a", wall2: "#59607a", glass: "#16203a", lit: "#ffd596", litOn: true
-  },
-  dawn: {
-    top: "#b7a6cf", bottom: "#f8d7b4", far: "#a898b5", near: "#8d7f9d", sun: "#fff0cc",
-    ground: "#8b8394", plot: "#8e9a80", wall: "#d9c9c0", wall2: "#b4a4a2", glass: "#38466b", lit: "#ffe4b8", litOn: false
-  }
+const IMG = {
+  villa: "../../demos/cartoon/realestate-hero.webp",
+  block: "../../demos/cartoon/realestate-3.webp",
+  room: "../../demos/cartoon/realestate-2.webp"
 };
 
-function seeded(text) {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i += 1) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return function next() {
-    h += 0x6d2b79f5;
-    let t = h;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+/* [image, object-position, zoom, optional filter] */
+const CROPS = {
+  "l-niavaran": ["villa", "12% 50%", 1],
+  "l-zaferan": ["block", "60% 50%", 1],
+  "l-nowshahr": ["room", "50% 60%", 1],
+  "l-zaferan-apt": ["block", "88% 30%", 1.7],
+  "l-vanak-apt": ["block", "55% 100%", 1.6, "brightness(1.08) saturate(.95)"],
+  "l-pasdaran-apt": ["room", "14% 72%", 1.6, "saturate(.9) brightness(1.06)"],
+  "l-elahiyeh-pent": ["villa", "26% 82%", 1.7],
+  "l-lavasan-villa": ["villa", "4% 18%", 1.5, "hue-rotate(-8deg) saturate(1.05)"],
+  "l-vanak-office": ["room", "72% 20%", 1.9],
+  "l-lavasan-land": ["villa", "60% 60%", 2.4, "saturate(1.1)"],
+  "l-nowshahr-land": ["block", "6% 62%", 2.2, "brightness(1.05)"],
+  "l-pasdaran-office-rent": ["room", "6% 18%", 1.9],
+  "l-zaferan-rent": ["room", "42% 70%", 1.35],
+  "l-vanak-rent": ["block", "12% 62%", 1.7, "saturate(.92)"],
+  "l-pasdaran-rent": ["room", "96% 66%", 1.9],
+  "l-lavasan-rent": ["villa", "22% 62%", 1.35, "brightness(1.05) saturate(.95)"]
+};
+
+const ALTS = {
+  villa: "تصویرسازی ویلای شیشه‌ای با استخر و منظره‌ی شهر در غروب",
+  block: "تصویرسازی ساختمان آپارتمانی با بالکن‌های روشن و درختان",
+  room: "تصویرسازی نشیمن گرم با پنجره‌ی بلند رو به شهر"
+};
+
+function photoHtml(l, alt, eager) {
+  const c = CROPS[l.id] || ["block", "50% 50%", 1];
+  const style = `--pos:${c[1]};--z:${c[2]};${c[3] ? "--fx:" + c[3] + ";" : ""}`;
+  const w = c[0] === "villa" ? 1600 : 1200;
+  return `<img class="crop" src="${IMG[c[0]]}" alt="${esc(alt)}" width="${w}" height="900" style="${style}">`;
 }
 
-function rect(x, y, w, h, fill, extra = "") {
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
-}
-
-function windowFill(s, rnd, odds) {
-  return s.litOn && rnd() < odds ? s.lit : s.glass;
-}
-
-function sceneApartment(s, rnd) {
-  let out = "";
-  out += rect(196, 48, 64, 114, s.wall2);
-  for (let r = 0; r < 7; r += 1) {
-    for (let c = 0; c < 3; c += 1) {
-      out += rect(204 + c * 17, 56 + r * 15, 10, 9, windowFill(s, rnd, 0.4));
-    }
-  }
-  out += rect(98, 20, 86, 142, s.wall);
-  out += rect(98, 20, 86, 5, s.wall2);
-  for (let r = 0; r < 9; r += 1) {
-    out += rect(94, 36 + r * 14, 94, 2, s.wall2);
-    for (let c = 0; c < 4; c += 1) {
-      out += rect(105 + c * 19, 40 + r * 14, 13, 8, windowFill(s, rnd, 0.5));
-    }
-  }
-  out += rect(36, 116, 66, 46, s.wall2);
-  out += rect(46, 128, 14, 34, s.glass);
-  out += rect(66, 126, 28, 12, windowFill(s, rnd, 0.7));
-  out += `<circle cx="276" cy="146" r="16" fill="${s.plot}"/><circle cx="24" cy="148" r="13" fill="${s.plot}"/>`;
-  return out;
-}
-
-function sceneVilla(s, rnd, gid) {
-  let out = "";
-  out += rect(46, 108, 196, 54, s.wall);
-  out += rect(92, 66, 156, 42, s.wall2);
-  out += rect(86, 61, 170, 6, s.glass);
-  out += rect(40, 103, 208, 6, s.glass);
-  out += rect(106, 76, 116, 24, windowFill(s, rnd, 0.95), 'opacity=".95"');
-  out += rect(62, 120, 128, 38, windowFill(s, rnd, 0.95), 'opacity=".95"');
-  for (let i = 1; i < 5; i += 1) {
-    out += rect(62 + i * 25.6, 120, 2, 38, s.wall2);
-  }
-  out += rect(206, 118, 28, 44, s.wall2);
-  out += rect(0, 162, 320, 38, s.ground);
-  out += rect(54, 170, 196, 22, `url(#${gid})`, 'rx="2"');
-  out += rect(54, 168, 196, 3, s.wall);
-  out += `<circle cx="276" cy="140" r="18" fill="${s.plot}"/><rect x="274" y="150" width="3" height="14" fill="${s.wall2}"/>`;
-  out += `<circle cx="22" cy="146" r="14" fill="${s.plot}"/>`;
-  return out;
-}
-
-function sceneOffice(s, rnd) {
-  let out = "";
-  out += rect(212, 40, 34, 122, s.wall2);
-  out += rect(84, 22, 130, 140, s.glass);
-  for (let r = 0; r < 11; r += 1) {
-    out += rect(84, 28 + r * 12.4, 130, 1.6, s.wall);
-    for (let c = 0; c < 5; c += 1) {
-      if (s.litOn && rnd() < 0.45) {
-        out += rect(90 + c * 25, 31 + r * 12.4, 20, 8, s.lit, 'opacity=".9"');
-      }
-    }
-  }
-  for (let c = 0; c < 6; c += 1) {
-    out += rect(84 + c * 25.8, 22, 1.6, 140, s.wall);
-  }
-  out += rect(54, 138, 196, 24, s.wall);
-  out += rect(70, 146, 164, 12, windowFill(s, rnd, 0.9));
-  out += `<circle cx="274" cy="148" r="14" fill="${s.plot}"/>`;
-  return out;
-}
-
-function sceneLand(s) {
-  let out = "";
-  out += `<path d="M28 196 L88 150 L258 150 L306 196 Z" fill="${s.plot}"/>`;
-  out += `<path d="M28 196 L88 150 L258 150 L306 196 Z" fill="none" stroke="${s.wall}" stroke-width="2" stroke-dasharray="7 5"/>`;
-  [[88, 150], [258, 150], [306, 196], [28, 196]].forEach(([x, y]) => {
-    out += rect(x - 2, y - 9, 4, 11, s.wall);
-  });
-  out += `<circle cx="132" cy="140" r="12" fill="${s.near}"/><rect x="130" y="146" width="3" height="10" fill="${s.wall2}"/>`;
-  out += `<circle cx="214" cy="136" r="15" fill="${s.near}"/><rect x="212" y="144" width="3" height="12" fill="${s.wall2}"/>`;
-  out += rect(168, 164, 3, 22, s.wall2);
-  out += rect(150, 156, 40, 16, s.wall);
-  out += rect(155, 161, 30, 2, s.wall2);
-  out += rect(155, 166, 20, 2, s.wall2);
-  return out;
-}
-
-function art(l, ctx, label) {
-  const s = SKIES[l.sky] || SKIES.day;
-  const sky = `sky-${ctx}-${l.id}`;
-  const rnd = seeded(l.id);
-  const aria = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
-  let scene = "";
-  if (l.type === "apartment") scene = sceneApartment(s, rnd);
-  else if (l.type === "villa") scene = sceneVilla(s, rnd, sky + "-pool");
-  else if (l.type === "office") scene = sceneOffice(s, rnd);
-  else scene = sceneLand(s);
-
-  const groundBase = l.type === "villa" ? "" : rect(0, 162, 320, 38, s.ground);
-  const landBase = l.type === "land" ? rect(0, 150, 320, 50, s.ground) : "";
-  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" ${aria}>
-    <defs>
-      <linearGradient id="${sky}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="${s.top}"/>
-        <stop offset="1" stop-color="${s.bottom}"/>
-      </linearGradient>
-      <linearGradient id="${sky}-pool" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="${s.bottom}"/>
-        <stop offset="1" stop-color="${s.top}"/>
-      </linearGradient>
-    </defs>
-    <rect width="320" height="200" fill="url(#${sky})"/>
-    <circle cx="270" cy="38" r="14" fill="${s.sun}" opacity=".85"/>
-    <path d="M0 128 L44 92 L84 112 L140 66 L196 108 L246 84 L320 120 V170 H0Z" fill="${s.far}"/>
-    <path d="M0 146 L60 112 L120 134 L186 102 L250 130 L320 112 V170 H0Z" fill="${s.near}"/>
-    ${groundBase}${landBase}${scene}
-  </svg>`;
+function altFor(l) {
+  const c = CROPS[l.id];
+  return l.alt || (c ? ALTS[c[0]] : l.title);
 }
 
 /* ---------- state and elements ---------- */
@@ -564,23 +454,40 @@ function currentDeal() {
   return checked ? checked.value : "buy";
 }
 
+/* default sits at ~60% of the range so the thumb never starts pinned to an edge */
+const SLIDER = {
+  buy: { min: 2, max: 200, value: 120, label: "سقف قیمت" },
+  rent: { min: 1, max: 40, value: 24, label: "سقف رهن" }
+};
+
 function configureSlider() {
-  if (currentDeal() === "rent") {
-    priceInput.min = "1";
-    priceInput.max = "40";
-    priceLabel.textContent = "سقف رهن";
-  } else {
-    priceInput.min = "2";
-    priceInput.max = "120";
-    priceLabel.textContent = "سقف قیمت";
-  }
-  priceInput.value = priceInput.max;
+  const cfg = SLIDER[currentDeal()];
+  priceInput.min = String(cfg.min);
+  priceInput.max = String(cfg.max);
+  priceInput.value = String(cfg.value);
+  priceLabel.textContent = cfg.label;
+  $("#f-price-min").textContent = nf0.format(cfg.min) + " میلیارد";
+  $("#f-price-max").textContent = nf0.format(cfg.max) + " میلیارد";
+}
+
+function setFill(input) {
+  const min = Number(input.min);
+  const max = Number(input.max);
+  const pct = ((Number(input.value) - min) / (max - min)) * 100;
+  input.style.setProperty("--fill", pct.toFixed(1) + "%");
 }
 
 function updatePriceOut() {
   const text = billions(Number(priceInput.value));
   priceOut.textContent = text;
   priceInput.setAttribute("aria-valuetext", text);
+  setFill(priceInput);
+}
+
+function isDefaultFilters() {
+  const f = readFilters();
+  return f.deal === "buy" && f.type === "all" && f.hood === "all" && f.rooms === 0 &&
+    f.maxPrice === SLIDER.buy.value && !f.favsOnly && f.sort === "featured";
 }
 
 function readFilters() {
@@ -630,34 +537,32 @@ function specLine(l) {
 function rowHtml(l) {
   const p = priceParts(l);
   const saved = favs.has(l.id);
-  const thumb = l.photo
-    ? `<img src="${l.photo}" alt="" width="640" height="480" loading="lazy">`
-    : art(l, "card");
   const specs = specLine(l).map((b) => `<li>${esc(b)}</li>`).join("");
-  return `<li class="item" data-id="${l.id}">
-    <div class="item-thumb">
-      ${thumb}
+  const perUnit = l.deal === "rent" ? "اجاره " + nf0.format(l.rent) + " میلیون" : p.sub;
+  return `<li class="card" data-id="${l.id}">
+    <div class="card-media">
+      ${photoHtml(l, "", false)}
       <span class="tag">${DEAL_LABEL[l.deal]}</span>
+      <button type="button" class="fav" data-fav="${l.id}" aria-pressed="${saved}" aria-label="ذخیره‌ی «${esc(l.title)}»">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_PATH}"/></svg>
+      </button>
+      <div class="card-price">
+        <p class="card-amount num"><small>${p.label}</small> ${p.main} <span>${p.unit}</span></p>
+        <p class="card-sub num">${esc(perUnit)}</p>
+      </div>
     </div>
-    <div class="item-info">
-      <p class="item-kind">${TYPE_LABEL[l.type]} در ${esc(l.hood)}</p>
-      <h3 class="item-title"><button type="button" class="item-open" data-open="${l.id}">${esc(l.title)}</button></h3>
-      <p class="item-addr">${esc(l.addr)}</p>
-      <ul class="item-specs num">${specs}</ul>
+    <div class="card-body">
+      <p class="card-kind">${TYPE_LABEL[l.type]} · ${esc(l.hood)}</p>
+      <h3 class="card-title"><button type="button" class="card-open" data-open="${l.id}">${esc(l.title)}</button></h3>
+      <p class="card-addr">${esc(l.addr)}</p>
+      <ul class="card-specs num">${specs}</ul>
     </div>
-    <div class="item-price">
-      <p class="item-label">${p.label}</p>
-      <p class="item-amount num">${p.main}<span> ${p.unit}</span></p>
-      <p class="item-sub num">${esc(p.sub)}</p>
-    </div>
-    <button type="button" class="fav" data-fav="${l.id}" aria-pressed="${saved}" aria-label="ذخیره‌ی «${esc(l.title)}»">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_PATH}"/></svg>
-    </button>
   </li>`;
 }
 
 function updateFavCount() {
-  favCountEl.textContent = "(" + nf0.format(favs.size) + ")";
+  favCountEl.textContent = nf0.format(favs.size);
+  favCountEl.hidden = favs.size === 0;
 }
 
 function render() {
@@ -679,6 +584,7 @@ function render() {
       : DEFAULT_EMPTY_TEXT;
   }
   updateFavCount();
+  $("#clear-filters").hidden = isDefaultFilters();
 }
 
 function resetFilters() {
@@ -730,9 +636,7 @@ function openDetail(id, opener) {
   lastOpener = opener || document.activeElement;
 
   const media = $("#detail-media");
-  media.innerHTML = l.photo
-    ? `<img src="${l.photo}" alt="${esc(l.alt || l.title)}" width="960" height="720">`
-    : art(l, "detail", "نقاشی شماتیک " + TYPE_LABEL[l.type] + " در " + l.hood);
+  media.innerHTML = photoHtml(l, altFor(l), true);
 
   $("#detail-kind").textContent = DEAL_LABEL[l.deal] + " · " + TYPE_LABEL[l.type];
   $("#detail-title").textContent = l.title;
@@ -858,9 +762,11 @@ function setHero(i) {
     if (on) img.loading = "eager";
   });
   dialBtns.forEach((btn, n) => btn.setAttribute("aria-pressed", String(n === i)));
+  $("#hero-dial").style.setProperty("--i", String(i));
   const l = byId(HERO_IDS[i]);
+  $("#hero-place").textContent = TYPE_LABEL[l.type] + " · " + l.hood;
   $("#hero-title-text").textContent = l.title;
-  $("#hero-price-text").textContent = " " + priceText(l);
+  $("#hero-price-text").textContent = priceText(l);
 }
 
 dialBtns.forEach((btn) => {
@@ -884,7 +790,10 @@ const calcEls = {
   loan: $("#r-loan"),
   total: $("#r-total"),
   interest: $("#r-interest"),
-  bar: $("#r-bar")
+  donut: $("#r-donut"),
+  pct: $("#r-pct"),
+  count: $("#r-count"),
+  share: $("#r-share")
 };
 
 function setCalcError(input, errEl, message) {
@@ -894,10 +803,11 @@ function setCalcError(input, errEl, message) {
 }
 
 function clearResults() {
-  ["monthly", "loan", "total", "interest"].forEach((k) => {
+  ["monthly", "loan", "total", "interest", "pct", "count"].forEach((k) => {
     calcEls[k].textContent = "—";
   });
-  calcEls.bar.style.width = "0%";
+  calcEls.share.textContent = "—";
+  calcEls.donut.setAttribute("stroke-dasharray", "0 100");
 }
 
 /* annuity: payment = L * r / (1 - (1 + r)^-n), r monthly rate, n months */
@@ -914,6 +824,7 @@ function calculate() {
   const rate = parseFloat(toLatinDigits(calcEls.rate.value));
   const years = Number(calcEls.years.value);
   calcEls.yearsOut.textContent = nf0.format(years) + " سال";
+  setFill(calcEls.years);
 
   const priceBad = !(price > 0);
   const downBad = Number.isNaN(down) || down < 0 || (!priceBad && down >= price);
@@ -939,7 +850,11 @@ function calculate() {
   calcEls.loan.textContent = money(loan);
   calcEls.total.textContent = money(total);
   calcEls.interest.textContent = money(total - loan);
-  calcEls.bar.style.width = Math.max(0, Math.min(100, (loan / total) * 100)).toFixed(1) + "%";
+  const pct = Math.max(0, Math.min(100, (loan / total) * 100));
+  calcEls.donut.setAttribute("stroke-dasharray", pct.toFixed(1) + " " + (100 - pct).toFixed(1));
+  calcEls.pct.textContent = nf0.format(Math.round(pct)) + "٪";
+  calcEls.count.textContent = nf0.format(years * 12) + " قسط";
+  calcEls.share.textContent = nf0.format(Math.round((down / price) * 100)) + "٪ از قیمت ملک";
 }
 
 function groupInput(input) {
@@ -967,6 +882,7 @@ form.addEventListener("change", (e) => {
 });
 
 $("#reset-filters").addEventListener("click", resetFilters);
+$("#clear-filters").addEventListener("click", resetFilters);
 
 ledger.addEventListener("click", (e) => {
   const heart = e.target.closest("[data-fav]");

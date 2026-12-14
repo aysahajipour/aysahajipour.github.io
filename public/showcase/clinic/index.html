@@ -68,7 +68,7 @@
           <ul class="hero-facts">
             <li><strong>۴</strong> پزشک متخصص</li>
             <li><strong>۱۲</strong> سال در سعادت‌آباد</li>
-            <li><strong>۰</strong> تماس تلفنی برای نوبت</li>
+            <li><strong>۳۰</strong> دقیقه مدت هر ویزیت</li>
           </ul>
         </div>
 
@@ -101,16 +101,18 @@
             <button class="chip" type="button" data-group="dental" aria-pressed="false">دندانپزشکی</button>
           </div>
           <div class="search-field">
-            <label for="service-search">جست‌وجوی خدمت</label>
-            <input id="service-search" type="search" placeholder="مثلاً لمینت، اکو، چکاپ" autocomplete="off">
+            <label class="sr-only" for="service-search">جست‌وجوی خدمت</label>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="service-search" type="search" placeholder="جست‌وجو: لمینت، اکو، چکاپ…" autocomplete="off">
           </div>
         </div>
 
         <p class="service-status" id="service-status" role="status"></p>
         <ul class="service-list" id="service-list"></ul>
-        <p class="service-empty" id="service-empty" hidden>
-          خدمتی با این مشخصات پیدا نشد. عبارت دیگری را امتحان کنید یا دسته‌بندی «همه» را بزنید.
-        </p>
+        <div class="service-empty" id="service-empty" hidden>
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="27" fill="#e3ece2"/><circle cx="25" cy="25" r="10" fill="none" stroke="#0f4f4c" stroke-width="2.4"/><path d="M32.5 32.5 40 40" stroke="#0f4f4c" stroke-width="2.4" stroke-linecap="round"/><path d="M21 25h8" stroke="#b4492f" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><strong>خدمتی با این مشخصات پیدا نشد.</strong><br>عبارت دیگری را امتحان کنید یا دسته‌بندی «همه» را بزنید.</p>
+        </div>
         <noscript><p class="service-empty">برای مشاهده‌ی فهرست خدمات و رزرو آنلاین، جاوااسکریپت را فعال کنید.</p></noscript>
       </div>
     </section>
@@ -162,31 +164,34 @@
 
           <fieldset class="step" id="doctor-step" disabled>
             <legend><span class="step-no" aria-hidden="true">۲</span> پزشک</legend>
+            <p class="step-hint" data-hint="doctor">ابتدا خدمت را انتخاب کنید تا پزشکان آن نمایش داده شوند.</p>
             <div class="choice-list" id="doctor-choices"></div>
           </fieldset>
 
           <fieldset class="step" id="day-step" disabled>
             <legend><span class="step-no" aria-hidden="true">۳</span> روز</legend>
+            <p class="step-hint" data-hint="day">پس از انتخاب پزشک، روزهای حضور او این‌جا می‌آید.</p>
             <div class="day-strip" id="day-choices"></div>
           </fieldset>
 
           <fieldset class="step" id="time-step" disabled>
             <legend><span class="step-no" aria-hidden="true">۴</span> ساعت</legend>
+            <p class="step-hint" data-hint="time">یک روز را انتخاب کنید تا ساعت‌های خالی را ببینید.</p>
             <div class="time-grid" id="time-choices"></div>
           </fieldset>
 
           <fieldset class="step step-patient">
-            <legend>مشخصات بیمار</legend>
+            <legend><span class="step-no" aria-hidden="true">۵</span> مشخصات بیمار</legend>
             <div class="field">
               <label for="patient-name">نام و نام خانوادگی</label>
               <input id="patient-name" name="name" type="text" autocomplete="name"
-                     aria-describedby="name-error" required>
+                     placeholder="مثلاً سارا محمدی" aria-describedby="name-error" required>
               <p class="field-error" id="name-error"></p>
             </div>
             <div class="field">
               <label for="patient-phone">شماره موبایل</label>
               <input id="patient-phone" name="phone" type="tel" inputmode="tel" dir="ltr"
-                     autocomplete="tel" placeholder="09123456789"
+                     autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹"
                      aria-describedby="phone-hint phone-error" required>
               <p class="field-hint" id="phone-hint">با ۰۹ شروع شود و ۱۱ رقم باشد.</p>
               <p class="field-error" id="phone-error"></p>
@@ -194,18 +199,29 @@
           </fieldset>
 
           <p class="form-error" id="form-error" role="alert"></p>
-          <button class="btn btn-light" type="submit">ثبت نوبت</button>
+          <button class="btn btn-light btn-submit" type="submit">
+            ثبت نوبت
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </form>
 
         <aside class="booking-summary" aria-labelledby="summary-title">
-          <h3 id="summary-title">خلاصه‌ی نوبت</h3>
+          <div class="summary-head">
+            <h3 id="summary-title">خلاصه‌ی نوبت</h3>
+            <span class="summary-count num" id="summary-count">۰ از ۴</span>
+          </div>
+          <div class="summary-progress" aria-hidden="true"><span id="summary-bar"></span></div>
           <dl class="summary-list">
             <div><dt>خدمت</dt><dd data-summary="service">انتخاب نشده</dd></div>
             <div><dt>پزشک</dt><dd data-summary="doctor">انتخاب نشده</dd></div>
             <div><dt>روز</dt><dd data-summary="day">انتخاب نشده</dd></div>
             <div><dt>ساعت</dt><dd data-summary="time">انتخاب نشده</dd></div>
-            <div><dt>هزینه</dt><dd data-summary="price">پس از انتخاب خدمت</dd></div>
+            <div class="summary-price"><dt>هزینه</dt><dd data-summary="price">پس از انتخاب خدمت</dd></div>
           </dl>
+          <ul class="summary-notes">
+            <li>لغو رایگان تا ۱۲ ساعت قبل از نوبت</li>
+            <li>پرداخت هنگام پذیرش؛ بیمه‌ی تکمیلی پذیرفته می‌شود</li>
+          </ul>
         </aside>
 
         <div class="booking-success" id="booking-success" hidden>
@@ -224,7 +240,7 @@
 
     <section class="section hours" id="hours" aria-labelledby="hours-title">
       <div class="wrap hours-grid">
-        <figure class="hours-art">
+        <figure class="hours-art arch-frame">
           <img src="../../demos/cartoon/clinic-2.webp" width="1200" height="900"
                alt="تصویرسازی پذیرش آرام کلینیک با میز منحنی، گیاهان و نور روز">
         </figure>
@@ -258,7 +274,27 @@
 
     <section class="section faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
-        <h2 id="faq-title">پرسش‌های رایج</h2>
+        <div class="faq-aside">
+          <h2 id="faq-title">پرسش‌های رایج</h2>
+          <p class="faq-lead">پاسخ پرسش‌هایی که بیشتر از پذیرش می‌پرسند.</p>
+          <div class="contact-card">
+            <div class="contact-card-top">
+              <span class="contact-avatar" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="contact-card-title">پاسخ‌تان را پیدا نکردید؟</p>
+                <p class="contact-card-text">پذیرش کلینیک در ساعت کاری پاسخگوست.</p>
+              </div>
+            </div>
+            <a class="contact-phone num" href="tel:+982188001234" dir="ltr">۰۲۱ ۸۸۰۰ ۱۲۳۴</a>
+            <p class="contact-card-status">
+              <span class="status-dot" data-open-dot aria-hidden="true"></span>
+              <span data-open-status>در حال بررسی ساعت کاری…</span>
+            </p>
+            <a class="btn btn-primary" href="#booking">رزرو نوبت آنلاین</a>
+          </div>
+        </div>
         <div class="faq-list">
           <div class="faq-item">
             <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">آیا برای ویزیت باید بیمه همراه داشته باشم؟</button></h3>
@@ -296,10 +332,51 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p class="footer-brand">کلینیک سوسن</p>
-      <p>تهران، سعادت‌آباد، خیابان سرو غربی، پلاک ۱۸</p>
-      <p class="footer-note">طراحی نمایشی؛ همه‌ی نام‌ها، تعرفه‌ها و اطلاعات تماس فرضی‌اند.</p>
+    <div class="wrap footer-grid">
+      <div class="footer-col footer-about">
+        <a class="footer-brand" href="#top">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+            <path d="M5 31V15C5 8.4 10.4 3 17 3s12 5.4 12 12v16" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M5 21h5l2.5-5 4 10 3-7 1.5 2H29" fill="none" stroke="#f3b49f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          کلینیک سوسن
+        </a>
+        <p>پزشکی داخلی، قلب و دندانپزشکی زیر یک سقف؛ با وقت کافی برای هر بیمار و یک پرونده‌ی مشترک.</p>
+        <ul class="social" aria-label="شبکه‌های اجتماعی">
+          <li><a href="#top" aria-label="اینستاگرام کلینیک"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></li>
+          <li><a href="#top" aria-label="کانال تلگرام کلینیک"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 13l12-9" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+          <li><a href="#top" aria-label="واتس‌اپ پذیرش"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">تماس و نشانی</h2>
+        <address>
+          <p>تهران، سعادت‌آباد، خیابان سرو غربی، پلاک ۱۸، طبقه‌ی دوم</p>
+          <p><a class="num" href="tel:+982188001234" dir="ltr">۰۲۱ ۸۸۰۰ ۱۲۳۴</a></p>
+          <p>پارکینگ بیماران در زیرزمین ساختمان</p>
+        </address>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">ساعت کاری</h2>
+        <dl class="footer-hours">
+          <div><dt>شنبه تا چهارشنبه</dt><dd class="num">۸:۰۰ تا ۲۰:۰۰</dd></div>
+          <div><dt>پنجشنبه</dt><dd class="num">۸:۰۰ تا ۱۴:۰۰</dd></div>
+          <div><dt>جمعه</dt><dd>تعطیل</dd></div>
+        </dl>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">دسترسی سریع</h2>
+        <ul class="footer-links">
+          <li><a href="#services">خدمات و تعرفه</a></li>
+          <li><a href="#doctors">پزشکان</a></li>
+          <li><a href="#booking">رزرو نوبت</a></li>
+          <li><a href="#faq">پرسش‌های رایج</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© ۱۴۰۵ کلینیک سوسن</p>
+      <p>طراحی نمایشی؛ همه‌ی نام‌ها، تعرفه‌ها و اطلاعات تماس فرضی‌اند.</p>
     </div>
   </footer>
 </body>

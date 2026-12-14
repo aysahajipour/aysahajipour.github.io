@@ -33,7 +33,8 @@
       view: "حیاط",
       amenities: ["صبحانهٔ سنتی", "کولر گازی بی‌صدا", "حمام با آب گرم", "پتوی پشمی بافت محلی", "چای‌ساز و سماور", "اینترنت پرسرعت"],
       img: "../../demos/cartoon/hotel-2.webp",
-      pos: "50% 50%",
+      pos: "28% 62%",
+      zoom: 1.25,
     },
     {
       id: "arsi",
@@ -48,8 +49,9 @@
       bed: "یک تخت دونفره و یک تخت تک‌نفره",
       view: "ایوان و باغچه",
       amenities: ["صبحانهٔ سنتی", "کولر گازی بی‌صدا", "نشیمن کوچک", "ایوان خصوصی", "حمام با آب گرم", "اینترنت پرسرعت"],
-      img: "../../demos/cartoon/hotel-3.webp",
-      pos: "50% 50%",
+      img: "../../demos/cartoon/hotel-2.webp",
+      pos: "86% 45%",
+      zoom: 1.5,
     },
     {
       id: "badgir",
@@ -65,7 +67,8 @@
       view: "برج باد و کوه",
       amenities: ["صبحانهٔ سنتی", "تهویهٔ بادگیر", "کولر گازی بی‌صدا", "وان سنگی", "فانوس و پشتی برای ایوان", "اینترنت پرسرعت"],
       img: "../../demos/cartoon/hotel-hero.webp",
-      pos: "50% 50%",
+      pos: "22% 18%",
+      zoom: 1.7,
     },
     {
       id: "hayat",
@@ -80,8 +83,9 @@
       bed: "یک تخت دونفره و دو تخت تک‌نفره",
       view: "استخر",
       amenities: ["صبحانهٔ سنتی", "دسترسی مستقیم به استخر", "دو اتاق خواب", "کولر گازی بی‌صدا", "نشیمن با فرش دست‌باف", "اینترنت پرسرعت"],
-      img: "../../demos/cartoon/hotel-2.webp",
-      pos: "50% 50%",
+      img: "../../demos/cartoon/hotel-hero.webp",
+      pos: "30% 88%",
+      zoom: 1.45,
     },
     {
       id: "eyvan",
@@ -96,8 +100,9 @@
       bed: "سه تخت دونفره",
       view: "کوه و غروب",
       amenities: ["صبحانهٔ سنتی", "ایوان خصوصی", "آشپزخانهٔ کوچک", "سه حمام", "کولر گازی بی‌صدا", "اینترنت پرسرعت"],
-      img: "../../demos/cartoon/hotel-hero.webp",
-      pos: "50% 50%",
+      img: "../../demos/cartoon/hotel-3.webp",
+      pos: "36% 62%",
+      zoom: 1.35,
     },
   ];
 
@@ -138,15 +143,53 @@
     return Math.round((b.getTime() - a.getTime()) / DAY);
   }
 
-  let dateFormat;
+  /* Jalali helpers. Intl gives us the Persian calendar; we only read its parts. */
+  let faParts;
+  let jNum;
   try {
-    dateFormat = new Intl.DateTimeFormat("fa-IR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    faParts = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    jNum = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", { year: "numeric", month: "numeric", day: "numeric" });
   } catch (e) {
-    dateFormat = null;
+    faParts = null;
   }
 
+  function parts(date) {
+    const out = {};
+    if (!faParts) return out;
+    faParts.formatToParts(date).forEach((p) => {
+      out[p.type] = p.value;
+    });
+    return out;
+  }
+
+  /* { y, m, d } numbers of the Jalali date */
+  function jalali(date) {
+    const out = {};
+    jNum.formatToParts(date).forEach((p) => {
+      if (p.type === "year" || p.type === "month" || p.type === "day") out[p.type[0]] = parseInt(p.value, 10);
+    });
+    return out;
+  }
+
+  /* "دوشنبه ۷ دی" */
+  function formatShort(date) {
+    const p = parts(date);
+    return p.weekday ? p.weekday + " " + p.day + " " + p.month : date.toLocaleDateString("fa-IR");
+  }
+
+  /* "دوشنبه ۷ دی ۱۴۰۵" */
   function formatDate(date) {
-    return dateFormat ? dateFormat.format(date) : date.toLocaleDateString("fa-IR");
+    const p = parts(date);
+    return p.weekday ? p.weekday + " " + p.day + " " + p.month + " " + p.year : date.toLocaleDateString("fa-IR");
+  }
+
+  function formatDayMonth(date) {
+    const p = parts(date);
+    return p.day + " " + p.month;
+  }
+
+  function weekdayName(date) {
+    return parts(date).weekday || "";
   }
 
   /* Thursday and Friday nights cost 20% more. */
@@ -266,7 +309,7 @@
     });
   }
 
-  /* ---------- Stay bar ---------- */
+  /* ---------- Stay bar with a Jalali range picker ---------- */
 
   const checkIn = $("check-in");
   const checkOut = $("check-out");
@@ -275,6 +318,14 @@
   const guestsValue = $("guests-value");
   const guestsMinus = $("guests-minus");
   const guestsPlus = $("guests-plus");
+  const triggerIn = $("trigger-in");
+  const triggerOut = $("trigger-out");
+  const pop = $("date-pop");
+  const calMonths = $("cal-months");
+  const calHint = $("cal-hint");
+  const calSummary = $("cal-summary");
+
+  const cal = { pick: "in", view: null, hover: null, opener: null };
 
   function setMessage(text, isError) {
     stayMessage.textContent = text;
@@ -282,24 +333,8 @@
   }
 
   function clearInvalid() {
-    checkIn.removeAttribute("aria-invalid");
-    checkOut.removeAttribute("aria-invalid");
-  }
-
-  function applyDateLimits() {
-    const today = startOfToday();
-    const start = parseISO(checkIn.value);
-
-    checkIn.min = toISO(today);
-    checkIn.max = toISO(addDays(today, MAX_AHEAD_DAYS));
-
-    if (start) {
-      checkOut.min = toISO(addDays(start, 1));
-      checkOut.max = toISO(addDays(start, MAX_NIGHTS));
-    } else {
-      checkOut.min = toISO(addDays(today, 1));
-      checkOut.max = toISO(addDays(today, MAX_AHEAD_DAYS + MAX_NIGHTS));
-    }
+    triggerIn.removeAttribute("aria-invalid");
+    triggerOut.removeAttribute("aria-invalid");
   }
 
   /* Returns { ok, message, field } and fills state.stay when the dates are fine. */
@@ -309,32 +344,47 @@
     const today = startOfToday();
     const last = addDays(today, MAX_AHEAD_DAYS);
 
-    if (!start) return { ok: false, field: checkIn, message: "تاریخ ورود را انتخاب کنید." };
-    if (start < today) return { ok: false, field: checkIn, message: "تاریخ ورود نمی‌تواند در گذشته باشد." };
-    if (start > last) return { ok: false, field: checkIn, message: "رزرو تا یک سال آینده امکان‌پذیر است." };
-    if (!end) return { ok: false, field: checkOut, message: "تاریخ خروج را انتخاب کنید." };
+    if (!start) return { ok: false, field: triggerIn, message: "تاریخ ورود را انتخاب کنید." };
+    if (start < today) return { ok: false, field: triggerIn, message: "تاریخ ورود نمی‌تواند در گذشته باشد." };
+    if (start > last) return { ok: false, field: triggerIn, message: "رزرو تا یک سال آینده امکان‌پذیر است." };
+    if (!end) return { ok: false, field: triggerOut, message: "تاریخ خروج را انتخاب کنید." };
 
     const nights = nightsBetween(start, end);
-    if (nights < 1) return { ok: false, field: checkOut, message: "خروج باید دست‌کم یک شب بعد از ورود باشد." };
+    if (nights < 1) return { ok: false, field: triggerOut, message: "خروج باید دست‌کم یک شب بعد از ورود باشد." };
     if (nights > MAX_NIGHTS) {
-      return { ok: false, field: checkOut, message: "حداکثر " + num(MAX_NIGHTS) + " شب پشت‌سرهم می‌توانید رزرو کنید." };
+      return { ok: false, field: triggerOut, message: "حداکثر " + num(MAX_NIGHTS) + " شب پشت‌سرهم می‌توانید رزرو کنید." };
     }
 
     return { ok: true, start, end, nights };
   }
 
-  function refresh() {
-    applyDateLimits();
+  function stayLine(start, end, nights) {
+    return formatShort(start) + " ← " + formatShort(end) + "، " + num(nights) + " شب";
+  }
+
+  function paintTriggers() {
+    const start = parseISO(checkIn.value);
+    const end = parseISO(checkOut.value);
+    $("in-value").textContent = start ? formatDayMonth(start) : "انتخاب کنید";
+    $("in-sub").textContent = start ? weekdayName(start) + "، از ساعت ۱۴" : "از ساعت ۱۴";
+    $("out-value").textContent = end ? formatDayMonth(end) : "انتخاب کنید";
+    $("out-sub").textContent = end ? weekdayName(end) + "، تا ساعت ۱۲" : "تا ساعت ۱۲";
+    triggerIn.setAttribute("aria-label", "تاریخ ورود: " + (start ? formatDate(start) : "انتخاب نشده"));
+    triggerOut.setAttribute("aria-label", "تاریخ خروج: " + (end ? formatDate(end) : "انتخاب نشده"));
+  }
+
+  function refresh(quiet) {
     clearInvalid();
+    paintTriggers();
     const result = readStay();
 
-    if (result.ok) {
+    if (!result.ok && quiet) {
+      state.stay = null;
+      setMessage("روز خروج را در تقویم انتخاب کنید.", false);
+    } else if (result.ok) {
       state.stay = { start: result.start, end: result.end, nights: result.nights };
       state.nights = result.nights;
-      setMessage(
-        "از " + formatDate(result.start) + " تا " + formatDate(result.end) + "، " + num(result.nights) + " شب و " + num(state.guests) + " مهمان.",
-        false
-      );
+      setMessage(stayLine(result.start, result.end, result.nights) + "، " + num(state.guests) + " مهمان", false);
     } else {
       state.stay = null;
       result.field.setAttribute("aria-invalid", "true");
@@ -353,26 +403,211 @@
     guestsPlus.disabled = state.guests >= MAX_GUESTS;
   }
 
+  /* --- calendar --- */
+
+  function monthStart(date) {
+    return addDays(date, -(jalali(date).d - 1));
+  }
+
+  function nextMonthStart(first) {
+    let d = addDays(first, 27);
+    const m = jalali(first).m;
+    while (jalali(d).m === m) d = addDays(d, 1);
+    return d;
+  }
+
+  function prevMonthStart(first) {
+    return monthStart(addDays(first, -1));
+  }
+
+  const WEEK_HEAD = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
+
+  function renderMonth(first) {
+    const box = el("div", "cal-month");
+    const p = parts(first);
+    box.append(el("p", "cal-title", p.month + " " + p.year));
+
+    const grid = el("div", "cal-grid");
+    grid.setAttribute("role", "grid");
+    WEEK_HEAD.forEach((w, i) => {
+      const h = el("span", "cal-wd" + (i >= 5 ? " is-weekend" : ""), w);
+      h.setAttribute("aria-hidden", "true");
+      grid.append(h);
+    });
+
+    const offset = (first.getDay() + 1) % 7; /* Saturday first */
+    for (let i = 0; i < offset; i += 1) grid.append(el("span", "cal-pad"));
+
+    const today = startOfToday();
+    const last = addDays(today, MAX_AHEAD_DAYS);
+    const start = parseISO(checkIn.value);
+    const end = parseISO(checkOut.value);
+    const rangeEnd = end || (cal.pick === "out" && cal.hover && start && cal.hover > start ? cal.hover : null);
+    const m = jalali(first).m;
+
+    for (let d = first; jalali(d).m === m; d = addDays(d, 1)) {
+      const iso = toISO(d);
+      const btn = el("button", "cal-day num", num(jalali(d).d));
+      btn.type = "button";
+      btn.dataset.iso = iso;
+      btn.setAttribute("aria-label", formatDate(d));
+      btn.tabIndex = -1;
+      btn.disabled = d < today || d > last || (cal.pick === "out" && start && nightsBetween(start, d) > MAX_NIGHTS);
+      if (isWeekendNight(d)) btn.classList.add("is-weekend");
+      if (+d === +today) btn.classList.add("is-today");
+      if (start && +d === +start) btn.classList.add("is-start");
+      if (end && +d === +end) btn.classList.add("is-end");
+      if (start && rangeEnd && d > start && d < rangeEnd) btn.classList.add("in-range");
+      if (!end && rangeEnd && +d === +rangeEnd) btn.classList.add("is-preview");
+      if ((start && +d === +start) || (end && +d === +end)) btn.setAttribute("aria-pressed", "true");
+      grid.append(btn);
+    }
+    box.append(grid);
+    return box;
+  }
+
+  function renderCalendar(focusIso) {
+    if (!cal.view) cal.view = monthStart(parseISO(checkIn.value) || startOfToday());
+    const second = nextMonthStart(cal.view);
+    calMonths.replaceChildren(renderMonth(cal.view), renderMonth(second));
+
+    const today = startOfToday();
+    $("cal-prev").disabled = cal.view <= monthStart(today);
+    $("cal-next").disabled = second > addDays(today, MAX_AHEAD_DAYS);
+
+    const start = parseISO(checkIn.value);
+    calHint.textContent = cal.pick === "in" ? "روز ورود را انتخاب کنید" : "روز خروج را انتخاب کنید";
+    if (cal.pick === "out" && start && cal.hover && cal.hover > start) {
+      calSummary.textContent = formatShort(start) + " ← " + formatShort(cal.hover) + "، " + num(nightsBetween(start, cal.hover)) + " شب";
+    } else if (state.stay) {
+      calSummary.textContent = stayLine(state.stay.start, state.stay.end, state.stay.nights);
+    } else if (start) {
+      calSummary.textContent = "ورود: " + formatShort(start);
+    } else {
+      calSummary.textContent = "";
+    }
+
+    /* roving tabindex: one day in the grid is tabbable */
+    const target =
+      (focusIso && calMonths.querySelector('[data-iso="' + focusIso + '"]:not(:disabled)')) ||
+      calMonths.querySelector(".cal-day.is-start:not(:disabled)") ||
+      calMonths.querySelector(".cal-day:not(:disabled)");
+    if (target) {
+      target.tabIndex = 0;
+      if (focusIso) target.focus();
+    }
+  }
+
+  function openCalendar(pick, opener) {
+    cal.pick = pick;
+    cal.hover = null;
+    cal.opener = opener;
+    const anchor = parseISO(pick === "in" ? checkIn.value : checkOut.value) || parseISO(checkIn.value) || startOfToday();
+    cal.view = monthStart(anchor);
+    pop.hidden = false;
+    triggerIn.setAttribute("aria-expanded", String(pick === "in"));
+    triggerOut.setAttribute("aria-expanded", String(pick === "out"));
+    triggerIn.toggleAttribute("data-active", pick === "in");
+    triggerOut.toggleAttribute("data-active", pick === "out");
+    renderCalendar(toISO(anchor));
+  }
+
+  function closeCalendar(returnFocus) {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    [triggerIn, triggerOut].forEach((t) => {
+      t.setAttribute("aria-expanded", "false");
+      t.removeAttribute("data-active");
+    });
+    if (returnFocus && cal.opener) cal.opener.focus();
+  }
+
+  function pickDay(iso) {
+    const date = parseISO(iso);
+    const start = parseISO(checkIn.value);
+    if (cal.pick === "in" || !start || date <= start) {
+      checkIn.value = iso;
+      checkOut.value = "";
+      cal.pick = "out";
+      cal.hover = null;
+      triggerIn.removeAttribute("data-active");
+      triggerOut.setAttribute("data-active", "");
+      refresh(true);
+      renderCalendar(iso);
+      return;
+    }
+    if (nightsBetween(start, date) > MAX_NIGHTS) {
+      calSummary.textContent = "حداکثر " + num(MAX_NIGHTS) + " شب پشت‌سرهم.";
+      return;
+    }
+    checkOut.value = iso;
+    refresh();
+    closeCalendar(false);
+    triggerOut.focus();
+  }
+
+  function initCalendar() {
+    triggerIn.addEventListener("click", () => {
+      if (!pop.hidden && cal.pick === "in") closeCalendar(false);
+      else openCalendar("in", triggerIn);
+    });
+    triggerOut.addEventListener("click", () => {
+      if (!pop.hidden && cal.pick === "out") closeCalendar(false);
+      else openCalendar(parseISO(checkIn.value) ? "out" : "in", triggerOut);
+    });
+    $("cal-prev").addEventListener("click", () => {
+      cal.view = prevMonthStart(cal.view);
+      renderCalendar();
+    });
+    $("cal-next").addEventListener("click", () => {
+      cal.view = nextMonthStart(cal.view);
+      renderCalendar();
+    });
+    calMonths.addEventListener("click", (e) => {
+      const day = e.target.closest(".cal-day");
+      if (day && !day.disabled) pickDay(day.dataset.iso);
+    });
+    calMonths.addEventListener("mouseover", (e) => {
+      const day = e.target.closest(".cal-day");
+      if (!day || day.disabled || cal.pick !== "out") return;
+      const d = parseISO(day.dataset.iso);
+      if (cal.hover && +cal.hover === +d) return;
+      cal.hover = d;
+      renderCalendar();
+    });
+    calMonths.addEventListener("keydown", (e) => {
+      const day = e.target.closest(".cal-day");
+      if (!day) return;
+      /* right-to-left grid: ArrowLeft moves forward in time */
+      const step = { ArrowLeft: 1, ArrowRight: -1, ArrowDown: 7, ArrowUp: -7 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      let next = addDays(parseISO(day.dataset.iso), step);
+      const second = nextMonthStart(cal.view);
+      if (next < cal.view) cal.view = prevMonthStart(cal.view);
+      else if (next >= nextMonthStart(second)) cal.view = second;
+      if (cal.pick === "out") cal.hover = next;
+      renderCalendar(toISO(next));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !pop.hidden) {
+        e.stopPropagation();
+        closeCalendar(true);
+      }
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (pop.hidden) return;
+      if (pop.contains(e.target) || triggerIn.contains(e.target) || triggerOut.contains(e.target)) return;
+      closeCalendar(false);
+    });
+  }
+
   function initStayBar() {
     const today = startOfToday();
     checkIn.value = toISO(addDays(today, 14));
     checkOut.value = toISO(addDays(today, 14 + state.nights));
     setGuests(state.guests);
-    applyDateLimits();
-
-    checkIn.addEventListener("change", () => {
-      const start = parseISO(checkIn.value);
-      const end = parseISO(checkOut.value);
-      if (start) {
-        const gap = end ? nightsBetween(start, end) : 0;
-        if (!end || gap < 1 || gap > MAX_NIGHTS) {
-          checkOut.value = toISO(addDays(start, Math.min(MAX_NIGHTS, Math.max(1, state.nights))));
-        }
-      }
-      refresh();
-    });
-
-    checkOut.addEventListener("change", refresh);
+    initCalendar();
 
     guestsMinus.addEventListener("click", () => {
       setGuests(state.guests - 1);
@@ -386,6 +621,7 @@
 
     stayForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      closeCalendar(false);
       const result = refresh();
       if (!result.ok) {
         result.field.focus();
@@ -400,6 +636,18 @@
   const roomList = $("room-list");
   const roomsCount = $("rooms-count");
 
+  function roomImage(room, className) {
+    const img = el("img", className);
+    img.src = room.img;
+    img.alt = "";
+    img.width = 300;
+    img.height = 400;
+    img.loading = "lazy";
+    img.style.setProperty("--pos", room.pos);
+    img.style.setProperty("--zoom", room.zoom || 1);
+    return img;
+  }
+
   function renderRooms() {
     roomList.textContent = "";
     let freeKinds = 0;
@@ -411,53 +659,58 @@
       const item = el("li", "room");
       item.dataset.room = room.id;
       item.dataset.available = String(info.available);
+      if (state.selectedId === room.id) item.dataset.selected = "";
 
-      const thumb = el("img", "room-thumb");
-      thumb.src = room.img;
-      thumb.alt = "";
-      thumb.width = 300;
-      thumb.height = 400;
-      thumb.loading = "lazy";
-      thumb.style.objectPosition = room.pos;
+      const media = el("div", "room-media");
+      media.append(roomImage(room, "room-thumb"));
 
       const body = el("div", "room-body");
       const name = el("h3", "room-name", room.name);
-      const meta = el(
-        "p",
-        "room-meta",
-        num(room.size) + " متر · تا " + num(room.capacity) + " نفر · " + room.bed
-      );
-      const status = el("span", "room-status", statusText(room, info));
-      status.dataset.state = info.reason === "ok" ? "free" : info.reason === "dates" ? "unknown" : "busy";
-      body.append(name, meta, status);
+      const tagline = el("p", "room-tagline", room.tagline);
+      const meta = el("ul", "room-meta");
+      [num(room.size) + " متر", "تا " + num(room.capacity) + " نفر", room.bed].forEach((t) => meta.append(el("li", "", t)));
+      body.append(name, tagline, meta);
 
+      const side = el("div", "room-side");
       const price = el("div", "room-price num");
       if (state.stay) {
         price.append(el("span", "room-total", toman(info.total)));
-        let note = num(state.stay.nights) + " شب · میانگین هر شب " + toman(info.average);
-        if (info.weekendNights > 0) note += " · شامل " + num(info.weekendNights) + " شب آخر هفته";
+        let note = num(state.stay.nights) + " شب، هر شب حدود " + toman(info.average);
+        if (info.weekendNights > 0) note += "، با " + num(info.weekendNights) + " شب آخر هفته";
         price.append(el("span", "room-per-night", note));
       } else {
         price.append(el("span", "room-total", "از " + toman(room.price)));
         price.append(el("span", "room-per-night", "برای هر شب"));
       }
 
+      const status = el("span", "room-status", statusText(room, info));
+      status.dataset.state = info.reason === "ok" ? "free" : info.reason === "dates" ? "unknown" : "busy";
+
       const actions = el("div", "room-actions");
-      const details = el("button", "btn btn-quiet", "جزئیات");
+      if (info.available) {
+        const select = el("button", "btn btn-primary", state.selectedId === room.id ? "انتخاب شده" : "انتخاب اتاق");
+        select.type = "button";
+        select.dataset.select = room.id;
+        select.setAttribute("aria-label", "انتخاب " + room.name);
+        actions.append(select);
+      } else {
+        const pill = el("span", "room-full", info.reason === "capacity" ? "ظرفیت " + num(room.capacity) + " نفر" : info.reason === "dates" ? "تاریخ را انتخاب کنید" : "پر است");
+        actions.append(pill);
+      }
+      const details = el("button", "link-btn", "جزئیات اتاق");
       details.type = "button";
       details.dataset.details = room.id;
-      const select = el("button", "btn btn-primary", "انتخاب");
-      select.type = "button";
-      select.dataset.select = room.id;
-      select.disabled = !info.available;
-      actions.append(details, select);
+      details.setAttribute("aria-label", "جزئیات " + room.name);
+      actions.append(details);
 
-      item.append(thumb, body, price, actions);
+      side.append(price, actions);
+      if (info.available) body.append(status);
+      item.append(media, body, side);
       roomList.append(item);
     });
 
     if (!state.stay) {
-      roomsCount.textContent = "تاریخ اقامت را درست وارد کنید تا قیمت و موجودی را ببینید.";
+      roomsCount.textContent = "تاریخ ورود و خروج را انتخاب کنید تا قیمت دقیق و موجودی را ببینید.";
     } else if (freeKinds === 0) {
       roomsCount.textContent = "برای این تاریخ‌ها و این تعداد مهمان اتاقی خالی نیست؛ تاریخ دیگری را امتحان کنید.";
     } else {
@@ -494,7 +747,8 @@
     const img = $("dialog-img");
     img.src = room.img;
     img.alt = "";
-    img.style.objectPosition = room.pos;
+    img.style.setProperty("--pos", room.pos);
+    img.style.setProperty("--zoom", 1);
 
     $("dialog-title").textContent = room.name;
     $("dialog-tagline").textContent = room.tagline;
@@ -581,31 +835,44 @@
   function renderTicket() {
     const selection = currentSelection();
     ticket.textContent = "";
-
-    if (!selection) {
-      ticket.append(
-        el("p", "ticket-empty", "هنوز اتاقی انتخاب نشده. از فهرست بالا اتاق را باز کنید و «انتخاب این اتاق» را بزنید.")
-      );
-      return;
-    }
+    if (!selection) return;
 
     const room = selection.room;
     const info = selection.info;
 
-    ticket.append(el("h3", "ticket-room", room.name));
+    const media = el("div", "ticket-media");
+    media.append(roomImage(room, "ticket-img"));
+    const label = el("p", "ticket-label", "اتاق انتخابی شما");
+    const name = el("h3", "ticket-room", room.name);
+    const change = el("button", "link-btn ticket-change", "تغییر اتاق");
+    change.type = "button";
+    change.addEventListener("click", () => {
+      $("rooms").scrollIntoView();
+      const row = roomList.querySelector('[data-select="' + room.id + '"]');
+      if (row) row.focus({ preventScroll: true });
+    });
+
+    const head = el("div", "ticket-head");
+    head.append(label, name, el("p", "ticket-tagline", room.tagline));
 
     const list = el("dl", "ticket-list");
     if (state.stay) {
       list.append(
         listRow("ورود", formatDate(state.stay.start)),
         listRow("خروج", formatDate(state.stay.end)),
-        listRow("مدت و مهمان", num(state.stay.nights) + " شب · " + num(state.guests) + " مهمان")
+        listRow("مدت و مهمان", num(state.stay.nights) + " شب، " + num(state.guests) + " مهمان")
       );
-      list.append(listRow("جمع کل", toman(info.total), "ticket-total num"));
     } else {
       list.append(listRow("تاریخ", "انتخاب نشده"));
     }
-    ticket.append(list);
+
+    ticket.append(media, head, list);
+
+    if (state.stay) {
+      const total = el("div", "ticket-total num");
+      total.append(el("span", "", "جمع کل"), el("strong", "", toman(info.total)));
+      ticket.append(total);
+    }
 
     let warning = "";
     if (info.reason === "dates") warning = "تاریخ اقامت معتبر نیست. آن را در بالای صفحه اصلاح کنید.";
@@ -616,6 +883,7 @@
       note.setAttribute("role", "alert");
       ticket.append(note);
     }
+    ticket.append(change, el("p", "ticket-note", "لغو رایگان تا ۴۸ ساعت قبل از ورود، صبحانه شامل قیمت است"));
 
     submitBtn.disabled = !info.available;
   }
@@ -634,7 +902,9 @@
     state.booking = null;
     success.hidden = true;
     guestForm.hidden = false;
+    $("reserve").hidden = false;
     renderTicket();
+    renderRooms();
     say("«" + room.name + "» انتخاب شد.");
 
     const heading = $("reserve-title");
@@ -691,11 +961,15 @@
 
   const rules = validators();
 
+  const arrivalGroup = $("arrival-group");
+  const arrivalRadios = Array.from(document.querySelectorAll('input[name="arrival-choice"]'));
+
   function setFieldError(key, message) {
     const field = fields[key];
     field.error.textContent = message;
-    if (message) field.input.setAttribute("aria-invalid", "true");
-    else field.input.removeAttribute("aria-invalid");
+    const target = key === "arrival" ? arrivalGroup : field.input;
+    if (message) target.setAttribute("aria-invalid", "true");
+    else target.removeAttribute("aria-invalid");
   }
 
   function checkField(key) {
@@ -705,7 +979,15 @@
   }
 
   function initGuestForm() {
+    arrivalRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        fields.arrival.input.value = radio.value;
+        checkField("arrival");
+      });
+    });
+
     Object.keys(fields).forEach((key) => {
+      if (key === "arrival") return;
       const input = fields[key].input;
       const evt = input.type === "checkbox" || input.tagName === "SELECT" ? "change" : "blur";
       input.addEventListener(evt, () => checkField(key));
@@ -719,7 +1001,7 @@
 
       let firstInvalid = null;
       Object.keys(fields).forEach((key) => {
-        if (!checkField(key) && !firstInvalid) firstInvalid = fields[key].input;
+        if (!checkField(key) && !firstInvalid) firstInvalid = key === "arrival" ? arrivalRadios[0] : fields[key].input;
       });
       if (firstInvalid) {
         firstInvalid.focus();
@@ -742,7 +1024,7 @@
 
   function completeBooking(selection) {
     const room = selection.room;
-    const code = "BD-" + String(Math.floor(100000 + Math.random() * 900000));
+    const code = "BD-" + String(Math.floor(100000 + Math.random() * 900000)).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
     const name = fields.name.input.value.replace(/\s+/g, " ").trim();
 
     state.booking = { code, roomId: room.id };
@@ -754,7 +1036,7 @@
     $("success-room").textContent = room.name;
     $("success-in").textContent = formatDate(state.stay.start);
     $("success-out").textContent = formatDate(state.stay.end);
-    $("success-meta").textContent = num(state.stay.nights) + " شب · " + num(state.guests) + " مهمان";
+    $("success-meta").textContent = num(state.stay.nights) + " شب، " + num(state.guests) + " مهمان";
     $("success-total").textContent = toman(selection.info.total);
 
     guestForm.hidden = true;
@@ -771,7 +1053,10 @@
     success.hidden = true;
     guestForm.hidden = true;
     submitBtn.disabled = false;
+    $("reserve").hidden = true;
+    arrivalRadios.forEach((r) => (r.checked = false));
     renderTicket();
+    renderRooms();
     $("rooms").scrollIntoView();
   }
 
@@ -819,6 +1104,7 @@
       button.addEventListener("click", () => {
         const wanted = button.dataset.filter;
         filters.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+        grid.toggleAttribute("data-filtered", wanted !== "all");
         grid.querySelectorAll(".gallery-item").forEach((item) => {
           const tags = (item.dataset.tags || "").split(/\s+/);
           item.hidden = wanted !== "all" && !tags.includes(wanted);
@@ -858,6 +1144,19 @@
     });
   }
 
+  /* ---------- Map: list rows light up their pin ---------- */
+
+  function initMap() {
+    document.querySelectorAll(".around-list li[data-pin]").forEach((row) => {
+      const pin = document.querySelector('.map-pin[data-pin="' + row.dataset.pin + '"]');
+      if (!pin) return;
+      const on = () => pin.classList.add("is-active");
+      const off = () => pin.classList.remove("is-active");
+      row.addEventListener("mouseenter", on);
+      row.addEventListener("mouseleave", off);
+    });
+  }
+
   /* ---------- Start ---------- */
 
   function init() {
@@ -867,6 +1166,7 @@
     initRoomDialog();
     initGuestForm();
     initGallery();
+    initMap();
     refresh();
   }
 
