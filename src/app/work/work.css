@@ -57,3 +57,6 @@
 .real-project-card li{font:11px Arial,sans-serif;border:1px solid #66749d;border-radius:30px;padding:6px 11px;color:#dbe1f7}
 .real-project-more{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--brand-blue)}
 @media (max-width:900px){.real-projects-grid{grid-template-columns:1fr}.real-projects-head{flex-direction:column;align-items:flex-start}.real-project-card{padding:22px}}
+.work-links{display:grid;gap:12px}.work-links span{display:grid;gap:2px}.work-links small{font-size:12px;color:#9da9d0}
+.work-grid>.work-seo{grid-column:2}
+@media (max-width:900px){.work-grid>.work-seo{grid-column:auto}}
