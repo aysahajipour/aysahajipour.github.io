@@ -6,11 +6,11 @@
 .studio-home .showcase-redesign .v2-showcase-panel{background:#122744!important;border:1px solid #42638d;min-height:510px}
 .studio-home .showcase-redesign .v2-showcase-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 16% 65%,#994cce30,transparent 42%),linear-gradient(90deg,#67a9ff0e 1px,transparent 1px),linear-gradient(#67a9ff0e 1px,transparent 1px);background-size:auto,24px 24px,24px 24px}
 .studio-home .showcase-redesign .v2-showcase-inner{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:21px 26px;overflow:auto}
-.concept-header,.concept-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;color:#a9c0e3;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.09em;direction:ltr}
+.concept-header,.concept-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;color:#a9c0e3;font:700 10px/1.4 var(--font-label);letter-spacing:.09em;direction:ltr}
 .concept-header span:first-child{display:flex;align-items:center;gap:8px}
 .concept-header i{width:7px;height:7px;background:var(--concept-accent);box-shadow:0 0 12px var(--concept-accent)}
 .concept-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:27px;min-height:0;flex:1}
-.concept-copy{min-width:0;display:flex;align-items:flex-start;flex-direction:column;text-align:right}
+.concept-copy{min-width:0;display:flex;align-items:flex-start;flex-direction:column;text-align:start}
 .concept-eyebrow{color:var(--concept-accent);font-size:11px;font-weight:750}
 .studio-home .concept-copy h3{font-size:clamp(25px,2.45vw,37px);line-height:1.4;margin:12px 0 9px;color:#f3f8ff}
 .studio-home .concept-copy>p{font-size:13px;line-height:1.9;color:#c6d5ee;max-width:37ch}
@@ -28,7 +28,7 @@
 .concept-browser-bar b{font-size:18px;color:var(--concept-accent)}
 .concept-browser-body{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:8px;flex:1;padding:20px;overflow:hidden}
 .concept-browser-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.concept-browser-copy>span{font:700 9px Arial,sans-serif;letter-spacing:.08em;color:var(--concept-accent);direction:ltr}
+.concept-browser-copy>span{font:700 9px var(--font-label);letter-spacing:.08em;color:var(--concept-accent);direction:ltr}
 .concept-browser-copy strong{font-size:clamp(21px,2.1vw,30px);line-height:1.4;color:#fff}
 .concept-browser-copy p{font-size:10px;line-height:1.7;color:#d2dbea}
 .concept-browser-copy small{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;background:var(--concept-accent);color:#152238;font-size:9px;font-weight:800}

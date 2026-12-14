@@ -1,0 +1,59 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/vazirmatn";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
+import "./globals.css";
+import { contentSecurityPolicy, site } from "@/lib/site";
+import { getDictionary, languageAlternates, localeMeta, localePath, locales, type Locale } from "@/i18n";
+import PixelCursor from "./PixelCursor";
+import DetailsAutoClose from "./DetailsAutoClose";
+
+/** Site-wide metadata for one language; pages add their own title and canonical URL. */
+export function rootMetadata(lang: Locale): Metadata {
+  const t = getDictionary(lang);
+  const title = `${t.meta.name} | ${t.meta.titleSuffix}`;
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: title, template: `%s | ${t.meta.name}` },
+    description: t.meta.description,
+    keywords: [...t.meta.keywords, site.nameEn, site.name],
+    applicationName: t.meta.name,
+    authors: [{ name: t.meta.name, url: site.url }],
+    creator: t.meta.name,
+    publisher: t.meta.name,
+    category: "technology",
+    alternates: { canonical: localePath(lang, "/"), languages: languageAlternates("/") },
+    formatDetection: { telephone: false, email: false, address: false },
+    openGraph: {
+      type: "website",
+      locale: localeMeta[lang].og,
+      alternateLocale: locales.filter(l => l !== lang).map(l => localeMeta[l].og),
+      url: localePath(lang, "/"),
+      siteName: t.meta.name,
+      title,
+      description: t.meta.description,
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: title }],
+    },
+    twitter: { card: "summary_large_image", title, description: t.meta.description, images: ["/opengraph-image.png"] },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    verification: {
+      ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+      ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+    },
+    referrer: "strict-origin-when-cross-origin",
+  };
+}
+
+export const rootViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#14213b", colorScheme: "dark" };
+
+export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
+  return (
+    <html lang={lang} dir={localeMeta[lang].dir}>
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
+      </head>
+      <body>{children}<PixelCursor/><DetailsAutoClose/></body>
+    </html>
+  );
+}

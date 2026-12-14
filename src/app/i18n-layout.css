@@ -1,0 +1,83 @@
+/* Loaded last on every public page: direction fixes for LTR languages, readable sizes, and the language UI. */
+
+/* Arrows are drawn for right-to-left reading; mirror them for English and French. */
+[dir=ltr] :is(.lucide-arrow-up-left,.lucide-arrow-down-left,.lucide-chevron-left,.lucide-arrow-left){transform:scaleX(-1)}
+[dir=ltr] .studio-home :is(.work-hero h1,.real-project-card h3){text-align:left}
+[dir=ltr] .studio-home .v2-showcase-tabs button.active{box-shadow:inset -4px 0 0 var(--brand-pink)}
+[dir=ltr] .studio-home .v2-step-rule:before{right:auto;left:0}
+[dir=ltr] .studio-home .v2-kicker{justify-content:flex-start}
+
+/* Latin headings: the Persian scale uses tall line-heights that look loose in Manrope. */
+html:is([lang=en],[lang=fr]) .studio-home :is(h1,h2,h3){line-height:1.15;letter-spacing:-.02em}
+html:is([lang=en],[lang=fr]) .studio-home .v2-hero h1{line-height:1.08}
+html:is([lang=en],[lang=fr]) .studio-home p{line-height:1.7}
+html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
+
+/* Readability: body copy never drops below 15px, small print never below 12px. */
+.studio-home :is(.v2-hero-copy>p,.v2-work-heading p,.v2-services-heading p,.v2-tech-copy>p,.v2-about-copy>p,.v2-contact p,.v2-faq p,.intro-story-copy p,.pixel-lab-copy>p,.concept-copy p,.service-feature-copy p,.capabilities-heading p,.capability-card p,.real-projects-head p,.real-project-card p,.v2-steps p){font-size:max(15px,1em)}
+.studio-home :is(.v2-nav,.v2-header-contact,.v2-primary,.v2-ghost,.v2-inline-link,.v2-hero-availability,.intro-story-outcomes p,.pixel-lab-controls>span,.pixel-color-controls>span,.project-brief-privacy,.project-brief-notice,.v2-footer>.v2-wrap){font-size:max(13px,1em)}
+.studio-home .v2-section-label>span:last-child{font-size:13px}
+
+/* Language switcher placement and notes. */
+.lang-note{font-size:.78em;font-weight:500;opacity:.8}
+.lang-note-block{font-size:13px!important;color:#9fb6d6!important;margin-top:-6px!important}
+.v2-about-links{display:flex;flex-wrap:wrap;gap:6px 26px}
+.v2-mobile-nav .v2-mobile-nav-cta{color:var(--brand-cyan,#27e6f5)}
+.v2-footer .lang-inline a{color:#c7d4ea;font-size:13px}
+.work-top-inner{gap:16px}
+.work-top-inner .work-crumbs{flex:1;min-width:0}
+
+/* 404 page (all languages on one page). */
+.not-found-page{min-height:100vh;padding:56px 24px;background:var(--brand-night);color:var(--brand-ink)}
+.not-found-code{letter-spacing:.3em;opacity:.75;text-align:center;margin:0 0 28px;font-family:var(--font-mono)}
+.not-found-grid{width:min(100%,1100px);margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.not-found-grid section{border:1px solid var(--brand-line);padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.not-found-grid section:is([lang=en],[lang=fr]){font-family:"Manrope Variable",sans-serif}
+.not-found-grid h1{font-size:28px;line-height:1.3;margin:0}
+.not-found-grid h1 em{font-style:normal;color:var(--brand-purple)}
+.not-found-grid p{margin:0;color:var(--brand-muted)}
+
+/* Header on small screens: the menu holds "start a project", so the bar keeps only logo, language and menu. */
+.v2-mobile-nav nav{inset-inline-end:0;inset-inline-start:auto;z-index:60}
+.v2-mobile-nav nav a{min-height:44px;display:flex;align-items:center;font-size:15px!important}
+@media(max-width:640px){.studio-home .v2-header-contact{display:none}.studio-home .v2-header-actions{gap:8px}}
+@media(max-width:420px){.studio-home .pixel-effect-toggle{display:none}.studio-home .v2-header{gap:12px}}
+@media(hover:none){.pixel-effect-toggle{display:none}}
+.fa-badge{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:20px;font:700 10px/1 var(--font-label);letter-spacing:.04em;opacity:.75}
+@media(max-width:900px){.studio-home .v2-header .lang-switch,.work-top-inner .lang-switch{position:static}.studio-home .v2-header .lang-menu,.work-top-inner .lang-menu{inset-inline-start:auto;inset-inline-end:0;top:calc(100% - 6px)}.work-top-inner{position:relative}}
+
+/* ---- Review fixes ---- */
+/* One emphasis colour for section titles (the hero keeps the brand purple). */
+:root{--accent-em:#c9a6ff}
+.studio-home h2 em{color:var(--accent-em)!important;text-shadow:none!important}
+
+/* Contrast (WCAG AA) on the navy background. */
+.studio-home .v2-section-label{color:#a9b9d4!important;border-color:#4a6390!important}
+.studio-home .v2-steps article>span{color:#c9a6ff}
+.studio-home .v2-showcase-tabs button.active>span,.studio-home .services-options button.active .service-option-number{color:#d3def0}
+.studio-home :is(.real-project-more,.work-arch-node>b){color:#8fb8ff}
+.studio-home .cap-search-result>span{color:#235a85}
+
+/* Small print: mono labels ≥11px. */
+.studio-home .v2-section-label>span:first-child,.studio-home .v2-kicker,.studio-home .concept-header,.studio-home .concept-bottom,.studio-home .real-project-top,.studio-home .work-kicker{font-size:11px!important}
+.studio-home .real-project-card ul li,.studio-home .work-stack li{font-size:12px}
+
+/* Touch targets. */
+.studio-home .capability-tags button{min-height:40px;padding-inline:12px}
+.studio-home .pixel-color-controls button{width:36px;height:36px}
+.studio-home .pixel-lab-bottom button{min-height:40px;padding:8px 10px}
+.studio-home .pixel-lab-controls button{min-height:40px}
+
+/* Direction leftovers. */
+[dir=ltr] .studio-home :is(.real-project-card ul,.work-stack){justify-content:flex-start}
+.work-top-inner .lang-menu{inset-inline-start:auto;inset-inline-end:0}
+
+/* Sticky action bar on phones: the page is long, so contact stays in reach. */
+.mobile-cta-bar{display:none}
+@media(max-width:640px){
+  .mobile-cta-bar{position:fixed;inset-inline:12px;bottom:12px;z-index:80;display:flex;gap:8px;padding:6px;border:1px solid #4a6390;border-radius:40px;background:#0f1c34e6;backdrop-filter:blur(10px);box-shadow:0 12px 30px #0008}
+  .mobile-cta-main{flex:1;min-height:48px;display:grid;place-items:center;border-radius:40px;background:#27e6f5;color:#06202a;font-weight:700;font-size:15px}
+  .mobile-cta-wa{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #62f5a5;color:#62f5a5}
+  .studio-home .v2-footer{padding-bottom:76px}
+}
+[dir=ltr] .studio-home .work-kicker{justify-content:flex-start;text-align:left}

@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowUpLeft, Check, Copy, ImagePlus, LayoutTemplate, Monitor, Palette, RotateCcw, Smartphone, Sparkles, Type, Upload, Wrench, X } from "lucide-react";
 import SitePreview, { type PreviewConfig } from "./SitePreview";
 import ProtectedStage from "./ProtectedStage";
-import PixelEffectToggle from "../PixelEffectToggle";
+import PixelEffectToggle from "@/app/PixelEffectToggle";
 import TechPreferencePicker from "./TechPreferencePicker";
 import DemoOrder from "./DemoOrder";
 import { requestedTechOptions } from "@/lib/tech";
