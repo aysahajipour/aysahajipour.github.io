@@ -87,3 +87,11 @@
 .demo-seo-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:760px}
 .demo-seo-list a{display:block;padding:12px 14px;border:1px solid #33476f;border-radius:10px;font-size:15px;line-height:1.8;color:#d7e2f5}
 .demo-seo-list strong{color:#fff}
+/* Toolbar buttons always show their text; on narrow screens the toolbar wraps instead of hiding labels. */
+.studio-toolbar{flex-wrap:wrap}
+.studio-tools{flex-wrap:wrap}
+@media (max-width:600px){.studio-copy{font-size:13px!important;gap:6px!important}.studio-tools button{padding:0 9px}}
+.studio-biz button:focus-visible{outline:3px solid #27e6f5;outline-offset:2px}
+/* Floating shortcut back to the preview (narrow screens, after a change made below it). */
+.studio-jump{position:fixed;z-index:120;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#27e6f5;color:#071225;font-size:15px;font-weight:800;box-shadow:0 12px 30px -8px #000c,0 0 0 4px #27e6f533}
+@media (min-width:1001px){.studio-jump{display:none}}

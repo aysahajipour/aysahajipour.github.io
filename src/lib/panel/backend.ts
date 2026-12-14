@@ -9,6 +9,12 @@ import type { Backend } from "./types";
 export const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") || "";
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 export const panelMode: Backend["mode"] = supabaseUrl && supabaseKey ? "supabase" : "local";
+/**
+ * Cloudflare Turnstile site key (optional). When set at build time, the sign-in, sign-up and
+ * password-reset forms show a CAPTCHA and pass its answer to Supabase Auth; enable the same
+ * provider under Supabase → Authentication → Attack Protection (see supabase/README.md).
+ */
+export const turnstileSiteKey = panelMode === "supabase" ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "" : "";
 
 let instance: Promise<Backend> | null = null;
 

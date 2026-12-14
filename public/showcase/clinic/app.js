@@ -579,6 +579,8 @@
       const target = document.getElementById(stepId);
       firstInvalid = target.matches("fieldset") ? $("input", target) : target;
     }
+    if (missing[0] === "خدمت") dom.service.setAttribute("aria-invalid", "true");
+    else dom.service.removeAttribute("aria-invalid");
 
     if (firstInvalid) firstInvalid.focus();
     return !firstInvalid;
@@ -635,7 +637,7 @@
     renderTimeChoices();
     updateSummary();
 
-    dom.service.addEventListener("change", () => setService(dom.service.value));
+    dom.service.addEventListener("change", () => { dom.service.removeAttribute("aria-invalid"); setService(dom.service.value); });
     dom.form.addEventListener("change", onChoiceChange);
     dom.form.addEventListener("submit", submitBooking);
     $("#booking-reset").addEventListener("click", resetBooking);

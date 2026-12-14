@@ -35,3 +35,10 @@ html:is([lang=en],[lang=fr]) .studio-home .v2-hero-copy h1{line-height:1.12}
 /* Space held for the pixel playground until it loads near the viewport. */
 .studio-home .pixel-lab-placeholder{display:block;min-height:760px;background:#111b35}
 @media(max-width:800px){.studio-home .pixel-lab-placeholder{min-height:1100px}}
+/* Below-the-fold sections skip style, layout and paint until they first come near the viewport (less main-thread work at load).
+   ReleaseContentVisibility (LazyClient.tsx) then marks them .cv-shown, so they stay rendered for full-page captures and printing. */
+.studio-home>:is(.v2-work,.v2-packages,.project-brief,.v2-faq,.intro-story,.v2-approach,.v2-about,.v2-testimonials,.resume,.capabilities,.v2-contact,.pixel-lab,.v2-footer):not(.cv-shown){content-visibility:auto;contain-intrinsic-size:auto 900px}
+.studio-home>:is(.v2-faq,.v2-approach,.v2-contact):not(.cv-shown){contain-intrinsic-size:auto 700px}
+.studio-home>.v2-footer:not(.cv-shown){contain-intrinsic-size:auto 120px}
+.studio-home>:is(.resume,.capabilities,.project-brief):not(.cv-shown){contain-intrinsic-size:auto 1400px}
+@media print{.studio-home *{content-visibility:visible!important}}

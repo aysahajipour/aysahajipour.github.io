@@ -32,8 +32,8 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 .not-found-grid{width:min(100%,1100px);margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .not-found-grid section{border:1px solid var(--brand-line);padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .not-found-grid section:is([lang=en],[lang=fr]){font-family:"Manrope Variable",sans-serif}
-.not-found-grid h1{font-size:28px;line-height:1.3;margin:0}
-.not-found-grid h1 em{font-style:normal;color:var(--brand-purple)}
+.not-found-grid .not-found-title{font-size:28px;line-height:1.3;margin:0}
+.not-found-grid .not-found-title em{font-style:normal;color:var(--brand-purple)}
 .not-found-grid p{margin:0;color:var(--brand-muted)}
 
 /* Header on small screens: the menu holds "start a project", so the bar keeps only logo, language and menu. */
@@ -96,3 +96,6 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 @media(max-width:1279px){.studio-home .v2-nav{display:none}.studio-home .v2-mobile-nav{display:block;position:relative}}
 html[lang=fr] .studio-home .v2-nav{gap:clamp(14px,1.4vw,28px)}
 @media(max-width:1399px){html[lang=fr] .studio-home .v2-nav{display:none}html[lang=fr] .studio-home .v2-mobile-nav{display:block;position:relative}}
+/* Localized eyebrows in Persian/Arabic read right to left, and letter-spacing would break the joined script. */
+[dir=rtl] .studio-home :is(.v2-section-label>span:first-child,.v2-kicker,.v2-hero-side,.real-project-top,.about-code-foot>span:first-child,.capability-card-top>span,.pixel-lab-top,.pixel-lab-bottom>span){direction:rtl;letter-spacing:0}
+[dir=rtl] .studio-home .v2-kicker{justify-content:flex-start}

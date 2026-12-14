@@ -16,8 +16,9 @@ export default function GlobalNotFound() {
     <main className="studio-home not-found-page">
       <p dir="ltr" className="not-found-code">ERROR / 404</p>
       <div className="not-found-grid">
-        {locales.map(lang => { const t = getDictionary(lang).notFound; return <section key={lang} lang={lang} dir={localeMeta[lang].dir}>
-          <h1>{t.headingA} <em>{t.headingB}</em></h1>
+        {locales.map(lang => { const t = getDictionary(lang).notFound; const Heading = lang === "fa" ? "h1" : "h2"; return <section key={lang} lang={lang} dir={localeMeta[lang].dir}>
+          {/* The page has one h1 (the Persian default); the translations are its sub-headings. */}
+          <Heading className="not-found-title">{t.headingA} <em>{t.headingB}</em></Heading>
           <p>{t.body}</p>
           <a href={localePath(lang, "/")} className="v2-primary">{t.home}</a>
         </section>; })}

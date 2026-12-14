@@ -11,7 +11,7 @@ import OrderForm from "@/app/_panel/OrderForm";
 import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
 import ProfileForm from "./ProfileForm";
-import { DemoBanner, Empty, errorMessage, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
+import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 import type { Backend } from "@/lib/panel/types";
 
 type View = "home" | "new" | "orders" | "order" | "profile";
@@ -76,16 +76,16 @@ export default function AccountApp() {
 
   async function signOut() {
     try { await api!.signOut(); } catch { /* the backend already falls back to a local sign-out */ }
-    await refresh(); window.location.hash = "";
+    await refresh(); clearViewHash();
   }
 
   if (api.isRecovery?.()) return <Shell title="پنل کاربری" kicker="پنل مشتری" profile={profile} active="profile" onNav={() => {}} onSignOut={() => void signOut()} nav={[]}>
-    <SetNewPassword api={api} onDone={() => { api.endRecovery?.(); void refresh(); go("home"); }} />
+    <SetNewPassword api={api} email={profile.email} onDone={() => { api.endRecovery?.(); void refresh(); go("home"); }} />
   </Shell>;
 
   async function accept(order: Order) {
     if (!api || !window.confirm("برآورد زمان و هزینه را تأیید می‌کنی؟ بعد از تأیید، کار شروع می‌شود و هماهنگی پرداخت در پیام‌ها انجام می‌شود.")) return;
-    try { await api.acceptQuote(order.id, order.updated_at); await loadOrders(); }
+    try { await api.acceptQuote(order.id, { quote: order.quote, updated_at: order.updated_at }); await loadOrders(); }
     // On a conflict, show the order as it is now so the customer sees what changed.
     catch (e) { await loadOrders(); setError(errorMessage(e)); }
   }
@@ -137,7 +137,7 @@ export default function AccountApp() {
       <section className="p-card"><OrderList orders={orders} reads={reads} onOpen={id => go("order", id)} onNew={() => go("new")} /></section>
     </>}
 
-    {view === "order" && (orders === null ? (error ? <Empty title="سفارش‌ها بارگذاری نشد" text="اتصال را بررسی کن و دوباره امتحان کن." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => void loadOrders()}><RefreshCw size={16} /> تلاش دوباره</button>} /> : <Loading />) : !current ? <Empty title="سفارش پیدا نشد" text="ممکن است لینک اشتباه باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>سفارش‌های من</button>} /> : <>
+    {view === "order" && (orders === null ? (error ? <Empty heading title="سفارش‌ها بارگذاری نشد" text="اتصال را بررسی کن و دوباره امتحان کن." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => void loadOrders()}><RefreshCw size={16} /> تلاش دوباره</button>} /> : <Loading />) : !current ? <Empty heading title="سفارش پیدا نشد" text="ممکن است لینک اشتباه باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>سفارش‌های من</button>} /> : <>
       <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> سفارش‌های من</button>
       {justCreated === current.id && <p className="p-notice p-success" role="status">سفارشت ثبت شد! به‌زودی بررسی می‌شود و نتیجه را همین‌جا می‌بینی.</p>}
       <div className="p-detail-grid">
@@ -174,7 +174,9 @@ function OrderList({ orders, reads, onOpen, onNew }: { orders: Order[] | null; r
   })}</ul>;
 }
 
-function SetNewPassword({ api, onDone }: { api: Backend; onDone: () => void }) {
+const MISMATCH = "تکرار رمز با خود رمز یکی نیست.";
+
+function SetNewPassword({ api, email, onDone }: { api: Backend; email: string; onDone: () => void }) {
   const [pass, setPass] = useState("");
   const [pass2, setPass2] = useState("");
   const [busy, setBusy] = useState(false);
@@ -182,16 +184,20 @@ function SetNewPassword({ api, onDone }: { api: Backend; onDone: () => void }) {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (pass.length < 8) return setError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
-    if (pass !== pass2) return setError("تکرار رمز با خود رمز یکی نیست.");
+    if (email && pass.trim().toLowerCase() === email.trim().toLowerCase()) return setError("رمز عبور نباید با ایمیلت یکی باشد؛ رمز دیگری انتخاب کن.");
+    if (pass !== pass2) return setError(MISMATCH);
     setBusy(true); setError("");
     try { await api.updatePassword(pass); onDone(); } catch (err) { setError(errorMessage(err)); setBusy(false); }
   }
   return <>
     <div className="p-page-head"><h1>رمز عبور تازه</h1><p>از لینک بازیابی وارد شدی. یک رمز تازه انتخاب کن تا دفعهٔ بعد با آن وارد شوی.</p></div>
     <form className="p-card" onSubmit={save} noValidate style={{ maxWidth: 480 }}>
-      <label className="p-field"><span>رمز تازه</span><input type="password" value={pass} onChange={e => setPass(e.target.value)} dir="ltr" autoComplete="new-password" minLength={8} maxLength={72} autoFocus aria-invalid={Boolean(error)} /></label>
-      <label className="p-field"><span>تکرار رمز تازه</span><input type="password" value={pass2} onChange={e => setPass2(e.target.value)} dir="ltr" autoComplete="new-password" maxLength={72} /></label>
-      {error && <p className="p-error" role="alert">{error}</p>}
+      <label className="p-field"><span>رمز تازه</span><input type="password" value={pass} onChange={e => { setPass(e.target.value); setError(""); }} dir="ltr" autoComplete="new-password" minLength={8} maxLength={72} autoFocus
+        aria-invalid={error ? true : undefined} aria-describedby={["new-pass-help", error ? "new-pass-error" : ""].filter(Boolean).join(" ")} />
+        <small className="p-help" id="new-pass-help">دست‌کم ۸ نویسه، و نه خودِ ایمیلت</small></label>
+      <label className="p-field"><span>تکرار رمز تازه</span><input type="password" value={pass2} onChange={e => { setPass2(e.target.value); setError(""); }} dir="ltr" autoComplete="new-password" maxLength={72}
+        aria-invalid={error === MISMATCH ? true : undefined} aria-describedby={error === MISMATCH ? "new-pass-error" : undefined} /></label>
+      {error && <p className="p-error" id="new-pass-error" role="alert">{error}</p>}
       <button type="submit" className="p-btn p-btn-primary" disabled={busy}><KeyRound size={17} /> {busy ? "در حال ذخیره…" : "ذخیرهٔ رمز تازه"}</button>
     </form>
   </>;

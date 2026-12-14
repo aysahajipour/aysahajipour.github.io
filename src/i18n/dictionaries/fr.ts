@@ -12,7 +12,7 @@ const fr: Dictionary = {
   },
   common: {
     skip: "Aller au contenu",
-    homeAria: "Page d’accueil d’Aisa Hajipour",
+    homeAria: "AISA HAJIPOUR – page d’accueil",
     mainNav: "Navigation principale",
     mobileNav: "Navigation mobile",
     openMenu: "Ouvrir le menu",
@@ -54,6 +54,8 @@ const fr: Dictionary = {
     ],
   },
   pixelLab: {
+    stageTop: "AISA.PIXEL / TERRAIN DE JEU",
+    stageBottom: "SURVOLER / DESSINER / EXPLORER",
     label: "— Les pixels, de près",
     kicker: "Une petite expérience interactive",
     titleA: "Commencez par",
@@ -68,13 +70,16 @@ const fr: Dictionary = {
     clear: "Effacer",
   },
   work: {
-    label: "— Six mondes différents",
+    label: "— {n} mondes différents",
     titleA: "Voyez votre idée",
     titleB: "juste ici.",
-    guide: "Choisissez l’un des six secteurs : ouvrez le site complet ou personnalisez le même style dans le studio de démo.",
+    guide: "Choisissez l’un des {n} secteurs : ouvrez le site complet ou personnalisez le même style dans le studio de démo.",
     all: "Voir toutes les démos",
   },
   showcase: {
+    concept: "CONCEPT",
+    footerLine: "PENSÉ POUR L’ENTREPRISE, CONÇU POUR LES GENS.",
+    eyebrows: ["RESTAURATION / RÉSERVATION", "SANTÉ / CONFIANCE", "COMMERCE / PRODUIT", "IMMOBILIER / RECHERCHE", "VOYAGE / RÉSERVATION", "SPORT / COACHING", "BEAUTÉ / RENDEZ-VOUS", "DROIT / CONSULTATION", "INTÉRIEUR / PORTFOLIO", "FORMATION / INSCRIPTION"],
     tablistAria: "Choisir un type d’activité",
     demoLabel: "Démo interactive",
     fullSite: "Ouvrir le site complet :",
@@ -116,7 +121,7 @@ const fr: Dictionary = {
       { title: "Back end et intégrations", subtitle: "Quand les coulisses doivent être fiables", headline: "Un back end sur lequel compter.", body: "Je relie comptes, données, paiements et autres services via des API, et je prévois ce qui se passe quand quelque chose échoue.", outputs: ["API et données", "Authentification", "Paiements et outils"] },
       { title: "Vitesse et SEO technique", subtitle: "Quand le site doit être trouvé et facile à utiliser", headline: "Un site plus rapide, un chemin plus clair pour la recherche.", body: "J’examine les titres, la structure des pages, la vitesse et l’affichage mobile, puis j’utilise des outils de mesure pour repérer et corriger les vrais problèmes.", outputs: ["Structure et métadonnées", "Performance mobile", "Outils de mesure"] },
     ],
-    visual: { ordersToday: "Commandes aujourd’hui", orders: "24", growing: "↗ en hausse", siteForm: "Formulaire du site", data: "Données", score: "98", speed: "Vitesse", searchReady: "Prêt pour la recherche" },
+    visual: { ordersToday: "Commandes aujourd’hui", orders: "24", growing: "↗ en hausse", siteForm: "Formulaire du site", data: "Données", score: "98", speed: "Vitesse", searchReady: "Prêt pour la recherche", brand: "VOTRE MARQUE", status: "CONNECTÉ • SÉCURISÉ • PRÊT" },
   },
   capabilities: {
     label: "— Compétences",
@@ -132,7 +137,7 @@ const fr: Dictionary = {
       { title: "Données, déploiement et maintenance", detail: "J’amène un produit à l’usage réel avec une base de données, un déploiement et une supervision." },
       { title: "Vitesse, accessibilité et SEO", detail: "Je construis la base technique de la visibilité : structure saine, rapidité, accessibilité et analyse d’audience." },
     ],
-    visual: { user: "Utilisateur", data: "Données", question: "Réponse tirée de mes fichiers ✦", searchLabel: "Aisa / résultat de recherche", searchTitle: "Une page qui se fait trouver", score: "98" },
+    visual: { user: "Utilisateur", data: "Données", question: "Réponse tirée de mes fichiers ✦", searchLabel: "Aisa / résultat de recherche", searchTitle: "Une page qui se fait trouver", score: "98", responsive: "RESPONSIVE / PRÊT", aiFlow: "DONNÉES → CONTEXTE → RÉPONSE", live: "● EN LIGNE", ops: "BDD / CACHE / DÉPLOIEMENT", perf: "PERFORMANCE", botFlow: "DÉCLENCHEUR → TÂCHE → FAIT" },
   },
   tech: {
     React: "Des interfaces interactives qui réagissent sans recharger la page.",
@@ -236,6 +241,7 @@ const fr: Dictionary = {
     sendWhatsapp: "Envoyer la commande sur WhatsApp",
     sendEmail: "Envoyer la commande par e-mail",
     opened: "Votre message est prêt ; terminez l’envoi dans WhatsApp ou votre application de messagerie.",
+    errors: { goal: "Décrivez votre objectif en 10 caractères au moins.", name: "Indiquez votre nom (2 caractères au moins).", contact: "Indiquez un numéro ou un identifiant de contact (5 caractères au moins).", url: "L’adresse du site doit commencer par https://.", summary: "Quelques champs sont à corriger." },
     privacy: "Rien de ce que vous saisissez n’est enregistré sur ce site.",
     emailSubject: "Demande de conception et développement de site web",
     listSeparator: ", ",

@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpLeft, Eye, EyeOff, KeyRound, LogIn, MailCheck, RefreshCw, ShieldCheck, UserPlus } from "lucide-react";
-import { panelMode } from "@/lib/panel/backend";
+import { panelMode, turnstileSiteKey } from "@/lib/panel/backend";
 import { DEMO_ADMIN } from "@/lib/panel/local";
 import { PanelError, type Backend } from "@/lib/panel/types";
 import { clearUrlAuthError, DemoBanner, errorMessage, normalizeDigits, phoneOk, urlAuthError } from "./ui";
+import Turnstile from "./Turnstile";
 
 type Mode = "login" | "register" | "forgot";
 type Field = "name" | "phone" | "email" | "password";
@@ -27,6 +28,9 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
   // Address that may need its confirmation email again, and seconds until it can be re-sent.
   const [resendTo, setResendTo] = useState("");
   const [cooldown, setCooldown] = useState(0);
+  // CAPTCHA answer (only when a Turnstile key is configured); `captchaRound` asks for a fresh one.
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaRound, setCaptchaRound] = useState(0);
   const refs = { name: useRef<HTMLInputElement>(null), phone: useRef<HTMLInputElement>(null), email: useRef<HTMLInputElement>(null), password: useRef<HTMLInputElement>(null) };
 
   useEffect(() => { const e = urlAuthError(); if (e) { setError(e); clearUrlAuthError(); } }, []);
@@ -46,7 +50,19 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
     "aria-invalid": errorField === field ? true : undefined,
     "aria-describedby": [errorField === field ? "auth-error" : "", help ?? ""].filter(Boolean).join(" ") || undefined,
   });
-  function switchMode(next: Mode) { setMode(next); setError(""); setErrorField(null); }
+  function switchMode(next: Mode) { setMode(next); setError(""); setErrorField(null); setNotice(""); }
+  /** Typing again clears the last error, so it never points at a field that was already fixed. */
+  const edit = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    set(e.target.value);
+    if (error) { setError(""); setErrorField(null); }
+  };
+  /** True (and an error is shown) when a CAPTCHA is configured but not answered yet. */
+  function needsCaptcha() {
+    if (!turnstileSiteKey || captchaToken) return false;
+    setError("اول تیک «ربات نیستم» را بزن، بعد دوباره امتحان کن."); setErrorField(null);
+    return true;
+  }
+  const token = turnstileSiteKey ? captchaToken || undefined : undefined;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -56,34 +72,39 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
     if (!emailOk(email)) return invalid("email", "ایمیل معتبر وارد کن.");
     if (mode !== "forgot" && password.length < 8) return invalid("password", "رمز عبور باید دست‌کم ۸ نویسه باشد.");
     if (mode === "register" && password.trim().toLowerCase() === email.trim().toLowerCase()) return invalid("password", "رمز عبور نباید با ایمیلت یکی باشد؛ رمز دیگری انتخاب کن.");
+    if (needsCaptcha()) return;
     setBusy(true);
     try {
-      if (mode === "login") await api.signIn(email.trim(), password);
+      if (mode === "login") await api.signIn(email.trim(), password, token);
       else if (mode === "register") {
-        const { needsConfirm } = await api.signUp({ email: email.trim(), password, full_name: name.trim(), phone: normalizeDigits(phone.trim()).replace(/[\s-]/g, "") });
+        const { needsConfirm } = await api.signUp({ email: email.trim(), password, full_name: name.trim(), phone: normalizeDigits(phone.trim()).replace(/[\s-]/g, ""), captchaToken: token });
         if (needsConfirm) {
           setNotice("لینک تأیید به ایمیلت فرستاده شد. بعد از تأیید، از همین صفحه وارد شو.");
           setResendTo(email.trim()); setCooldown(RESEND_COOLDOWN); setMode("login");
         }
       } else {
-        await api.requestPasswordReset(email.trim());
+        await api.requestPasswordReset(email.trim(), token);
         setNotice("اگر این ایمیل ثبت شده باشد، لینک بازیابی رمز برایش فرستاده شد.");
       }
     } catch (err) {
       setError(errorMessage(err));
       if (err instanceof PanelError && err.code === "email_not_confirmed") setResendTo(email.trim());
     }
+    if (turnstileSiteKey) setCaptchaRound(r => r + 1);
     setBusy(false);
   }
 
   async function resend() {
     if (!api.resendConfirmation || !resendTo || cooldown > 0) return;
-    setBusy(true); setError(""); setErrorField(null);
+    setError(""); setErrorField(null);
+    if (needsCaptcha()) return;
+    setBusy(true);
     try {
-      await api.resendConfirmation(resendTo);
+      await api.resendConfirmation(resendTo, token);
       setNotice(`ایمیل تأیید دوباره به ${resendTo} فرستاده شد. پوشهٔ اسپم را هم نگاه کن.`);
       setCooldown(RESEND_COOLDOWN);
     } catch (err) { setError(errorMessage(err)); }
+    if (turnstileSiteKey) setCaptchaRound(r => r + 1);
     setBusy(false);
   }
 
@@ -132,15 +153,16 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
           <div className="p-or"><span>یا با ایمیل</span></div>
         </>}
         {mode === "register" && <>
-          <label className="p-field"><span>نام و نام خانوادگی *</span><input {...fieldProps("name")} value={name} onChange={e => setName(e.target.value)} autoComplete="name" maxLength={80} required dir="auto" /></label>
-          <label className="p-field"><span>شماره موبایل <small>اختیاری</small></span><input {...fieldProps("phone")} value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="09xxxxxxxxx" /></label>
+          <label className="p-field"><span>نام و نام خانوادگی *</span><input {...fieldProps("name")} value={name} onChange={edit(setName)} autoComplete="name" maxLength={80} required dir="auto" /></label>
+          <label className="p-field"><span>شماره موبایل <small>اختیاری</small></span><input {...fieldProps("phone")} value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="09xxxxxxxxx" /></label>
         </>}
-        <label className="p-field"><span>ایمیل *</span><input {...fieldProps("email")} type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" dir="ltr" maxLength={120} required /></label>
+        <label className="p-field"><span>ایمیل *</span><input {...fieldProps("email")} type="email" value={email} onChange={edit(setEmail)} autoComplete="email" dir="ltr" maxLength={120} required /></label>
         {mode !== "forgot" && <label className="p-field"><span>رمز عبور *</span>
-          <span className="p-pass"><input {...fieldProps("password", mode === "register" ? "auth-pass-help" : undefined)} type={show ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === "register" ? "new-password" : "current-password"} dir="ltr" minLength={8} maxLength={72} required />
+          <span className="p-pass"><input {...fieldProps("password", mode === "register" ? "auth-pass-help" : undefined)} type={show ? "text" : "password"} value={password} onChange={edit(setPassword)} autoComplete={mode === "register" ? "new-password" : "current-password"} dir="ltr" minLength={8} maxLength={72} required />
             <button type="button" onClick={() => setShow(s => !s)} aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"}>{show ? <EyeOff size={17} /> : <Eye size={17} />}</button></span>
           {mode === "register" && <small className="p-help" id="auth-pass-help">دست‌کم ۸ نویسه، و نه خودِ ایمیلت</small>}
         </label>}
+        {turnstileSiteKey && <Turnstile siteKey={turnstileSiteKey} round={captchaRound} onToken={setCaptchaToken} />}
         {error && <p className="p-error" id="auth-error" role="alert">{error}</p>}
         {notice && <p className="p-notice" role="status"><MailCheck size={17} /> {notice}</p>}
         {resendTo && api.resendConfirmation && mode === "login" && <div className="p-resend">

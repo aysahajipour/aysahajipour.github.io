@@ -6,7 +6,7 @@ import { isUnread, orderStatuses, PanelError, statusLabels, type AdminOrderPatch
 import AuthForm from "@/app/_panel/AuthForm";
 import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
-import { DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
+import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 
 type View = "dashboard" | "orders" | "order" | "users";
 type Reads = Map<string, string> | null;
@@ -49,15 +49,15 @@ export default function AdminApp() {
 
   if (loading || !api) return <Loading />;
   if (!profile) return <AuthForm api={api} admin />;
-  if (!isAdmin) return <div className="p-page p-center"><Empty title="این بخش فقط برای مدیر سایت است" text={`با حساب ${profile.email} وارد شده‌ای که دسترسی مدیریت ندارد.`}
-    action={<div className="p-row"><a className="p-btn p-btn-primary" href="/account/">رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); }}>خروج</button></div>} /></div>;
+  if (!isAdmin) return <div className="p-page p-center"><Empty heading title="این بخش فقط برای مدیر سایت است" text={`با حساب ${profile.email} وارد شده‌ای که دسترسی مدیریت ندارد.`}
+    action={<div className="p-row"><a className="p-btn p-btn-primary" href="/account/">رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); clearViewHash(); }}>خروج</button></div>} /></div>;
 
   const counts = Object.fromEntries(orderStatuses.map(s => [s, orders?.filter(o => o.status === s).length ?? 0])) as Record<OrderStatus, number>;
   const current = openOrder;
   const unreadCount = orders?.filter(o => isUnread(o, reads, true)).length ?? 0;
 
   return <Shell title="پنل مدیریت" kicker="مدیریت" profile={profile} active={view === "order" ? "orders" : view} onNav={v => go(v)}
-    onSignOut={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); window.location.hash = ""; }}
+    onSignOut={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); clearViewHash(); }}
     nav={[
       { id: "dashboard", label: "داشبورد", icon: <LayoutDashboard size={18} /> },
       { id: "orders", label: "سفارش‌ها", icon: <ClipboardList size={18} />, badge: unreadCount },
@@ -91,7 +91,7 @@ export default function AdminApp() {
 
     {view === "orders" && <OrdersView orders={orders} reads={reads} initialStatus={(orderStatuses as readonly string[]).includes(arg) ? arg as OrderStatus : "all"} onOpen={id => go("order", id)} />}
 
-    {view === "order" && (orders === null ? <Loading /> : !current ? <Empty title="سفارش پیدا نشد" text="ممکن است حذف شده باشد." /> : <>
+    {view === "order" && (orders === null ? <Loading /> : !current ? <Empty heading title="سفارش پیدا نشد" text="ممکن است حذف شده باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>همهٔ سفارش‌ها</button>} /> : <>
       <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> همهٔ سفارش‌ها</button>
       <div className="p-detail-grid">
         <div className="p-detail-main">

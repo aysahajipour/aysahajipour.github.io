@@ -64,3 +64,26 @@
 .work-crumbs{align-items:center;row-gap:4px}
 .work-crumbs a,.work-crumbs [aria-current]{display:inline-flex;align-items:center;min-height:28px;min-width:24px;padding-block:2px}
 @media(max-width:640px){.work-crumbs{font-size:13px}}
+/* Mobile shortcut to the brief right after the projects (desktop keeps the header button in view). */
+.v2-mini-brief{display:none}
+@media(max-width:800px){
+  .v2-mini-brief{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:28px;padding:20px;border:1px solid #66749d;border-inline-start:4px solid #c8f569;background:#17244a}
+  .v2-mini-brief p{display:grid;gap:4px;margin:0}
+  .v2-mini-brief strong{font-size:18px;line-height:1.6;color:#fff}
+  .v2-mini-brief span{font-size:14px;line-height:1.8;color:#c3d0ea}
+  .v2-mini-brief .v2-primary{min-height:48px}
+}
+/* Mid-page shortcut to the brief on case studies. */
+.work-mid-cta{background:#17244a;border-block:1px solid #33456f}
+.work-mid-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:26px}
+.work-mid-cta p{display:grid;gap:4px;margin:0}
+.work-mid-cta strong{font-size:19px;line-height:1.6;color:#fff}
+.work-mid-cta span{font-size:14px;line-height:1.8;color:#c3d0ea}
+.work-meta-org{opacity:.75}
+.work-decisions{counter-reset:none}
+.work-outcome-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:18px 0 0}
+.work-outcome-list dt{font-size:34px;font-weight:800;color:#c8f569}
+.work-outcome-list dd{margin:0;color:#c3d0ea}
+[dir=rtl] .work-page :is(.v2-section-label>span:first-child,.work-kicker){direction:rtl;letter-spacing:0}
+[dir=rtl] .work-page .work-kicker{justify-content:flex-start}
+.work-browser-bar small{font-size:12px}

@@ -36,7 +36,7 @@
   --r-lg: 24px;
   --r-xl: 32px;
   --r-pill: 999px;
-  --bar-h: 34px;
+  --bar-h: 44px;
   --head-h: 72px;
   --gutter: clamp(16px, 4vw, 32px);
   --section-y: clamp(72px, 8vw, 116px);
@@ -781,8 +781,8 @@ a { text-underline-offset: 0.25em; }
 }
 .slot:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); z-index: 2; }
 .slot b { font-weight: 800; font-size: 0.8438rem; }
-.slot .t { color: var(--muted); font-size: 0.75rem; }
-.slot .first { align-self: flex-start; padding: 0 6px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 0.6875rem; font-weight: 700; }
+.slot .t { color: #3f5a62; font-size: 0.75rem; }
+.slot .first { align-self: flex-start; padding: 0 6px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 0.75rem; font-weight: 700; }
 .slot:has(.on-icon) { padding-inline-end: 24px; }
 .slot .on-icon { position: absolute; top: 6px; inset-inline-end: 6px; color: var(--ink); opacity: 0.65; }
 .slot[data-subject="ielts"] { --c: var(--coral); }

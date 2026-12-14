@@ -5,7 +5,11 @@
 1. در [supabase.com](https://supabase.com) یک پروژهٔ رایگان بساز.
 2. **SQL Editor → New query**: محتوای `schema.sql` را بچسبان و Run بزن.
 3. **Authentication → URL Configuration**: در Site URL آدرس سایت را بگذار (مثلاً `https://aysahajipour.github.io`) و `https://aysahajipour.github.io/account/` را به Redirect URLs اضافه کن. (ورود با گوگل و لینک بازیابی رمز، حتی از صفحهٔ `/admin`، همیشه به همین آدرس برمی‌گردند.)
-4. **Authentication → Providers → Email**: «Confirm email» را **روشن نگه دار**. اگر خاموش باشد هر کسی می‌تواند با ایمیل دیگران حساب بسازد و بعداً حساب گوگل همان شخص به حساب او وصل می‌شود. در **Authentication → Policies / Password** حداقل طول رمز را ۸ بگذار و «Leaked password protection» را روشن کن.
+4. **Authentication → Providers → Email**: «Confirm email» را **روشن نگه دار**. اگر خاموش باشد هر کسی می‌تواند با ایمیل دیگران حساب بسازد و بعداً حساب گوگل همان شخص به حساب او وصل می‌شود. در **Authentication → Policies / Password** حداقل طول رمز را ۸ بگذار. («Leaked password protection» فقط در پلن Pro و بالاتر هست؛ در پلن رایگان این گزینه را نداری و لازم هم نیست.)
+4.1. **ایمیل واقعی (SMTP) — برای مشتری‌های واقعی لازم است.** فرستندهٔ پیش‌فرض Supabase فقط به ایمیل اعضای تیم پروژه (Organization members) ایمیل می‌فرستد و سقف ساعتی خیلی کمی دارد؛ یعنی بدون SMTP، مشتری‌ها لینک تأیید ثبت‌نام و بازیابی رمز را **دریافت نمی‌کنند**. یک سرویس ایمیل با پلن رایگان بگیر (مثلاً [Resend](https://resend.com) یا [Brevo](https://www.brevo.com))، دامنه یا ایمیل فرستنده را در همان سرویس تأیید کن و مشخصات SMTP را بردار. بعد در **Authentication → Emails → SMTP Settings** گزینهٔ «Enable custom SMTP» را روشن کن و Host، Port (معمولاً 465 یا 587)، Username، Password، Sender email (مثلاً `no-reply@دامنهٔ-تو`) و Sender name را وارد کن. در **Authentication → Rate Limits** هم سقف ارسال ایمیل در ساعت را متناسب بالا ببر (مثلاً ۳۰). یک بار با ایمیلی که عضو تیم نیست ثبت‌نام و بازیابی رمز را امتحان کن.
+
+4.2. **CAPTCHA (اختیاری، در برابر ثبت‌نام و ورود رباتی).** در [Cloudflare Turnstile](https://dash.cloudflare.com/?to=/:account/turnstile) یک ویجت بساز (Hostname: `aysahajipour.github.io`) و Site Key و Secret Key را بردار. در Supabase: **Authentication → Attack Protection → Enable CAPTCHA protection** را روشن کن، Provider را Turnstile بگذار و Secret Key را وارد کن. در گیت‌هاب متغیر `TURNSTILE_SITE_KEY` را بساز و در workflow انتشار آن را به `NEXT_PUBLIC_TURNSTILE_SITE_KEY` بده، و دوباره منتشر کن. تا وقتی این متغیر خالی است فرم‌ها CAPTCHA نشان نمی‌دهند؛ پس **اول** سایت را با Site Key منتشر کن و **بعد** CAPTCHA را در Supabase روشن کن، وگرنه ورود و ثبت‌نام خطا می‌دهد.
+
 5. **Project Settings → API**: مقدار `Project URL` و کلید `anon public` را بردار.
 6. در گیت‌هاب: **Settings → Secrets and variables → Actions → Variables** دو متغیر بساز: `SUPABASE_URL` و `SUPABASE_ANON_KEY`. سپس workflow انتشار را دوباره اجرا کن.
 7. در `/account` با ایمیل خودت ثبت‌نام کن، بعد در SQL Editor اجرا کن:
@@ -45,6 +49,15 @@
 - مشتری روی سفارش لغوشده یا تحویل‌شده پیام نمی‌دهد (ادمین می‌تواند).
 - با حذف یک کاربر، سفارش‌هایش (بدون صاحب) می‌مانند.
 - در تلگرام لغو سفارش و تأیید برآورد توسط مشتری هم خبر داده می‌شود.
+
+## به‌روزرسانی چهارم (تأیید برآورد، پیام‌ها، امنیت)
+
+به این ترتیب اجرا کن: اول `schema.sql`، بعد (اگر تلگرام را وصل کرده‌ای) `notify-telegram.sql`. هر دو امن‌اند و داده‌ای پاک نمی‌کنند. این نسخه:
+
+- تأیید برآورد را با **متن برآورد** می‌سنجد، نه زمان آخرین تغییر: اگر فقط یادداشت داخلی را ذخیره کنی، تأیید مشتری دیگر خطای «تغییر کرده» نمی‌دهد. (تابع `accept_quote(uuid, text)` جای نسخهٔ قبلی را می‌گیرد.)
+- ذخیره‌ای که چیزی را عوض نمی‌کند، زمان تغییر سفارش را هم جلو نمی‌برد (برای همه، ادمین هم).
+- با حذف حساب یک کاربر، پیام‌هایش در گفت‌وگوی سفارش می‌مانند (بی‌نام).
+- راه دورزدن محافظ سفارش‌ها از طریق یک تنظیم داخلی بسته شد.
 
 ## اعلان فوری در تلگرام (پیشنهادی)
 

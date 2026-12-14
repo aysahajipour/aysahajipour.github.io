@@ -10,11 +10,11 @@ const copy: Record<Locale, { label: string; titleA: string; titleB: string; proj
 };
 
 /** Real client testimonials only. Renders nothing while the list is empty. */
-export default function Testimonials({ lang }: { lang: Locale }) {
+export default function Testimonials({ lang, kicker }: { lang: Locale; kicker: string }) {
   if (testimonials.length === 0) return null;
   const t = copy[lang];
   return <section className="v2-testimonials" id="testimonials" aria-labelledby="testimonials-title"><div className="v2-wrap">
-    <div className="v2-section-label"><span aria-hidden="true">CLIENTS / TESTIMONIALS</span><span>{t.label}</span></div>
+    <div className="v2-section-label"><span aria-hidden="true">{kicker}</span><span>{t.label}</span></div>
     <h2 id="testimonials-title">{t.titleA} <em>{t.titleB}</em></h2>
     <div className="v2-testimonials-grid">{testimonials.map((x, i) => <figure key={i} className="v2-testimonial">
       <blockquote lang={x.quoteLang} dir={x.quoteLang === "fa" || x.quoteLang === "ar" ? "rtl" : "ltr"}>“{x.quote}”</blockquote>

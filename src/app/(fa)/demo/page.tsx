@@ -5,7 +5,7 @@ import DemoBuilder from "./DemoBuilder";
 import { businesses, businessOrder } from "./demoContent";
 
 const title = "ساخت دموی سایت";
-const description = "پیش‌نمایش سایت رستوران، کلینیک، فروشگاه، املاک، هتل یا مربیگری ورزشی را بسازید و عکس، رنگ و متن دلخواهتان را همان لحظه ببینید.";
+const description = "پیش‌نمایش سایت رستوران، کلینیک، فروشگاه آنلاین، املاک، هتل، مربیگری ورزشی، سالن زیبایی، دفتر وکالت، طراحی داخلی یا آموزشگاه را بسازید و عکس، رنگ و متن دلخواهتان را همان لحظه ببینید.";
 
 export const metadata: Metadata = {
   title,

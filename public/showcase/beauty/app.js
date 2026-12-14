@@ -258,7 +258,7 @@
     const wrap = $("#pick-groups");
     CATS.forEach((cat) => {
       const group = el("div", "pick-group");
-      group.append(el("h4", null, cat.name));
+      group.append(el("h3", "pick-group-title", cat.name));
       const list = el("div", "pick-list");
       SERVICES.filter((s) => s.cat === cat.id).forEach((s) => {
         const label = el("label", "pick");

@@ -56,11 +56,23 @@ end $$;
 create table if not exists public.order_messages (
   id uuid primary key default gen_random_uuid(),
   order_id uuid not null references public.orders (id) on delete cascade,
-  sender_id uuid not null references public.profiles (id) on delete cascade,
+  -- Null once the sender's account was deleted (the conversation is kept with the order).
+  sender_id uuid references public.profiles (id) on delete set null,
   from_admin boolean not null default false,
   body text not null check (char_length(body) between 1 and 2000),
   created_at timestamptz not null default now()
 );
+-- Upgrade: earlier versions deleted a user's messages along with their account.
+alter table public.order_messages alter column sender_id drop not null;
+do $$
+begin
+  if not exists (select 1 from pg_constraint
+      where conrelid = 'public.order_messages'::regclass and conname = 'order_messages_sender_id_fkey' and confdeltype = 'n') then
+    alter table public.order_messages drop constraint if exists order_messages_sender_id_fkey;
+    alter table public.order_messages add constraint order_messages_sender_id_fkey
+      foreign key (sender_id) references public.profiles (id) on delete set null;
+  end if;
+end $$;
 create index if not exists order_messages_order_idx on public.order_messages (order_id, created_at);
 create index if not exists order_messages_sender_idx on public.order_messages (sender_id, created_at);
 
@@ -123,14 +135,26 @@ create trigger profiles_guard before update on public.profiles
 -- Non-admins are limited to 5 new orders a day (spam).
 --
 -- The functions in this file that must change orders on someone's behalf (a new message,
--- accept_quote) set the transaction-local flag aysa.internal = '1' for that one statement;
--- the API cannot set it, so with the flag the guard trusts the statement as written.
+-- accept_quote) are SECURITY DEFINER and set the transaction-local flag aysa.internal = '1'
+-- for that one statement. Anyone can set that flag (set_config is public), so the guard runs
+-- as the caller (SECURITY INVOKER) and trusts the flag only when the statement runs as the
+-- owner of those functions, never as an API role (anon / authenticated).
 create or replace function public.guard_order_write() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security invoker set search_path = public as $$
 declare
   admin boolean;
 begin
-  if coalesce(current_setting('aysa.internal', true), '') = '1' then return new; end if;
+  if coalesce(current_setting('aysa.internal', true), '') = '1'
+     and current_user not in ('authenticated', 'anon') then
+    return new;
+  end if;
+
+  -- An update that changes nothing (apart from the timestamps it would bump) keeps the row,
+  -- and its updated_at, as it was: for everyone, admins and the SQL editor included.
+  if tg_op = 'UPDATE'
+     and (to_jsonb(new) - 'updated_at' - 'last_activity_at') = (to_jsonb(old) - 'updated_at' - 'last_activity_at') then
+    return old;
+  end if;
 
   -- A quote with no text would leave the customer nothing to accept.
   if new.status = 'quoted' and btrim(new.quote) = ''
@@ -244,9 +268,11 @@ drop trigger if exists order_messages_activity on public.order_messages;
 create trigger order_messages_activity after insert on public.order_messages
   for each row execute function public.bump_order_activity();
 
--- The customer accepts the quote they saw. p_seen is the order's updated_at as the
--- customer's page loaded it: if the admin changed the quote since, nothing happens.
-create or replace function public.accept_quote(p_id uuid, p_seen timestamptz) returns void
+-- The customer accepts the quote they saw. p_quote is the quote text as the customer's page
+-- showed it: if the admin changed the quote since, nothing happens ('stale'). Other admin
+-- saves (e.g. a private note) do not get in the way.
+drop function if exists public.accept_quote(uuid, timestamptz);
+create or replace function public.accept_quote(p_id uuid, p_quote text) returns void
 language plpgsql security definer set search_path = public as $$
 declare
   done boolean;
@@ -256,14 +282,15 @@ begin
   update public.orders
      set status = 'in_progress', accepted_quote = quote, accepted_at = now(),
          updated_at = now(), last_activity_at = now()
-   where id = p_id and user_id = auth.uid() and status = 'quoted' and updated_at = p_seen;
+   where id = p_id and user_id = auth.uid() and status = 'quoted'
+     and btrim(quote) <> '' and quote = p_quote;
   done := found;
   perform set_config('aysa.internal', '', true);
   if not done then raise exception 'stale'; end if;
 end;
 $$;
-revoke all on function public.accept_quote(uuid, timestamptz) from public, anon;
-grant execute on function public.accept_quote(uuid, timestamptz) to authenticated;
+revoke all on function public.accept_quote(uuid, text) from public, anon;
+grant execute on function public.accept_quote(uuid, text) to authenticated;
 
 -- Unread markers: read_at is always the server's time.
 create or replace function public.stamp_order_read() returns trigger

@@ -288,3 +288,19 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
 .p-terms{margin:0;color:var(--p-muted);font-size:.8rem;text-align:center}
 .p-terms a{color:var(--p-ink);text-decoration:underline}
 .p-resend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.85rem;color:var(--p-muted)}
+/* Order title is the order view's h1; it keeps the size of a card heading. */
+.p-page .p-facts header h1{font-size:1.15rem;font-weight:750}
+.p-page .p-empty-title{font-size:1.2rem;font-weight:750}
+/* Read by screen readers only. */
+.p-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.p-demo code{white-space:nowrap}
+.p-captcha{display:grid;gap:8px;min-height:65px}
+/* Phones: the "waiting for you" tag gets its own line instead of squeezing the title. */
+@media (max-width:540px){
+  .p-list-main strong{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+  .p-list-main strong bdi{max-width:100%;overflow-wrap:anywhere}
+  .p-await-tag{margin-inline-start:0}
+  .p-list button{gap:10px;padding:12px}
+  .p-list-main small{white-space:normal;overflow:visible}
+  .p-list-go{display:none}
+}

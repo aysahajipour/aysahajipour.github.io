@@ -20,10 +20,10 @@ ul,ol{padding:0;list-style:none}
 .num{font-variant-numeric:tabular-nums}
 
 /* Demo bar: tells visitors this is a concept and gives a way back */
-.demo-bar{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(12px,3vw,28px);background:#14213b;color:#e8ecf6;font-size:.8125rem;line-height:1.4}
-.demo-bar a{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.demo-bar{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 clamp(12px,3vw,28px);background:#14213b;color:#e8ecf6;font-size:.8125rem;line-height:1.4}
+.demo-bar a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
 .demo-bar a:hover{text-decoration:underline}
-.demo-bar span{opacity:.85}
+.demo-bar span{color:#d3d9e8}
 @media (max-width:520px){.demo-bar span{display:none}}
 
 /* Toast: one confirmation, announced to screen readers */
@@ -39,7 +39,9 @@ ul,ol{padding:0;list-style:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none;pointer-events:none}
-.demo-mark{position:fixed;inset:0;z-index:80;pointer-events:none;background:center/min(64vw,560px) auto no-repeat;opacity:.6}
+.demo-mark{position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat;background-size:360px 200px;opacity:.08}
+.demo-badge{position:fixed;bottom:12px;inset-inline-end:12px;z-index:85;pointer-events:none;padding:4px 10px;border-radius:999px;background:#14213bcc;color:#fff;font:600 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;direction:ltr;opacity:.85;box-shadow:0 2px 8px #0003}
+@media (max-width:520px){.demo-badge{bottom:8px;inset-inline-end:8px;padding:2px 8px}.demo-badge span{display:none}}
 .demo-shield{position:fixed;inset:0;z-index:95;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#0b111fcc;color:#f1f7ff;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .demo-shield strong{font-size:1.35rem}
 .demo-shield p{max-width:420px;color:#c4d3ea}
@@ -47,3 +49,10 @@ img{-webkit-user-drag:none;pointer-events:none}
 .demo-hidden .demo-shield,.demo-tampered .demo-shield{display:flex}
 .demo-tampered body>*:not(.demo-shield){visibility:hidden}
 @media print{body *{display:none!important}body:after{content:"این صفحه پیش‌نمایش است و قابل چاپ نیست.";display:block;padding:40px;font-size:18px}}
+
+/* Tap targets: inline text links in headers, navs and footers get >=24px tall hit areas
+   (vertical padding on inline boxes does not move the surrounding text) */
+:where(header, nav, footer) a{padding-block:2px}
+
+/* Reserve the demo bar's height until base.js inserts it, so the page does not jump */
+body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;background:#14213b}

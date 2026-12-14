@@ -87,7 +87,7 @@
 .sp-split .sp-booking,.sp-editorial .sp-booking{margin-top:24px}
 .sp-booking>div{padding:6px 18px;border-inline-start:1px solid var(--line)}
 .sp-booking>div:first-child{border:0}
-.sp-booking small{display:block;font-size:11px;color:var(--muted)}
+.sp-booking small{display:block;font-size:12px;color:var(--muted)}
 .sp-booking strong{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
 .sp-booking strong svg{color:var(--muted)}
 
@@ -174,7 +174,7 @@
   .sp-stats{gap:10px;padding-top:40px}
   .sp-stats div{padding-inline-start:10px}
   .sp-stats strong{font-size:20px}
-  .sp-stats span{font-size:11px}
+  .sp-stats span{font-size:12px}
   .sp-section{padding:36px 6%}
   .sp-cards,.sp-items{grid-template-columns:1fr;gap:12px}
   .sp-card{padding:20px;display:grid;grid-template-columns:auto 1fr;column-gap:14px}

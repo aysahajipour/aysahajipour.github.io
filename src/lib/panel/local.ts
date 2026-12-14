@@ -2,7 +2,7 @@
  * Demo backend kept in this browser's localStorage. It lets the panels work
  * before a real backend is connected; nothing leaves the visitor's device.
  */
-import { PanelError, type Backend, type Message, type Order, type Profile } from "./types";
+import { PanelError, type AdminOrderPatch, type Backend, type Message, type Order, type Profile } from "./types";
 
 type Account = Profile & { password: string };
 /** reads: account id → order id → when that account last opened the order. */
@@ -99,10 +99,11 @@ export function createLocalBackend(): Backend {
       const at = now();
       Object.assign(order, { status: "cancelled", updated_at: at, last_activity_at: at }); save(db);
     },
-    async acceptQuote(orderId, seenUpdatedAt) {
+    async acceptQuote(orderId, seen) {
       const { db, account } = await me();
       const order = db.orders.find(o => o.id === orderId && o.user_id === account.id);
-      if (!order || order.status !== "quoted" || order.updated_at !== seenUpdatedAt) throw new PanelError(STALE, "stale");
+      // Same rule as accept_quote() in schema.sql: only a changed quote text makes it stale.
+      if (!order || order.status !== "quoted" || !order.quote.trim() || order.quote !== seen.quote) throw new PanelError(STALE, "stale");
       const at = now();
       Object.assign(order, { status: "in_progress", accepted_quote: order.quote, accepted_at: at, updated_at: at, last_activity_at: at }); save(db);
     },
@@ -148,6 +149,8 @@ export function createLocalBackend(): Backend {
       if (expectedUpdatedAt && order.updated_at !== expectedUpdatedAt) throw new PanelError(STALE, "stale");
       const next = { ...order, ...patch };
       if (next.status === "quoted" && !next.quote.trim() && (order.status !== "quoted" || next.quote !== order.quote)) throw new PanelError("برای وضعیت «پیش‌فاکتور» اول متن برآورد زمان و هزینه را بنویس.", "quote_required");
+      // Same rule as schema.sql: a save that changes nothing keeps updated_at as it was.
+      if ((Object.keys(patch) as (keyof AdminOrderPatch)[]).every(k => patch[k] === order[k])) return;
       const at = now();
       Object.assign(order, patch, { updated_at: at }, next.status !== order.status ? { last_activity_at: at } : {}); save(db);
     },

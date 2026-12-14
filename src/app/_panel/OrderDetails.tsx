@@ -16,7 +16,7 @@ export function StatusTrack({ status }: { status: OrderStatus }) {
 
 export function OrderFacts({ order }: { order: Order }) {
   return <section className="p-card p-facts">
-    <header><div><small>سفارش #{shortId(order.id)}</small><h2 dir="auto">{order.title}</h2></div><StatusBadge status={order.status} /></header>
+    <header><div><small>سفارش #{shortId(order.id)}</small><h1 dir="auto">{order.title}</h1></div><StatusBadge status={order.status} /></header>
     <StatusTrack status={order.status} />
     {order.status !== "cancelled" && <p className="p-hint">{statusHints[order.status]}</p>}
     {order.accepted_at && <div className="p-quote p-quote-accepted"><small>برآورد تأییدشده · {fmtDate(order.accepted_at)}</small><p dir="auto">{order.accepted_quote || order.quote}</p></div>}

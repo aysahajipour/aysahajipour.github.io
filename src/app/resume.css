@@ -38,3 +38,7 @@
 .resume-skills-link{margin-top:26px}
 @media(max-width:1000px){.resume-grid{grid-template-columns:1fr}.resume-card{position:static}.resume-projects{grid-template-columns:1fr}}
 @media(max-width:650px){.resume{padding:72px 0 80px}.resume-card{padding:20px;box-shadow:6px 6px 0 #0e1a30}.resume-timeline>li{padding-inline-start:20px}.resume-summary{font-size:14.5px}}
+.resume-projects article{display:flex;flex-direction:column}
+.resume-project-n{display:block;font:700 12px/1 "JetBrains Mono Variable",Consolas,monospace;color:#9fb6d6;margin-bottom:8px;letter-spacing:.08em}
+.resume-project-link{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;font-size:13px;font-weight:700;color:#7cecf1;text-decoration:underline;text-underline-offset:3px}
+.resume-project-link:hover{color:#fff}

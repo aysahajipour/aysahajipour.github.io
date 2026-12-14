@@ -49,19 +49,22 @@ const panelBackendOrigin = (() => {
   try { return process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin : ""; } catch { return ""; }
 })();
 
+/** Cloudflare Turnstile (optional CAPTCHA on the panel's auth forms). */
+const turnstileOrigin = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? "https://challenges.cloudflare.com" : "";
+
 export function contentSecurityPolicy(isDev = false) {
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+    `script-src 'self' 'unsafe-inline'${turnstileOrigin ? ` ${turnstileOrigin}` : ""}${isDev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    `connect-src 'self'${panelBackendOrigin ? ` ${panelBackendOrigin}` : ""}${isDev ? " ws: wss:" : ""}`,
+    `connect-src 'self'${panelBackendOrigin ? ` ${panelBackendOrigin}` : ""}${turnstileOrigin ? ` ${turnstileOrigin}` : ""}${isDev ? " ws: wss:" : ""}`,
     "media-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https://wa.me mailto:",
-    "frame-src 'none'",
+    turnstileOrigin ? `frame-src ${turnstileOrigin}` : "frame-src 'none'",
     "manifest-src 'self'",
     ...(isDev ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");

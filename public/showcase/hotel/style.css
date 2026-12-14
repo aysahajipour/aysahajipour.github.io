@@ -978,13 +978,14 @@ p {
   border-bottom: 1px solid var(--line);
 }
 
-.room[data-available="false"] {
-  opacity: 0.55;
+/* Unavailable rooms: the photo is muted, the text keeps full-contrast colours */
+.room[data-available="false"] .room-media {
+  filter: grayscale(0.75) opacity(0.7);
 }
 
-.room[data-available="false"]:hover,
-.room[data-available="false"]:focus-within {
-  opacity: 0.8;
+.room[data-available="false"] .room-name,
+.room[data-available="false"] .room-price {
+  color: var(--ink-soft);
 }
 
 .room-media {
@@ -1967,7 +1968,7 @@ p {
 
 .map-label {
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   fill: #5a3a20;
 }
@@ -1978,15 +1979,27 @@ p {
 
 .map-num {
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   fill: #fff;
 }
 
 .map-small {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 15px;
   fill: #5a4838;
+}
+
+/* The map scales with its column; keep labels readable (>=11px rendered) on narrow screens */
+@media (max-width: 560px) {
+  .map-label,
+  .map-small {
+    font-size: 20px;
+  }
+
+  .map-num {
+    font-size: 19px;
+  }
 }
 
 .map-pin path {

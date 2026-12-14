@@ -10,7 +10,7 @@ const absolute = (languages: Record<string, string>) => Object.fromEntries(Objec
 // Only indexable, canonical URLs belong here. The /showcase/* demos are
 // fictional businesses marked noindex, so they are deliberately left out.
 // No lastModified: a build-time stamp on every URL teaches crawlers to ignore it.
-// Every page except the Persian-only demo studio exists in fa, en, fr and ar.
+// Every page except the Persian-only demo studio (and the Persian order panel) exists in fa, en, fr and ar.
 export default function sitemap(): MetadataRoute.Sitemap {
   const localized = (path: string, priority: number) => locales.map(lang => ({
     url: `${site.url}${localePath(lang, path)}`,
@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized("/", 1),
     ...projects.flatMap(p => localized(`/work/${p.slug}/`, 0.8)),
     { url: `${site.url}/demo/`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${site.url}/privacy/`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${site.url}/terms/`, changeFrequency: "yearly", priority: 0.2 },
+    ...localized("/privacy/", 0.2).map(e => ({ ...e, changeFrequency: "yearly" as const })),
+    ...localized("/terms/", 0.2).map(e => ({ ...e, changeFrequency: "yearly" as const })),
   ];
 }

@@ -20,6 +20,15 @@ export type Project = {
   architecture: string[];
   stack: string[];
   status: string;
+  /** Employer in resume.ts this project was built at; the case study shows that job's period as its timeline. */
+  org?: string;
+  /** 1200×630 social preview (Open Graph / Twitter). */
+  ogImage?: string;
+  /**
+   * Measured results, to be filled in by the owner only (e.g. { value: "40%", label: { fa, en, fr, ar } }).
+   * The "Outcomes" block stays hidden while this is empty. Never put estimates here.
+   */
+  outcomes?: { value: string; label: { fa: string; en: string; fr: string; ar: string } }[];
 };
 
 export const projects: Project[] = [
@@ -54,6 +63,9 @@ export const projects: Project[] = [
     architecture: ["رابط چندزبانه", "API با Go", "PostgreSQL", "سرویس ترجمهٔ LLM", "Docker روی سرور اختصاصی"],
     stack: ["Go", "PostgreSQL", "LLM", "Docker", "Linux"],
     status: "در حال اجرا (Production)",
+    org: "DataPd",
+    ogImage: "/work/og-asllmarket.jpg",
+    outcomes: [],
   },
   {
     slug: "vitmeet",
@@ -73,6 +85,9 @@ export const projects: Project[] = [
     architecture: ["اپلیکیشن React", "بک‌اند و API", "درگاه هوش مصنوعی", "سرویس تولید سند", "پنل مدیریت و پایش"],
     stack: ["React", "TypeScript", "ASP.NET Core", "Python", "vLLM", "Prometheus"],
     status: "در حال اجرا (Production)",
+    org: "DataPd",
+    ogImage: "/work/og-vitmeet.jpg",
+    outcomes: [],
   },
 ];
 

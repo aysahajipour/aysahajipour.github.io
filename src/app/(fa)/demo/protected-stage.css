@@ -18,7 +18,8 @@
 .ps-content,.ps-content *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 /* One large, faint mark fixed over the visible area: it stays in every capture while the page scrolls under it. */
 .ps-viewport{position:relative}
-.ps-mark{position:absolute;inset:0;z-index:50;pointer-events:none;background:center/min(64%,560px) auto no-repeat;opacity:.6}
+/* The mark sits in the lower corner, away from the headline. */
+.ps-mark{position:absolute;inset:0;z-index:50;pointer-events:none;background:left 14px bottom 10px/min(46%,300px) auto no-repeat;opacity:.6}
 
 .ps-ribbon{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0b1322;border-top:1px solid #22345a;color:#b9c8df;font-size:13px;font-weight:500}
 .ps-ribbon b{font-weight:700;color:#eef4ff;letter-spacing:.14em;font-size:12px;direction:ltr;display:inline-block}

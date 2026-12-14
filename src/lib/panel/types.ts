@@ -62,7 +62,8 @@ export type NewOrder = Pick<Order, "title" | "project_type" | "package" | "featu
 export type Message = {
   id: string;
   order_id: string;
-  sender_id: string;
+  /** Null once the sender's account was deleted (the message is kept with the order). */
+  sender_id: string | null;
   from_admin: boolean;
   body: string;
   created_at: string;
@@ -79,14 +80,15 @@ export interface Backend {
   /** True after the visitor arrived from a password-reset link and has not set a new password yet. */
   isRecovery?(): boolean;
   endRecovery?(): void;
-  signUp(input: { email: string; password: string; full_name: string; phone: string }): Promise<{ needsConfirm: boolean }>;
-  signIn(email: string, password: string): Promise<void>;
+  /** `captchaToken`: a CAPTCHA answer, only when the site has one configured (see turnstileSiteKey). */
+  signUp(input: { email: string; password: string; full_name: string; phone: string; captchaToken?: string }): Promise<{ needsConfirm: boolean }>;
+  signIn(email: string, password: string, captchaToken?: string): Promise<void>;
   /** Sends the sign-up confirmation email again; only offered when the backend sends emails. */
-  resendConfirmation?(email: string): Promise<void>;
+  resendConfirmation?(email: string, captchaToken?: string): Promise<void>;
   /** Redirects to Google; only offered when the backend supports it. */
   signInWithGoogle?(): Promise<void>;
   signOut(): Promise<void>;
-  requestPasswordReset(email: string): Promise<void>;
+  requestPasswordReset(email: string, captchaToken?: string): Promise<void>;
   updatePassword(password: string): Promise<void>;
   updateProfile(patch: Pick<Profile, "full_name" | "phone">): Promise<void>;
 
@@ -94,10 +96,11 @@ export interface Backend {
   createOrder(order: NewOrder): Promise<Order>;
   cancelOrder(id: string): Promise<void>;
   /**
-   * Customer accepts the quote: quoted → in_progress. `seenUpdatedAt` is the order's updated_at
-   * as the customer saw it; fails with a PanelError if the order (e.g. the quote) changed since.
+   * Customer accepts the quote: quoted → in_progress. `seen` is the order as the customer saw it:
+   * fails with a PanelError (code "stale") if the quote text changed since. Other changes (e.g. the
+   * admin's private note) do not block it. `seen.updated_at` is only used with an older schema.sql.
    */
-  acceptQuote(id: string, seenUpdatedAt: string): Promise<void>;
+  acceptQuote(id: string, seen: Pick<Order, "quote" | "updated_at">): Promise<void>;
   messages(orderId: string): Promise<Message[]>;
   sendMessage(orderId: string, body: string): Promise<void>;
   /** Remembers that the signed-in user has seen this order as it is now. */

@@ -83,6 +83,13 @@ export function usePanel() {
   return { api, profile, loading, refresh };
 }
 
+/** After sign-out: back to the default view, with no bare "#" left in the address bar. */
+export function clearViewHash() {
+  window.history.replaceState(null, "", window.location.pathname);
+  // replaceState does not fire hashchange; useHashView listens for it to reset the view.
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+
 /** Keeps the current view in the URL hash so reloads and the back button work. */
 export function useHashView<T extends string>(fallback: T): [T, string, (view: T, arg?: string) => void] {
   const [state, setState] = useState<[T, string]>([fallback, ""]);
@@ -102,8 +109,12 @@ export function useHashView<T extends string>(fallback: T): [T, string, (view: T
   const go = useCallback((view: T, arg?: string) => {
     window.location.hash = arg ? `${view}/${arg}` : view;
     window.scrollTo({ top: 0 });
-    // Move keyboard/screen-reader focus to the new view's heading.
-    window.setTimeout(() => { const h = document.querySelector<HTMLElement>(".p-main h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }, 60);
+    // Move keyboard/screen-reader focus to the new view's heading (every view has exactly one h1;
+    // while a view is still loading, to the main region instead).
+    window.setTimeout(() => {
+      const h = document.querySelector<HTMLElement>(".p-main h1") ?? document.querySelector<HTMLElement>(".p-main");
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    }, 60);
   }, []);
   return [state[0], state[1], go];
 }
@@ -137,7 +148,7 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
       <nav className="p-side" aria-label={title}>
         <div className="p-side-head"><small>{kicker}</small><strong>{title}</strong></div>
         {nav.map(item => <button key={item.id} type="button" className={active === item.id ? "on" : ""} aria-current={active === item.id ? "page" : undefined} onClick={() => onNav(item.id)}>
-          {item.icon}<span>{item.label}</span>{item.badge ? <b>{item.badge.toLocaleString("fa-IR")}</b> : null}
+          {item.icon}<span>{item.label}</span>{item.badge ? <b>{item.badge.toLocaleString("fa-IR")}<span className="p-sr"> مورد تازه</span></b> : null}
         </button>)}
         <button type="button" className="p-signout" onClick={onSignOut}><LogOut size={18} /><span>خروج</span></button>
       </nav>
@@ -150,6 +161,7 @@ export function Loading() {
   return <div className="p-page p-center" aria-busy="true"><div className="p-spinner" /><p>در حال بارگذاری…</p></div>;
 }
 
-export function Empty({ title, text, action }: { title: string; text: string; action?: React.ReactNode }) {
-  return <div className="p-empty"><strong>{title}</strong><p>{text}</p>{action}</div>;
+/** `heading`: the empty state is the whole view, so its title is the view's h1. */
+export function Empty({ title, text, action, heading = false }: { title: string; text: string; action?: React.ReactNode; heading?: boolean }) {
+  return <div className="p-empty">{heading ? <h1 className="p-empty-title">{title}</h1> : <strong>{title}</strong>}<p>{text}</p>{action}</div>;
 }
