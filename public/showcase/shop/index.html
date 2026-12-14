@@ -17,18 +17,6 @@
 <body>
   <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 
-  <!-- Shared stone-pore texture used by every illustrated product -->
-  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id="pores" width="24" height="24" patternUnits="userSpaceOnUse">
-        <circle cx="4" cy="6" r="1.4" fill="#000" fill-opacity=".16"/>
-        <circle cx="15" cy="4" r=".8" fill="#000" fill-opacity=".14"/>
-        <circle cx="20" cy="15" r="1.8" fill="#000" fill-opacity=".12"/>
-        <circle cx="9" cy="18" r="1" fill="#000" fill-opacity=".16"/>
-      </pattern>
-    </defs>
-  </svg>
-
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="#top" aria-label="آبسنگ، بازگشت به بالای صفحه">
@@ -38,22 +26,30 @@
         <span class="brand__name">آبسنگ</span>
       </a>
 
-      <nav class="site-nav" aria-label="فهرست اصلی">
+      <nav class="site-nav" id="site-nav" aria-label="فهرست اصلی">
         <ul class="site-nav__list">
           <li><a href="#shelf">قفسه</a></li>
           <li><a href="#routines">روتین‌ها</a></li>
           <li><a href="#promise">قول ما</a></li>
+          <li><a href="#footer">تماس</a></li>
         </ul>
       </nav>
 
-      <button class="cart-btn" type="button" id="open-cart" aria-haspopup="dialog" aria-controls="cart">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-          <path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8zM9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="cart-btn__label">سبد</span>
-        <span class="cart-btn__badge num" id="cart-count" aria-hidden="true">۰</span>
-        <span class="sr-only" id="cart-live" aria-live="polite" aria-atomic="true"></span>
-      </button>
+      <div class="site-header__actions">
+        <button class="cart-btn" type="button" id="open-cart" aria-haspopup="dialog" aria-controls="cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8zM9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="cart-btn__label">سبد خرید</span>
+          <span class="cart-btn__badge num" id="cart-count" aria-hidden="true" hidden>۰</span>
+          <span class="sr-only" id="cart-live" aria-live="polite" aria-atomic="true"></span>
+        </button>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span></span>
+          <span class="sr-only">باز و بسته کردن فهرست</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -71,13 +67,17 @@
             <a class="btn btn--text" href="#routines">روتین صبح و شب</a>
           </div>
           <ul class="hero__facts" aria-label="مزایای خرید">
-            <li>ارسال رایگان بالای <span class="num">۱٬۵۰۰٬۰۰۰</span> تومان</li>
-            <li>تحویل تهران در <span class="num">۲۴</span> ساعت</li>
-            <li>بازگشت کالا تا <span class="num">۷</span> روز</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>ارسال رایگان بالای <span class="num">۱٬۵۰۰٬۰۰۰</span> تومان</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>تحویل تهران در <span class="num">۲۴</span> ساعت</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><span>بازگشت کالا تا <span class="num">۷</span> روز</span></li>
           </ul>
         </div>
 
         <figure class="hero__figure">
+          <figcaption class="hero__badge">
+            <strong>پرفروش این ماه</strong>
+            <span>سرم نیاسینامید ۱۰٪</span>
+          </figcaption>
           <img
             src="../../demos/cartoon/shop-hero.webp"
             width="1600"
@@ -91,7 +91,10 @@
     <section class="shelf" id="shelf" aria-labelledby="shelf-title">
       <div class="container">
         <div class="shelf__head">
-          <h2 class="section-title" id="shelf-title">قفسه‌ی آبسنگ</h2>
+          <div>
+            <p class="eyebrow">فروشگاه</p>
+            <h2 class="section-title" id="shelf-title">قفسه‌ی آبسنگ</h2>
+          </div>
           <p class="shelf__note">دوازده محصول؛ هر کدام با یک کار مشخص و فهرست کوتاه مواد.</p>
         </div>
 
@@ -99,18 +102,21 @@
           <div class="chips" id="chips" role="group" aria-label="دسته‌بندی محصولات">
             <button class="chip" type="button" data-cat="all" aria-pressed="true">همه</button>
             <button class="chip" type="button" data-cat="serum" aria-pressed="false">سرم</button>
-            <button class="chip" type="button" data-cat="cream" aria-pressed="false">کرم و بالم</button>
-            <button class="chip" type="button" data-cat="cleanser" aria-pressed="false">شوینده</button>
-            <button class="chip" type="button" data-cat="mist" aria-pressed="false">میست و تونر</button>
+            <button class="chip" type="button" data-cat="cream" aria-pressed="false">کرم و ماسک</button>
+            <button class="chip" type="button" data-cat="body" aria-pressed="false">لب و بدن</button>
+            <button class="chip" type="button" data-cat="cleanser" aria-pressed="false">شوینده و میست</button>
+            <button class="chip" type="button" data-cat="set" aria-pressed="false">ست هدیه</button>
           </div>
 
           <div class="toolbar__tools">
-            <div class="field field--inline">
-              <label for="q">جست‌وجو</label>
-              <input id="q" type="search" placeholder="مثلاً نیاسینامید" autocomplete="off" enterkeyhint="search">
+            <div class="search">
+              <label class="sr-only" for="q">جست‌وجو در محصولات</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+              <input id="q" type="search" placeholder="جست‌وجو؛ مثلاً نیاسینامید" autocomplete="off" enterkeyhint="search">
             </div>
-            <div class="field field--inline">
-              <label for="sort">مرتب‌سازی</label>
+            <div class="select">
+              <label class="sr-only" for="sort">مرتب‌سازی</label>
+              <svg class="select__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M4 16l3 3 3-3M17 19V5M14 8l3-3 3 3"/></svg>
               <select id="sort">
                 <option value="new">جدیدترین</option>
                 <option value="asc">ارزان‌ترین</option>
@@ -122,9 +128,15 @@
 
         <p class="result-count" id="result-count" aria-live="polite"></p>
 
-        <ul class="grid" id="grid" aria-label="فهرست محصولات"></ul>
+        <ul class="grid" id="grid" aria-label="فهرست محصولات">
+          <li class="product product--skeleton" aria-hidden="true"><span class="sk sk--img"></span><span class="sk sk--line"></span><span class="sk sk--line sk--short"></span></li>
+          <li class="product product--skeleton" aria-hidden="true"><span class="sk sk--img"></span><span class="sk sk--line"></span><span class="sk sk--line sk--short"></span></li>
+          <li class="product product--skeleton" aria-hidden="true"><span class="sk sk--img"></span><span class="sk sk--line"></span><span class="sk sk--line sk--short"></span></li>
+          <li class="product product--skeleton" aria-hidden="true"><span class="sk sk--img"></span><span class="sk sk--line"></span><span class="sk sk--line sk--short"></span></li>
+        </ul>
 
         <div class="empty-results" id="no-results" hidden>
+          <span class="empty-results__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M8.5 11h5"/></svg></span>
           <h3>چیزی با این مشخصات پیدا نشد</h3>
           <p>عبارت جست‌وجو را کوتاه‌تر کنید یا همه‌ی دسته‌ها را ببینید.</p>
           <button class="btn btn--solid" type="button" id="reset-filters">پاک کردن فیلترها</button>
@@ -134,6 +146,7 @@
 
     <section class="routines" id="routines" aria-labelledby="routines-title">
       <div class="container">
+        <p class="eyebrow eyebrow--light">ساده و کافی</p>
         <h2 class="section-title" id="routines-title">دو روتین، بیشتر از این لازم نیست</h2>
 
         <div class="routines__grid">
@@ -142,7 +155,7 @@
               src="../../demos/cartoon/shop-2.webp"
               width="1200"
               height="900"
-              loading="lazy"
+              decoding="async"
               alt="تصویرسازی بطری سرم که در آب می‌افتد و گلبرگ‌های رز روی آب">
             <div class="routine__body">
               <h3>روتین صبح؛ سبک و آبرسان</h3>
@@ -156,7 +169,7 @@
               src="../../demos/cartoon/shop-3.webp"
               width="1200"
               height="900"
-              loading="lazy"
+              decoding="async"
               alt="تصویرسازی ظرف‌های کرم، گل رز خشک و زعفران روی سطح بژ">
             <div class="routine__body">
               <h3>روتین شب؛ ترمیم تا صبح</h3>
@@ -169,20 +182,106 @@
     </section>
 
     <section class="promise" id="promise" aria-labelledby="promise-title">
-      <div class="container promise__inner">
-        <h2 class="section-title" id="promise-title">قول ما</h2>
-        <div class="promise__text">
-          <p>فرمول هر محصول فقط از <strong class="num">۸</strong> تا <strong class="num">۱۲</strong> ماده ساخته می‌شود و فهرست کاملش روی بسته و همین‌جا نوشته شده است.</p>
-          <p>اگر پوستتان با محصولی کنار نیامد، تا هفت روز پول را برمی‌گردانیم؛ بدون سؤال اضافه.</p>
+      <div class="container">
+        <div class="promise__head">
+          <p class="eyebrow">قول ما</p>
+          <h2 class="section-title" id="promise-title">سه قولی که پایش می‌ایستیم</h2>
+          <p class="promise__lede">از فرمول تا در خانه‌ی شما؛ چیزی را پنهان نمی‌کنیم و اگر راضی نبودید، راه برگشت ساده است.</p>
         </div>
+        <ul class="promise__grid">
+          <li class="pcard">
+            <span class="pcard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M24 6c8 7 12 13 12 19a12 12 0 0 1-24 0c0-6 4-12 12-19Z"/><path d="M24 42V24m0 8 6-6m-6 2-5-5"/></svg>
+            </span>
+            <h3>مواد اولیه‌ی شفاف</h3>
+            <p>هر فرمول فقط <strong class="num">۸</strong> تا <strong class="num">۱۲</strong> ماده دارد و فهرست کاملش روی بسته و همین‌جا نوشته شده؛ بدون عطر مصنوعی و پارابن.</p>
+          </li>
+          <li class="pcard">
+            <span class="pcard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M10 24a14 14 0 1 0 4.1-9.9"/><path d="M10 8v8h8"/><path d="m19 24 4 4 7-8"/></svg>
+            </span>
+            <h3>مرجوعی هفت‌روزه</h3>
+            <p>اگر پوستتان با محصولی کنار نیامد، تا هفت روز پول را کامل برمی‌گردانیم؛ حتی اگر بسته باز شده باشد.</p>
+          </li>
+          <li class="pcard">
+            <span class="pcard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M5 13h23v20H5zM28 19h8l6 7v7H28z"/><circle cx="13" cy="35" r="3.5"/><circle cx="34" cy="35" r="3.5"/></svg>
+            </span>
+            <h3>ارسال سریع و رایگان</h3>
+            <p>تهران در <span class="num">۲۴</span> ساعت و شهرهای دیگر در <span class="num">۲</span> تا <span class="num">۴</span> روز کاری؛ بالای <span class="num">۱٫۵</span> میلیون تومان رایگان.</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p class="site-footer__brand">آبسنگ</p>
-      <p>فروشگاه نمایشی؛ محصولات، قیمت‌ها و سفارش‌ها فرضی‌اند.</p>
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="newsletter">
+        <div>
+          <h2 class="newsletter__title">ده درصد تخفیف اولین خرید</h2>
+          <p>ماهی یک نامه: روتین فصل، محصول تازه و کد تخفیف. بدون تبلیغ اضافه.</p>
+        </div>
+        <form class="newsletter__form" id="newsletter" novalidate>
+          <label class="sr-only" for="nl-email">نشانی ایمیل</label>
+          <input id="nl-email" type="email" inputmode="email" autocomplete="email" placeholder="نشانی ایمیل شما" aria-describedby="nl-msg">
+          <button class="btn btn--sand" type="submit">عضویت</button>
+          <p class="newsletter__msg" id="nl-msg" role="status"></p>
+        </form>
+      </div>
+
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__logo">
+            <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 29v-7h8v-6h8v-7h10v20z" fill="currentColor"/></svg>
+            آبسنگ
+          </p>
+          <p>مراقبت از پوست با آب چشمه‌ی لار و گیاهان کوهستانی ایران. ساخت کارگاه کوچک ما در تهران.</p>
+          <ul class="social" aria-label="شبکه‌های اجتماعی">
+            <li><a href="#footer" aria-label="اینستاگرام آبسنگ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a></li>
+            <li><a href="#footer" aria-label="تلگرام آبسنگ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5 3.8 11.1c-.8.3-.8 1.4.1 1.6l4.3 1.2 1.6 5c.2.7 1.1.9 1.6.3l2.4-2.5 4.3 3.1c.6.4 1.4.1 1.6-.6l2.8-12.5c.2-.9-.7-1.6-1.6-1.2Z"/><path d="m8.2 13.9 8.3-5.6"/></svg></a></li>
+            <li><a href="#footer" aria-label="آپارات آبسنگ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg></a></li>
+          </ul>
+        </div>
+
+        <nav class="site-footer__col" aria-label="فروشگاه">
+          <h2 class="site-footer__title">فروشگاه</h2>
+          <ul>
+            <li><a href="#shelf" data-jump-cat="serum">سرم‌ها</a></li>
+            <li><a href="#shelf" data-jump-cat="cream">کرم و ماسک</a></li>
+            <li><a href="#shelf" data-jump-cat="body">لب و بدن</a></li>
+            <li><a href="#shelf" data-jump-cat="set">ست‌های هدیه</a></li>
+          </ul>
+        </nav>
+
+        <nav class="site-footer__col" aria-label="راهنما">
+          <h2 class="site-footer__title">راهنمای خرید</h2>
+          <ul>
+            <li><a href="#promise">شرایط مرجوعی</a></li>
+            <li><a href="#promise">ارسال و تحویل</a></li>
+            <li><a href="#routines">کدام روتین برای من است؟</a></li>
+            <li><a href="#footer">پرسش‌های پرتکرار</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__col">
+          <h2 class="site-footer__title">تماس</h2>
+          <address>
+            <p>تهران، خیابان شریعتی، کوچه‌ی یاس، پلاک ۸</p>
+            <p><a class="num" dir="ltr" href="tel:+982188001234">۰۲۱ ۸۸۰۰ ۱۲۳۴</a></p>
+            <p>شنبه تا پنجشنبه، <span class="num">۹</span> تا <span class="num">۱۸</span></p>
+          </address>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <ul class="pay" aria-label="روش‌های پرداخت">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>کارت‌های بانکی شتاب</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg>درگاه امن</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 7V5h12v2"/></svg>پرداخت در محل (تهران)</li>
+        </ul>
+        <p class="site-footer__legal">فروشگاه نمایشی؛ محصولات، قیمت‌ها و سفارش‌ها فرضی‌اند. <span style="white-space:nowrap">© ۱۴۰۵ آبسنگ</span></p>
+      </div>
     </div>
   </footer>
 
@@ -197,12 +296,8 @@
         <p class="qv__cat" id="qv-cat"></p>
         <h2 class="qv__title" id="qv-title"></h2>
         <p class="qv__blurb" id="qv-blurb"></p>
+        <p class="qv__rating" id="qv-rating"></p>
         <p class="qv__inci"><span>مواد اصلی:</span> <span id="qv-inci"></span></p>
-
-        <fieldset class="options">
-          <legend>رنگ بطری: <span id="qv-color-name"></span></legend>
-          <div class="swatches" id="qv-colors"></div>
-        </fieldset>
 
         <fieldset class="options">
           <legend>حجم</legend>
@@ -235,11 +330,9 @@
       <ul class="lines" id="cart-list"></ul>
 
       <div class="cart-empty" id="cart-empty" hidden>
-        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false">
-          <rect x="0" y="56" width="120" height="24" fill="#d9c2a0"/>
-          <rect x="0" y="56" width="120" height="24" fill="url(#pores)"/>
-          <rect x="44" y="20" width="32" height="36" rx="6" fill="none" stroke="#2a1a10" stroke-width="2" stroke-dasharray="4 4"/>
-        </svg>
+        <span class="cart-empty__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M10 16h28l-2.4 22.4a2 2 0 0 1-2 1.6H14.4a2 2 0 0 1-2-1.6zM18 16v-2a6 6 0 0 1 12 0v2"/><path d="M20 28h8" /></svg>
+        </span>
         <h3>سبد شما خالی است</h3>
         <p>قفسه را ببینید؛ پرفروش‌ترین سرم‌ها همان بالاست.</p>
         <button class="btn btn--solid" type="button" id="empty-action">رفتن به قفسه</button>
@@ -257,20 +350,20 @@
 
       <div class="field" data-field="name">
         <label for="f-name">نام و نام خانوادگی</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-name">
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="مثلاً مریم رضایی" aria-describedby="e-name">
         <p class="field__error" id="e-name" role="alert"></p>
       </div>
 
       <div class="field" data-field="phone">
         <label for="f-phone">شماره‌ی موبایل</label>
-        <input id="f-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="09123456789" aria-describedby="h-phone e-phone">
+        <input id="f-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" aria-describedby="h-phone e-phone">
         <p class="field__hint" id="h-phone">با ۰۹ شروع شود و ۱۱ رقم باشد.</p>
         <p class="field__error" id="e-phone" role="alert"></p>
       </div>
 
       <div class="field" data-field="address">
         <label for="f-address">نشانی کامل</label>
-        <textarea id="f-address" name="address" rows="3" autocomplete="street-address" aria-describedby="e-address"></textarea>
+        <textarea id="f-address" name="address" rows="3" autocomplete="street-address" placeholder="شهر، خیابان، کوچه، پلاک، واحد" aria-describedby="e-address"></textarea>
         <p class="field__error" id="e-address" role="alert"></p>
       </div>
 
@@ -283,10 +376,7 @@
     </form>
 
     <section class="drawer__view done" id="view-done" hidden aria-labelledby="done-title">
-      <svg class="done__mark" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
-        <path d="M4 60V44h14V32h14V20h28v40z" fill="#d9c2a0"/>
-        <path d="M20 24l8 8 16-18" fill="none" stroke="#2a1a10" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <span class="done__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
       <h3 id="done-title" tabindex="-1">سفارش نمایشی ثبت شد</h3>
       <p id="done-text"></p>
       <button class="btn btn--solid" type="button" id="done-close">بازگشت به فروشگاه</button>

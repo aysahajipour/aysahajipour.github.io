@@ -251,6 +251,7 @@
     actions.append(see, join, again);
     result.append(actions);
 
+    $$(".route").forEach((r) => r.classList.toggle("is-match", r.dataset.route === program.id));
     $("#quiz-panel").hidden = true;
     result.hidden = false;
     result.focus();
@@ -260,6 +261,7 @@
     quiz.index = 0;
     quiz.answers = [];
     $("#quiz-result").hidden = true;
+    $$(".route").forEach((r) => r.classList.remove("is-match"));
     $("#quiz-panel").hidden = false;
     renderQuestion();
     $("#quiz-stage input").focus();
@@ -298,6 +300,29 @@
 
   const programState = { program: "base", day: 0 };
 
+  const DAY_ICONS = {
+    strength: '<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    cardio: '<path d="M3 12h4l2-5 4 10 2-5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    mobility: '<circle cx="12" cy="5" r="2" fill="currentColor"/><path d="M5 10l7 2 7-2M12 12v4l-4 5M12 16l4 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    rest: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  };
+  const DAY_TYPE_LABEL = { strength: "قدرتی", cardio: "هوازی", mobility: "تحرک و ریکاوری", rest: "استراحت" };
+
+  function dayType(d) {
+    if (!d.items.length || /گزارش/.test(d.title)) return "rest";
+    if (/دویدن|پیاده|تمپو|تکراری|ترکیبی/.test(d.title)) return "cardio";
+    if (/تحرک|کشش|استراحت فعال/.test(d.title)) return "mobility";
+    return "strength";
+  }
+
+  function icon(type, size) {
+    const s = size || 18;
+    const span = el("span", "day-icon day-icon--" + type);
+    span.setAttribute("aria-hidden", "true");
+    span.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 24 24">${DAY_ICONS[type]}</svg>`;
+    return span;
+  }
+
   function renderProgramPicker() {
     const picker = $("#program-picker");
     picker.replaceChildren(
@@ -324,16 +349,19 @@
   function renderDayTabs() {
     const tabs = $("#day-tabs");
     const program = programById(programState.program);
+    tabs.scrollLeft = 0;
     tabs.replaceChildren(
       ...program.days.map((d, i) => {
-        const tab = el("button", "day-tab", d.day);
+        const type = dayType(d);
+        const tab = el("button", "day-tab day-tab--" + type);
+        tab.append(icon(type), el("span", null, d.day));
+        tab.title = DAY_TYPE_LABEL[type];
         tab.type = "button";
         tab.id = `day-tab-${i}`;
         tab.setAttribute("role", "tab");
         tab.setAttribute("aria-controls", "day-panel");
         tab.setAttribute("aria-selected", String(i === programState.day));
         tab.tabIndex = i === programState.day ? 0 : -1;
-        if (!d.items.length) tab.classList.add("day-tab--rest");
         tab.addEventListener("click", () => selectDay(i));
         return tab;
       })
@@ -346,7 +374,9 @@
       t.setAttribute("aria-selected", String(i === index));
       t.tabIndex = i === index ? 0 : -1;
     });
-    if (focus) $(`#day-tab-${index}`).focus();
+    const tab = $(`#day-tab-${index}`);
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
     renderDayPanel();
   }
 
@@ -355,7 +385,13 @@
     const day = program.days[programState.day];
     const panel = $("#day-panel");
     panel.setAttribute("aria-labelledby", `day-tab-${programState.day}`);
-    panel.replaceChildren(el("h3", "day-panel__title", `${day.day}: ${day.title}`));
+    const type = dayType(day);
+    const head = el("div", "day-panel__head");
+    const titles = el("div");
+    titles.append(el("p", "day-panel__kicker", `${day.day}، ${DAY_TYPE_LABEL[type]}`), el("h3", "day-panel__title", day.title));
+    head.append(icon(type, 26), titles);
+    if (day.items.length) head.append(el("span", "day-panel__count", `${fmt(day.items.length)} حرکت`));
+    panel.replaceChildren(head);
 
     if (!day.items.length) {
       panel.append(el("p", "day-panel__rest", "امروز تمرین نداریم. خواب کافی و راه رفتن سبک بهترین کار است."));
@@ -422,34 +458,85 @@
     const activity = Number(form.elements.activity.value);
     const adjust = Number(form.elements.goal.value);
 
+    return calcNumbers(sex, age, height, weight, activity, adjust);
+  }
+
+  const SAMPLE = { sex: "female", age: 30, height: 165, weight: 62, activity: 1.375, adjust: 0 };
+
+  function calcNumbers(sex, age, height, weight, activity, adjust) {
     // Mifflin-St Jeor
     const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : -161);
     const maintenance = bmr * activity;
     const target = Math.max(maintenance + adjust, sex === "male" ? 1500 : 1200);
     const bmi = weight / Math.pow(height / 100, 2);
-    return { bmr, maintenance, target, bmi, adjust };
+    // Simple macro split: protein 1.6 g/kg, fat 28% of energy, the rest carbohydrate.
+    const protein = Math.round(weight * 1.6);
+    const fat = Math.round((target * 0.28) / 9);
+    const carbs = Math.max(0, Math.round((target - protein * 4 - fat * 9) / 4));
+    return { bmr, maintenance, target, bmi, adjust, protein, fat, carbs };
   }
 
-  function showCalcResult(r) {
+  function showCalcResult(r, sample) {
     const box = $("#calc-result");
+    box.classList.toggle("is-sample", !!sample);
     box.replaceChildren();
+
+    const head = el("div", "calc__head");
+    head.append(el("p", "calc__label", "تخمین انرژی هدف"));
+    if (sample) head.append(el("span", "calc__badge", "نمونه"));
+    box.append(head);
 
     const main = el("p", "calc__big");
     main.append(el("span", "calc__num", fmt(Math.round(r.target / 10) * 10)), " کیلوکالری در روز");
-    box.append(el("p", "calc__label", "تخمین انرژی هدف"), main);
+    box.append(main);
+
+    // macros
+    const kcal = { p: r.protein * 4, f: r.fat * 9, c: r.carbs * 4 };
+    const sum = kcal.p + kcal.f + kcal.c || 1;
+    const bar = el("div", "macro-bar");
+    bar.setAttribute("aria-hidden", "true");
+    [["p", "protein"], ["c", "carbs"], ["f", "fat"]].forEach(([k, cls]) => {
+      const seg = el("span", "macro-bar__seg macro-bar__seg--" + cls);
+      seg.style.flexGrow = String(kcal[k] / sum);
+      bar.append(seg);
+    });
+    const macros = el("ul", "macros");
+    [["protein", "پروتئین", r.protein], ["carbs", "کربوهیدرات", r.carbs], ["fat", "چربی", r.fat]].forEach(([cls, label, g]) => {
+      const li = el("li", "macro macro--" + cls);
+      li.append(el("span", "macro__label", label), el("strong", "macro__value", `${fmt(g)} گرم`));
+      macros.append(li);
+    });
+    box.append(bar, macros);
+
+    // BMI scale 15..35
+    const bmiBox = el("div", "bmi");
+    const bmiHead = el("p", "bmi__head");
+    bmiHead.append(el("span", null, "شاخص توده بدنی"), el("strong", null, `${fmt(Math.round(r.bmi * 10) / 10)}، ${bmiCategory(r.bmi)}`));
+    const scale = el("div", "bmi__scale");
+    scale.setAttribute("aria-hidden", "true");
+    const marker = el("span", "bmi__marker");
+    const pos = Math.min(100, Math.max(0, ((r.bmi - 15) / 20) * 100));
+    marker.style.insetInlineStart = pos + "%";
+    scale.append(marker);
+    const ticks = el("div", "bmi__ticks");
+    ticks.setAttribute("aria-hidden", "true");
+    ["۱۸٫۵", "۲۵", "۳۰"].forEach((t) => ticks.append(el("span", null, t)));
+    bmiBox.append(bmiHead, scale, ticks);
+    box.append(bmiBox);
 
     const rows = el("dl", "calc__rows");
     [
       ["متابولیسم پایه", `${fmt(Math.round(r.bmr))} کیلوکالری`],
       ["نگهداری وزن فعلی", `${fmt(Math.round(r.maintenance / 10) * 10)} کیلوکالری`],
-      ["شاخص توده بدنی", `${fmt(Math.round(r.bmi * 10) / 10)} (${bmiCategory(r.bmi)})`],
     ].forEach(([k, v]) => {
       const row = el("div");
       row.append(el("dt", null, k), el("dd", null, v));
       rows.append(row);
     });
     box.append(rows);
-    box.append(el("p", "note", "تخمین است و ممکن است با نیاز واقعی بدنت چند صد کیلوکالری فاصله داشته باشد. ۲ تا ۳ هفته وزن را پیگیری کن و عدد را اصلاح کن."));
+    box.append(el("p", "note", sample
+      ? "این یک نمونه برای زن ۳۰ ساله با قد ۱۶۵ و وزن ۶۲ کیلوگرم است. عددهای خودت را وارد کن تا نتیجهٔ تو اینجا بنشیند."
+      : "تخمین است و ممکن است با نیاز واقعی بدنت چند صد کیلوکالری فاصله داشته باشد. ۲ تا ۳ هفته وزن را پیگیری کن و عدد را اصلاح کن."));
   }
 
   function bindCalc() {
@@ -458,6 +545,7 @@
     fillSelect(form.elements.goal, GOALS, "value", (g) => g.label);
     form.elements.activity.value = "1.375";
     form.elements.goal.value = "0";
+    showCalcResult(calcNumbers(SAMPLE.sex, SAMPLE.age, SAMPLE.height, SAMPLE.weight, SAMPLE.activity, SAMPLE.adjust), true);
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -485,8 +573,9 @@
     list.replaceChildren(
       ...PLANS.map((plan) => {
         const card = el("li", "plan" + (plan.featured ? " plan--featured" : ""));
+        if (plan.featured) card.append(el("span", "plan__ribbon", "محبوب"));
         const price = el("p", "plan__price");
-        price.append(el("strong", "plan__amount", fmt(Math.round(planPrice(plan, period) / 1000) * 1000)), " تومان در ماه");
+        price.append(el("strong", "plan__amount", fmt(Math.round(planPrice(plan, period) / 1000) * 1000)), el("span", "plan__unit", "تومان در ماه"));
 
         const note = el("p", "plan__note");
         if (period === "quarter") {
@@ -509,7 +598,9 @@
           $("#join-name").focus({ preventScroll: true });
         });
 
-        card.append(el("h3", "plan__name", plan.name), el("p", "plan__blurb", plan.blurb), price, note, features, choose);
+        const priceBox = el("div", "plan__pricebox");
+        priceBox.append(price, note);
+        card.append(el("h3", "plan__name", plan.name), el("p", "plan__blurb", plan.blurb), priceBox, features, choose);
         return card;
       })
     );

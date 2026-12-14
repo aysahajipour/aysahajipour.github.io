@@ -49,6 +49,7 @@
         alt="تصویرسازی میز شام ایرانی با چلوکباب، چای و فانوس روشن کنار گل‌های سرخ">
       <div class="container hero__inner">
         <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">رستوران ایرانی در ولنجک تهران</p>
           <h1 class="hero__title" id="hero-title">
             <span class="hero__name">ترنج</span>
             <span class="sr-only">رستوران ایرانی در ولنجک تهران</span>
@@ -78,11 +79,12 @@
             src="../../demos/cartoon/restaurant-2.webp"
             width="1200"
             height="900"
-            loading="lazy"
+            decoding="async"
             alt="تصویرسازی سالن گرم رستوران با طاق‌های آجری، کاشی آبی و صندلی‌های زرشکی">
         </figure>
 
         <div class="story__copy">
+          <p class="eyebrow">داستان ما</p>
           <h2 class="section-title" id="story-title">آتش، زعفران و کمی صبر</h2>
           <p>
             ترنج را دو سال پیش در ولنجک باز کردیم، با یک ایده‌ی ساده:
@@ -114,13 +116,20 @@
     <section class="menu" id="menu" aria-labelledby="menu-title">
       <div class="container">
         <div class="menu__head">
+          <p class="eyebrow">سفره‌ی امشب</p>
           <h2 class="section-title" id="menu-title">منوی ترنج</h2>
           <p class="menu__note">قیمت‌ها به تومان و با مالیات است. اگر حساسیت غذایی دارید، پیش از سفارش به گارسون بگویید.</p>
         </div>
 
         <div class="tabs" data-tabs>
           <div class="tabs__list" role="tablist" aria-label="دسته‌های منو" data-tablist></div>
-          <div class="tabs__panels" data-panels></div>
+          <div class="tabs__panels" data-panels>
+            <div class="skeleton" data-skeleton aria-hidden="true">
+              <span class="skeleton__card"></span>
+              <span class="skeleton__line"></span><span class="skeleton__line"></span>
+              <span class="skeleton__line"></span><span class="skeleton__line"></span>
+            </div>
+          </div>
         </div>
         <noscript><p class="menu__note">برای دیدن منو، جاوااسکریپت را فعال کنید یا با رستوران تماس بگیرید.</p></noscript>
       </div>
@@ -134,12 +143,16 @@
             src="../../demos/cartoon/restaurant-3.webp"
             width="1200"
             height="900"
-            loading="lazy"
+            decoding="async"
             alt="تصویرسازی بشقاب خورش فسنجان با پلو زعفرانی، انار و گردو">
-          <figcaption class="hours__caption">از طبقه‌ی سوم، شب‌ها برج میلاد درست روبه‌روی میز شماست.</figcaption>
+          <figcaption class="hours__caption">
+            <span class="hours__caption-kicker">پیشنهاد این فصل</span>
+            فسنجان گیلانی با پلوی زعفرانی، دانه‌ی انار و گردوی تازه؛ هر شب از ساعت ۱۸:۳۰.
+          </figcaption>
         </figure>
 
         <div class="hours__copy">
+          <p class="eyebrow">ساعت کار</p>
           <h2 class="section-title" id="hours-title">ساعت پذیرایی</h2>
           <p class="status status--large" data-status data-state="unknown" role="status">
             <span class="status__dot" aria-hidden="true"></span>
@@ -160,33 +173,65 @@
 
     <section class="reserve" id="reserve" aria-labelledby="reserve-title">
       <div class="container reserve__grid">
-        <div class="reserve__intro">
-          <h2 class="section-title" id="reserve-title">یک میز برای شما نگه می‌داریم</h2>
-          <p>
-            تاریخ، تعداد نفرات و ساعت را انتخاب کنید و مسیر رزرو نمایشی را ببینید.
-          </p>
-          <p class="reserve__aside">
-            برای گروه‌های بیش از دوازده نفر یا مراسم خصوصی، با شماره‌ی
-            <a href="tel:+982100000000" class="num">۰۲۱ ۲۲۰۰ ۱۲۳۴</a>
-            تماس بگیرید.
-          </p>
-        </div>
+        <aside class="reserve__intro" aria-label="درباره‌ی رزرو">
+          <div class="reserve__sticky">
+            <p class="eyebrow">رزرو آنلاین</p>
+            <h2 class="section-title" id="reserve-title">یک میز برای شما نگه می‌داریم</h2>
+            <p class="reserve__lede">روز، تعداد نفرات و ساعت را انتخاب کنید؛ تأیید رزرو را تا چند دقیقه‌ی بعد پیامک می‌کنیم.</p>
+
+            <figure class="reserve__figure">
+              <img src="../../demos/cartoon/restaurant-2.webp" width="1200" height="900" decoding="async" alt="تصویرسازی تالار ترنج با طاق‌های آجری و فانوس‌های روشن">
+              <figcaption>تالار اصلی، چهل و دو صندلی زیر طاق‌های آجری</figcaption>
+            </figure>
+
+            <ul class="expect" aria-label="آنچه انتظارش را دارید">
+              <li class="expect__item">
+                <svg class="expect__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+                <div><strong>میز تا ۱۵ دقیقه نگه داشته می‌شود</strong><span>اگر دیرتر می‌رسید، فقط یک پیام بدهید.</span></div>
+              </li>
+              <li class="expect__item">
+                <svg class="expect__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/></svg>
+                <div><strong>منظره‌ی البرز از میزهای کنار پنجره</strong><span>در یادداشت بنویسید تا اولویت بدهیم.</span></div>
+              </li>
+              <li class="expect__item">
+                <svg class="expect__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+                <div><strong>تولد و سالگرد</strong><span>دسر و شمع با ما؛ کافی است مناسبت را بگویید.</span></div>
+              </li>
+            </ul>
+
+            <p class="reserve__aside">
+              گروه بیش از دوازده نفر یا مراسم خصوصی؟
+              <a href="tel:+982122001234" class="num" dir="ltr">۰۲۱ ۲۲۰۰ ۱۲۳۴</a>
+            </p>
+          </div>
+        </aside>
 
         <div class="booking">
           <form class="booking__form" id="booking-form" novalidate>
-            <div class="field">
-              <label class="field__label" for="b-date">تاریخ</label>
-              <input class="field__input" id="b-date" name="date" type="date" required aria-describedby="b-date-hint b-date-error">
-              <p class="field__hint" id="b-date-hint" data-date-hint></p>
-              <p class="field__error" id="b-date-error" data-error="date" hidden></p>
+            <div class="booking__step">
+              <span class="booking__step-num" aria-hidden="true">۱</span>
+              <p class="booking__step-title">زمان و نفرات</p>
             </div>
 
-            <div class="field">
+            <fieldset class="field days" aria-describedby="b-date-hint b-date-error">
+              <legend class="field__label">روز</legend>
+              <div class="days__wrap">
+                <div class="days__strip" data-days></div>
+              </div>
+              <p class="field__hint" id="b-date-hint" data-date-hint></p>
+              <p class="field__error" id="b-date-error" data-error="date" hidden></p>
+            </fieldset>
+
+            <div class="field field--guests">
               <span class="field__label" id="b-guests-label">تعداد نفرات</span>
               <div class="stepper" role="group" aria-labelledby="b-guests-label">
-                <button class="stepper__btn" type="button" data-step="-1" aria-label="کم کردن یک نفر">−</button>
+                <button class="stepper__btn" type="button" data-step="1" aria-label="اضافه کردن یک نفر">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
                 <output class="stepper__value num" id="b-guests" for="b-guests-label" aria-live="polite" data-guests>۲ نفر</output>
-                <button class="stepper__btn" type="button" data-step="1" aria-label="اضافه کردن یک نفر">+</button>
+                <button class="stepper__btn" type="button" data-step="-1" aria-label="کم کردن یک نفر">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+                </button>
               </div>
             </div>
 
@@ -196,27 +241,38 @@
               <p class="field__error" id="b-time-error" data-error="time" hidden></p>
             </fieldset>
 
+            <div class="booking__step">
+              <span class="booking__step-num" aria-hidden="true">۲</span>
+              <p class="booking__step-title">اطلاعات تماس</p>
+            </div>
+
             <div class="field">
               <label class="field__label" for="b-name">نام و نام خانوادگی</label>
-              <input class="field__input" id="b-name" name="name" type="text" autocomplete="name" required aria-describedby="b-name-error">
+              <input class="field__input" id="b-name" name="name" type="text" autocomplete="name" placeholder="مثلاً سارا احمدی" required aria-describedby="b-name-error">
               <p class="field__error" id="b-name-error" data-error="name" hidden></p>
             </div>
 
             <div class="field">
               <label class="field__label" for="b-phone">شماره‌ی موبایل</label>
-              <input class="field__input field__input--ltr" id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09123456789" dir="ltr" required aria-describedby="b-phone-error">
+              <input class="field__input num" id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" required aria-describedby="b-phone-error">
               <p class="field__error" id="b-phone-error" data-error="phone" hidden></p>
             </div>
 
-            <div class="field">
+            <div class="field field--wide">
               <label class="field__label" for="b-note">مناسبت یا ملاحظات <span class="field__opt">(اختیاری)</span></label>
-              <textarea class="field__input" id="b-note" name="note" rows="3"></textarea>
+              <textarea class="field__input" id="b-note" name="note" rows="3" placeholder="تولد، سالگرد، میز کنار پنجره، صندلی کودک…"></textarea>
             </div>
 
-            <button class="btn btn--primary booking__submit" type="submit">ثبت رزرو</button>
+            <div class="booking__foot">
+              <p class="booking__summary-line" data-live-summary aria-live="polite"></p>
+              <button class="btn btn--primary booking__submit" type="submit">ثبت رزرو</button>
+            </div>
           </form>
 
           <div class="booking__done" data-done hidden>
+            <span class="booking__done-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </span>
             <h3 class="booking__done-title" tabindex="-1" data-done-title>رزرو نمایشی ثبت شد</h3>
             <p data-done-text></p>
             <dl class="booking__summary" data-done-summary></dl>
@@ -231,16 +287,70 @@
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
         <p class="site-footer__logo">ترنج</p>
-        <p>رستوران ایرانی، ولنجک، تهران</p>
+        <p>سفره‌ی ایرانی با آتش زغال و زعفران قائنات؛ ولنجک، تهران.</p>
+        <ul class="social" aria-label="شبکه‌های اجتماعی">
+          <li><a href="#contact" aria-label="اینستاگرام ترنج"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a></li>
+          <li><a href="#contact" aria-label="تلگرام ترنج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5 3.8 11.1c-.8.3-.8 1.4.1 1.6l4.3 1.2 1.6 5c.2.7 1.1.9 1.6.3l2.4-2.5 4.3 3.1c.6.4 1.4.1 1.6-.6l2.8-12.5c.2-.9-.7-1.6-1.6-1.2Z"/><path d="m8.2 13.9 8.3-5.6"/></svg></a></li>
+          <li><a href="#contact" aria-label="واتس‌اپ ترنج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2Z"/></svg></a></li>
+        </ul>
       </div>
-      <address class="site-footer__address">
-        <p>تهران، ولنجک، خیابان دانشجو، پلاک ۱۴، طبقه‌ی سوم</p>
-        <p><a class="num" href="tel:+982100000000">۰۲۱ ۲۲۰۰ ۱۲۳۴</a></p>
-        <p><a href="mailto:hello@toranj.example">hello@toranj.example</a></p>
-      </address>
-      <p class="site-footer__note">پارکینگ مهمان در زیرزمین ساختمان. ورود با ویلچر از ورودی شرقی.</p>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">نشانی و تماس</h2>
+        <address class="site-footer__address">
+          <p>تهران، ولنجک، خیابان دانشجو، پلاک ۱۴، طبقه‌ی سوم</p>
+          <p><a class="num" dir="ltr" href="tel:+982122001234">۰۲۱ ۲۲۰۰ ۱۲۳۴</a></p>
+          <p>واتس‌اپ رزرو: <a class="num" dir="ltr" href="tel:+989122201234">۰۹۱۲ ۲۲۰ ۱۲۳۴</a></p>
+        </address>
+        <p class="site-footer__note">پارکینگ مهمان در زیرزمین. ورود با ویلچر از ورودی شرقی.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">ساعت پذیرایی</h2>
+        <dl class="site-footer__hours">
+          <div><dt>شنبه تا چهارشنبه</dt><dd class="num">ناهار ۱۲ تا ۱۶، شام ۱۸:۳۰ تا ۲۳</dd></div>
+          <div><dt>پنجشنبه</dt><dd class="num">ناهار ۱۲ تا ۱۶، شام ۱۸:۳۰ تا ۲۴</dd></div>
+          <div><dt>جمعه</dt><dd class="num">یکسره ۱۲:۳۰ تا ۲۴</dd></div>
+        </dl>
+        <a class="site-footer__cta" href="#reserve">رزرو میز ←</a>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">مسیر</h2>
+        <figure class="map">
+          <svg class="map__svg" viewBox="0 0 280 180" role="img" aria-label="نقشه‌ی ساده‌ی مسیر ترنج در ولنجک">
+            <defs>
+              <linearGradient id="map-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e0b12"/><stop offset="1" stop-color="#1a0609"/></linearGradient>
+              <radialGradient id="map-glow" cx=".62" cy=".46" r=".35"><stop offset="0" stop-color="#f0b43c" stop-opacity=".35"/><stop offset="1" stop-color="#f0b43c" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="280" height="180" fill="url(#map-bg)"/>
+            <path d="M0 150 C 60 120 90 140 140 110 S 230 70 280 40" fill="none" stroke="#5a2a2f" stroke-width="10" stroke-linecap="round"/>
+            <path d="M0 150 C 60 120 90 140 140 110 S 230 70 280 40" fill="none" stroke="#7d4a3f" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <path d="M60 0 L 110 180" stroke="#4a1c22" stroke-width="7"/>
+            <path d="M175 0 C 170 60 180 120 210 180" fill="none" stroke="#4a1c22" stroke-width="7"/>
+            <path d="M0 60 L 280 95" stroke="#3d141a" stroke-width="5"/>
+            <path d="M220 0 C 240 30 250 30 280 20 L 280 0Z" fill="#2f3a2a" opacity=".8"/>
+            <circle cx="40" cy="40" r="18" fill="#2f3a2a" opacity=".6"/>
+            <circle cx="250" cy="150" r="22" fill="#2f3a2a" opacity=".5"/>
+            <rect width="280" height="180" fill="url(#map-glow)"/>
+            <g transform="translate(174 86)">
+              <ellipse cx="0" cy="18" rx="9" ry="3" fill="#000" opacity=".35"/>
+              <path d="M0 18 C -4 10 -12 4 -12 -4 a12 12 0 0 1 24 0 c0 8 -8 14 -12 22Z" fill="#f0b43c"/>
+              <circle cx="0" cy="-4" r="4.5" fill="#2b0a11"/>
+            </g>
+            <rect x="150" y="44" width="48" height="20" rx="10" fill="#f7ecd9"/>
+            <text x="174" y="58" fill="#2b0a11" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif" text-anchor="middle">ترنج</text>
+            <text x="238" y="112" text-anchor="middle" fill="#a88c86" font-size="8" font-family="Vazirmatn, sans-serif" direction="rtl">خ. دانشجو</text>
+            <text x="96" y="146" text-anchor="middle" fill="#a88c86" font-size="8" font-family="Vazirmatn, sans-serif" direction="rtl">بزرگراه ولنجک</text>
+          </svg>
+          <figcaption>۵ دقیقه از میدان ولنجک، کنار پارک دانشجو</figcaption>
+        </figure>
+      </div>
     </div>
-    <p class="container site-footer__legal">نمونه‌ی نمایشی؛ نام، نشانی و شماره‌ها فرضی‌اند.</p>
+    <div class="container site-footer__legal">
+      <p>© ۱۴۰۵ ترنج. همه‌ی حقوق محفوظ است.</p>
+      <p>نمونه‌ی نمایشی؛ نام، نشانی و شماره‌ها فرضی‌اند.</p>
+    </div>
   </footer>
 
   <script src="../base.js"></script>

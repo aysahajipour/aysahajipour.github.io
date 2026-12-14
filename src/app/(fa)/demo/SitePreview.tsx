@@ -33,16 +33,25 @@ export function onAccent(hex: string) {
 function Photo({ src, position, className = "", lazy = false }: { src: string; position?: string; className?: string; lazy?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(!lazy);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    if (!visible) return;
+    setLoaded(false);
+    const img = new Image();
+    img.onload = img.onerror = () => setLoaded(true);
+    img.src = src;
+    if (img.complete) setLoaded(true);
+  }, [visible, src]);
   useEffect(() => {
     if (visible || !ref.current || typeof IntersectionObserver === "undefined") { setVisible(true); return; }
-    const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { setVisible(true); io.disconnect(); } }, { rootMargin: "300px" });
+    const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { setVisible(true); io.disconnect(); } }, { rootMargin: "900px" });
     io.observe(ref.current);
     return () => io.disconnect();
   }, [visible]);
-  return <div ref={ref} className={`sp-photo ${className}`} style={{ backgroundImage: visible ? `url("${src}")` : undefined, backgroundPosition: position || "center" }} role="presentation" />;
+  return <div ref={ref} className={`sp-photo ${loaded ? "is-loaded" : ""} ${className}`} style={{ backgroundImage: visible ? `url("${src}")` : undefined, backgroundPosition: position || "center" }} role="presentation" />;
 }
 
-function BookingBar({ business, city, cta }: { business: Business; city: string; cta: string }) {
+function BookingBar({ business, city, action }: { business: Business; city: string; action: string }) {
   const fields: [string, string, typeof Search][] =
     business === "realestate" ? [["نوع معامله", "خرید", ChevronDown], ["منطقه", city || "همهٔ مناطق", ChevronDown], ["نوع ملک", "آپارتمان", ChevronDown]]
     : business === "hotel" ? [["ورود", "۲۵ آذر", CalendarDays], ["خروج", "۲۸ آذر", CalendarDays], ["مهمان", "۲ نفر", Users]]
@@ -52,7 +61,7 @@ function BookingBar({ business, city, cta }: { business: Business; city: string;
     : [["هدف", "کاهش وزن", ChevronDown], ["سطح", "مبتدی", ChevronDown], ["نوع", "آنلاین", ChevronDown]];
   return <div className="sp-booking">
     {fields.map(([label, value, Icon]) => <div key={label}><small>{label}</small><strong>{value}<Icon size={14} /></strong></div>)}
-    <span className="sp-btn sp-btn-solid">{business === "realestate" || business === "shop" ? <Search size={16} /> : null}{cta}</span>
+    <span className="sp-btn sp-btn-solid">{business === "realestate" || business === "shop" ? <Search size={16} /> : null}{action}</span>
   </div>;
 }
 
@@ -85,18 +94,18 @@ export default function SitePreview({ config }: { config: PreviewConfig }) {
         <h2>{config.headline}</h2>
         <p>{config.subline}</p>
         <div className="sp-actions"><span className="sp-btn sp-btn-solid">{config.cta}<ArrowUpLeft size={16} /></span><span className="sp-btn sp-btn-ghost">{c.secondary}</span></div>
-        <div className="sp-proof"><span className="sp-avatars"><i /><i /><i /></span><span><Star size={13} fill="currentColor" /> {c.badge.value} <small>{c.badge.label}</small></span></div>
+        <div className="sp-proof"><span className="sp-avatars">{c.people.map(p => <i key={p}>{p}</i>)}</span><span><Star size={13} fill="currentColor" /> {c.badge.value} <small>{c.badge.label}</small></span></div>
       </div>
       {config.layout === "split" && <div className="sp-hero-media"><Photo src={hero.src} position={hero.position} /><div className="sp-float"><strong>{c.stats[0][0]}</strong><span>{c.stats[0][1]}</span></div></div>}
       {config.layout === "editorial" && <div className="sp-hero-media sp-wide"><Photo src={hero.src} position={hero.position} /></div>}
     </section>
 
-    <BookingBar business={config.business} city={config.city} cta={config.cta} />
+    <BookingBar business={config.business} city={config.city} action={c.search} />
 
     <section className="sp-stats">{c.stats.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</section>
 
     <section className="sp-section">
-      <div className="sp-section-head"><span className="sp-eyebrow"><i />چرا {brand}؟</span><h3>تجربه‌ای که از اولین کلیک شروع می‌شود</h3></div>
+      <div className="sp-section-head"><span className="sp-eyebrow"><i />چرا {brand}؟</span><h3>{c.why}</h3></div>
       <div className="sp-cards">{c.cards.map(card => { const Icon = card.icon; return <div key={card.title} className="sp-card"><span className="sp-icon"><Icon size={20} /></span><strong>{card.title}</strong><p>{card.text}</p></div>; })}</div>
     </section>
 
@@ -105,10 +114,25 @@ export default function SitePreview({ config }: { config: PreviewConfig }) {
       <div className="sp-items">{c.items.map((item, i) => { const img = [others[0], others[1], hero][i] || hero; return <div key={item.title} className="sp-item"><Photo src={img.src} position={img.position} lazy /><div><small>{item.meta}</small><strong>{item.title}</strong><span>{item.price}</span></div></div>; })}</div>
     </section>
 
+    <section className="sp-feature">
+      <div className="sp-feature-media"><Photo src={(others[0] || hero).src} position="70% 65%" className="sp-zoom" /></div>
+      <div className="sp-feature-body">
+        <span className="sp-eyebrow"><i />{c.feature.eyebrow}</span>
+        <h3>{c.feature.title}</h3>
+        <p>{c.feature.text}</p>
+        <ul>{c.feature.rows.map(([a, b, v]) => <li key={a}><strong>{a}</strong><small>{b}</small><span>{v}</span></li>)}</ul>
+      </div>
+    </section>
+
     <section className="sp-quote"><Quote size={30} /><p>{c.quote.text}</p><span>— {c.quote.by}</span></section>
 
     <section className="sp-band"><h3>{c.band}</h3><span className="sp-btn sp-btn-invert">{config.cta}<ArrowUpLeft size={16} /></span></section>
 
-    <footer className="sp-footer"><strong className="sp-logo">{logo}<span>{brand}</span></strong><span>{config.city || "تهران"} • {config.phone || "۰۲۱-۸۸۰۰۰۰۰۰"}</span><span>© ۱۴۰۵ {brand}</span></footer>
+    <footer className="sp-footer">
+      <div className="sp-foot-brand"><strong className="sp-logo">{logo}<span>{brand}</span></strong><p>{c.eyebrow}</p></div>
+      <div><b>دسترسی سریع</b>{c.nav.map(item => <span key={item}>{item}</span>)}</div>
+      <div><b>تماس</b><span>{config.city || "تهران"}</span><span>{config.phone || "۰۲۱-۸۸۰۰۰۰۰۰"}</span></div>
+      <div className="sp-foot-bottom"><span>© ۱۴۰۵ {brand}</span><span>طراحی سایت: AISA STUDIO</span></div>
+    </footer>
   </div>;
 }

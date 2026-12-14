@@ -28,7 +28,7 @@
         <span class="brand-name">بادگیر</span>
       </a>
 
-      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false">
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="منو">
         <span class="nav-toggle-label">منو</span>
         <span class="nav-toggle-bars" aria-hidden="true"></span>
       </button>
@@ -42,6 +42,8 @@
           <li><a href="#around">اطراف</a></li>
         </ul>
       </nav>
+
+      <a class="btn btn-primary nav-cta" href="#stay">رزرو اقامت</a>
     </header>
 
     <main id="main">
@@ -82,21 +84,51 @@
         </div>
       </section>
 
-      <section class="stay-bar-wrap" aria-labelledby="stay-title">
+      <section class="stay-bar-wrap" id="stay" aria-labelledby="stay-title">
         <form class="stay-bar" id="stay-form" novalidate>
-          <h2 class="stay-title" id="stay-title">تاریخ اقامت</h2>
+          <h2 class="stay-title" id="stay-title">تاریخ اقامت و تعداد مهمان</h2>
+          <input type="hidden" id="check-in" name="checkIn">
+          <input type="hidden" id="check-out" name="checkOut">
 
-          <div class="stay-field">
-            <label for="check-in">ورود</label>
-            <input type="date" id="check-in" name="checkIn" required aria-describedby="stay-message">
+          <div class="stay-dates">
+            <button type="button" class="date-trigger" id="trigger-in" aria-haspopup="dialog" aria-expanded="false" aria-controls="date-pop" aria-describedby="stay-message">
+              <svg class="date-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="date-text">
+                <span class="date-label">ورود</span>
+                <span class="date-value" id="in-value">انتخاب کنید</span>
+                <span class="date-sub" id="in-sub">از ساعت ۱۴</span>
+              </span>
+            </button>
+            <span class="date-sep" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M19 12H5m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <button type="button" class="date-trigger" id="trigger-out" aria-haspopup="dialog" aria-expanded="false" aria-controls="date-pop" aria-describedby="stay-message">
+              <span class="date-text">
+                <span class="date-label">خروج</span>
+                <span class="date-value" id="out-value">انتخاب کنید</span>
+                <span class="date-sub" id="out-sub">تا ساعت ۱۲</span>
+              </span>
+            </button>
+
+            <div class="date-pop" id="date-pop" role="dialog" aria-modal="false" aria-labelledby="cal-hint" hidden>
+              <div class="cal-head">
+                <button type="button" class="cal-nav" id="cal-prev" aria-label="ماه قبل">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <p class="cal-hint" id="cal-hint">روز ورود را انتخاب کنید</p>
+                <button type="button" class="cal-nav" id="cal-next" aria-label="ماه بعد">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="cal-months" id="cal-months"></div>
+              <div class="cal-foot">
+                <p class="cal-summary" id="cal-summary"></p>
+                <span class="cal-legend"><i aria-hidden="true"></i>شب آخر هفته ۲۰٪ گران‌تر</span>
+              </div>
+            </div>
           </div>
 
-          <div class="stay-field">
-            <label for="check-out">خروج</label>
-            <input type="date" id="check-out" name="checkOut" required aria-describedby="stay-message">
-          </div>
-
-          <div class="stay-field">
+          <div class="stay-field stay-guests">
             <span class="stay-label" id="guests-label">مهمان</span>
             <div class="stepper" role="group" aria-labelledby="guests-label">
               <button type="button" class="stepper-btn" id="guests-minus" aria-label="یک مهمان کمتر">−</button>
@@ -151,66 +183,70 @@
         </div>
       </section>
 
-      <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+      <section class="reserve" id="reserve" aria-labelledby="reserve-title" hidden>
         <div class="wrap">
-          <h2 class="section-title" id="reserve-title" tabindex="-1">اطلاعات مهمان</h2>
+          <div class="reserve-head">
+            <p class="eyebrow">مرحلهٔ آخر</p>
+            <h2 class="section-title" id="reserve-title" tabindex="-1">اطلاعات مهمان</h2>
+          </div>
 
           <div class="reserve-grid">
             <aside class="ticket" id="ticket" aria-live="polite">
-              <p class="ticket-empty">هنوز اتاقی انتخاب نشده. از فهرست بالا اتاق را باز کنید و «انتخاب این اتاق» را بزنید.</p>
             </aside>
 
             <form class="guest-form" id="guest-form" novalidate hidden>
               <div class="field">
                 <label for="guest-name">نام و نام خانوادگی</label>
-                <input id="guest-name" name="name" type="text" autocomplete="name" aria-describedby="guest-name-error">
+                <input id="guest-name" name="name" type="text" autocomplete="name" placeholder="مثلاً مینا رستمی" aria-describedby="guest-name-error">
                 <p class="field-error" id="guest-name-error"></p>
               </div>
 
               <div class="field">
                 <label for="guest-phone">شمارهٔ موبایل</label>
-                <input id="guest-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="09123456789" aria-describedby="guest-phone-error">
+                <input id="guest-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" aria-describedby="guest-phone-error">
                 <p class="field-error" id="guest-phone-error"></p>
               </div>
 
               <div class="field">
                 <label for="guest-email">ایمیل <span class="optional">(اختیاری)</span></label>
-                <input id="guest-email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" aria-describedby="guest-email-error">
+                <input id="guest-email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-describedby="guest-email-error">
                 <p class="field-error" id="guest-email-error"></p>
               </div>
 
-              <div class="field">
-                <label for="guest-arrival">زمان تقریبی رسیدن</label>
-                <select id="guest-arrival" name="arrival" aria-describedby="guest-arrival-error">
-                  <option value="">انتخاب کنید</option>
-                  <option value="قبل از ساعت ۱۴">قبل از ساعت ۱۴</option>
-                  <option value="۱۴ تا ۱۸">ساعت ۱۴ تا ۱۸</option>
-                  <option value="۱۸ تا ۲۲">ساعت ۱۸ تا ۲۲</option>
-                  <option value="بعد از ساعت ۲۲">بعد از ساعت ۲۲</option>
-                </select>
+              <fieldset class="field field-wide arrival" id="arrival-group" aria-describedby="guest-arrival-error">
+                <legend>زمان تقریبی رسیدن</legend>
+                <input type="hidden" id="guest-arrival" name="arrival">
+                <div class="arrival-options">
+                  <label class="pill-option"><input type="radio" name="arrival-choice" value="قبل از ساعت ۱۴"><span>قبل از ۱۴</span></label>
+                  <label class="pill-option"><input type="radio" name="arrival-choice" value="ساعت ۱۴ تا ۱۸"><span>۱۴ تا ۱۸</span></label>
+                  <label class="pill-option"><input type="radio" name="arrival-choice" value="ساعت ۱۸ تا ۲۲"><span>۱۸ تا ۲۲</span></label>
+                  <label class="pill-option"><input type="radio" name="arrival-choice" value="بعد از ساعت ۲۲"><span>بعد از ۲۲</span></label>
+                </div>
                 <p class="field-error" id="guest-arrival-error"></p>
-              </div>
+              </fieldset>
 
               <div class="field field-wide">
                 <label for="guest-notes">درخواست ویژه <span class="optional">(اختیاری)</span></label>
-                <textarea id="guest-notes" name="notes" rows="3"></textarea>
+                <textarea id="guest-notes" name="notes" rows="3" placeholder="مثلاً تخت جدا، رژیم گیاهی یا ترانسفر از یزد"></textarea>
               </div>
 
               <div class="field field-wide field-check">
                 <label class="check">
                   <input type="checkbox" id="guest-terms" name="terms" aria-describedby="guest-terms-error">
+                  <span class="check-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   <span>قوانین لغو رزرو را خوانده‌ام: لغو تا ۴۸ ساعت قبل از ورود رایگان است.</span>
                 </label>
                 <p class="field-error" id="guest-terms-error"></p>
               </div>
 
               <div class="form-actions field-wide">
-                <button class="btn btn-primary" type="submit">ثبت رزرو</button>
+                <button class="btn btn-primary btn-lg" type="submit">ثبت رزرو</button>
                 <p class="form-hint">دمو است؛ اطلاعات به جایی ارسال نمی‌شود.</p>
               </div>
             </form>
 
             <div class="success" id="success" tabindex="-1" hidden>
+              <svg class="success-icon" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="25" fill="#dcefe9"/><path d="M15 27l7 7 15-16" fill="none" stroke="#17605c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <h3 class="success-title">رزرو نمایشی ثبت شد</h3>
               <p class="success-lead">این فقط پیش‌نمایش روند رزرو است؛ اقامتی رزرو نشده و پیام تأییدی ارسال نمی‌شود.</p>
               <dl class="success-list">
@@ -235,52 +271,58 @@
             <div class="filters" role="group" aria-label="دسته‌بندی تصاویر">
               <button type="button" class="filter" data-filter="all" aria-pressed="true">همه</button>
               <button type="button" class="filter" data-filter="outside" aria-pressed="false">بیرون</button>
-              <button type="button" class="filter" data-filter="court" aria-pressed="false">حیاط</button>
+              <button type="button" class="filter" data-filter="room" aria-pressed="false">اتاق‌ها</button>
               <button type="button" class="filter" data-filter="pool" aria-pressed="false">استخر</button>
             </div>
           </div>
 
           <ul class="gallery-grid" id="gallery-grid">
-            <li class="gallery-item gallery-wide" data-tags="court pool">
+            <li class="gallery-item g-a" data-tags="room">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-2.webp" data-w="1200" data-h="900"
-                      data-caption="حیاط مرکزی پس از غروب؛ استخر فیروزه‌ای میان طاق‌ها و فانوس‌ها">
-                <img src="../../demos/cartoon/hotel-2.webp" width="1200" height="900" loading="lazy"
+                      data-caption="سوئیت خشتی؛ طاقچه‌ها، تخت کتان و فرش دست‌باف">
+                <img class="crop-suite" src="../../demos/cartoon/hotel-2.webp" width="1200" height="900" loading="lazy"
                      alt="تصویرسازی سوئیت خشتی با طاقچه‌ها، تخت کتان، فرش ایرانی و نور فانوس">
+                <span class="gallery-cap">سوئیت خشتی؛ طاقچه‌ها، تخت کتان و فرش دست‌باف</span>
               </button>
             </li>
-            <li class="gallery-item gallery-tall" data-tags="outside">
+            <li class="gallery-item g-b" data-tags="outside">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-hero.webp" data-w="1600" data-h="900"
-                      data-caption="طاق بزرگ ایوان رو به آسمان غروب">
-                <img class="crop-arch" src="../../demos/cartoon/hotel-hero.webp" width="1600" height="900" loading="lazy"
-                     alt="تصویرسازی اقامتگاه خشتی با بادگیر و استخر فانوس‌دار در غروب کویر">
+                      data-caption="برج بادگیر بالای حیاط، در نور غروب">
+                <img class="crop-tower" src="../../demos/cartoon/hotel-hero.webp" width="1600" height="900" loading="lazy"
+                     alt="نمای نزدیک برج بادگیر خشتی با پنجره‌های باریک در آسمان صورتی غروب">
+                <span class="gallery-cap">برج بادگیر بالای حیاط، در نور غروب</span>
               </button>
             </li>
-            <li class="gallery-item gallery-tall" data-tags="outside">
-              <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-3.webp" data-w="1200" data-h="900"
-                      data-caption="ایوان‌های طاق‌دار با درهای ارسی و شمشاد گل‌دار">
-                <img class="crop-arsi" src="../../demos/cartoon/hotel-3.webp" width="1200" height="900" loading="lazy"
-                     alt="تصویرسازی کویر در شب زیر آسمان پرستاره و کهکشان راه شیری با اقامتگاهی روشن">
-              </button>
-            </li>
-            <li class="gallery-item gallery-square" data-tags="court">
+            <li class="gallery-item g-c" data-tags="room">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-2.webp" data-w="1200" data-h="900"
-                      data-caption="نشیمن کنار حیاط با فرش، میز منبت و فانوس">
-                <img class="crop-lounge" src="../../demos/cartoon/hotel-2.webp" width="1200" height="900" loading="lazy"
-                     alt="تصویرسازی سوئیت خشتی با طاقچه‌ها، تخت کتان، فرش ایرانی و نور فانوس">
+                      data-caption="سینی چای و پنجره‌ای رو به بادگیرهای ده">
+                <img class="crop-tea" src="../../demos/cartoon/hotel-2.webp" width="1200" height="900" loading="lazy"
+                     alt="سینی مسی چای روی میز منبت کنار پنجره‌ای رو به غروب و بادگیرها">
+                <span class="gallery-cap">سینی چای و پنجره‌ای رو به بادگیرهای ده</span>
               </button>
             </li>
-            <li class="gallery-item gallery-square" data-tags="pool outside">
+            <li class="gallery-item g-d" data-tags="outside">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-3.webp" data-w="1200" data-h="900"
-                      data-caption="استخر در گرگ‌ومیش با بازتاب طاق‌ها">
-                <img class="crop-pool" src="../../demos/cartoon/hotel-3.webp" width="1200" height="900" loading="lazy"
-                     alt="تصویرسازی کویر در شب زیر آسمان پرستاره و کهکشان راه شیری با اقامتگاهی روشن">
+                      data-caption="شب کویر؛ نخل‌ها و راه شیری بالای اقامتگاه">
+                <img class="crop-palms" src="../../demos/cartoon/hotel-3.webp" width="1200" height="900" loading="lazy"
+                     alt="نخل‌ها و برج خشتی اقامتگاه زیر آسمان پرستاره و راه شیری">
+                <span class="gallery-cap">شب کویر؛ نخل‌ها و راه شیری بالای اقامتگاه</span>
               </button>
             </li>
-            <li class="gallery-item gallery-wide" data-tags="outside pool">
+            <li class="gallery-item g-e" data-tags="pool">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-hero.webp" data-w="1600" data-h="900"
-                      data-caption="استخر بی‌انتها رو به کوه‌های غروب‌زده">
-                <img class="crop-ridge" src="../../demos/cartoon/hotel-hero.webp" width="1600" height="900" loading="lazy"
-                     alt="تصویرسازی اقامتگاه خشتی با بادگیر و استخر فانوس‌دار در غروب کویر">
+                      data-caption="فانوس‌ها کنار آب ساکن استخر">
+                <img class="crop-lantern" src="../../demos/cartoon/hotel-hero.webp" width="1600" height="900" loading="lazy"
+                     alt="فانوس روشن کنار لبهٔ استخر با بازتاب طاق‌ها در آب">
+                <span class="gallery-cap">فانوس‌ها کنار آب ساکن استخر</span>
+              </button>
+            </li>
+            <li class="gallery-item g-f" data-tags="pool outside">
+              <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-hero.webp" data-w="1600" data-h="900"
+                      data-caption="استخر رو به تپه‌های ماسه‌ای در غروب">
+                <img class="crop-dunes" src="../../demos/cartoon/hotel-hero.webp" width="1600" height="900" loading="lazy"
+                     alt="استخر و تپه‌های ماسه‌ای نارنجی کویر در غروب">
+                <span class="gallery-cap">استخر رو به تپه‌های ماسه‌ای در غروب</span>
               </button>
             </li>
           </ul>
@@ -288,62 +330,189 @@
       </section>
 
       <section class="amenities" id="amenities" aria-labelledby="amenities-title">
-        <div class="wrap amenities-grid">
-          <h2 class="section-title" id="amenities-title">آنچه کنار اتاق دارید</h2>
-
-          <div class="amenity-group">
-            <h3>برای تن</h3>
-            <ul>
-              <li>استخر حیاط، گرم از اردیبهشت تا آبان</li>
-              <li>حمام خزینه‌ای با نوبت‌بندی</li>
-              <li>ماساژ با روغن بادام در ایوان</li>
-            </ul>
+        <div class="wrap">
+          <div class="amenities-head">
+            <h2 class="section-title" id="amenities-title">آنچه کنار اتاق دارید</h2>
+            <p class="section-lead">چیزهایی که در یک اقامتگاه خشتی انتظارش را ندارید، و چیزهایی که بدون آن‌ها نمی‌شود.</p>
           </div>
-
-          <div class="amenity-group">
-            <h3>برای شب</h3>
-            <ul>
-              <li>تخت با ملحفهٔ کتان و پتوی پشمی بافت محلی</li>
-              <li>تهویهٔ بادگیر و کولر گازی بی‌صدا</li>
-              <li>فانوس و پشتی برای ایوان خصوصی</li>
-            </ul>
-          </div>
-
-          <div class="amenity-group">
-            <h3>برای روز</h3>
-            <ul>
-              <li>صبحانهٔ سنتی با نان تازه و عسل کوهی</li>
-              <li>اینترنت پرسرعت در لابی و حیاط</li>
-              <li>ترانسفر از یزد با هماهنگی قبلی</li>
-            </ul>
+          <div class="amenities-grid">
+            <div class="amenity-group">
+              <h3>برای تن</h3>
+              <ul>
+              <li><span class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2.5-1.5 4.5-1.5S19 15 21 15M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19M8 12V5a2 2 0 0 1 4 0M16 12V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 8h8" stroke="currentColor" stroke-width="1.6"/></svg></span><span>استخر حیاط، گرم از اردیبهشت تا آبان</span></li>
+              <li><span class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M5.5 20v-6a6.5 6.5 0 0 1 13 0v6M12 4v3.5M9.5 20v-4a2.5 2.5 0 0 1 5 0v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="3.5" r="1" fill="currentColor"/></svg></span><span>حمام خزینه‌ای با نوبت‌بندی</span></li>
+              <li><span class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>ماساژ با روغن بادام در ایوان</span></li>
+              </ul>
+            </div>
+            <div class="amenity-group">
+              <h3>برای شب</h3>
+              <ul>
+              <li><span class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M3 18v2M21 18v2M6 9V7a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 12 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>تخت با ملحفهٔ کتان و پتوی پشمی بافت محلی</span></li>
+              <li><span class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 21V8l5-4 5 4v13M5 21h14M10 21v-4h4v4M10 8.5v4M12 8.5v4M14 8.5v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>تهویهٔ بادگیر و کولر گازی بی‌صدا</span></li>
+              <li><span class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v2M9 4.5h6l1.5 3v9L15 20H9l-1.5-3.5v-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 7.5h9M7.5 16.5h9M12 10.5c1 1.2 1 2.4 0 3.5-1-1.1-1-2.3 0-3.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><span>فانوس و پشتی برای ایوان خصوصی</span></li>
+              </ul>
+            </div>
+            <div class="amenity-group">
+              <h3>برای روز</h3>
+              <ul>
+              <li><span class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M4 21h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3.5c-1 1.2 1 2 0 3.5M12.5 3.5c-1 1.2 1 2 0 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><span>صبحانهٔ سنتی با نان تازه و عسل کوهی</span></li>
+              <li><span class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.5 8.5 0 0 1 12 0M9 16.4a4 4 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor"/></svg></span><span>اینترنت پرسرعت در لابی و حیاط</span></li>
+              <li><span class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16v-4l2-5a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 7l2 5v4a1 1 0 0 1-1 1h-1.5M6.5 17H5a1 1 0 0 1-1-1M4 12h16M9.5 17h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span>ترانسفر از یزد با هماهنگی قبلی</span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="around" id="around" aria-labelledby="around-title">
         <div class="wrap around-grid">
-          <h2 class="section-title" id="around-title">اطراف اقامتگاه</h2>
-          <ul class="around-list">
-            <li><span class="around-name">قنات و آب‌انبار ده</span><span class="around-dist num">۱۰ دقیقه پیاده</span></li>
-            <li><span class="around-name">کاروانسرای متروک</span><span class="around-dist num">۱۵ دقیقه با خودرو</span></li>
-            <li><span class="around-name">تپه‌های ماسه‌ای برای غروب</span><span class="around-dist num">۲۰ دقیقه با خودرو</span></li>
-            <li><span class="around-name">بازار و بافت تاریخی یزد</span><span class="around-dist num">۴۵ دقیقه با خودرو</span></li>
-          </ul>
+          <div class="around-copy">
+            <h2 class="section-title" id="around-title">اطراف اقامتگاه</h2>
+            <p class="section-lead">بادگیر لبهٔ ده‌نو است؛ قنات و کوچه‌های خشتی چند قدم آن‌طرف‌ترند و تپه‌های ماسه‌ای با خودرو نزدیک.</p>
+            <ul class="around-list">
+            <li data-pin="1">
+              <span class="pin-no num" aria-hidden="true">۱</span>
+              <span class="around-text">
+                <span class="around-name">قنات و آب‌انبار ده</span>
+                <span class="around-note">مسیر میله‌چاه‌ها، بهترین قدم‌زدن صبح</span>
+              </span>
+              <span class="around-dist num"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="M10 21l2.5-6 2.5 2v4M9 11l3-3 3 3 2.5 1M12 8l-1 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>۱۰ دقیقه پیاده</span>
+            </li>
+            <li data-pin="2">
+              <span class="pin-no num" aria-hidden="true">۲</span>
+              <span class="around-text">
+                <span class="around-name">کاروانسرای متروک</span>
+                <span class="around-note">حیاط بزرگ و طاق‌های نیمه‌ویران دورهٔ صفوی</span>
+              </span>
+              <span class="around-dist num"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16v-4l2-5a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 7l2 5v4a1 1 0 0 1-1 1h-1.5M6.5 17H5a1 1 0 0 1-1-1M4 12h16M9.5 17h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>۱۵ دقیقه با خودرو</span>
+            </li>
+            <li data-pin="3">
+              <span class="pin-no num" aria-hidden="true">۳</span>
+              <span class="around-text">
+                <span class="around-name">تپه‌های ماسه‌ای برای غروب</span>
+                <span class="around-note">تور شترسواری و چای آتش با هماهنگی</span>
+              </span>
+              <span class="around-dist num"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16v-4l2-5a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 7l2 5v4a1 1 0 0 1-1 1h-1.5M6.5 17H5a1 1 0 0 1-1-1M4 12h16M9.5 17h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>۲۰ دقیقه با خودرو</span>
+            </li>
+            <li data-pin="4">
+              <span class="pin-no num" aria-hidden="true">۴</span>
+              <span class="around-text">
+                <span class="around-name">بازار و بافت تاریخی یزد</span>
+                <span class="around-note">مسجد جامع، باغ دولت‌آباد و کوچه‌های فهادان</span>
+              </span>
+              <span class="around-dist num"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16v-4l2-5a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 7l2 5v4a1 1 0 0 1-1 1h-1.5M6.5 17H5a1 1 0 0 1-1-1M4 12h16M9.5 17h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>۴۵ دقیقه با خودرو</span>
+            </li>
+            </ul>
+          </div>
+          <figure class="around-map">
+            <svg viewBox="0 0 560 440" role="img" aria-labelledby="map-title" focusable="false">
+              <title id="map-title">نقشهٔ تصویری اطراف بادگیر: ده‌نو و قنات در نزدیکی، کاروانسرا کنار جاده، تپه‌های ماسه‌ای در جنوب شرقی و یزد در شمال غربی</title>
+              <defs>
+                <linearGradient id="m-sand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6c8"/><stop offset=".6" stop-color="#efd5a8"/><stop offset="1" stop-color="#e6bf88"/></linearGradient>
+                <linearGradient id="m-dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaa86a"/><stop offset="1" stop-color="#d98b4e"/></linearGradient>
+                <linearGradient id="m-dune2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c48c"/><stop offset="1" stop-color="#e19a5c"/></linearGradient>
+                <linearGradient id="m-mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b68a74"/><stop offset="1" stop-color="#d8b394" stop-opacity="0"/></linearGradient>
+                <radialGradient id="m-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4dc" stop-opacity=".95"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/></radialGradient>
+                <filter id="m-shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#5a3a1c" flood-opacity=".35"/></filter>
+                <pattern id="m-grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#b98a55" opacity=".18"/><circle cx="4" cy="4" r=".5" fill="#fff" opacity=".25"/></pattern>
+              </defs>
+              <rect width="560" height="440" fill="url(#m-sand)"/>
+              <rect width="560" height="440" fill="url(#m-grain)"/>
+              <!-- mountains -->
+              <path d="M0 92C30 70 44 48 62 50s24 22 40 18 30-42 52-42 36 34 56 40 30-6 44 4 22 22 46 22H0z" fill="url(#m-mtn)" opacity=".7"/>
+              <path d="M320 84c24-6 36-30 58-34s30 14 46 12 30-30 54-28 40 30 82 30v20H320z" fill="url(#m-mtn)" opacity=".45"/>
+              <!-- dunes -->
+              <path d="M300 440c20-60 70-96 130-108 50-10 96 4 130 30v78z" fill="url(#m-dune)"/>
+              <path d="M360 440c16-40 54-66 100-72 40-6 74 8 100 28v44z" fill="url(#m-dune2)"/>
+              <path d="M392 360c34-18 80-22 120-6" fill="none" stroke="#fff1d6" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+              <path d="M420 300c20-26 56-40 96-34 18 2 32 8 44 16v40c-30-20-80-30-140-22z" fill="url(#m-dune2)" opacity=".75"/>
+              <!-- qanat line -->
+              <g fill="#c89662" stroke="#a87445" stroke-width="1">
+                <circle cx="150" cy="300" r="4"/><circle cx="172" cy="292" r="4"/><circle cx="194" cy="284" r="4"/><circle cx="216" cy="276" r="4"/><circle cx="238" cy="268" r="4"/>
+              </g>
+              <!-- road -->
+              <path d="M-10 120C90 140 150 170 196 214s92 70 156 66 140-30 220-20" fill="none" stroke="#c99a62" stroke-width="12" stroke-linecap="round"/>
+              <path d="M-10 120C90 140 150 170 196 214s92 70 156 66 140-30 220-20" fill="none" stroke="#fbf1de" stroke-width="8" stroke-linecap="round"/>
+              <path d="M-10 120C90 140 150 170 196 214s92 70 156 66 140-30 220-20" fill="none" stroke="#c99a62" stroke-width="1.4" stroke-dasharray="7 7"/>
+              <path d="M300 276c4 20 0 36-14 52" fill="none" stroke="#fbf1de" stroke-width="5" stroke-linecap="round"/>
+              <!-- village houses -->
+              <g fill="#e8c597" stroke="#b07f4b" stroke-width="1.2" filter="url(#m-shadow)">
+                <rect x="232" y="318" width="20" height="16" rx="2"/><rect x="256" y="330" width="16" height="14" rx="2"/><rect x="236" y="340" width="16" height="14" rx="2"/><rect x="214" y="330" width="14" height="12" rx="2"/>
+              </g>
+              <text x="244" y="374" text-anchor="middle" class="map-label">ده‌نو</text>
+              <!-- caravanserai -->
+              <g filter="url(#m-shadow)"><rect x="96" y="150" width="40" height="40" rx="3" fill="#e2b986" stroke="#a87445" stroke-width="1.4"/><rect x="108" y="162" width="16" height="16" fill="#c99a62"/></g>
+              <!-- palms -->
+              <g fill="#7a8f5a"><circle cx="330" cy="352" r="8"/><circle cx="344" cy="360" r="7"/><circle cx="320" cy="364" r="6"/></g>
+              <!-- glow + hotel -->
+              <circle cx="300" cy="300" r="56" fill="url(#m-glow)"/>
+              <g filter="url(#m-shadow)">
+                <circle cx="300" cy="300" r="22" fill="#a3452b" stroke="#fbf6ec" stroke-width="3"/>
+                <path d="M293 311v-15l7-6 7 6v15zM297.5 311v-11M300 311v-11M302.5 311v-11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(300 252)"><rect x="-38" y="-16" width="76" height="28" rx="14" fill="#1b1f3d"/><text y="4" text-anchor="middle" class="map-label map-label-light">بادگیر</text></g>
+              <!-- pins -->
+              <g class="map-pin" data-pin="1" transform="translate(194 270)"><path d="M0 0c-10-12-14-18-14-24a14 14 0 0 1 28 0c0 6-4 12-14 24z" fill="#17605c" stroke="#fbf6ec" stroke-width="2.4"/><text y="-19" text-anchor="middle" class="map-num">۱</text></g>
+              <g class="map-pin" data-pin="2" transform="translate(116 150)"><path d="M0 0c-10-12-14-18-14-24a14 14 0 0 1 28 0c0 6-4 12-14 24z" fill="#17605c" stroke="#fbf6ec" stroke-width="2.4"/><text y="-19" text-anchor="middle" class="map-num">۲</text></g>
+              <g class="map-pin" data-pin="3" transform="translate(470 352)"><path d="M0 0c-10-12-14-18-14-24a14 14 0 0 1 28 0c0 6-4 12-14 24z" fill="#17605c" stroke="#fbf6ec" stroke-width="2.4"/><text y="-19" text-anchor="middle" class="map-num">۳</text></g>
+              <g class="map-pin" data-pin="4" transform="translate(40 124)"><path d="M0 0c-10-12-14-18-14-24a14 14 0 0 1 28 0c0 6-4 12-14 24z" fill="#17605c" stroke="#fbf6ec" stroke-width="2.4"/><text y="-19" text-anchor="middle" class="map-num">۴</text></g>
+              <text x="40" y="146" text-anchor="middle" class="map-label">به سوی یزد</text>
+              <!-- compass + scale -->
+              <g transform="translate(510 120)" class="map-compass"><circle r="20" fill="#fbf1de" stroke="#b07f4b" stroke-width="1.2"/><path d="M0-15l5 15H-5z" fill="#a3452b"/><path d="M0 15l5-15H-5z" fill="#c9a77d"/><text y="-24" text-anchor="middle" class="map-small">ش</text></g>
+              <g transform="translate(470 410)"><path d="M0 0h70" stroke="#5a4838" stroke-width="2"/><path d="M0-5v10M70-5v10M35-3v6" stroke="#5a4838" stroke-width="1.5"/><text x="35" y="-10" text-anchor="middle" class="map-small">۵ کیلومتر</text></g>
+            </svg>
+            <figcaption class="map-cap">نقشهٔ تصویری؛ مقیاس تقریبی است.</figcaption>
+          </figure>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="wrap footer-grid">
-        <div>
-          <p class="footer-brand">بادگیر</p>
-          <p class="footer-text">اقامتگاه بوتیک لبهٔ کویر مرکزی</p>
+        <div class="footer-col footer-about">
+          <a class="footer-brand" href="#top">
+            <svg width="22" height="32" viewBox="0 0 22 32" aria-hidden="true" focusable="false">
+              <path d="M3 31V9l8-7 8 7v22z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M8 31V14M11 31V14M14 31V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            بادگیر
+          </a>
+          <p class="footer-text">اقامتگاه بوتیک خشتی در لبهٔ کویر مرکزی؛ یازده اتاق دور یک حیاط و یک استخر.</p>
+          <ul class="social" aria-label="شبکه‌های اجتماعی">
+            <li><a href="#top" aria-label="اینستاگرام بادگیر"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></li>
+            <li><a href="#top" aria-label="کانال تلگرام بادگیر"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 13l12-9" stroke="currentColor" stroke-width="1.7"/></svg></a></li>
+            <li><a href="#top" aria-label="واتس‌اپ پذیرش"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor"/></svg></a></li>
+          </ul>
         </div>
-        <address class="footer-text">
-          استان یزد، جادهٔ فرعی ده‌نو، پلاک ۱<br>
-          <span class="num">تلفن: ۰۳۵ ۳۱۰۰ ۰۰۰۰</span>
-        </address>
-        <p class="footer-text">نام، نشانی و شماره‌ها فرضی‌اند و فقط برای نمایش طراحی آمده‌اند.</p>
+        <div class="footer-col">
+          <h2 class="footer-title">نشانی و تماس</h2>
+          <address class="footer-text">
+            <p>استان یزد، جادهٔ فرعی ده‌نو، پلاک ۱</p>
+            <p><a class="num" href="tel:+983531000000" dir="ltr">۰۳۵ ۳۱۰۰ ۰۰۰۰</a></p>
+            <p>ترانسفر از فرودگاه و راه‌آهن یزد</p>
+          </address>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-title">ورود و خروج</h2>
+          <dl class="footer-hours">
+            <div><dt>ورود</dt><dd class="num">از ساعت ۱۴</dd></div>
+            <div><dt>خروج</dt><dd class="num">تا ساعت ۱۲</dd></div>
+            <div><dt>پذیرش</dt><dd class="num">۷ تا ۲۳</dd></div>
+          </dl>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-title">در این صفحه</h2>
+          <ul class="footer-links">
+            <li><a href="#rooms">اتاق‌ها و قیمت</a></li>
+            <li><a href="#gallery">گالری</a></li>
+            <li><a href="#amenities">امکانات</a></li>
+            <li><a href="#around">اطراف اقامتگاه</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>© ۱۴۰۵ اقامتگاه بادگیر</p>
+        <p>نام، نشانی و شماره‌ها فرضی‌اند و فقط برای نمایش طراحی آمده‌اند.</p>
       </div>
     </footer>
   </div>

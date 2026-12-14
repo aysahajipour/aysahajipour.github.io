@@ -1,5 +1,5 @@
 /* Absang demo shop: catalogue, quick view, cart drawer, checkout.
-   Products are drawn as inline SVG so the grid needs no extra photos.
+   Product frames are crops of the painted shop artwork (shop-hero, shop-2, shop-3).
    Nothing is sent to a server. */
 (function () {
   "use strict";
@@ -8,16 +8,11 @@
 
   const FREE_SHIPPING_FROM = 1500000;
   const SHIPPING_FEE = 90000;
-  const STORAGE_KEY = "absang-cart-v1";
+  const STORAGE_KEY = "absang-cart-v2";
+  const ART_PATH = "../../demos/cartoon/";
 
-  const CATEGORY_LABEL = { serum: "سرم", cream: "کرم و بالم", cleanser: "شوینده", mist: "میست و تونر" };
-
-  const COLORS = {
-    amber: { name: "کهربایی", glass: "#b9741f", glassDark: "#7f4a10" },
-    smoke: { name: "دودی", glass: "#6d6a66", glassDark: "#403e3b" },
-    water: { name: "آبی چشمه", glass: "#4f8f96", glassDark: "#2f5f66" },
-    clear: { name: "شفاف", glass: "#d9e6e6", glassDark: "#9db6b8" },
-  };
+  const CATEGORY_LABEL = { serum: "سرم", cream: "کرم و ماسک", body: "لب و بدن", cleanser: "شوینده و میست", set: "ست هدیه" };
+  const BADGE_LABEL = { new: "جدید", best: "پرفروش", gift: "هدیه" };
 
   const SIZES = [
     { ml: 30, factor: 1 },
@@ -25,45 +20,60 @@
     { ml: 100, factor: 2.6 },
   ];
 
-  // shape: dropper | pump | jar | tube | spray
+  // art: crop of the painted shop artwork. cx/cy = focal point (0..1), z = zoom.
   const PRODUCTS = [
-    { id: "p01", name: "سرم نیاسینامید ۱۰٪", cat: "serum", shape: "dropper", price: 890000, order: 12,
+    { id: "p01", name: "سرم نیاسینامید ۱۰٪", cat: "serum", price: 890000, order: 12, badge: "best", rating: 4.8, reviews: 214,
+      art: { img: "shop-hero", cx: 0.165, cy: 0.56, z: 4.2 },
       blurb: "منافذ را یکدست‌تر و پوست را روشن‌تر نشان می‌دهد؛ بافتی آبکی که زود جذب می‌شود.",
-      inci: "آب چشمه، نیاسینامید، زینک، عصاره‌ی بومادران", colors: ["amber", "smoke"] },
-    { id: "p02", name: "سرم هیالورونیک سه‌وزنه", cat: "serum", shape: "dropper", price: 760000, order: 11,
+      inci: "آب چشمه، نیاسینامید، زینک، عصاره‌ی بومادران" },
+    { id: "p02", name: "سرم هیالورونیک سه‌وزنه", cat: "serum", price: 760000, order: 11, badge: "new", rating: 4.7, reviews: 88,
+      art: { img: "shop-2", cx: 0.6, cy: 0.42, z: 2.1 },
       blurb: "سه وزن مولکولی هیالورونیک برای آبرسانی سطحی و عمیق در یک قطره.",
-      inci: "آب چشمه، هیالورونیک اسید، گلیسرین، عصاره‌ی آلوئه", colors: ["water", "clear"] },
-    { id: "p03", name: "سرم ویتامین C پایدار", cat: "serum", shape: "dropper", price: 1150000, order: 9,
-      blurb: "شکل پایدار ویتامین C در شیشه‌ی تیره تا اثرش تا آخرین قطره حفظ شود.",
-      inci: "آب چشمه، اسید اسکوربیک، فرولیک اسید، ویتامین E", colors: ["amber", "smoke"] },
-    { id: "p04", name: "سرم گلیکولیک ملایم", cat: "serum", shape: "dropper", price: 980000, order: 5,
-      blurb: "لایه‌بردار شبانه برای بافت صاف‌تر. دو تا سه شب در هفته کافی است.",
-      inci: "آب چشمه، گلیکولیک اسید، پانتنول، عصاره‌ی بابونه", colors: ["amber", "water"] },
-    { id: "p05", name: "کرم سد دفاعی سرامید", cat: "cream", shape: "jar", price: 1180000, order: 10,
+      inci: "آب چشمه، هیالورونیک اسید، گلیسرین، عصاره‌ی آلوئه" },
+    { id: "p03", name: "کرم آبرسان روزانه SPF ۳۰", cat: "cream", price: 1150000, order: 9, rating: 4.6, reviews: 131,
+      art: { img: "shop-3", cx: 0.69, cy: 0.8, z: 3.0 },
+      blurb: "کرم روزانه با فیلتر معدنی که زیر آرایش سنگین نمی‌شود و رد سفید نمی‌گذارد.",
+      inci: "آب چشمه، فیلتر معدنی، نیاسینامید، عصاره‌ی چای سبز" },
+    { id: "p04", name: "ژل شست‌وشوی گل‌محمدی", cat: "cleanser", price: 520000, order: 10, badge: "best", rating: 4.9, reviews: 302,
+      art: { img: "shop-hero", cx: 0.275, cy: 0.36, z: 3.6 },
+      blurb: "کف سبک بدون خشکی بعد از شست‌وشو؛ مناسب صبح و شب، با بوی ملایم گل‌محمدی.",
+      inci: "آب چشمه، بتائین، گلیسرین، عرق گل‌محمدی" },
+    { id: "p05", name: "کرم سد دفاعی سرامید", cat: "cream", price: 1180000, order: 8, rating: 4.8, reviews: 176,
+      art: { img: "shop-hero", cx: 0.4, cy: 0.58, z: 3.4 },
       blurb: "کرم غنی برای پوست خشک و حساس؛ سرامید و کره‌ی شیا لایه‌ی محافظ را تقویت می‌کند.",
-      inci: "سرامید، کره‌ی شیا، اسکوالان، روغن زیتون", colors: ["clear", "smoke"] },
-    { id: "p06", name: "کرم سبک روز SPF ۳۰", cat: "cream", shape: "pump", price: 1290000, order: 8,
-      blurb: "کرم روزانه با فیلتر ضدآفتاب که زیر آرایش هم سنگین نمی‌شود.",
-      inci: "آب چشمه، فیلتر معدنی، نیاسینامید، عصاره‌ی چای سبز", colors: ["clear", "amber"] },
-    { id: "p07", name: "بالم لب و دست", cat: "cream", shape: "tube", price: 340000, order: 7,
-      blurb: "یک بالم کوچک برای کیف دستی؛ لب و دست‌های خشک را در سرما نرم نگه می‌دارد.",
-      inci: "موم زنبور، کره‌ی کاکائو، روغن بادام، ویتامین E", colors: ["amber", "water"] },
-    { id: "p08", name: "ماسک شبانه‌ی ترمیمی", cat: "cream", shape: "jar", price: 1420000, order: 6,
+      inci: "سرامید، کره‌ی شیا، اسکوالان، روغن زیتون" },
+    { id: "p06", name: "ماسک شبانه‌ی ترمیمی", cat: "cream", price: 1420000, order: 7, badge: "new", rating: 4.7, reviews: 64,
+      art: { img: "shop-3", cx: 0.49, cy: 0.45, z: 2.6 },
       blurb: "لایه‌ی ضخیم‌تر قبل از خواب؛ صبح پوست نرم و آرام‌تر است.",
-      inci: "پپتید، پانتنول، اسکوالان، عصاره‌ی گل ختمی", colors: ["smoke", "water"] },
-    { id: "p09", name: "ژل شست‌وشوی ملایم", cat: "cleanser", shape: "pump", price: 520000, order: 4,
-      blurb: "کف سبک بدون خشکی بعد از شست‌وشو؛ مناسب صبح و شب.",
-      inci: "آب چشمه، بتائین، گلیسرین، عصاره‌ی گشنیز", colors: ["clear", "water"] },
-    { id: "p10", name: "پاک‌کننده‌ی شیری آرایش", cat: "cleanser", shape: "pump", price: 640000, order: 3,
-      blurb: "آرایش و ضدآفتاب را بدون مالش زیاد برمی‌دارد؛ حس شیری و نرم.",
-      inci: "آب چشمه، روغن جوجوبا، لسیتین، عصاره‌ی بابونه", colors: ["clear", "amber"] },
-    { id: "p11", name: "میست گلاب و آلوئه", cat: "mist", shape: "spray", price: 450000, order: 2,
+      inci: "پپتید، پانتنول، اسکوالان، عصاره‌ی گل ختمی" },
+    { id: "p07", name: "بالم صورتی لب و گونه", cat: "body", price: 340000, order: 6, rating: 4.5, reviews: 97,
+      art: { img: "shop-3", cx: 0.27, cy: 0.58, z: 3.0 },
+      blurb: "یک بالم کوچک برای کیف دستی؛ لب و پوست خشک را در سرما نرم نگه می‌دارد.",
+      inci: "موم زنبور، کره‌ی کاکائو، روغن بادام، عصاره‌ی گل‌سرخ" },
+    { id: "p08", name: "کرم دور چشم کافئین", cat: "cream", price: 980000, order: 5, rating: 4.4, reviews: 58,
+      art: { img: "shop-3", cx: 0.73, cy: 0.38, z: 3.2 },
+      blurb: "پف صبحگاهی و تیرگی دور چشم را کمتر نشان می‌دهد؛ بافتی سبک زیر کانسیلر.",
+      inci: "کافئین، پپتید، نیاسینامید، عصاره‌ی خیار" },
+    { id: "p09", name: "کره‌ی بدن شیا و بادام", cat: "body", price: 690000, order: 4, rating: 4.8, reviews: 143,
+      art: { img: "shop-3", cx: 0.26, cy: 0.22, z: 2.6 },
+      blurb: "کره‌ی غلیظ برای بعد از حمام؛ زانو و آرنج خشک را تا فردا نرم نگه می‌دارد.",
+      inci: "کره‌ی شیا، روغن بادام شیرین، ویتامین E، گلیسرین" },
+    { id: "p10", name: "میست گلاب و آلوئه", cat: "cleanser", price: 450000, order: 3, rating: 4.6, reviews: 189,
+      art: { img: "shop-2", cx: 0.26, cy: 0.22, z: 2.6 },
       blurb: "مه‌ی خنک برای میانه‌ی روز یا قبل از سرم؛ بوی ملایم گلاب کاشان.",
-      inci: "گلاب، آلوئه‌ورا، گلیسرین، عصاره‌ی خیار", colors: ["water", "clear"] },
-    { id: "p12", name: "تونر آرام‌بخش زینک", cat: "mist", shape: "spray", price: 580000, order: 1,
-      blurb: "تونر آبکی برای پوست مستعد جوش؛ بدون الکل و بدون سوزش.",
-      inci: "آب چشمه، زینک، پانتنول، عصاره‌ی بومادران", colors: ["smoke", "water"] },
+      inci: "گلاب، آلوئه‌ورا، گلیسرین، عصاره‌ی خیار" },
+    { id: "p11", name: "ست روتین سه‌مرحله‌ای", cat: "set", price: 2350000, order: 2, badge: "gift", rating: 4.9, reviews: 72,
+      art: { img: "shop-hero", cx: 0.27, cy: 0.55, z: 2.45 },
+      blurb: "ژل شست‌وشو، سرم نیاسینامید و کرم سرامید در جعبه‌ی هدیه؛ یک روتین کامل.",
+      inci: "شامل سه محصول کامل؛ فهرست مواد هر کدام در صفحه‌ی خودش" },
+    { id: "p12", name: "ماسک زعفران و گلاب", cat: "cream", price: 870000, order: 1, badge: "new", rating: 4.7, reviews: 41,
+      art: { img: "shop-3", cx: 0.13, cy: 0.84, z: 3.6 },
+      blurb: "ماسک پودری که با گلاب فعال می‌شود؛ ده دقیقه برای پوستی روشن‌تر و شاداب.",
+      inci: "زعفران قائنات، خاک رس سفید، پودر جو، گلاب" },
   ];
+
+  const ART_RATIO = { "shop-hero": 900 / 1600, "shop-2": 900 / 1200, "shop-3": 900 / 1200 };
+  const BOX_RATIO = 4 / 3; // height / width of every product frame (3:4)
 
   /* ---------- Helpers ---------- */
 
@@ -97,65 +107,45 @@
     return matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  /* ---------- Product illustration ---------- */
+  /* ---------- Product art: crops of the painted artwork ---------- */
 
-  const TILE_BACKGROUNDS = ["#d9c2a0", "#c9d6d2", "#e0d4c2", "#bfcfc9", "#d6c7b3", "#cfd9d3"];
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
-  function bodyShape(shape, c) {
-    const glass = `fill="${c.glass}"`;
-    const dark = `fill="${c.glassDark}"`;
-    const cap = 'fill="#1d130c"';
-    switch (shape) {
-      case "dropper":
-        return `
-          <rect x="68" y="30" width="24" height="26" rx="12" ${cap}/>
-          <rect x="72" y="52" width="16" height="12" ${cap}/>
-          <rect x="52" y="64" width="56" height="86" rx="10" ${glass}/>
-          <rect x="52" y="64" width="12" height="86" rx="6" fill="#fff" fill-opacity=".22"/>
-          <rect x="52" y="104" width="56" height="30" ${dark} fill-opacity=".25"/>`;
-      case "pump":
-        return `
-          <rect x="74" y="20" width="12" height="14" ${cap}/>
-          <path d="M60 22h36v8H60z" ${cap}/>
-          <rect x="77" y="34" width="6" height="22" ${cap}/>
-          <rect x="52" y="56" width="56" height="94" rx="12" ${glass}/>
-          <rect x="52" y="56" width="12" height="94" rx="6" fill="#fff" fill-opacity=".22"/>
-          <rect x="52" y="96" width="56" height="34" ${dark} fill-opacity=".25"/>`;
-      case "jar":
-        return `
-          <rect x="38" y="76" width="84" height="26" rx="6" ${cap}/>
-          <rect x="42" y="102" width="76" height="48" rx="12" ${glass}/>
-          <rect x="42" y="102" width="12" height="48" rx="6" fill="#fff" fill-opacity=".22"/>`;
-      case "tube":
-        return `
-          <path d="M56 40h48l-6 100H62z" ${glass}/>
-          <rect x="52" y="30" width="56" height="14" rx="3" ${cap}/>
-          <path d="M60 140h40v8H60z" ${dark}/>`;
-      default: // spray
-        return `
-          <rect x="70" y="22" width="20" height="12" rx="3" ${cap}/>
-          <rect x="62" y="34" width="36" height="18" rx="4" ${cap}/>
-          <rect x="54" y="52" width="52" height="98" rx="14" ${glass}/>
-          <rect x="54" y="52" width="12" height="98" rx="6" fill="#fff" fill-opacity=".22"/>
-          <rect x="54" y="98" width="52" height="30" ${dark} fill-opacity=".25"/>`;
-    }
+  function artStyle(art) {
+    const r = ART_RATIO[art.img];
+    const z = art.z;
+    const px = clamp01((art.cx * z - 0.5) / (z - 1));
+    const py = clamp01((art.cy * z * r - BOX_RATIO / 2) / (z * r - BOX_RATIO));
+    return (
+      `--art:url("${ART_PATH}${art.img}.webp");` +
+      `--art-size:${(z * 100).toFixed(1)}% auto;` +
+      `--art-pos:${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%`
+    );
   }
 
-  function productSvg(product, colorKey, label) {
-    const c = COLORS[colorKey];
-    const n = Number(product.id.slice(1));
-    const bg = TILE_BACKGROUNDS[n % TILE_BACKGROUNDS.length];
-    const aria = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
-    return `<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice" ${aria}>
-      <rect width="160" height="200" fill="${bg}"/>
-      <rect width="160" height="200" fill="url(#pores)"/>
-      <ellipse cx="80" cy="156" rx="46" ry="7" fill="#000" fill-opacity=".18"/>
-      <rect y="150" width="160" height="50" fill="#000" fill-opacity=".07"/>
-      ${bodyShape(product.shape, c)}
-      <rect x="62" y="${product.shape === "jar" ? 112 : 108}" width="36" height="22" rx="2" fill="#f7f2e8" fill-opacity=".92"/>
-      <rect x="67" y="${product.shape === "jar" ? 118 : 114}" width="26" height="2.5" fill="#2a1a10"/>
-      <rect x="67" y="${product.shape === "jar" ? 124 : 120}" width="18" height="2" fill="#2a1a10" fill-opacity=".5"/>
-    </svg>`;
+  function artNode(p, className, label) {
+    const node = el("span", className);
+    node.setAttribute("style", artStyle(p.art));
+    if (label) {
+      node.setAttribute("role", "img");
+      node.setAttribute("aria-label", label);
+    } else {
+      node.setAttribute("aria-hidden", "true");
+    }
+    return node;
+  }
+
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/></svg>';
+
+  function ratingNode(p, className) {
+    const node = el("span", className);
+    node.innerHTML = STAR;
+    node.append(
+      el("strong", "num", nf.format(p.rating)),
+      el("span", "num", `(${fmt(p.reviews)} نظر)`)
+    );
+    node.setAttribute("aria-label", `امتیاز ${nf.format(p.rating)} از ۵ از ${fmt(p.reviews)} نظر`);
+    return node;
   }
 
   /* ---------- Catalogue ---------- */
@@ -189,23 +179,49 @@
     const li = el("li", "product");
     li.dataset.cat = p.cat;
 
+    const media = el("div", "product__media");
+    media.append(artNode(p, "product__art"));
+
+    if (p.badge) media.append(el("span", `badge badge--${p.badge}`, BADGE_LABEL[p.badge]));
+
     const open = el("button", "product__open");
     open.type = "button";
     open.dataset.open = p.id;
     open.setAttribute("aria-label", `نگاه سریع: ${p.name}`);
+    open.innerHTML = '<span class="product__peek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>نگاه سریع</span>';
+    media.append(open);
 
-    const art = el("span", "product__art");
-    art.innerHTML = productSvg(p, p.colors[0]);
+    const add = el("button", "product__add");
+    add.type = "button";
+    add.dataset.add = p.id;
+    add.setAttribute("aria-label", `افزودن ${p.name} به سبد`);
+    add.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="product__add-text">افزودن به سبد</span>';
+    media.append(add);
 
-    const info = el("span", "product__info");
-    info.append(el("span", "product__cat", CATEGORY_LABEL[p.cat]), el("span", "product__name", p.name));
-    const price = el("span", "product__price num");
-    price.append("از ", el("strong", null, toman(priceFor(p, SIZES[0].ml))));
-    info.append(price);
+    const info = el("div", "product__info");
+    const top = el("div", "product__top");
+    top.append(el("span", "product__cat", CATEGORY_LABEL[p.cat]), ratingNode(p, "rating"));
+    const name = el("h3", "product__name", p.name);
+    const price = el("p", "product__price num");
+    price.append(el("span", "product__from", p.cat === "set" ? "" : "از "), el("strong", null, toman(priceFor(p, SIZES[0].ml))));
+    info.append(top, name, price);
 
-    open.append(art, info);
-    li.append(open);
+    li.append(media, info);
     return li;
+  }
+
+  function flashAdded(btn) {
+    btn.classList.add("is-added");
+    const text = btn.querySelector(".product__add-text");
+    const prev = text.textContent;
+    text.textContent = "به سبد اضافه شد";
+    btn.querySelector("svg").innerHTML = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => {
+      btn.classList.remove("is-added");
+      text.textContent = prev;
+      btn.querySelector("svg").innerHTML = '<path d="M12 5v14M5 12h14"/>';
+    }, 1600);
   }
 
   function bindCatalogue() {
@@ -233,8 +249,20 @@
       $("#q").focus();
     });
     dom.grid.addEventListener("click", (e) => {
+      const add = e.target.closest("[data-add]");
+      if (add) {
+        const p = productById(add.dataset.add);
+        addToCart(p.id, SIZES[0].ml);
+        flashAdded(add);
+        bumpCart();
+        if (window.toast) window.toast(`«${p.name}» به سبد اضافه شد`);
+        return;
+      }
       const btn = e.target.closest("[data-open]");
       if (btn) openQuickView(btn.dataset.open, btn);
+    });
+    $$("[data-jump-cat]").forEach((link) => {
+      link.addEventListener("click", () => setCategory(link.dataset.jumpCat));
     });
     $$("[data-jump]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -281,38 +309,24 @@
 
   /* ---------- Quick view ---------- */
 
-  const qv = { product: null, color: null, ml: SIZES[0].ml };
+  const qv = { product: null, ml: SIZES[0].ml };
 
   function openQuickView(id, opener) {
     const p = productById(id);
     if (!p) return;
     qv.product = p;
-    qv.color = p.colors[0];
     qv.ml = SIZES[0].ml;
 
     $("#qv-cat").textContent = CATEGORY_LABEL[p.cat];
     $("#qv-title").textContent = p.name;
     $("#qv-blurb").textContent = p.blurb;
     $("#qv-inci").textContent = p.inci;
-
-    const colors = $("#qv-colors");
-    colors.replaceChildren(
-      ...p.colors.map((key, i) => {
-        const label = el("label", "swatch");
-        const input = document.createElement("input");
-        input.type = "radio";
-        input.name = "color";
-        input.value = key;
-        input.checked = i === 0;
-        const dot = el("span", "swatch__dot");
-        dot.style.setProperty("--swatch", COLORS[key].glass);
-        dot.setAttribute("title", COLORS[key].name);
-        label.append(input, dot, el("span", "sr-only", COLORS[key].name));
-        return label;
-      })
-    );
+    $("#qv-rating").replaceChildren(ratingNode(p, "rating rating--lg"));
+    $("#qv-art").replaceChildren(artNode(p, "qv__img", `تصویرسازی ${p.name}`));
+    if (p.badge) $("#qv-art").append(el("span", `badge badge--${p.badge}`, BADGE_LABEL[p.badge]));
 
     const sizes = $("#qv-sizes");
+    sizes.closest(".options").hidden = p.cat === "set";
     sizes.replaceChildren(
       ...SIZES.map((s, i) => {
         const label = el("label", "size");
@@ -331,26 +345,30 @@
   }
 
   function updateQuickView() {
-    const p = qv.product;
-    $("#qv-art").innerHTML = productSvg(p, qv.color, `${p.name}، بطری ${COLORS[qv.color].name}`);
-    $("#qv-color-name").textContent = COLORS[qv.color].name;
-    $("#qv-price").textContent = toman(priceFor(p, qv.ml));
+    $("#qv-price").textContent = toman(priceFor(qv.product, qv.ml));
   }
 
   function bindQuickView() {
     const dialog = $("#qv");
     bindDialog(dialog);
     $("#qv-form").addEventListener("change", (e) => {
-      if (e.target.name === "color") qv.color = e.target.value;
       if (e.target.name === "size") qv.ml = Number(e.target.value);
       updateQuickView();
     });
     $("#qv-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      addToCart(qv.product.id, qv.color, qv.ml);
+      addToCart(qv.product.id, qv.ml);
       closeDialog(dialog);
+      bumpCart();
       if (window.toast) window.toast(`«${qv.product.name}» به سبد اضافه شد`);
     });
+  }
+
+  function bumpCart() {
+    const btn = $("#open-cart");
+    btn.classList.remove("is-bumped");
+    void btn.offsetWidth;
+    btn.classList.add("is-bumped");
   }
 
   /* ---------- Cart ---------- */
@@ -361,7 +379,7 @@
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       return Array.isArray(raw)
-        ? raw.filter((l) => productById(l.id) && COLORS[l.color] && sizeByMl(l.ml) && l.qty > 0)
+        ? raw.filter((l) => productById(l.id) && sizeByMl(l.ml) && l.qty > 0)
         : [];
     } catch (err) {
       return [];
@@ -376,16 +394,16 @@
     }
   }
 
-  const lineKey = (l) => `${l.id}|${l.color}|${l.ml}`;
+  const lineKey = (l) => `${l.id}|${l.ml}`;
   const lineTotal = (l) => priceFor(productById(l.id), l.ml) * l.qty;
   const subtotal = () => cart.reduce((sum, l) => sum + lineTotal(l), 0);
   const itemCount = () => cart.reduce((sum, l) => sum + l.qty, 0);
   const shippingFee = () => (cart.length === 0 || subtotal() >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE);
 
-  function addToCart(id, color, ml) {
-    const existing = cart.find((l) => lineKey(l) === `${id}|${color}|${ml}`);
+  function addToCart(id, ml) {
+    const existing = cart.find((l) => lineKey(l) === `${id}|${ml}`);
     if (existing) existing.qty = Math.min(existing.qty + 1, 9);
-    else cart.push({ id, color, ml, qty: 1 });
+    else cart.push({ id, ml, qty: 1 });
     cartChanged();
   }
 
@@ -435,24 +453,25 @@
     const key = lineKey(l);
     const li = el("li", "line");
 
-    const art = el("span", "line__art");
-    art.innerHTML = productSvg(p, l.color);
+    const art = artNode(p, "line__art");
 
     const info = el("div", "line__info");
     info.append(
       el("p", "line__name", p.name),
-      el("p", "line__meta num", `${COLORS[l.color].name}، ${fmt(l.ml)} میلی‌لیتر`)
+      el("p", "line__meta num", p.cat === "set" ? "جعبه‌ی هدیه" : `${fmt(l.ml)} میلی‌لیتر`)
     );
 
     const qty = el("div", "qty");
     qty.setAttribute("role", "group");
     qty.setAttribute("aria-label", `تعداد ${p.name}`);
-    const minus = el("button", "qty__btn", "−");
+    const minus = el("button", "qty__btn");
+    minus.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>';
     minus.type = "button";
     minus.setAttribute("aria-label", "کم کردن یک عدد");
     minus.addEventListener("click", () => changeQty(key, -1));
     const value = el("span", "qty__value num", fmt(l.qty));
-    const plus = el("button", "qty__btn", "+");
+    const plus = el("button", "qty__btn");
+    plus.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>';
     plus.type = "button";
     plus.setAttribute("aria-label", "اضافه کردن یک عدد");
     plus.disabled = l.qty >= 9;
@@ -516,7 +535,7 @@
     e.preventDefault();
     if (!validateCheckout()) return;
     const total = subtotal() + shippingFee();
-    const code = "AB-" + String(Math.floor(10000 + Math.random() * 90000));
+    const code = "آب-" + fmt(Math.floor(10000 + Math.random() * 90000)).replace(/٬/g, "");
     $("#done-text").textContent =
       `${$("#f-name").value.trim()} عزیز، سفارش ${code} به مبلغ ${toman(total)} ثبت شد. ` +
       "این یک فروشگاه نمایشی است؛ کالایی ارسال نمی‌شود.";
@@ -543,15 +562,68 @@
       closeDialog(dialog);
       $("#shelf").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
     });
+    const phone = $("#f-phone");
+    phone.addEventListener("input", () => {
+      const next = phone.value.replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+      if (next !== phone.value) {
+        const pos = phone.selectionStart;
+        phone.value = next;
+        phone.setSelectionRange(pos, pos);
+      }
+    });
     ["name", "phone", "address"].forEach((field) => {
       const input = $(`[data-field="${field}"] input, [data-field="${field}"] textarea`);
       input.addEventListener("input", () => setFieldError(field, ""));
     });
   }
 
+  /* ---------- Newsletter ---------- */
+
+  function bindNewsletter() {
+    const form = $("#newsletter");
+    if (!form) return;
+    const input = $("#nl-email");
+    const msg = $("#nl-msg");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const value = input.value.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      form.classList.toggle("is-error", !ok);
+      form.classList.toggle("is-done", ok);
+      if (!ok) {
+        input.setAttribute("aria-invalid", "true");
+        msg.textContent = "نشانی ایمیل درست به نظر نمی‌رسد؛ لطفاً دوباره بررسی کنید.";
+        input.focus();
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      msg.textContent = "عضو شدید! کد تخفیف ده درصدی به‌زودی به ایمیلتان می‌رسد (نمایشی).";
+      input.value = "";
+    });
+    input.addEventListener("input", () => {
+      form.classList.remove("is-error");
+      input.removeAttribute("aria-invalid");
+      if (!form.classList.contains("is-done")) msg.textContent = "";
+    });
+  }
+
   /* ---------- Init ---------- */
 
+  function bindNavEscape() {
+    const toggle = $("[data-nav-toggle]");
+    const nav = $("#site-nav");
+    if (!toggle || !nav) return;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.hasAttribute("data-open")) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  }
+
   function init() {
+    bindNavEscape();
+    bindNewsletter();
     bindCatalogue();
     bindQuickView();
     bindCart();
