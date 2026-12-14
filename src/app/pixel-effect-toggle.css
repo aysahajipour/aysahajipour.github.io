@@ -1,4 +1,4 @@
-.pixel-effect-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 11px;border:1px solid #607eaf;background:#172943;color:#dcecff;font:650 11px "Vazirmatn Variable",Tahoma,sans-serif;white-space:nowrap;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.pixel-effect-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 11px;border:1px solid #607eaf;background:#172943;color:#dcecff;font:650 11px var(--font-body);white-space:nowrap;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .pixel-effect-toggle:hover{border-color:#27e6f5;background:#234265}
 .pixel-effect-toggle:focus-visible{outline:2px solid #27e6f5;outline-offset:3px}
 .pixel-effect-toggle svg{color:#ff91bf;flex:none}

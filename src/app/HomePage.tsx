@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, Menu, MessageCircle } from "lucide-react";
+import { sameAs, site } from "@/lib/site";
+import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
+import HomeShowcase from "./HomeShowcase";
+import PixelLab from "./PixelLab";
+import ProjectBrief from "./ProjectBrief";
+import HeroCodeWindow from "./HeroCodeWindow";
+import Capabilities from "./Capabilities";
+import IntroStory from "./IntroStory";
+import PixelEffectToggle from "./PixelEffectToggle";
+import ServicesShowcase from "./ServicesShowcase";
+import RealProjects from "./RealProjects";
+import ResumeSection from "./ResumeSection";
+import { allSkills, pick } from "@/lib/skills";
+import { resumePdf, resumeUi } from "@/lib/resume";
+import LanguageSwitcher from "./LanguageSwitcher";
+import LocalePreference from "./LocalePreference";
+import "./home-v2.css";
+import "./hero-code.css";
+import "./brand-theme.css";
+import "./neon-theme.css";
+import "./typography-polish.css";
+import "./homepage-polish.css";
+import "./i18n-layout.css";
+
+export default function HomePage({ lang }: { lang: Locale }) {
+  const t = getDictionary(lang);
+  const home = `${site.url}${localePath(lang, "/")}`;
+  const inLanguage = localeMeta[lang].bcp47;
+  const demoHref = "/demo/";
+  const person = `${site.url}/#person`;
+  const structuredData = { "@context": "https://schema.org", "@graph": [
+    { "@type": "Person", "@id": person, name: site.name, alternateName: [site.nameEn, "Aysa Hajipour", "aysahajipour"], url: `${site.url}/`, image: `${site.url}/opengraph-image.png`, email: `mailto:${site.email}`, telephone: site.phoneIntl, sameAs, jobTitle: t.meta.jobTitle, description: t.meta.description, knowsLanguage: site.languages, address: { "@type": "PostalAddress", addressCountry: "IR" }, knowsAbout: [...new Set(["Web design", "Web development", "API development", "AI integration", "Core Web Vitals", ...allSkills.map(k => k.name)])], subjectOf: { "@type": "DigitalDocument", name: `${site.nameEn} — Resume`, encodingFormat: "application/pdf", url: `${site.url}${resumePdf}` } },
+    { "@type": "ProfessionalService", "@id": `${site.url}/#service`, name: `${t.meta.name} — ${t.meta.serviceName}`, url: `${site.url}/`, image: `${site.url}/opengraph-image.png`, description: t.meta.description, founder: { "@id": person }, email: site.email, telephone: site.phoneIntl, areaServed: site.areaServed, availableLanguage: ["Persian", "English"], priceRange: "$$", sameAs,
+      hasOfferCatalog: { "@type": "OfferCatalog", name: t.meta.servicesCatalog, itemListElement: t.schemaServices.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.description, provider: { "@id": person } } })) } },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, alternateName: site.nameEn, url: `${site.url}/`, inLanguage: ["fa-IR", "en", "fr", "ar"], publisher: { "@id": person }, about: { "@id": person } },
+    { "@type": "ProfilePage", "@id": `${home}#profile`, url: home, name: `${t.meta.name} | ${t.meta.titleSuffix}`, inLanguage, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: { "@id": person } },
+    { "@type": "FAQPage", "@id": `${home}#faq`, inLanguage, mainEntity: t.faq.items.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  ] };
+  const n = t.nav;
+  const demoNote = t.common.persianOnly ? <span className="fa-badge" title={t.common.persianOnly} aria-label={`(${t.common.persianOnly})`}>FA</span> : null;
+  return <main className="studio-home" id="top">
+    {lang === "fa" && <LocalePreference lang={lang} path="/"/>}
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+    <a className="skip-link" href="#main-content">{t.common.skip}</a>
+    <div className="v2-dark-top">
+      <header className="v2-header v2-wrap">
+        <Link href={localePath(lang, "/")} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link>
+        <nav className="v2-nav" aria-label={t.common.mainNav}><a href="#projects">{n.projects}</a><a href="#work">{n.demos}</a><a href="#services">{n.services}</a><a href="#capabilities">{n.capabilities}</a><a href="#resume">{pick(resumeUi.nav, lang)}</a><a href="#about">{n.about}</a><a href="#contact">{n.contact}</a></nav>
+        <div className="v2-header-actions">
+          <LanguageSwitcher lang={lang} path="/" label={t.common.chooseLanguage}/>
+          <PixelEffectToggle t={t.pixelToggle}/>
+          <a href="#project-brief" className="v2-header-contact">{n.start} <ArrowUpLeft size={17}/></a>
+          <details className="v2-mobile-nav" data-autoclose=""><summary aria-label={t.common.openMenu}><Menu size={22}/></summary><nav aria-label={t.common.mobileNav}><a href="#projects">{n.projects}</a><a href="#work">{n.demos}</a><a href="#services">{n.services}</a><a href="#capabilities">{n.capabilities}</a><a href="#resume">{pick(resumeUi.nav, lang)}</a><a href="#approach">{n.approach}</a><a href="#about">{n.about}</a><a href="#contact">{n.contact}</a><a href="#project-brief" className="v2-mobile-nav-cta">{n.start}</a></nav></details>
+        </div>
+      </header>
+      <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> FULL-STACK DEVELOPER / WEB + AI <span>— 2026</span></div><h1>{t.hero.titleA} <em>{t.hero.titleB}</em></h1><p><strong>{t.meta.name}</strong> {t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a>{lang === "fa" ? <Link href={demoHref} className="v2-ghost">{t.hero.primary} <ArrowUpLeft size={17}/></Link> : <a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a>}</div><div className="v2-hero-availability"><span className="v2-availability-icon"><Check size={14}/></span><span>{t.hero.availability}</span></div></div><div className="v2-hero-art"><HeroCodeWindow t={t.hero}/></div><div className="v2-hero-side" aria-hidden="true">SCROLL TO EXPLORE <ArrowDownLeft size={15}/></div></section>
+    </div>
+    <RealProjects lang={lang}/>
+    <IntroStory t={t.intro}/>
+    <section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">03 / INTERACTIVE CONCEPTS</span><span>{t.work.label}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><HomeShowcase t={t.showcase}/></div></section>
+    <ServicesShowcase t={t.services}/>
+    <Capabilities lang={lang} t={t.capabilities}/>
+    <section className="v2-approach v2-wrap" id="approach"><div className="v2-section-label"><span aria-hidden="true">06 / THE PROCESS</span><span>{t.approach.label}</span></div><h2>{t.approach.titleA} <em>{t.approach.titleB}</em></h2><div className="v2-steps">{t.approach.steps.map((step, i) => <article key={step.title}><span>0{i + 1}</span><div className="v2-step-rule"/><h3>{step.title}</h3><p>{step.body}</p></article>)}</div></section>
+    <section className="v2-about" id="about"><div className="v2-wrap v2-about-grid"><div className="v2-about-graphic about-code-card" aria-hidden="true"><div className="about-code-top"><span><i/><i/><i/></span><small>about.aisa.ts</small><b>↗</b></div><div className="about-code-body"><span className="about-code-line"><small>01</small><code><em>const</em> developer = &#123;</code></span><span className="about-code-line"><small>02</small><code>&nbsp;&nbsp;role: <strong>"Full-Stack Developer"</strong>,</code></span><span className="about-code-line"><small>03</small><code>&nbsp;&nbsp;focus: <strong>"Backend + AI"</strong>,</code></span><span className="about-code-line"><small>04</small><code>&nbsp;&nbsp;work: [<strong>"VitMeet"</strong>, <strong>"AsllMarket"</strong>],</code></span><span className="about-code-line"><small>05</small><code>&nbsp;&nbsp;approach: <strong>"build → ship → improve"</strong></code></span><span className="about-code-line"><small>06</small><code>&#125;;</code></span></div><div className="about-code-foot"><span><i/> AVAILABLE FOR NEW PROJECTS</span><span>FA · EN · FR · AR</span></div></div><div className="v2-about-copy"><div className="v2-section-label"><span aria-hidden="true">07 / THE PERSON BEHIND IT</span><span>{t.about.label}</span></div><h2>{t.about.titleA} <em>{t.about.titleB}</em></h2><p>{t.about.p1}</p><p>{t.about.p2}</p><div className="v2-about-links"><a href="#projects" className="v2-inline-link">{t.about.projectsLink} <ArrowUpLeft size={18}/></a><a href={site.github} target="_blank" rel="noopener noreferrer" className="v2-inline-link">{t.about.githubLink} <Github size={18}/></a></div></div></div></section>
+    <ResumeSection lang={lang}/>
+    <ProjectBrief t={t.brief} lang={lang}/>
+    <section className="v2-faq v2-wrap" id="faq"><div className="v2-section-label"><span aria-hidden="true">08 / BEFORE WE BEGIN</span><span>{t.faq.label}</span></div><div className="v2-faq-grid"><div><h2>{t.faq.titleA} <em>{t.faq.titleB}</em></h2><p>{t.faq.body}</p></div><div className="v2-faq-list">{t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
+    <PixelLab t={t.pixelLab} demoHref={demoHref}/>
+    <section className="v2-contact" id="contact"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">10 / LET'S MAKE IT REAL</span><span>{t.contact.label}</span></div><h2>{t.contact.titleA} <em>{t.contact.titleB}</em></h2><p>{t.contact.body}</p><div className="v2-contact-actions"><a href="#project-brief" className="v2-primary">{n.start} <ArrowUpLeft size={18}/></a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="v2-contact-whatsapp">{t.contact.whatsapp} <MessageCircle size={19}/></a><Link href={demoHref} hrefLang="fa" className="v2-contact-whatsapp">{t.contact.demoFirst} {demoNote}<ArrowUpLeft size={18}/></Link></div><div className="v2-contact-info"><a href={`mailto:${site.email}`}>{site.email} <ArrowUpLeft size={17}/></a><a href={`tel:${site.phoneIntl}`} dir="ltr">{lang === "fa" ? site.phone : site.phoneIntl}</a><a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB <ExternalLink size={16}/></a></div></div></section>
+    <div className="mobile-cta-bar"><a href="#project-brief" className="mobile-cta-main">{n.start}</a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mobile-cta-wa" aria-label="WhatsApp"><MessageCircle size={20} aria-hidden="true"/></a></div>
+    <footer className="v2-footer"><div className="v2-wrap"><Link href={localePath(lang, "/")} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link><LanguageSwitcher lang={lang} path="/" label={t.common.chooseLanguage} variant="inline"/><span>© {new Date().getFullYear()} {t.footer.rights}</span><a href="#top">{t.footer.top}</a></div></footer>
+  </main>;
+}

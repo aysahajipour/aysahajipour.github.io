@@ -16,6 +16,7 @@ type BriefOptionPickerProps = {
   options: readonly BriefOption[];
   onChange: (value: string) => void;
   variant?: "project" | "scope" | "contact";
+  pickOne?: string;
 };
 
 export default function BriefOptionPicker({
@@ -25,11 +26,12 @@ export default function BriefOptionPicker({
   options,
   onChange,
   variant = "scope",
+  pickOne = "یک گزینه را انتخاب کن",
 }: BriefOptionPickerProps) {
   const titleId = `brief-${name}-title`;
 
   return <div className={`brief-option-group brief-option-group-${variant}`}>
-    <div className="brief-option-heading"><span id={titleId}>{title}</span><small>یک گزینه را انتخاب کن</small></div>
+    <div className="brief-option-heading"><span id={titleId}>{title}</span><small className="visually-hidden">{pickOne}</small></div>
     <div className="brief-option-grid" role="radiogroup" aria-labelledby={titleId}>
       {options.map((option, index) => {
         const selected = option.value === value;

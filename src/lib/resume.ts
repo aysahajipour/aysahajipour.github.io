@@ -46,6 +46,7 @@ export const resume = {
 
 export const resumeUi = {
   label: t("— رزومه", "— Resume"),
+  nav: t("رزومه", "Resume"),
   download: t("دانلود رزومهٔ کامل (PDF، انگلیسی)", "Download full resume (PDF)"),
   languages: t("زبان‌ها", "Languages"),
   education: t("تحصیلات", "Education"),

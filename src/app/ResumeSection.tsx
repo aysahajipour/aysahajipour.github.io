@@ -4,10 +4,10 @@ import { resume, resumePdf, resumeUi as ui } from "@/lib/resume";
 import { site } from "@/lib/site";
 import "./resume.css";
 
-export default function ResumeSection({ lang = "fa" }: { lang?: Locale }) {
+export default function ResumeSection({ lang }: { lang: Locale }) {
   return <section className="resume" id="resume" aria-labelledby="resume-title">
     <div className="v2-wrap">
-      <div className="v2-section-label"><span>✳ / RESUME</span><span>{pick(ui.label, lang)}</span></div>
+      <div className="v2-section-label"><span aria-hidden="true">✳ / RESUME</span><span>{pick(ui.label, lang)}</span></div>
       <div className="resume-grid">
         <aside className="resume-card">
           <div className="resume-card-top"><FileText size={20} aria-hidden="true"/><span>CV · 2026</span></div>

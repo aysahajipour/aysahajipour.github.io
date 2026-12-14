@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowUpLeft, Check, Copy, ImagePlus, LayoutTemplate, Monitor, Palette, RotateCcw, Smartphone, Sparkles, Type, Upload, Wrench, X } from "lucide-react";
 import SitePreview, { type PreviewConfig } from "./SitePreview";
 import ProtectedStage from "./ProtectedStage";
-import PixelEffectToggle from "../PixelEffectToggle";
+import PixelEffectToggle from "@/app/PixelEffectToggle";
 import TechPreferencePicker from "./TechPreferencePicker";
 import DemoOrder from "./DemoOrder";
 import { requestedTechOptions } from "@/lib/tech";
@@ -102,7 +102,7 @@ export default function DemoBuilder() {
   return <main className="studio builder-page">
     <header className="studio-header"><div className="studio-header-inner">
       <Link href="/" className="studio-back"><ArrowLeft size={17} /> بازگشت به سایت</Link>
-      <span className="studio-label">AYSA / LIVE DEMO STUDIO</span>
+      <span className="studio-label">AISA / LIVE DEMO STUDIO</span>
       <PixelEffectToggle />
       <a href="#request" className="studio-header-cta">سفارش طرح <ArrowUpLeft size={16} /></a>
     </div></header>
@@ -180,6 +180,6 @@ export default function DemoBuilder() {
     </div>
 
     <DemoOrder config={config} tech={selectedTech} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} />
-    <footer className="studio-footer"><Link href="/">AYSA / DEV</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
+    <footer className="studio-footer"><Link href="/">AISA / DEV</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
   </main>;
 }

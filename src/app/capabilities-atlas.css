@@ -6,11 +6,11 @@
 .cap-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
 .cap-stats>div{border:1px solid #536f99;background:linear-gradient(135deg,#1b3050,#1a2a4c);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
 .cap-stats b{font-size:clamp(22px,2.4vw,32px);line-height:1.2;color:#fff;font-weight:800;letter-spacing:0}
-.cap-stats>div:last-child b{font:800 clamp(16px,1.6vw,21px)/1.6 Arial,sans-serif;letter-spacing:.06em;direction:ltr;text-align:right}
+.cap-stats>div:last-child b{font:800 clamp(16px,1.6vw,21px)/1.6 Arial,sans-serif;letter-spacing:.06em;text-align:start}
 .cap-stats span{font-size:12px;color:#a9c0dd}
 .cap-stats>div:nth-child(1) b{color:#7cecf1}.cap-stats>div:nth-child(2) b{color:#b6a1ff}.cap-stats>div:nth-child(3) b{color:#75f0b4}.cap-stats>div:nth-child(4) b{color:#ff91bf}
 .cap-hint{margin-top:12px;font-size:11px;color:#8ea7c7}
-.cap-explain{margin-top:12px;padding:13px 14px;background:#22395b;border-right:3px solid var(--cap-accent);font-size:12px;line-height:1.85;color:#d3e2f3;animation:capIn .22s ease-out}
+.cap-explain{margin-top:12px;padding:13px 14px;background:#22395b;border-inline-start:3px solid var(--cap-accent);font-size:12px;line-height:1.85;color:#d3e2f3;animation:capIn .22s ease-out}
 @keyframes capIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.cap-explain{animation:none}}
 .cap-explain-head,.cap-g-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px}
@@ -32,7 +32,7 @@
 .cap-glossary{margin-top:14px;border:1px solid #536f99;background:#182b48}
 .cap-glossary>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;font-size:14px;color:#dbe8f7}
 .cap-glossary>summary::-webkit-details-marker{display:none}
-.cap-glossary>summary b{color:#ff83b8;margin-left:10px}
+.cap-glossary>summary b{color:#ff83b8;margin-inline-end:10px}
 .cap-glossary>summary i{font:300 26px/1 Arial,sans-serif;font-style:normal;color:#ff83b8;transition:transform .2s}
 .cap-glossary[open]>summary i{transform:rotate(45deg)}
 .cap-glossary>summary:hover{background:#1d3354}

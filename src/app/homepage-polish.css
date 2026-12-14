@@ -3,15 +3,15 @@
 .studio-home .v2-kicker{flex-wrap:wrap;line-height:1.5}
 .studio-home .v2-work-heading h2{max-width:none}
 .studio-home .v2-about-graphic.about-code-card{height:auto;min-height:440px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;overflow:hidden;background:#101d36;background-image:radial-gradient(circle at 88% 74%,#ad5cff35,transparent 37%),linear-gradient(90deg,#4587ff14 1px,transparent 1px),linear-gradient(#4587ff14 1px,transparent 1px);background-size:auto,23px 23px,23px 23px;border:1px solid #52709a;box-shadow:10px 10px 0 #0b1e36}
-.about-code-top,.about-code-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:ltr;padding:14px 18px;background:#132849;border-bottom:1px solid #45648d;color:#aec3e6;font:700 10px/1.4 Consolas,monospace;letter-spacing:.04em}
+.about-code-top,.about-code-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:ltr;padding:14px 18px;background:#132849;border-bottom:1px solid #45648d;color:#aec3e6;font:700 10px/1.4 var(--font-mono);letter-spacing:.04em}
 .about-code-top>span{display:flex;gap:5px}
 .about-code-top i{display:block;width:7px;height:7px;background:#ad5cff}
 .about-code-top i:nth-child(2){background:#27e6f5}
 .about-code-top i:nth-child(3){background:#ff66ac}
 .about-code-top b{color:#62f5a5;font-size:17px}
 .about-code-body{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:38px 22px;direction:ltr;overflow:hidden}
-.about-code-line{display:flex;align-items:baseline;gap:18px;white-space:nowrap;font:13px/1.5 Consolas,monospace;color:#d8e7ff}
-.about-code-line small{min-width:20px;color:#6d91bb;font:11px Consolas,monospace}
+.about-code-line{display:flex;align-items:baseline;gap:18px;white-space:nowrap;font:13px/1.5 var(--font-mono);color:#d8e7ff}
+.about-code-line small{min-width:20px;color:#6d91bb;font:11px var(--font-mono)}
 .about-code-line em{color:#bd94ff;font-style:normal}
 .studio-home .about-code-card .about-code-line strong{color:#61eadb;font-size:inherit;line-height:inherit;letter-spacing:normal;font-weight:500;text-shadow:none}
 .about-code-foot{border-top:1px solid #45648d;border-bottom:0;background:#162b4b}

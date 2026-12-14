@@ -1,16 +1,27 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
+import { languageAlternates, localePath, locales } from "@/i18n";
 
 export const dynamic = "force-static";
 
+const absolute = (languages: Record<string, string>) => Object.fromEntries(Object.entries(languages).map(([k, v]) => [k, `${site.url}${v}`]));
+
 // Only indexable, canonical URLs belong here. The /showcase/* demos are
 // fictional businesses marked noindex, so they are deliberately left out.
+// Every page except the Persian-only demo studio exists in fa, en, fr and ar.
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  const localized = (path: string, priority: number) => locales.map(lang => ({
+    url: `${site.url}${localePath(lang, path)}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: lang === "fa" ? priority : Math.round(priority * 9) / 10,
+    alternates: { languages: absolute(languageAlternates(path)) },
+  }));
   return [
-    { url: `${site.url}/`, lastModified, changeFrequency: "monthly", priority: 1 },
-    ...projects.map(p => ({ url: `${site.url}/work/${p.slug}/`, lastModified, changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...localized("/", 1),
+    ...projects.flatMap(p => localized(`/work/${p.slug}/`, 0.8)),
     { url: `${site.url}/demo/`, lastModified, changeFrequency: "monthly", priority: 0.7 },
   ];
 }

@@ -118,8 +118,8 @@ export const skillGroups: SkillGroup[] = [
 
 export const allSkills = skillGroups.flatMap(g => g.skills.map(s => ({ ...s, group: g.n })));
 
-/** Same union as the i18n work ("@/i18n/config"); swap this for that import once it lands. */
-export type Locale = "fa" | "en" | "fr" | "ar";
+import type { Locale } from "@/i18n/config";
+export type { Locale };
 /** Pick the string for a locale; fr/ar fall back to English, anything missing to Persian. */
 export const pick = (x: Text, locale: Locale = "fa") => x[locale] ?? (locale === "fa" ? x.fa : x.en) ?? x.fa;
 
@@ -146,6 +146,9 @@ export const skillsUi = {
   empty: t("چیزی پیدا نشد. واژهٔ دیگری امتحان کن یا مستقیم بپرس.", "Nothing found. Try another word or just ask."),
   ctaProject: t("دربارهٔ پروژه‌ات صحبت کنیم", "Let's talk about your project"),
   ctaResume: t("دیدن رزومه", "See resume"),
+  botDaily: t("⏰ هر روز ۹ صبح", "⏰ Daily, 9 am"),
+  botCollect: t("جمع‌آوری داده", "Collect data"),
+  botDone: t("گزارش در تلگرام ✓", "Report on Telegram ✓"),
 };
 
 /** Format a number with the locale's digits. */
