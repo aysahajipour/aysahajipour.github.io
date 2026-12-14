@@ -14,6 +14,10 @@ const base = [
   { slug: "realestate", n: "04", eyebrow: "PROPERTY / DISCOVERY", accent: "#9bb8ff" },
   { slug: "hotel", n: "05", eyebrow: "TRAVEL / BOOKING", accent: "#ffd09b" },
   { slug: "fitness", n: "06", eyebrow: "FITNESS / COACHING", accent: "#bb94ff" },
+  { slug: "beauty", n: "07", eyebrow: "BEAUTY / BOOKING", accent: "#f2b0b0" },
+  { slug: "law", n: "08", eyebrow: "LAW / CONSULTATION", accent: "#e2c18a" },
+  { slug: "interior", n: "09", eyebrow: "INTERIOR / PORTFOLIO", accent: "#f0a07c" },
+  { slug: "education", n: "10", eyebrow: "EDUCATION / ENROLMENT", accent: "#7fd6d0" },
 ] as const;
 
 export default function HomeShowcase({ t }: { t: Dictionary["showcase"] }) {
@@ -43,7 +47,7 @@ export default function HomeShowcase({ t }: { t: Dictionary["showcase"] }) {
     <div className="v2-showcase-panel" id="showcase-panel" role="tabpanel" aria-labelledby={`showcase-tab-${active.slug}`} tabIndex={0} style={{ "--concept-accent": active.accent } as CSSProperties}>
       <AnimatePresence mode="wait">
         <motion.div key={active.slug} className="v2-showcase-inner" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.28, ease: "easeOut" }}>
-          <div className="concept-header" aria-hidden="true"><span><i/> PIXEL / {active.eyebrow}</span><span>CONCEPT {active.n} / 06</span></div>
+          <div className="concept-header" aria-hidden="true"><span><i/> PIXEL / {active.eyebrow}</span><span>CONCEPT {active.n} / {String(items.length).padStart(2, "0")}</span></div>
           <div className="concept-layout">
             <div className="concept-copy">
               <span className="concept-eyebrow">{t.demoLabel} / {active.label}</span>
@@ -63,7 +67,7 @@ export default function HomeShowcase({ t }: { t: Dictionary["showcase"] }) {
               <div className="concept-browser-footer"><span>{active.tags[0]}</span><span>{active.tags[1]}</span><span>{active.tags[2]}</span></div>
             </div>
           </div>
-          <div className="concept-bottom" aria-hidden="true"><span>DESIGNED FOR THE BUSINESS, BUILT FOR THE PERSON.</span><span>↗ {active.n} / 06</span></div>
+          <div className="concept-bottom" aria-hidden="true"><span>DESIGNED FOR THE BUSINESS, BUILT FOR THE PERSON.</span><span>↗ {active.n} / {String(items.length).padStart(2, "0")}</span></div>
         </motion.div>
       </AnimatePresence>
     </div>

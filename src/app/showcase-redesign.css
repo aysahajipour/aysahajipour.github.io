@@ -58,6 +58,20 @@
 .concept-fitness .concept-browser-body{background:linear-gradient(130deg,#221d42,#4c376d 65%,#8b4e93)}
 .concept-fitness .concept-art-main{width:74%;aspect-ratio:1;left:8%;top:7%;border:17px solid #bd8ff0;border-inline-start-color:#fc79b6;border-bottom-color:#fc79b6;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 22px #d69dff77}
 .concept-fitness .concept-art-detail{width:44%;height:5px;left:24%;top:51%;background:#f8c2e5;transform:rotate(-35deg)}
+.concept-beauty .concept-browser-body{background:radial-gradient(circle at 22% 40%,#f6d3cf,transparent 55%),linear-gradient(140deg,#f8ece4,#e9c2bd)}
+.concept-beauty .concept-browser-copy strong,.concept-beauty .concept-browser-copy p{color:#5a3440}
+.concept-beauty .concept-art-main{inset:8% 20% 10% 20%;border:10px solid #d9b77c;border-radius:999px 999px 18px 18px;background:radial-gradient(circle at 50% 38%,#fff6ec 0 22%,#f1c9c2 23% 60%,#c98b8b 61%)}
+.concept-beauty .concept-art-detail{width:46%;height:8%;bottom:10%;left:27%;border-radius:8px;background:#7fa38f}
+.concept-law .concept-browser-body{background:linear-gradient(150deg,#1d2742,#2e3a5c 60%,#4b3a2c)}
+.concept-law .concept-art-main{width:62%;aspect-ratio:1;top:10%;left:19%;border:3px solid #d8b878;border-radius:50%;background:repeating-conic-gradient(from 0deg,#d8b87822 0 6deg,transparent 6deg 12deg),radial-gradient(circle,#2b3654 0 54%,#d8b878 55% 57%,#232d48 58%)}
+.concept-law .concept-art-detail{width:56%;height:4px;top:52%;left:22%;background:#d8b878;box-shadow:0 -40px 0 -1px #d8b87877}
+.concept-interior .concept-browser-body{background:linear-gradient(160deg,#f3e8d6,#e6d2b5 58%,#cfa889)}
+.concept-interior .concept-browser-copy strong,.concept-interior .concept-browser-copy p{color:#4b3326}
+.concept-interior .concept-art-main{inset:10% 14% 22% 14%;border-radius:999px 999px 0 0;background:linear-gradient(#f9f1e4 0 62%,#d9c3a4 62%);box-shadow:inset 0 0 0 10px #c4673f}
+.concept-interior .concept-art-detail{width:58%;height:16%;bottom:14%;left:21%;border-radius:40px 40px 10px 10px;background:#c4673f;box-shadow:0 14px 0 -6px #7d8452}
+.concept-education .concept-browser-body{background:linear-gradient(140deg,#1f5f63,#2f8a8f 62%,#e3b23c)}
+.concept-education .concept-art-main{width:64%;height:56%;top:16%;left:18%;border-radius:12px;background:linear-gradient(#f6f3ea 0 78%,#e3b23c 78%);box-shadow:10px 10px 0 #ef7b6a}
+.concept-education .concept-art-detail{width:40%;height:5px;top:30%;left:30%;background:#2f8a8f;box-shadow:0 14px 0 #2f8a8f88,0 28px 0 #2f8a8f55}
 @media(max-width:1050px){.studio-home .showcase-redesign{grid-template-columns:160px minmax(0,1fr)}.studio-home .showcase-redesign .v2-showcase-tabs button{padding:11px;min-height:72px}.studio-home .showcase-redesign .v2-showcase-tabs button strong{font-size:13px}.concept-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}.concept-browser{min-height:310px}}
 @media(max-width:800px){.studio-home .showcase-redesign{grid-template-columns:1fr}.studio-home .showcase-redesign .v2-showcase-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.studio-home .showcase-redesign .v2-showcase-tabs button{min-width:0;width:100%;min-height:58px}.studio-home .showcase-redesign .v2-showcase-panel{min-height:510px}.concept-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
 @media(max-width:600px){.studio-home .showcase-redesign .v2-showcase-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-home .showcase-redesign .v2-showcase-inner{padding:16px;position:relative;min-height:690px}.studio-home .showcase-redesign .v2-showcase-panel{min-height:0}.concept-layout{grid-template-columns:1fr;gap:18px;align-content:start}.studio-home .concept-copy h3{font-size:25px}.studio-home .concept-copy>p{font-size:12px}.concept-tags{margin-top:10px}.studio-home .concept-cta{margin-top:16px}.concept-browser{min-height:260px}.concept-browser-body{min-height:200px}.concept-browser-copy strong{font-size:22px}.concept-bottom span:first-child{display:none}}
