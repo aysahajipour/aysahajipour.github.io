@@ -10,40 +10,42 @@ const messages: Record<Reason, { title: string; text: string }> = {
   away: { title: "پیش‌نمایش موقتاً پنهان شد", text: "وقتی صفحه از دید خارج می‌شود، دمو پنهان می‌ماند. برای ادامهٔ ویرایش روی صفحه کلیک کنید." },
   capture: { title: "این دمو برای ثبت تصویر نیست", text: "پیش‌نمایش فقط برای دیدن و آزمودن است. نسخهٔ کامل و بدون نشان، پس از سفارش ساخته و تحویل می‌شود." },
   print: { title: "چاپ و ذخیرهٔ دمو در دسترس نیست", text: "اگر این طرح را دوست دارید، همین تنظیمات را برای ساخت سایت واقعی بفرستید." },
-  tamper: { title: "نشان پیش‌نمایش تغییر کرده است", text: "پیش‌نمایش بدون نشان «نسخهٔ نمایشی» نمایش داده نمی‌شود. صفحه را دوباره بارگذاری کنید." },
+  tamper: { title: "نشان پیش‌نمایش تغییر کرده است", text: "پیش‌نمایش بدون نشان استودیو نمایش داده نمی‌شود. صفحه را دوباره بارگذاری کنید." },
 };
 
-/** Draws the single, large, faint watermark with the page's own font and hands it to CSS as a data: URL (allowed by the CSP). */
-function drawMark(brand: string, code: string) {
+/** Draws a quiet, centred studio mark (spaced "PREVIEW", hairline, studio name, visit code)
+ *  with the page's own font and hands it to CSS as a data: URL (allowed by the CSP). */
+function drawMark(_brand: string, code: string) {
   const canvas = document.createElement("canvas");
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  const w = 900, h = 420;
+  const w = 760, h = 260;
   canvas.width = w * ratio; canvas.height = h * ratio;
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
   ctx.scale(ratio, ratio);
   ctx.translate(w / 2, h / 2);
-  ctx.rotate(-0.22);
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.direction = "rtl";
-  ctx.shadowColor = "rgba(0,0,0,0.22)";
-  ctx.shadowBlur = 12;
-  ctx.fillStyle = "rgba(255,255,255,0.5)";
-  ctx.font = "900 104px 'Vazirmatn Variable', Tahoma, sans-serif";
-  ctx.fillText("نسخهٔ نمایشی", 0, -24);
-  ctx.shadowBlur = 0;
-  ctx.lineWidth = 1.5;
-  ctx.strokeStyle = "rgba(0,0,0,0.14)";
-  ctx.strokeText("نسخهٔ نمایشی", 0, -24);
-  ctx.font = "700 24px 'Vazirmatn Variable', Tahoma, sans-serif";
-  ctx.fillText(`AISA / DEV  •  ${brand.slice(0, 24)}  •  ${code}`, 0, 64);
+  ctx.shadowColor = "rgba(0,0,0,0.18)";
+  ctx.shadowBlur = 10;
+  ctx.fillStyle = "rgba(255,255,255,0.55)";
+  ctx.strokeStyle = "rgba(255,255,255,0.55)";
+  const spaced = (text: string) => text.split("").join("\u200A\u2009");
+  ctx.font = "250 68px 'Vazirmatn Variable', 'Helvetica Neue', Arial, sans-serif";
+  ctx.fillText(spaced("PREVIEW"), 0, -30);
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(-70, 26); ctx.lineTo(70, 26); ctx.stroke();
+  ctx.font = "600 14px 'Vazirmatn Variable', 'Helvetica Neue', Arial, sans-serif";
+  ctx.fillText(spaced("AYSA STUDIO"), 0, 56);
+  ctx.font = "500 10px 'Vazirmatn Variable', 'Helvetica Neue', Arial, sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,0.4)";
+  ctx.fillText(code, 0, 84);
   return canvas.toDataURL("image/png");
 }
 
 function sessionCode() {
-  const day = new Intl.DateTimeFormat("fa-IR", { month: "2-digit", day: "2-digit" }).format(new Date());
-  return `${Math.random().toString(36).slice(2, 7).toUpperCase()} • ${day}`;
+  const day = new Intl.DateTimeFormat("en-GB", { month: "2-digit", day: "2-digit" }).format(new Date());
+  return `${Math.random().toString(36).slice(2, 7).toUpperCase()} · ${day}`;
 }
 
 export default function ProtectedStage({ brand, device, children }: { brand: string; device: "desktop" | "mobile"; children: ReactNode }) {
@@ -132,14 +134,14 @@ export default function ProtectedStage({ brand, device, children }: { brand: str
 
   return <div ref={stageRef} className={`ps ps-${device}${reason ? " ps-shielded" : ""}${reason === "tamper" ? " ps-tampered" : ""}`} onPointerDown={() => { if (reasonRef.current === "away") release(); }}>
     <div className="ps-frame">
-      <div className="ps-chrome" aria-hidden="true"><span className="ps-dots"><i /><i /><i /></span><span className="ps-url"><ShieldCheck size={12} /> {brand ? `${brand} — ` : ""}نسخهٔ نمایشی</span></div>
+      <div className="ps-chrome" aria-hidden="true"><span className="ps-dots"><i /><i /><i /></span><span className="ps-url"><ShieldCheck size={12} /> {brand ? `${brand} · ` : ""}پیش‌نمایش</span></div>
       <div className="ps-viewport">
         <div className="ps-scroll" tabIndex={0} aria-label="پیش‌نمایش زندهٔ سایت">
           <div className="ps-content">{children}</div>
         </div>
         <div ref={markRef} className="ps-mark" aria-hidden="true" style={tile ? { backgroundImage: `url("${tile}")` } : undefined} />
       </div>
-      <div className="ps-ribbon"><span><b>DEMO</b> این صفحه فقط برای دیدن است؛ ذخیره، چاپ و استفاده از آن ممکن نیست.</span><a href="#request">سفارش همین طرح <ArrowUpLeft size={15} /></a></div>
+      <div className="ps-ribbon"><span>پیش‌نمایش اختصاصی طرح شما در <b>AYSA STUDIO</b></span><a href="#request">سفارش همین طرح <ArrowUpLeft size={15} /></a></div>
       {msg && <div className="ps-shield" role="alert">
         <EyeOff size={30} />
         <strong>{msg.title}</strong>
