@@ -30,6 +30,32 @@ export function urlAuthError(): string {
   return "ورود با این لینک انجام نشد. دوباره امتحان کن؛ اگر لینک را در مرورگر دیگری باز کرده‌ای، آن را در همان مرورگری باز کن که درخواست دادی.";
 }
 
+/** Removes Supabase's ?error=… / #error=… from the address bar once the message is on screen. */
+export function clearUrlAuthError() {
+  if (typeof window === "undefined") return;
+  const { pathname, search, hash } = window.location;
+  const params = new URLSearchParams(search);
+  for (const key of ["error", "error_code", "error_description"]) params.delete(key);
+  const query = params.toString();
+  const keepHash = hash && !/(^#|&)error/.test(hash) ? hash : "";
+  window.history.replaceState(window.history.state, "", pathname + (query ? `?${query}` : "") + keepHash);
+}
+
+/** Runs `fn` every `ms` while the tab is visible, and once more when the visitor comes back to it. */
+export function usePolling(fn: () => void, ms: number, enabled = true) {
+  useEffect(() => {
+    if (!enabled) return;
+    const timer = window.setInterval(() => { if (document.visibilityState === "visible") fn(); }, ms);
+    const onVisible = () => { if (document.visibilityState === "visible") fn(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
+  }, [fn, ms, enabled]);
+}
+
+export function UnreadDot() {
+  return <span className="p-dot" role="img" aria-label="تازه" title="پیام یا تغییر تازه" />;
+}
+
 export function errorMessage(e: unknown) {
   return e instanceof PanelError ? e.message : "خطایی پیش آمد. دوباره تلاش کن.";
 }

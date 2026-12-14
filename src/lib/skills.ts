@@ -9,7 +9,7 @@ export type Text = { fa: string; en: string; fr: string; ar: string };
 export type Skill = { name: string; kind: Text; what: Text; like: Text; used?: Text };
 export type SkillGroup = {
   n: string;
-  eyebrow: string;
+  eyebrow: Text;
   title: Text;
   detail: Text;
   skills: Skill[];
@@ -20,7 +20,7 @@ const t = (fa: string, en: string, fr: string, ar: string): Text => ({ fa, en, f
 export const skillGroups: SkillGroup[] = [
   {
     n: "01",
-    eyebrow: "FRONTEND & UI",
+    eyebrow: t("فرانت‌اند و رابط", "Frontend & UI", "Front-end et UI", "الواجهة الأمامية"),
     title: t("رابط کاربری و سایت اختصاصی", "Interfaces and custom websites", "Interfaces et sites sur mesure", "واجهات المستخدم والمواقع المخصصة"),
     detail: t("همان بخشی که کاربر می‌بیند و لمس می‌کند؛ از سایت معرفی تا فروشگاه و پنل مدیریت، در موبایل و دسکتاپ.", "Everything a visitor sees and touches, from a landing page to a shop or admin panel, on phone and desktop.", "Tout ce que le visiteur voit et touche, de la page vitrine à la boutique en ligne ou au panneau d'administration, sur mobile comme sur ordinateur.", "كل ما يراه الزائر ويتفاعل معه، من صفحة التعريف إلى المتجر الإلكتروني أو لوحة الإدارة، على الهاتف والحاسوب."),
     skills: [
@@ -34,7 +34,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     n: "02",
-    eyebrow: "BACKEND & API",
+    eyebrow: t("بک‌اند و API", "Backend & API", "Back-end et API", "الخادم وواجهات API"),
     title: t("منطق محصول و اتصال سرویس‌ها", "Product logic and connected services", "Logique métier et services connectés", "منطق المنتج وربط الخدمات"),
     detail: t("پشت صحنهٔ هر محصول: حساب کاربری، پرداخت، ذخیرهٔ اطلاعات و گفت‌وگوی سرویس‌ها با هم.", "The back room of every product: accounts, payments, stored data and services talking to each other.", "Les coulisses de tout produit : comptes utilisateurs, paiements, données enregistrées et services qui communiquent entre eux.", "الكواليس خلف كل منتج: حسابات المستخدمين والدفع وحفظ البيانات وتواصل الخدمات فيما بينها."),
     skills: [
@@ -52,7 +52,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     n: "03",
-    eyebrow: "AI & LLM",
+    eyebrow: t("هوش مصنوعی و LLM", "AI & LLM", "IA et LLM", "الذكاء الاصطناعي وLLM"),
     title: t("هوش مصنوعیِ کاربردی", "Practical AI", "L'IA au service du concret", "ذكاء اصطناعي عملي"),
     detail: t("چت‌بات، دستیار و جست‌وجویی که به دادهٔ واقعی کسب‌وکار تکیه کند؛ روی سرویس‌های آماده یا سرور اختصاصی.", "Chatbots, assistants and search that rely on a business's real data, on hosted models or private servers.", "Chatbots, assistants et recherche qui s'appuient sur les vraies données de l'entreprise, via des modèles hébergés ou des serveurs privés.", "روبوتات محادثة ومساعدون وبحث يعتمد على بيانات النشاط التجاري الحقيقية، عبر نماذج جاهزة أو خوادم خاصة."),
     skills: [
@@ -70,7 +70,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     n: "04",
-    eyebrow: "DATA & OPERATIONS",
+    eyebrow: t("داده و زیرساخت", "Data & operations", "Données et exploitation", "البيانات والتشغيل"),
     title: t("داده، استقرار و نگهداری", "Data, deployment and upkeep", "Données, mise en production et maintenance", "البيانات والنشر والصيانة"),
     detail: t("محصول را با پایگاه داده، سرور، استقرار و پایش به استفادهٔ واقعی می‌رسانم و بعد از انتشار هم سالم نگهش می‌دارم.", "I take products into real use with databases, servers, deployment and monitoring, and keep them healthy after launch.", "Je mène les produits jusqu'à l'usage réel grâce aux bases de données, aux serveurs, au déploiement et à la supervision, et je les garde en bonne santé après le lancement.", "أوصل المنتجات إلى الاستخدام الفعلي عبر قواعد البيانات والخوادم والنشر والمراقبة، وأحافظ على سلامتها بعد الإطلاق."),
     skills: [
@@ -88,7 +88,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     n: "05",
-    eyebrow: "GROWTH & TECHNICAL SEO",
+    eyebrow: t("رشد و سئوی فنی", "Growth & technical SEO", "Croissance et SEO technique", "النمو وتحسين محركات البحث"),
     title: t("دیده‌شدن، سنجش و انتشار", "Visibility, measurement and launch", "Visibilité, mesure et lancement", "الظهور والقياس والإطلاق"),
     detail: t("پایهٔ فنی دیده‌شدن در گوگل، سنجش رفتار کاربر، تبلیغات و انتشار اپ در فروشگاه‌ها.", "The technical base for being found on Google, measuring visitors, running ads and publishing apps to the stores.", "Les bases techniques pour être trouvé sur Google, mesurer les visites, diffuser des publicités et publier des applications sur les stores.", "الأساس التقني للظهور في Google وقياس سلوك الزوار وإدارة الإعلانات ونشر التطبيقات في المتاجر."),
     skills: [
@@ -104,7 +104,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     n: "06",
-    eyebrow: "BOTS & AUTOMATION",
+    eyebrow: t("ربات و خودکارسازی", "Bots & automation", "Bots et automatisation", "الروبوتات والأتمتة"),
     title: t("بات و خودکارسازی", "Bots and automation", "Bots et automatisation", "الروبوتات والأتمتة"),
     detail: t("کارهای تکراری را به نرم‌افزار می‌سپارم تا تیم وقتش را روی کار مهم بگذارد.", "I hand repetitive work to software so the team can spend its time on what matters.", "Je confie les tâches répétitives aux logiciels pour que l'équipe consacre son temps à l'essentiel.", "أوكل الأعمال المتكررة إلى البرمجيات ليتفرّغ الفريق لما هو مهم."),
     skills: [
@@ -135,6 +135,8 @@ export const skillsUi = {
   statAreas: t("حوزهٔ تخصصی", "areas", "domaines", "مجالات تخصص"),
   statLive: t("محصول در حال اجرا", "live products", "produits en service", "منتجات قيد التشغيل"),
   statLangs: t("زبان‌های همکاری", "working languages", "langues de travail", "لغات العمل"),
+  more: t("نمایش مهارت‌ها", "Show skills", "Voir les compétences", "عرض المهارات"),
+  less: t("بستن", "Hide skills", "Masquer", "إخفاء المهارات"),
   hint: t("روی یکی از نام‌ها بزن ↑", "Tap a name above ↑", "Touchez un nom ci-dessus ↑", "اضغط على أحد الأسماء في الأعلى ↑"),
   usedIn: t("در کار واقعی:", "Used for real:", "En situation réelle :", "في العمل الفعلي:"),
   glossaryTitle: t("راهنمای ساده", "Plain guide", "Guide simple", "دليل مبسّط"),

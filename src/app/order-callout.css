@@ -24,3 +24,5 @@
 .v2-header-contact.v2-header-order:hover{background:#ad5cff;border-color:#ad5cff;color:#14213b}
 /* On phones the site's bottom CTA bar already carries the order button. */
 @media (max-width:640px){.order-fab{display:none}}
+/* Desktop has the order button in the sticky header, so the floating one is only for tablets. */
+@media (min-width:1025px){.order-fab{display:none}}

@@ -27,7 +27,7 @@ export default function ServicesShowcase({ t }: { t: Dictionary["services"] }) {
   const [selected, setSelected] = useState(0);
   const current = services[selected];
   return <section className="v2-services services-showcase" id="services" aria-labelledby="services-title"><div className="v2-wrap">
-    <div className="v2-section-label"><span aria-hidden="true">04 / WHAT I CAN BUILD</span><span>{t.label}</span></div>
+    <div className="v2-section-label"><span aria-hidden="true">03 / WHAT I CAN BUILD</span><span>{t.label}</span></div>
     <div className="v2-services-heading"><h2 id="services-title">{t.titleA} <em>{t.titleB}</em></h2><p>{t.body}</p></div>
     <div className="services-interactive"><div className="services-options" role="group" aria-label={t.groupAria}>{services.map((service, index) => { const Icon = service.icon; return <button type="button" aria-pressed={selected === index} className={selected === index ? "active" : ""} key={service.n} onClick={() => setSelected(index)}><span className="service-option-number">{service.n}</span><Icon size={19} strokeWidth={1.7}/><span className="service-option-copy"><strong>{service.title}</strong><small>{service.subtitle}</small></span><ArrowUpLeft size={17}/></button>; })}</div>
       <div className="service-feature" aria-live="polite" key={current.n}><div className="service-feature-copy"><span>{t.serviceWord} {current.n} / {current.title}</span><h3>{current.headline}</h3><p>{current.body}</p><div className="service-deliverables"><strong>{t.deliverables}</strong>{current.outputs.map(item => <span key={item}>✳ {item}</span>)}</div><a href="#project-brief">{t.request} <ArrowUpLeft size={16}/></a></div><ServiceVisual kind={current.kind} v={t.visual}/></div>

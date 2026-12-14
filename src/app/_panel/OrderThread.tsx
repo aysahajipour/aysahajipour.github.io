@@ -6,7 +6,13 @@ import type { Backend, Message } from "@/lib/panel/types";
 import { errorMessage, fmtDate } from "./ui";
 
 /** Conversation about one order, shared by the customer and admin panels. */
-export default function OrderThread({ api, orderId, asAdmin, disabled }: { api: Backend; orderId: string; asAdmin: boolean; disabled?: boolean }) {
+export default function OrderThread({ api, orderId, asAdmin, closed, onSent }: {
+  api: Backend; orderId: string; asAdmin: boolean;
+  /** Why the composer is hidden (e.g. the order was delivered); undefined keeps it open. */
+  closed?: string;
+  /** Called after a message was sent, so the panel can reload the order (its activity time changed). */
+  onSent?: () => void;
+}) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);
@@ -29,7 +35,7 @@ export default function OrderThread({ api, orderId, asAdmin, disabled }: { api: 
     const text = body.trim();
     if (!text || busy) return;
     setBusy(true); setError("");
-    try { await api.sendMessage(orderId, text); setBody(""); await load(); } catch (err) { setError(errorMessage(err)); }
+    try { await api.sendMessage(orderId, text); setBody(""); await load(); onSent?.(); } catch (err) { setError(errorMessage(err)); }
     setBusy(false);
   }
 
@@ -41,13 +47,13 @@ export default function OrderThread({ api, orderId, asAdmin, disabled }: { api: 
         const mine = m.from_admin === asAdmin;
         return <div key={m.id} className={`p-msg ${mine ? "mine" : ""}`}>
           <small>{m.from_admin ? "آیسا حاجی‌پور" : asAdmin ? "مشتری" : "شما"} · {fmtDate(m.created_at)}</small>
-          <p>{m.body}</p>
+          <p dir="auto">{m.body}</p>
         </div>;
       })}
       <div ref={endRef} />
     </div>
-    {disabled ? <p className="p-muted">گفت‌وگوی این سفارش بسته شده است.</p> : <form className="p-thread-form" onSubmit={send}>
-      <textarea rows={2} value={body} maxLength={2000} onChange={e => setBody(e.target.value)} placeholder="پیامت را بنویس…" aria-label="متن پیام"
+    {closed ? <p className="p-muted">{closed}</p> : <form className="p-thread-form" onSubmit={send}>
+      <textarea rows={2} value={body} maxLength={2000} onChange={e => setBody(e.target.value)} placeholder="پیامت را بنویس…" aria-label="متن پیام" dir="auto"
         onKeyDown={e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) void send(e); }} />
       <button type="submit" className="p-btn p-btn-primary" disabled={busy || !body.trim()} aria-label="ارسال پیام"><Send size={17} /> ارسال</button>
     </form>}

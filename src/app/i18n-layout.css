@@ -40,7 +40,7 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 @media(max-width:640px){.studio-home .v2-header-contact{display:none}.studio-home .v2-header-actions{gap:8px}}
 @media(max-width:420px){.studio-home .pixel-effect-toggle{display:none}.studio-home .v2-header{gap:12px}}
 @media(hover:none){.pixel-effect-toggle{display:none}}
-.fa-badge{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:20px;font:700 10px/1 var(--font-label);letter-spacing:.04em;opacity:.75}
+.fa-badge{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:20px;font:700 12px/1 var(--font-label);letter-spacing:.04em;opacity:.75}
 @media(max-width:900px){.studio-home .v2-header .lang-switch,.work-top-inner .lang-switch{position:static}.studio-home .v2-header .lang-menu,.work-top-inner .lang-menu{inset-inline-start:auto;inset-inline-end:0;top:calc(100% - 6px)}.work-top-inner{position:relative}}
 
 /* ---- Review fixes ---- */
@@ -56,7 +56,7 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 .studio-home .cap-search-result>span{color:#235a85}
 
 /* Small print: mono labels ≥11px. */
-.studio-home .v2-section-label>span:first-child,.studio-home .v2-kicker,.studio-home .concept-header,.studio-home .concept-bottom,.studio-home .real-project-top,.studio-home .work-kicker{font-size:11px!important}
+.studio-home .v2-section-label>span:first-child,.studio-home .v2-kicker,.studio-home .concept-header,.studio-home .concept-bottom,.studio-home .real-project-top,.studio-home .work-kicker{font-size:12px!important}
 .studio-home .real-project-card ul li,.studio-home .work-stack li{font-size:12px}
 
 /* Touch targets. */
@@ -76,6 +76,8 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
   .mobile-cta-main{flex:1;min-height:48px;display:grid;place-items:center;border-radius:40px;background:#27e6f5;color:#06202a;font-weight:700;font-size:15px}
   .mobile-cta-wa{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #62f5a5;color:#62f5a5}
   .studio-home .v2-footer{padding-bottom:76px}
+  .mobile-cta-bar{transition:transform .25s ease,opacity .25s ease}
+  .mobile-cta-bar.is-hidden{opacity:0;transform:translateY(140%);pointer-events:none}
 }
 [dir=ltr] .studio-home .work-kicker{justify-content:flex-start;text-align:left}
 

@@ -26,7 +26,7 @@
 .brief-simple-form .brief-option-card.selected{border-color:#27e6f5;background:#173a52}
 .brief-simple-form .brief-option-card:has(input:focus-visible){outline:3px solid #27e6f5;outline-offset:2px}
 .brief-simple-form .brief-option-card input{position:absolute;opacity:0;pointer-events:none}
-.brief-simple-form .brief-option-marker{flex:none;min-width:34px;height:28px;padding:0 4px;display:grid;place-items:center;border-radius:6px;background:#22375a;color:#b9cbe6;font:700 11px/1 var(--font-mono)}
+.brief-simple-form .brief-option-marker{flex:none;min-width:34px;height:28px;padding:0 4px;display:grid;place-items:center;border-radius:6px;background:#22375a;color:#b9cbe6;font:700 12px/1 var(--font-mono)}
 .brief-simple-form .brief-option-card.selected .brief-option-marker{background:#27e6f5;color:#06202a}
 .brief-simple-form .brief-option-text{display:grid;min-width:0}
 .brief-simple-form .brief-option-text strong{font-size:14px;font-weight:650;color:#eef4ff;line-height:1.35}

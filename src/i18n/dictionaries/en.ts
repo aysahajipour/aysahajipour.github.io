@@ -28,12 +28,13 @@ const en: Dictionary = {
   pixelToggle: { label: "Pixel effect", on: "On", off: "Off", turnOff: "Turn off the pixel cursor effect", turnOn: "Turn on the pixel cursor effect" },
   hero: {
     seeWork: "See my work",
-    titleA: "From the first pixel",
-    titleB: "to launch day.",
+    titleA: "Websites and AI tools that bring you customers,",
+    titleB: "built and run by one engineer.",
     introAfterName: "— a full-stack developer. I design, build and run web products end to end: interface, API, database, AI and deployment, so your site works smoothly and does its job for the business.",
     primary: "Build a demo of your business",
     secondary: "See examples",
     availability: "Available for new projects",
+    proof: "2 products live · AsllMarket & VitMeet · Reply within 24 hours",
     sceneAria: "Aisa Studio concept: a Python code editor and monitor pixels",
     codeAria: "Sample Python code for building a web experience",
     noteA: "From one pixel",
@@ -288,6 +289,7 @@ const en: Dictionary = {
     cta: "Place an order",
     login: "Sign in to client panel",
     account: "Sign in / client panel",
+    trackLine: "Already a client? Track your order in the panel",
     steps: [
       { title: "Create an account", text: "With your email, in under a minute." },
       { title: "Submit your order", text: "Pick project type, features and budget in three short steps." },

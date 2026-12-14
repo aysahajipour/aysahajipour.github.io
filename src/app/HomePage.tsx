@@ -3,7 +3,7 @@ import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, MessageCircle,
 import { sameAs, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
 import HomeShowcase from "./HomeShowcase";
-import PixelLab from "./PixelLab";
+import { LazyPixelLab } from "./LazyClient";
 import ProjectBrief from "./ProjectBrief";
 import HeroCodeWindow from "./HeroCodeWindow";
 import Capabilities from "./Capabilities";
@@ -17,8 +17,8 @@ import Testimonials from "./Testimonials";
 import { packagesFor } from "@/lib/packages";
 import { allSkills, pick } from "@/lib/skills";
 import { resumeUi } from "@/lib/resume";
-import OrderCallout, { OrderFab } from "./OrderCallout";
-import { orderHrefFor, panelEnabled } from "@/lib/panel/backend";
+import OrderFab, { MobileCtaBar } from "./OrderFab";
+import { panelEnabled } from "@/lib/panel/backend";
 import LanguageSwitcher from "./LanguageSwitcher";
 import LocalePreference from "./LocalePreference";
 import MobileMenu from "./MobileMenu";
@@ -48,7 +48,9 @@ export default function HomePage({ lang }: { lang: Locale }) {
     { "@type": "FAQPage", "@id": `${home}#faq`, inLanguage, mainEntity: t.faq.items.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ] };
   const n = t.nav;
-  const orderHref = orderHrefFor(lang);
+  // Every "order a project" button leads to the brief form on this page; the Persian panel stays one tap away.
+  const orderHref = "#project-brief";
+  const accountHref = panelEnabled && lang === "fa" ? "/account/" : undefined;
   const demoNote = t.common.persianOnly ? <span className="fa-badge" title={t.common.persianOnly} aria-label={`(${t.common.persianOnly})`}>FA</span> : null;
   return <main className="studio-home" id="top">
     {lang === "fa" && <LocalePreference lang={lang} path="/"/>}
@@ -57,13 +59,12 @@ export default function HomePage({ lang }: { lang: Locale }) {
     <div className="v2-dark-top">
       <header className="v2-header v2-wrap">
         <Link href={localePath(lang, "/")} className="v2-logo" aria-label={t.common.homeAria}><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link>
-        <nav className="v2-nav" aria-label={t.common.mainNav}><a href="#projects">{n.projects}</a><a href="#work">{n.demos}</a><a href="#services">{n.services}</a><a href="#capabilities">{n.capabilities}</a><a href="#resume">{pick(resumeUi.nav, lang)}</a><a href="#about">{n.about}</a><a href="#contact">{n.contact}</a></nav>
+        <nav className="v2-nav" aria-label={t.common.mainNav}><a href="#projects">{n.projects}</a><a href="#work">{n.demos}</a><a href="#services">{n.services}</a><a href="#about">{n.about}</a><a href="#resume">{pick(resumeUi.nav, lang)}</a><a href="#capabilities">{n.capabilities}</a><a href="#contact">{n.contact}</a></nav>
         <div className="v2-header-actions">
           <LanguageSwitcher lang={lang} path="/" label={t.common.chooseLanguage}/>
-          <PixelEffectToggle t={t.pixelToggle}/>
-          {panelEnabled && <Link prefetch={false} href="/account/" className="v2-header-account" aria-label={t.order.account} title={t.order.account}><UserRound size={19}/></Link>}
-          <Link prefetch={false} href={orderHref} className="v2-header-contact v2-header-order">{n.start} <ArrowUpLeft size={17}/></Link>
-          <MobileMenu lang={lang} orderHref={orderHref} accountHref={panelEnabled ? "/account/" : undefined}
+          {accountHref && <Link prefetch={false} href={accountHref} className="v2-header-account" aria-label={t.order.account} title={t.order.account}><UserRound size={19}/></Link>}
+          <a href={orderHref} className="v2-header-contact v2-header-order">{n.start} <ArrowUpLeft size={17}/></a>
+          <MobileMenu lang={lang} orderHref={orderHref} accountHref={accountHref}
             labels={{ open: t.common.openMenu, close: t.common.closeMenu, nav: t.common.mobileNav, ready: t.common.menuReady, start: n.start, account: t.order.account, chooseLanguage: t.common.chooseLanguage }}
             groups={[
               { title: t.common.menuWork, items: [{ href: "#projects", label: n.projects, icon: "projects" }, { href: "#work", label: n.demos, icon: "demos" }, { href: "#services", label: n.services, icon: "services" }] },
@@ -71,25 +72,25 @@ export default function HomePage({ lang }: { lang: Locale }) {
             ]}/>
         </div>
       </header>
-      <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> FULL-STACK DEVELOPER / WEB + AI <span>— 2026</span></div><h1>{t.hero.titleA} <em>{t.hero.titleB}</em></h1><p><strong>{t.meta.name}</strong> {t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a>{lang === "fa" ? <Link prefetch={false} href={demoHref} className="v2-ghost">{t.hero.primary} <ArrowUpLeft size={17}/></Link> : <a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a>}</div><div className="v2-hero-availability"><span className="v2-availability-icon"><Check size={14}/></span><span>{t.hero.availability}</span></div></div><div className="v2-hero-art"><HeroCodeWindow t={t.hero}/></div><div className="v2-hero-side" aria-hidden="true">SCROLL TO EXPLORE <ArrowDownLeft size={15}/></div></section>
+      <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> FULL-STACK DEVELOPER / WEB + AI <span>— 2026</span></div><h1>{t.hero.titleA} <em>{t.hero.titleB}</em></h1><p><strong>{t.meta.name}</strong> {t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a>{lang === "fa" ? <Link prefetch={false} href={demoHref} className="v2-ghost">{t.hero.primary} <ArrowUpLeft size={17}/></Link> : <a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a>}</div><p className="v2-hero-proof">{t.hero.proof}</p><div className="v2-hero-availability"><span className="v2-availability-icon"><Check size={14}/></span><span>{t.hero.availability}</span></div></div><div className="v2-hero-art"><HeroCodeWindow t={t.hero}/></div><div className="v2-hero-side" aria-hidden="true">SCROLL TO EXPLORE <ArrowDownLeft size={15}/></div></section>
     </div>
     <RealProjects lang={lang}/>
-    <IntroStory t={t.intro}/>
-    <section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">03 / INTERACTIVE CONCEPTS</span><span>{t.work.label}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><HomeShowcase t={t.showcase}/></div></section>
+    <section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">02 / INTERACTIVE CONCEPTS</span><span>{t.work.label}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><HomeShowcase t={t.showcase}/></div></section>
     <ServicesShowcase t={t.services}/>
     <StarterPackages lang={lang}/>
-    <Capabilities lang={lang} t={t.capabilities}/>
+    <ProjectBrief t={t.brief} lang={lang}/>
+    {accountHref && <p className="brief-account-line"><Link prefetch={false} href={accountHref}>{t.order.trackLine} <ArrowUpLeft size={15} aria-hidden="true"/></Link></p>}
+    <section className="v2-faq v2-wrap" id="faq"><div className="v2-section-label"><span aria-hidden="true">04 / BEFORE WE BEGIN</span><span>{t.faq.label}</span></div><div className="v2-faq-grid"><div><h2>{t.faq.titleA} <em>{t.faq.titleB}</em></h2><p>{t.faq.body}</p></div><div className="v2-faq-list">{t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
+    <IntroStory t={t.intro}/>
     <section className="v2-approach v2-wrap" id="approach"><div className="v2-section-label"><span aria-hidden="true">06 / THE PROCESS</span><span>{t.approach.label}</span></div><h2>{t.approach.titleA} <em>{t.approach.titleB}</em></h2><div className="v2-steps">{t.approach.steps.map((step, i) => <article key={step.title}><span>0{i + 1}</span><div className="v2-step-rule"/><h3>{step.title}</h3><p>{step.body}</p></article>)}</div></section>
     <section className="v2-about" id="about"><div className="v2-wrap v2-about-grid"><div className="v2-about-graphic about-code-card" aria-hidden="true"><div className="about-code-top"><span><i/><i/><i/></span><small>about.aisa.ts</small><b>↗</b></div><div className="about-code-body"><span className="about-code-line"><small>01</small><code><em>const</em> developer = &#123;</code></span><span className="about-code-line"><small>02</small><code>&nbsp;&nbsp;role: <strong>"Full-Stack Developer"</strong>,</code></span><span className="about-code-line"><small>03</small><code>&nbsp;&nbsp;focus: <strong>"Backend + AI"</strong>,</code></span><span className="about-code-line"><small>04</small><code>&nbsp;&nbsp;work: [<strong>"VitMeet"</strong>, <strong>"AsllMarket"</strong>],</code></span><span className="about-code-line"><small>05</small><code>&nbsp;&nbsp;approach: <strong>"build → ship → improve"</strong></code></span><span className="about-code-line"><small>06</small><code>&#125;;</code></span></div><div className="about-code-foot"><span><i/> AVAILABLE FOR NEW PROJECTS</span><span>FA · EN · FR · AR</span></div></div><div className="v2-about-copy"><div className="v2-section-label"><span aria-hidden="true">07 / THE PERSON BEHIND IT</span><span>{t.about.label}</span></div><h2>{t.about.titleA} <em>{t.about.titleB}</em></h2><p>{t.about.p1}</p><p>{t.about.p2}</p><div className="v2-about-links"><a href="#projects" className="v2-inline-link">{t.about.projectsLink} <ArrowUpLeft size={18}/></a><a href={site.github} target="_blank" rel="noopener noreferrer" className="v2-inline-link">{t.about.githubLink} <Github size={18}/></a></div></div></div></section>
-    {panelEnabled && lang === "fa" && <OrderCallout t={t.order} note={demoNote}/>}
     <Testimonials lang={lang}/>
     <ResumeSection lang={lang}/>
-    <ProjectBrief t={t.brief} lang={lang}/>
-    <section className="v2-faq v2-wrap" id="faq"><div className="v2-section-label"><span aria-hidden="true">08 / BEFORE WE BEGIN</span><span>{t.faq.label}</span></div><div className="v2-faq-grid"><div><h2>{t.faq.titleA} <em>{t.faq.titleB}</em></h2><p>{t.faq.body}</p></div><div className="v2-faq-list">{t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
-    <PixelLab t={t.pixelLab} demoHref={demoHref}/>
-    <section className="v2-contact" id="contact"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">10 / LET'S MAKE IT REAL</span><span>{t.contact.label}</span></div><h2>{t.contact.titleA} <em>{t.contact.titleB}</em></h2><p>{t.contact.body}</p><div className="v2-contact-actions"><Link prefetch={false} href={orderHref} className="v2-primary">{n.start} <ArrowUpLeft size={18}/></Link><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="v2-contact-whatsapp">{t.contact.whatsapp} <MessageCircle size={19}/></a>{site.telegram && <a href={site.telegram} target="_blank" rel="noopener noreferrer" className="v2-contact-whatsapp">Telegram <Send size={18}/></a>}<Link prefetch={false} href={demoHref} hrefLang="fa" className="v2-contact-whatsapp">{t.contact.demoFirst} {demoNote}<ArrowUpLeft size={18}/></Link></div><div className="v2-contact-info"><a href={`mailto:${site.email}`}>{site.email} <ArrowUpLeft size={17}/></a><a href={`tel:${site.phoneIntl}`} dir="ltr">{lang === "fa" ? site.phone : site.phoneIntl}</a><a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB <ExternalLink size={16}/></a>{lang === "fa" && <a href={site.karlancer} target="_blank" rel="noopener noreferrer">KARLANCER <ExternalLink size={16}/></a>}</div></div></section>
-    <div className="mobile-cta-bar"><Link prefetch={false} href={orderHref} className="mobile-cta-main">{n.start}</Link><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mobile-cta-wa" aria-label="WhatsApp"><MessageCircle size={20} aria-hidden="true"/></a></div>
-    <footer className="v2-footer"><div className="v2-wrap"><Link href={localePath(lang, "/")} className="v2-logo" aria-label={t.common.homeAria}><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link><LanguageSwitcher lang={lang} path="/" label={t.common.chooseLanguage} variant="inline"/><span>© {new Date().getFullYear()} {t.footer.rights}</span><Link prefetch={false} href="/privacy/" hrefLang="fa">{t.footer.privacy} {demoNote}</Link><Link prefetch={false} href="/terms/" hrefLang="fa">{t.footer.terms} {demoNote}</Link><a href="#top">{t.footer.top}</a></div></footer>
+    <Capabilities lang={lang} t={t.capabilities}/>
+    <LazyPixelLab t={t.pixelLab} demoHref={demoHref}/>
+    <section className="v2-contact" id="contact"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">10 / LET'S MAKE IT REAL</span><span>{t.contact.label}</span></div><h2>{t.contact.titleA} <em>{t.contact.titleB}</em></h2><p>{t.contact.body}</p><div className="v2-contact-actions"><a href={orderHref} className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="v2-contact-whatsapp">{t.contact.whatsapp} <MessageCircle size={19}/></a>{site.telegram && <a href={site.telegram} target="_blank" rel="noopener noreferrer" className="v2-contact-whatsapp">Telegram <Send size={18}/></a>}<Link prefetch={false} href={demoHref} hrefLang="fa" className="v2-contact-whatsapp">{t.contact.demoFirst} {demoNote}<ArrowUpLeft size={18}/></Link></div><div className="v2-contact-info"><a href={`mailto:${site.email}`}>{site.email} <ArrowUpLeft size={17}/></a><a href={`tel:${site.phoneIntl}`} dir="ltr">{lang === "fa" ? site.phone : site.phoneIntl}</a><a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB <ExternalLink size={16}/></a>{lang === "fa" && <a href={site.karlancer} target="_blank" rel="noopener noreferrer">KARLANCER <ExternalLink size={16}/></a>}</div></div></section>
+    <MobileCtaBar label={n.start} href={orderHref} whatsapp={site.whatsapp}/>
+    <footer className="v2-footer"><div className="v2-wrap"><Link href={localePath(lang, "/")} className="v2-logo" aria-label={t.common.homeAria}><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link><LanguageSwitcher lang={lang} path="/" label={t.common.chooseLanguage} variant="inline"/><span>© {new Date().getFullYear()} {t.footer.rights}</span><Link prefetch={false} href="/privacy/" hrefLang="fa">{t.footer.privacy} {demoNote}</Link><Link prefetch={false} href="/terms/" hrefLang="fa">{t.footer.terms} {demoNote}</Link><PixelEffectToggle t={t.pixelToggle}/><a href="#top">{t.footer.top}</a></div></footer>
     <OrderFab label={n.start} href={orderHref}/>
   </main>;
 }

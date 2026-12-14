@@ -5,7 +5,8 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, languageAlternates, localeMeta, localePath, locales, type Locale } from "@/i18n";
-import PixelCursor from "./PixelCursor";
+import { preload } from "react-dom";
+import { LazyPixelCursor } from "./LazyClient";
 import DetailsAutoClose from "./DetailsAutoClose";
 
 /** Site-wide metadata for one language; pages add their own title and canonical URL. */
@@ -47,14 +48,15 @@ export function rootMetadata(lang: Locale): Metadata {
 export const rootViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#14213b", colorScheme: "dark" };
 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
+  // Persian and Arabic pages need the Vazirmatn Arabic-script file for their first paint; React emits one <link rel=preload>.
+  if (localeMeta[lang].dir === "rtl") preload("/fonts/vazirmatn-arabic-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang={lang} dir={localeMeta[lang].dir}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
-        {localeMeta[lang].dir === "rtl" && <link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
-      <body>{children}<PixelCursor/><DetailsAutoClose/></body>
+      <body>{children}<LazyPixelCursor/><DetailsAutoClose/></body>
     </html>
   );
 }

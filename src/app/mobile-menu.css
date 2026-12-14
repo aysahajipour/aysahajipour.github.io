@@ -19,22 +19,22 @@ html.mm-locked{overflow:hidden}
 .mm-layer.is-open .mm-panel{transform:none}
 
 .mm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid #2c4166}
-.mm-logo{display:inline-flex;align-items:center;gap:12px;direction:ltr;text-align:left;font:700 11px/1.1 var(--font-label);letter-spacing:.13em;color:#f1f7ff}
+.mm-logo{display:inline-flex;align-items:center;gap:12px;direction:ltr;text-align:left;font:700 12px/1.1 var(--font-label);letter-spacing:.13em;color:#f1f7ff}
 .mm-logo .v2-logo-mark{width:44px;height:44px;border:1px solid #27e6f5;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;box-shadow:4px 4px 0 #ad5cff59}
-.mm-logo .v2-logo-mark span{position:absolute;top:2px;right:4px;font-size:11px;color:#ff66ac}
+.mm-logo .v2-logo-mark span{position:absolute;top:2px;right:4px;font-size:12px;color:#ff66ac}
 .mm-close{display:grid;place-items:center;width:44px;height:44px;border:1px solid #3d5884;border-radius:3px;background:#ffffff08;color:#eef5ff;cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
 .mm-close:hover{border-color:#27e6f5;color:#27e6f5;transform:rotate(90deg)}
 .mm-close:focus-visible,.mm-body a:focus-visible,.mm-foot a:focus-visible{outline:2px solid #27e6f5;outline-offset:2px}
 
 .mm-body{flex:1;overflow-y:auto;padding:8px 14px 16px;display:grid;align-content:start;gap:6px}
-.mm-group h2{margin:14px 8px 6px;font:700 11px/1.4 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:#8fa6c8}
+.mm-group h2{margin:14px 8px 6px;font:700 12px/1.4 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:#8fa6c8}
 .mm-group ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .mm-group li{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease;transition-delay:calc(var(--i,0) * 35ms + 80ms)}
 .mm-layer.is-open .mm-group li{opacity:1;transform:none}
 .mm-group a{display:flex;align-items:center;gap:14px;min-height:52px;padding:6px 8px;border-radius:10px;color:#eef5ff;font-size:16px;font-weight:600;transition:background .2s}
 .mm-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #34507c;border-radius:8px;background:#ffffff06;color:#7cecf1;transition:border-color .2s,box-shadow .2s,background .2s}
 .mm-label{flex:1}
-.mm-num{font:500 11px var(--font-mono);color:#6d84a8;direction:ltr}
+.mm-num{font:500 12px var(--font-mono);color:#6d84a8;direction:ltr}
 .mm-group a:hover{background:#ffffff0b}
 .mm-group a:hover .mm-icon{border-color:#27e6f5;background:#27e6f514;box-shadow:0 0 16px #27e6f533}
 .mm-group a:hover .mm-num{color:#b6a1ff}
@@ -62,7 +62,7 @@ html.mm-locked{overflow:hidden}
   .mm-head{padding:12px 18px}
   .mm-head .v2-logo-mark,.mm-close{width:40px;height:40px}
   .mm-body{padding:4px 12px 10px;gap:2px}
-  .mm-group h2{margin:10px 8px 4px;font-size:10.5px}
+  .mm-group h2{margin:10px 8px 4px;font-size:12px}
   .mm-group a{min-height:44px;padding:3px 8px;font-size:15px}
   .mm-icon{width:34px;height:34px}
   .mm-lang{margin-top:8px;padding-top:10px}

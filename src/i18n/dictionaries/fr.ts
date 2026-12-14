@@ -28,12 +28,13 @@ const fr: Dictionary = {
   pixelToggle: { label: "Effet pixel", on: "Activé", off: "Désactivé", turnOff: "Désactiver l’effet de curseur pixel", turnOn: "Activer l’effet de curseur pixel" },
   hero: {
     seeWork: "Voir mes réalisations",
-    titleA: "Du premier pixel",
-    titleB: "au jour du lancement.",
+    titleA: "Des sites et des outils d’IA qui vous amènent des clients,",
+    titleB: "conçus et gérés par une seule ingénieure.",
     introAfterName: "— développeuse full-stack. Je conçois, développe et fais tourner des produits web de bout en bout : interface, API, base de données, IA et déploiement, pour que votre site fonctionne sans accroc et serve votre activité.",
     primary: "Créer une démo de votre activité",
     secondary: "Voir des exemples",
     availability: "Disponible pour de nouveaux projets",
+    proof: "2 produits en service · AsllMarket et VitMeet · Réponse en moins de 24 h",
     sceneAria: "Concept Aisa Studio : un éditeur de code Python et des pixels d’écran",
     codeAria: "Exemple de code Python pour construire une expérience web",
     noteA: "D’un seul pixel",
@@ -288,6 +289,7 @@ const fr: Dictionary = {
     cta: "Passer commande",
     login: "Accéder à l’espace client",
     account: "Connexion / espace client",
+    trackLine: "Déjà client ? Suivez votre commande dans l’espace client",
     steps: [
       { title: "Créez un compte", text: "Avec votre e-mail, en moins d’une minute." },
       { title: "Envoyez votre commande", text: "Type de projet, fonctionnalités et budget en trois étapes." },

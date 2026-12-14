@@ -2,7 +2,7 @@
 .resume-grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:28px;margin-top:40px;align-items:start}
 .resume-card{position:sticky;top:24px;background:linear-gradient(160deg,#22395f,#1a2c4c);border:1px solid #536f99;padding:26px;box-shadow:10px 10px 0 #0e1a30}
 .resume-card-top{display:flex;justify-content:space-between;align-items:center;color:#7cecf1}
-.resume-card-top span{font:700 10px Arial,sans-serif;letter-spacing:.1em;color:#92b8e7;direction:ltr}
+.resume-card-top span{font:700 12px Arial,sans-serif;letter-spacing:.1em;color:#92b8e7;direction:ltr}
 .resume .resume-card h2{font-size:clamp(28px,2.6vw,36px);line-height:1.4;margin:18px 0 6px;letter-spacing:0}
 .resume .resume-headline{font-size:13.5px;line-height:1.9;color:#c9dbf0;margin:0 0 12px}
 .resume .resume-meta{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.8;color:#9fb6d4;margin:0 0 20px}
@@ -33,7 +33,7 @@
 .resume-projects article{background:#1d3254;border:1px solid #3f5b86;border-top:3px solid #b6a1ff;padding:16px}
 .resume-projects article:nth-child(2){border-top-color:#b6a1ff}.resume-projects article:nth-child(3){border-top-color:#7cecf1}
 .resume-projects strong{display:block;font:700 14px Arial,sans-serif;text-align:start}
-.resume-projects small{display:block;font:10.5px/1.6 Consolas,monospace;color:#92b8e7;text-align:start;margin:4px 0 10px}
+.resume-projects small{display:block;font:12px/1.6 Consolas,monospace;color:#92b8e7;text-align:start;margin:4px 0 10px}
 .resume .resume-projects p{margin:0;font-size:12.5px;line-height:1.95;color:#cddcee}
 .resume-skills-link{margin-top:26px}
 @media(max-width:1000px){.resume-grid{grid-template-columns:1fr}.resume-card{position:static}.resume-projects{grid-template-columns:1fr}}

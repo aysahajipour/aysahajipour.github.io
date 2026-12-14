@@ -275,3 +275,16 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
   .p-table td:last-child{padding-bottom:12px}
   .p-table td[data-label]::before{content:attr(data-label);display:block;color:var(--p-muted);font-size:.72rem}
 }
+
+/* Unread markers and "waiting for you" highlight */
+.p-dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--p-pink);box-shadow:0 0 0 3px rgba(255,102,172,.18)}
+.p-list button.p-unread{border-color:rgba(255,102,172,.5)}
+.p-list button.p-unread strong{font-weight:800}
+.p-list button.p-await{border-color:rgba(173,92,255,.65);background:linear-gradient(90deg,rgba(173,92,255,.14),#0e1830 70%)}
+.p-await-tag{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:99px;background:rgba(173,92,255,.22);color:#e3ccff;font-size:.72rem;font-weight:700;vertical-align:middle}
+.p-row-btn .p-dot{margin-inline-end:6px;vertical-align:middle}
+.p-quote-accepted{border-color:rgba(39,230,245,.5);background:rgba(39,230,245,.08)}
+.p-quote-accepted small{color:#9ff4fb}
+.p-terms{margin:0;color:var(--p-muted);font-size:.8rem;text-align:center}
+.p-terms a{color:var(--p-ink);text-decoration:underline}
+.p-resend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.85rem;color:var(--p-muted)}

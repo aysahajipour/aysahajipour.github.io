@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpLeft, Eye, EyeOff, KeyRound, LogIn, MailCheck, ShieldCheck, UserPlus } from "lucide-react";
+import { ArrowUpLeft, Eye, EyeOff, KeyRound, LogIn, MailCheck, RefreshCw, ShieldCheck, UserPlus } from "lucide-react";
 import { panelMode } from "@/lib/panel/backend";
 import { DEMO_ADMIN } from "@/lib/panel/local";
-import type { Backend } from "@/lib/panel/types";
-import { DemoBanner, errorMessage, normalizeDigits, phoneOk, urlAuthError } from "./ui";
+import { PanelError, type Backend } from "@/lib/panel/types";
+import { clearUrlAuthError, DemoBanner, errorMessage, normalizeDigits, phoneOk, urlAuthError } from "./ui";
 
 type Mode = "login" | "register" | "forgot";
+type Field = "name" | "phone" | "email" | "password";
+const RESEND_COOLDOWN = 60;
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
 export default function AuthForm({ api, admin = false, intro }: { api: Backend; admin?: boolean; intro?: React.ReactNode }) {
@@ -20,26 +22,67 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [errorField, setErrorField] = useState<Field | null>(null);
   const [notice, setNotice] = useState("");
-  useEffect(() => { const e = urlAuthError(); if (e) setError(e); }, []);
+  // Address that may need its confirmation email again, and seconds until it can be re-sent.
+  const [resendTo, setResendTo] = useState("");
+  const [cooldown, setCooldown] = useState(0);
+  const refs = { name: useRef<HTMLInputElement>(null), phone: useRef<HTMLInputElement>(null), email: useRef<HTMLInputElement>(null), password: useRef<HTMLInputElement>(null) };
+
+  useEffect(() => { const e = urlAuthError(); if (e) { setError(e); clearUrlAuthError(); } }, []);
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = window.setTimeout(() => setCooldown(c => c - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [cooldown]);
+
+  /** Shows the error next to the field that caused it and moves focus there. */
+  function invalid(field: Field, text: string) {
+    setError(text); setErrorField(field);
+    refs[field].current?.focus();
+  }
+  const fieldProps = (field: Field, help?: string) => ({
+    ref: refs[field],
+    "aria-invalid": errorField === field ? true : undefined,
+    "aria-describedby": [errorField === field ? "auth-error" : "", help ?? ""].filter(Boolean).join(" ") || undefined,
+  });
+  function switchMode(next: Mode) { setMode(next); setError(""); setErrorField(null); }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setError(""); setNotice("");
-    if (!emailOk(email)) return setError("ایمیل معتبر وارد کن.");
-    if (mode !== "forgot" && password.length < 8) return setError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
-    if (mode === "register" && name.trim().length < 2) return setError("نامت را بنویس.");
-    if (mode === "register" && !phoneOk(normalizeDigits(phone.trim()))) return setError("شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
+    setError(""); setErrorField(null); setNotice("");
+    if (mode === "register" && name.trim().length < 2) return invalid("name", "نامت را بنویس.");
+    if (mode === "register" && !phoneOk(normalizeDigits(phone.trim()))) return invalid("phone", "شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
+    if (!emailOk(email)) return invalid("email", "ایمیل معتبر وارد کن.");
+    if (mode !== "forgot" && password.length < 8) return invalid("password", "رمز عبور باید دست‌کم ۸ نویسه باشد.");
+    if (mode === "register" && password.trim().toLowerCase() === email.trim().toLowerCase()) return invalid("password", "رمز عبور نباید با ایمیلت یکی باشد؛ رمز دیگری انتخاب کن.");
     setBusy(true);
     try {
       if (mode === "login") await api.signIn(email.trim(), password);
       else if (mode === "register") {
         const { needsConfirm } = await api.signUp({ email: email.trim(), password, full_name: name.trim(), phone: normalizeDigits(phone.trim()).replace(/[\s-]/g, "") });
-        if (needsConfirm) { setNotice("لینک تأیید به ایمیلت فرستاده شد. بعد از تأیید، از همین صفحه وارد شو."); setMode("login"); }
+        if (needsConfirm) {
+          setNotice("لینک تأیید به ایمیلت فرستاده شد. بعد از تأیید، از همین صفحه وارد شو.");
+          setResendTo(email.trim()); setCooldown(RESEND_COOLDOWN); setMode("login");
+        }
       } else {
         await api.requestPasswordReset(email.trim());
         setNotice("اگر این ایمیل ثبت شده باشد، لینک بازیابی رمز برایش فرستاده شد.");
       }
+    } catch (err) {
+      setError(errorMessage(err));
+      if (err instanceof PanelError && err.code === "email_not_confirmed") setResendTo(email.trim());
+    }
+    setBusy(false);
+  }
+
+  async function resend() {
+    if (!api.resendConfirmation || !resendTo || cooldown > 0) return;
+    setBusy(true); setError(""); setErrorField(null);
+    try {
+      await api.resendConfirmation(resendTo);
+      setNotice(`ایمیل تأیید دوباره به ${resendTo} فرستاده شد. پوشهٔ اسپم را هم نگاه کن.`);
+      setCooldown(RESEND_COOLDOWN);
     } catch (err) { setError(errorMessage(err)); }
     setBusy(false);
   }
@@ -77,8 +120,8 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
       </aside>
       <form className="p-card p-auth-form" onSubmit={submit} noValidate>
         {mode !== "forgot" && !admin && <div className="p-tabs" role="group" aria-label="ورود یا ثبت‌نام">
-          <button type="button" aria-pressed={mode === "login"} className={mode === "login" ? "on" : ""} onClick={() => { setMode("login"); setError(""); }}><LogIn size={16} /> ورود</button>
-          <button type="button" aria-pressed={mode === "register"} className={mode === "register" ? "on" : ""} onClick={() => { setMode("register"); setError(""); }}><UserPlus size={16} /> ثبت‌نام</button>
+          <button type="button" aria-pressed={mode === "login"} className={mode === "login" ? "on" : ""} onClick={() => switchMode("login")}><LogIn size={16} /> ورود</button>
+          <button type="button" aria-pressed={mode === "register"} className={mode === "register" ? "on" : ""} onClick={() => switchMode("register")}><UserPlus size={16} /> ثبت‌نام</button>
         </div>}
         <h2>{titles[mode]}</h2>
         {mode !== "forgot" && api.signInWithGoogle && <>
@@ -89,23 +132,30 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
           <div className="p-or"><span>یا با ایمیل</span></div>
         </>}
         {mode === "register" && <>
-          <label className="p-field"><span>نام و نام خانوادگی *</span><input value={name} onChange={e => setName(e.target.value)} autoComplete="name" maxLength={80} required /></label>
-          <label className="p-field"><span>شماره موبایل <small>اختیاری</small></span><input value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="09xxxxxxxxx" /></label>
+          <label className="p-field"><span>نام و نام خانوادگی *</span><input {...fieldProps("name")} value={name} onChange={e => setName(e.target.value)} autoComplete="name" maxLength={80} required dir="auto" /></label>
+          <label className="p-field"><span>شماره موبایل <small>اختیاری</small></span><input {...fieldProps("phone")} value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="09xxxxxxxxx" /></label>
         </>}
-        <label className="p-field"><span>ایمیل *</span><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" dir="ltr" maxLength={120} required /></label>
+        <label className="p-field"><span>ایمیل *</span><input {...fieldProps("email")} type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" dir="ltr" maxLength={120} required /></label>
         {mode !== "forgot" && <label className="p-field"><span>رمز عبور *</span>
-          <span className="p-pass"><input type={show ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === "register" ? "new-password" : "current-password"} dir="ltr" minLength={8} maxLength={72} required />
+          <span className="p-pass"><input {...fieldProps("password", mode === "register" ? "auth-pass-help" : undefined)} type={show ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === "register" ? "new-password" : "current-password"} dir="ltr" minLength={8} maxLength={72} required />
             <button type="button" onClick={() => setShow(s => !s)} aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"}>{show ? <EyeOff size={17} /> : <Eye size={17} />}</button></span>
-          {mode === "register" && <small className="p-help">دست‌کم ۸ نویسه</small>}
+          {mode === "register" && <small className="p-help" id="auth-pass-help">دست‌کم ۸ نویسه، و نه خودِ ایمیلت</small>}
         </label>}
-        {error && <p className="p-error" role="alert">{error}</p>}
+        {error && <p className="p-error" id="auth-error" role="alert">{error}</p>}
         {notice && <p className="p-notice" role="status"><MailCheck size={17} /> {notice}</p>}
+        {resendTo && api.resendConfirmation && mode === "login" && <div className="p-resend">
+          <span>ایمیل تأیید نرسید؟</span>
+          <button type="button" className="p-link" onClick={() => void resend()} disabled={busy || cooldown > 0}>
+            <RefreshCw size={14} /> {cooldown > 0 ? `ارسال دوباره تا ${cooldown.toLocaleString("fa-IR")} ثانیهٔ دیگر` : "ارسال دوبارهٔ ایمیل تأیید"}
+          </button>
+        </div>}
         <button type="submit" className="p-btn p-btn-primary p-btn-block" disabled={busy}>
           {busy ? "لطفاً صبر کن…" : mode === "login" ? "ورود" : mode === "register" ? "ساخت حساب" : "ارسال لینک بازیابی"} <ArrowUpLeft size={17} />
         </button>
+        {mode === "register" && <p className="p-terms">با ساخت حساب، <Link href="/terms/">شرایط</Link> و <Link href="/privacy/">حریم خصوصی</Link> را می‌پذیری.</p>}
         <div className="p-auth-links">
-          {mode === "login" && panelMode === "supabase" && <button type="button" onClick={() => setMode("forgot")}><KeyRound size={15} /> رمز را فراموش کرده‌ای؟</button>}
-          {mode === "forgot" && <button type="button" onClick={() => setMode("login")}>بازگشت به ورود</button>}
+          {mode === "login" && panelMode === "supabase" && <button type="button" onClick={() => switchMode("forgot")}><KeyRound size={15} /> رمز را فراموش کرده‌ای؟</button>}
+          {mode === "forgot" && <button type="button" onClick={() => switchMode("login")}>بازگشت به ورود</button>}
           {admin ? <Link href="/account/">ورود مشتری‌ها</Link> : <Link href="/">بازگشت به سایت</Link>}
         </div>
         {admin && panelMode === "local" && <button type="button" className="p-btn p-btn-ghost p-btn-block" onClick={demoAdmin} disabled={busy}>ورود سریع با حساب ادمین نمایشی</button>}

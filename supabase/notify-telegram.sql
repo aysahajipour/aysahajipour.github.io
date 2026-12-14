@@ -1,5 +1,6 @@
--- Optional: instant Telegram message to the admin for every new order and every
--- customer message, so no lead waits. Run AFTER schema.sql.
+-- Optional: instant Telegram message to the admin for every new order, every
+-- customer message, and when a customer accepts a quote or cancels an order,
+-- so no lead waits. Run AFTER schema.sql (safe to run again).
 --
 -- 1. In Telegram, message @BotFather → /newbot → copy the bot token.
 -- 2. Send any message to your new bot, then open
@@ -10,7 +11,7 @@
 --    select vault.create_secret('<TOKEN>', 'telegram_bot_token');
 --    select vault.create_secret('<CHAT_ID>', 'telegram_chat_id');
 --
--- 4. Run this whole file. To stop notifications: drop the two triggers at the end.
+-- 4. Run this whole file. To stop notifications: drop the three triggers at the end.
 
 create extension if not exists pg_net;
 
@@ -26,7 +27,19 @@ begin
   select decrypted_secret into chat from vault.decrypted_secrets where name = 'telegram_chat_id';
   if token is null or chat is null then return new; end if;
 
-  if tg_table_name = 'orders' then
+  if tg_table_name = 'orders' and tg_op = 'UPDATE' then
+    -- Only what the customer did themselves; the admin already knows their own changes.
+    if auth.uid() is null or public.is_admin() or new.status is not distinct from old.status then return new; end if;
+    select coalesce(nullif(full_name, ''), email) into who from public.profiles where id = new.user_id;
+    if new.status = 'in_progress' and old.status = 'quoted' then
+      msg := '✅ برآورد تأیید شد: ' || new.title || E'\n' || coalesce(who, '') || E'\n' || left(coalesce(nullif(new.accepted_quote, ''), new.quote), 300);
+    elsif new.status = 'cancelled' then
+      msg := '❌ سفارش را مشتری لغو کرد: ' || new.title || E'\n' || coalesce(who, '');
+    else
+      return new;
+    end if;
+    msg := msg || E'\nhttps://aysahajipour.github.io/admin/#order/' || new.id;
+  elsif tg_table_name = 'orders' then
     select coalesce(nullif(full_name, ''), email) || coalesce(' · ' || nullif(phone, ''), '') into who
       from public.profiles where id = new.user_id;
     msg := '🆕 سفارش تازه: ' || new.title || E'\n' || coalesce(who, '') || E'\n'
@@ -54,6 +67,11 @@ revoke all on function public.notify_admin_telegram() from public, anon, authent
 drop trigger if exists orders_notify_telegram on public.orders;
 create trigger orders_notify_telegram after insert on public.orders
   for each row execute function public.notify_admin_telegram();
+
+drop trigger if exists orders_status_notify_telegram on public.orders;
+create trigger orders_status_notify_telegram after update of status on public.orders
+  for each row when (old.status is distinct from new.status)
+  execute function public.notify_admin_telegram();
 
 drop trigger if exists messages_notify_telegram on public.order_messages;
 create trigger messages_notify_telegram after insert on public.order_messages

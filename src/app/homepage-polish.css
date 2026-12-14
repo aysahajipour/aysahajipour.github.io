@@ -3,7 +3,7 @@
 .studio-home .v2-kicker{flex-wrap:wrap;line-height:1.5}
 .studio-home .v2-work-heading h2{max-width:none}
 .studio-home .v2-about-graphic.about-code-card{height:auto;min-height:440px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;overflow:hidden;background:#101d36;background-image:radial-gradient(circle at 88% 74%,#ad5cff35,transparent 37%),linear-gradient(90deg,#4587ff14 1px,transparent 1px),linear-gradient(#4587ff14 1px,transparent 1px);background-size:auto,23px 23px,23px 23px;border:1px solid #52709a;box-shadow:10px 10px 0 #0b1e36}
-.about-code-top,.about-code-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:ltr;padding:14px 18px;background:#132849;border-bottom:1px solid #45648d;color:#aec3e6;font:700 10px/1.4 var(--font-mono);letter-spacing:.04em}
+.about-code-top,.about-code-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:ltr;padding:14px 18px;background:#132849;border-bottom:1px solid #45648d;color:#aec3e6;font:700 12px/1.4 var(--font-mono);letter-spacing:.04em}
 .about-code-top>span{display:flex;gap:5px}
 .about-code-top i{display:block;width:7px;height:7px;background:#ad5cff}
 .about-code-top i:nth-child(2){background:#27e6f5}
@@ -11,7 +11,7 @@
 .about-code-top b{color:#62f5a5;font-size:17px}
 .about-code-body{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:38px 22px;direction:ltr;overflow:hidden}
 .about-code-line{display:flex;align-items:baseline;gap:18px;white-space:nowrap;font:13px/1.5 var(--font-mono);color:#d8e7ff}
-.about-code-line small{min-width:20px;color:#6d91bb;font:11px var(--font-mono)}
+.about-code-line small{min-width:20px;color:#6d91bb;font:12px var(--font-mono)}
 .about-code-line em{color:#bd94ff;font-style:normal}
 .studio-home .about-code-card .about-code-line strong{color:#61eadb;font-size:inherit;line-height:inherit;letter-spacing:normal;font-weight:500;text-shadow:none}
 .about-code-foot{border-top:1px solid #45648d;border-bottom:0;background:#162b4b}
@@ -19,5 +19,19 @@
 .about-code-foot i{display:block;width:7px;height:7px;border-radius:50%;background:#62f5a5;box-shadow:0 0 10px #62f5a5}
 .studio-home .v2-about-copy>p{max-width:62ch}
 @media(max-width:800px){.studio-home .v2-hero h1{max-width:650px;font-size:clamp(39px,6.8vw,54px)}.studio-home .v2-about-graphic.about-code-card{min-height:350px}}
-@media(max-width:520px){.studio-home .v2-hero h1{font-size:clamp(33px,8.3vw,42px);line-height:1.42;margin:24px 0 16px}.studio-home .v2-hero-copy>p{font-size:14px;line-height:1.9;max-width:100%}.studio-home .v2-kicker{font-size:9px;letter-spacing:0}.studio-home .v2-about-graphic.about-code-card{min-height:305px;box-shadow:5px 5px 0 #0b1e36}.about-code-body{padding:26px 13px;gap:10px}.about-code-line{gap:9px;font-size:10px}.about-code-line small{font-size:9px;min-width:16px}.about-code-top,.about-code-foot{padding:11px 12px;font-size:9px}}
+@media(max-width:520px){.studio-home .v2-hero h1{font-size:clamp(33px,8.3vw,42px);line-height:1.42;margin:24px 0 16px}.studio-home .v2-hero-copy>p{font-size:14px;line-height:1.9;max-width:100%}.studio-home .v2-kicker{font-size:12px;letter-spacing:0}.studio-home .v2-about-graphic.about-code-card{min-height:305px;box-shadow:5px 5px 0 #0b1e36}.about-code-body{padding:26px 13px;gap:10px}.about-code-line{gap:9px;font-size:12px}.about-code-line small{font-size:12px;min-width:16px}.about-code-top,.about-code-foot{padding:11px 12px;font-size:12px}}
 .studio-home .v2-contact-info a{min-height:44px}
+/* Hero headline: outcome + audience, two parts that wrap naturally at every width. */
+.studio-home .v2-hero-copy h1{white-space:normal;text-wrap:balance;max-width:720px;font-size:clamp(40px,3.9vw,58px);line-height:1.3}
+.studio-home .v2-hero-copy h1 em{display:block;margin-top:.12em;font-size:.72em;line-height:1.35}
+html:is([lang=en],[lang=fr]) .studio-home .v2-hero-copy h1{line-height:1.12}
+@media(max-width:800px){.studio-home .v2-hero-copy h1{font-size:clamp(34px,6vw,48px)}}
+@media(max-width:520px){.studio-home .v2-hero-copy h1{font-size:clamp(29px,8vw,36px);line-height:1.38;margin:22px 0 14px}html:is([lang=en],[lang=fr]) .studio-home .v2-hero-copy h1{line-height:1.15}}
+.studio-home .v2-hero-proof{margin-top:22px;font-size:13px;line-height:1.8;color:#c9d6ee;unicode-bidi:plaintext}
+.studio-home .v2-hero-proof+.v2-hero-availability{margin-top:14px;font-size:13px}
+/* Under the brief form: returning clients go to the panel (Persian only). */
+.studio-home .brief-account-line{width:auto;max-width:none;margin:0;padding:0 20px 40px;background:#192d4c;font-size:14px;text-align:center}
+.studio-home .brief-account-line a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#7cecf1;font-weight:700;border-bottom:1px solid currentColor}
+/* Space held for the pixel playground until it loads near the viewport. */
+.studio-home .pixel-lab-placeholder{display:block;min-height:760px;background:#111b35}
+@media(max-width:800px){.studio-home .pixel-lab-placeholder{min-height:1100px}}

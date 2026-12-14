@@ -8,7 +8,7 @@ import "./i18n-layout.css";
 import { site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, locales } from "@/i18n";
 
-export const metadata: Metadata = { metadataBase: new URL(site.url), title: "404 — صفحه پیدا نشد / Page not found", robots: { index: false, follow: true } };
+export const metadata: Metadata = { metadataBase: new URL(site.url), title: "404 — صفحه پیدا نشد / Page not found" }; // Next adds <meta name="robots" content="noindex"> to the 404 itself (links are still followed by default).
 
 // One static 404 serves every language, so it shows the message in all four.
 export default function GlobalNotFound() {

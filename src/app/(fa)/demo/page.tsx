@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import DemoBuilder from "./DemoBuilder";
+import { businesses, businessOrder } from "./demoContent";
 
 const title = "ساخت دموی سایت";
 const description = "پیش‌نمایش سایت رستوران، کلینیک، فروشگاه، املاک، هتل یا مربیگری ورزشی را بسازید و عکس، رنگ و متن دلخواهتان را همان لحظه ببینید.";
@@ -14,6 +16,26 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+/**
+ * The builder reads its settings from the URL, so it renders only in the browser.
+ * The fallback is the static HTML: a real heading, intro and the list of templates, so the page has content without JavaScript.
+ */
+function DemoIntro() {
+  return <main className="studio builder-page" aria-busy="true">
+    <header className="studio-header"><div className="studio-header-inner">
+      <Link prefetch={false} href="/" className="studio-back">بازگشت به سایت</Link>
+      <a href="/#project-brief" className="studio-header-cta">سفارش طرح</a>
+    </div></header>
+    <section className="studio-intro">
+      <span className="studio-kicker">قبل از سفارش، سایتت را ببین</span>
+      <h1>سایت کسب‌وکارت را <em>زنده طراحی کن.</em></h1>
+      <p>قالب را انتخاب کن، اسم، لوگو، رنگ، عکس و متن‌ها را عوض کن و نتیجه را همان لحظه روی یک سایت کامل ببین. وقتی پسندیدی، همین تنظیمات را برای ساخت نسخهٔ واقعی بفرست.</p>
+      <h2 className="demo-seo-title">قالب‌های آماده</h2>
+      <ul className="demo-seo-list">{businessOrder.map(id => { const b = businesses[id]; return <li key={id}><a href={`/demo/?business=${id}`}><strong>{b.label}</strong> — {b.headline}</a></li>; })}</ul>
+    </section>
+  </main>;
+}
+
 export default function DemoPage() {
-  return <Suspense fallback={<main className="builder-page" aria-busy="true" />}><DemoBuilder /></Suspense>;
+  return <Suspense fallback={<DemoIntro />}><DemoBuilder /></Suspense>;
 }
