@@ -52,14 +52,15 @@ export default function DemoBuilder() {
   const [selectedTech, setSelectedTech] = useState<string[]>(() => (params.get("tech") || "").split(",").filter(item => requestedTechOptions.some(option => option === item)));
   const [uploadError, setUploadError] = useState("");
   const [tab, setTab] = useState<Tab>("template");
-  const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
+  // The builder renders only in the browser (it reads the URL), so the first render can already pick the
+  // phone frame on small screens instead of switching after mount (that switch was a layout shift).
+  const [device, setDevice] = useState<"desktop" | "mobile">(() => typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches ? "mobile" : "desktop");
   const [copied, setCopied] = useState(false);
   const [showJump, setShowJump] = useState(false);
   const previewRef = useRef<HTMLElement>(null);
   const previewVisible = useRef(true);
   const mounted = useRef(false);
 
-  useEffect(() => { if (window.matchMedia("(max-width: 700px)").matches) setDevice("mobile"); }, []);
   useEffect(() => () => { if (customImage) URL.revokeObjectURL(customImage.url); }, [customImage]);
   useEffect(() => () => { if (logo) URL.revokeObjectURL(logo.url); }, [logo]);
 

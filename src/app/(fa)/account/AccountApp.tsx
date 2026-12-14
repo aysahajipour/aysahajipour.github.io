@@ -167,7 +167,7 @@ function OrderList({ orders, reads, onOpen, onNew }: { orders: Order[] | null; r
     return <li key={o.id}>
     <button type="button" onClick={() => onOpen(o.id)} className={[unread && "p-unread", waiting && "p-await"].filter(Boolean).join(" ") || undefined}>
       {unread && <UnreadDot />}
-      <span className="p-list-main"><strong><bdi dir="auto">{o.title}</bdi>{waiting && <span className="p-await-tag">منتظر تأیید تو</span>}</strong><small>#{shortId(o.id)} · {o.project_type} · {fmtDay(o.created_at)}</small></span>
+      <span className="p-list-main"><strong><bdi dir="auto">{o.title}</bdi>{waiting && <span className="p-await-tag">منتظر تأیید تو</span>}</strong><small><bdi dir="ltr">#{shortId(o.id)}</bdi>{o.project_type && <> · {o.project_type}</>} · {fmtDay(o.created_at)}</small></span>
       <StatusBadge status={o.status} /><ArrowUpLeft size={16} className="p-list-go" />
     </button>
   </li>;

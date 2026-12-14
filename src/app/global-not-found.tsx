@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./vazirmatn.css";
-import "@fontsource-variable/manrope";
+import "./manrope.css";
 import "./globals.css";
 import "./home-v2.css";
 import "./brand-theme.css";
@@ -20,7 +20,11 @@ export default function GlobalNotFound() {
           {/* The page has one h1 (the Persian default); the translations are its sub-headings. */}
           <Heading className="not-found-title">{t.headingA} <em>{t.headingB}</em></Heading>
           <p>{t.body}</p>
-          <a href={localePath(lang, "/")} className="v2-primary">{t.home}</a>
+          <div className="not-found-actions">
+            <a href={localePath(lang, "/")} className="v2-primary">{t.home}</a>
+            {/* The demo studio is Persian-only, so other languages get a small "in Persian" note. */}
+            <a href="/demo/" hrefLang="fa" className="v2-ghost not-found-demo">{t.demo}{lang !== "fa" && <small> ({getDictionary(lang).common.persianOnly})</small>}</a>
+          </div>
         </section>; })}
       </div>
     </main>

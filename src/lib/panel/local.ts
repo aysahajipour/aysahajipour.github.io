@@ -17,7 +17,9 @@ async function hash(text: string) {
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
 }
 const now = () => new Date().toISOString();
-const STALE = "این سفارش در این فاصله تغییر کرده است. صفحه را به‌روز کن و دوباره امتحان کن.";
+// Same texts as supabase.ts so the demo behaves exactly like the live panel.
+const STALE_QUOTE = "این سفارش در این فاصله تغییر کرده است (مثلاً برآورد عوض شده). صفحه را به‌روز کن، برآورد تازه را ببین و دوباره تأیید کن.";
+const STALE_ADMIN = "این سفارش در این فاصله تغییر کرده است (مثلاً مشتری پیام داده یا لغو کرده). صفحه را به‌روز کن و دوباره ذخیره کن.";
 const id = () => crypto.randomUUID();
 
 async function load(): Promise<Db> {
@@ -103,7 +105,7 @@ export function createLocalBackend(): Backend {
       const { db, account } = await me();
       const order = db.orders.find(o => o.id === orderId && o.user_id === account.id);
       // Same rule as accept_quote() in schema.sql: only a changed quote text makes it stale.
-      if (!order || order.status !== "quoted" || !order.quote.trim() || order.quote !== seen.quote) throw new PanelError(STALE, "stale");
+      if (!order || order.status !== "quoted" || !order.quote.trim() || order.quote !== seen.quote) throw new PanelError(STALE_QUOTE, "stale");
       const at = now();
       Object.assign(order, { status: "in_progress", accepted_quote: order.quote, accepted_at: at, updated_at: at, last_activity_at: at }); save(db);
     },
@@ -146,7 +148,7 @@ export function createLocalBackend(): Backend {
       const { db } = await admin();
       const order = db.orders.find(o => o.id === orderId);
       if (!order) throw new PanelError("سفارش پیدا نشد.");
-      if (expectedUpdatedAt && order.updated_at !== expectedUpdatedAt) throw new PanelError(STALE, "stale");
+      if (expectedUpdatedAt && order.updated_at !== expectedUpdatedAt) throw new PanelError(STALE_ADMIN, "stale");
       const next = { ...order, ...patch };
       if (next.status === "quoted" && !next.quote.trim() && (order.status !== "quoted" || next.quote !== order.quote)) throw new PanelError("برای وضعیت «پیش‌فاکتور» اول متن برآورد زمان و هزینه را بنویس.", "quote_required");
       // Same rule as schema.sql: a save that changes nothing keeps updated_at as it was.

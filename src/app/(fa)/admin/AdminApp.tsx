@@ -95,17 +95,17 @@ export default function AdminApp() {
       <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> همهٔ سفارش‌ها</button>
       <div className="p-detail-grid">
         <div className="p-detail-main">
-          <ManageOrder key={current.id} order={current} onReload={load} onSave={async (patch, seen) => { await api.adminUpdateOrder(current.id, patch, seen); await load(); }} />
           <OrderFacts order={current} />
+          <ManageOrder key={current.id} order={current} onReload={load} onSave={async (patch, seen) => { await api.adminUpdateOrder(current.id, patch, seen); await load(); }} />
         </div>
         <div className="p-detail-side">
           <section className="p-card p-customer">
-            <h3>مشتری</h3>
+            <h2 className="p-h3">مشتری</h2>
             <strong dir="auto">{current.user_id ? current.customer?.full_name || "—" : "حساب مشتری حذف شده است"}</strong>
             {current.customer?.email && <a href={`mailto:${current.customer.email}`} dir="ltr"><Mail size={15} /> {current.customer.email}</a>}
             {current.customer?.phone && <a href={`tel:${current.customer.phone}`} dir="ltr"><Phone size={15} /> {current.customer.phone}</a>}
             {current.customer?.phone && /^(\+98|0)?9\d{9}$/.test(current.customer.phone) && <a href={`https://wa.me/98${current.customer.phone.replace(/^(\+98|0)/, "")}`} target="_blank" rel="noopener noreferrer" dir="rtl">واتساپ ↗</a>}
-            <small>ترجیح پیگیری: {current.contact_method}</small>
+            {current.contact_method && <small>ترجیح پیگیری: {current.contact_method}</small>}
           </section>
           <OrderThread api={api} orderId={current.id} asAdmin onSent={() => void load()} />
         </div>
@@ -166,7 +166,7 @@ function ManageOrder({ order, onSave, onReload }: { order: Order; onSave: (patch
   }
 
   return <form className="p-card p-manage" onSubmit={save} noValidate>
-    <h3>مدیریت سفارش</h3>
+    <h2 className="p-h3">مدیریت سفارش</h2>
     <div className="p-field"><span id="manage-status-label">وضعیت</span><div className="p-chips" role="group" aria-labelledby="manage-status-label">{orderStatuses.map(s => <button key={s} type="button" aria-pressed={status === s} className={status === s ? `on p-chip-${s}` : ""} onClick={() => setStatus(s)}>{statusLabels[s]}</button>)}</div></div>
     <label className="p-field"><span>برآورد زمان و هزینه <small>برای مشتری نمایش داده می‌شود{status === "quoted" ? " · لازم" : ""}</small></span><textarea ref={quoteRef} rows={3} value={quote} onChange={e => setQuote(e.target.value)} maxLength={2000} dir="auto" placeholder="مثلاً: ۳ هفته · ۳۵ میلیون تومان در دو قسط"
       aria-invalid={msg && !msg.ok && status === "quoted" && !quote.trim() ? true : undefined} aria-describedby={msg ? "manage-msg" : undefined} /></label>
@@ -195,7 +195,8 @@ function OrdersView({ orders, reads, initialStatus, onOpen }: { orders: Order[] 
     const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url; a.download = `orders-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
-    URL.revokeObjectURL(url);
+    // Revoking right away can cancel the download in some browsers.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return <>
@@ -218,8 +219,8 @@ function AdminOrderTable({ orders, reads, onOpen }: { orders: Order[] | null; re
   return <div className="p-table-wrap"><table className="p-table">
     <thead><tr><th>سفارش</th><th>مشتری</th><th>بودجه</th><th>آخرین فعالیت</th><th>وضعیت</th></tr></thead>
     <tbody>{orders.map(o => { const unread = isUnread(o, reads, true); return <tr key={o.id} onClick={() => onOpen(o.id)}>
-      <td><button type="button" className="p-row-btn" onClick={e => { e.stopPropagation(); onOpen(o.id); }}><strong>{unread && <UnreadDot />}<bdi dir="auto">{o.title}</bdi></strong><small>#{shortId(o.id)} · {o.project_type}</small></button></td>
-      <td data-label="مشتری"><bdi dir="auto">{o.customer?.full_name || "—"}</bdi><small dir="ltr">{o.customer?.email}</small></td>
+      <td><button type="button" className="p-row-btn" onClick={e => { e.stopPropagation(); onOpen(o.id); }}><strong>{unread && <UnreadDot />}<bdi dir="auto">{o.title}</bdi></strong><small><bdi dir="ltr">#{shortId(o.id)}</bdi>{o.project_type && <> · {o.project_type}</>}</small></button></td>
+      <td data-label="مشتری">{o.user_id ? <><bdi dir="auto">{o.customer?.full_name || "—"}</bdi><small dir="ltr">{o.customer?.email}</small></> : <span className="p-muted">حساب حذف شده</span>}</td>
       <td data-label="بودجه">{o.budget}</td>
       <td data-label="آخرین فعالیت">{fmtDay(activity(o))}</td>
       <td><StatusBadge status={o.status} /></td>

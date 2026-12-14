@@ -1,7 +1,6 @@
 import { ArrowUpLeft, Code2, Gauge, Layers3, ServerCog } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
 import { pad2 } from "@/lib/sections";
-import "./services-showcase.css";
 
 const base = [
   { n: "01", icon: Layers3, kind: "site" },

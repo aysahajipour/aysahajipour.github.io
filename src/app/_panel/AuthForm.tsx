@@ -67,7 +67,7 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(""); setErrorField(null); setNotice("");
-    if (mode === "register" && name.trim().length < 2) return invalid("name", "نامت را بنویس.");
+    if (mode === "register" && name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ نویسه).");
     if (mode === "register" && !phoneOk(normalizeDigits(phone.trim()))) return invalid("phone", "شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
     if (!emailOk(email)) return invalid("email", "ایمیل معتبر وارد کن.");
     if (mode !== "forgot" && password.length < 8) return invalid("password", "رمز عبور باید دست‌کم ۸ نویسه باشد.");
@@ -125,8 +125,8 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
     forgot: "بازیابی رمز عبور",
   };
 
-  return <div className="p-page p-auth-page">
-    <Link href="/" className="p-logo p-auth-logo" aria-label="صفحه اصلی"><span className="p-logo-mark">A<span>✳</span></span><span>AISA<br />HAJIPOUR</span></Link>
+  return <main id="main-content" className="p-page p-auth-page">
+    <header className="p-auth-head"><Link href="/" className="p-logo p-auth-logo" ><span className="p-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA <br />HAJIPOUR</span><span className="p-sr"> · صفحهٔ اصلی</span></Link></header>
     <div className="p-auth">
       <aside className="p-auth-side">
         {intro ?? <>
@@ -184,5 +184,5 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
         <DemoBanner admin={admin} />
       </form>
     </div>
-  </div>;
+  </main>;
 }

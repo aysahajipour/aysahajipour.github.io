@@ -20,7 +20,8 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/lalezar-arabic-400.woff2" crossorigin>
-  <link rel="preload" as="image" href="../../demos/cartoon/fitness-hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="../../demos/cartoon/fitness-hero-m.webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../../demos/cartoon/fitness-hero.webp" imagesrcset="../../demos/cartoon/fitness-hero-800.webp 800w, ../../demos/cartoon/fitness-hero-1100.webp 1100w, ../../demos/cartoon/fitness-hero.webp 1600w" imagesizes="(max-width: 600px) 374vw, (max-width: 1000px) 168vw, 105vw" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/lalezar.css">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="style.css">
@@ -62,13 +63,13 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <img
+      <picture><source media="(max-width: 600px)" srcset="../../demos/cartoon/fitness-hero-m.webp" width="720" height="900"><img
         class="hero__art"
-        src="../../demos/cartoon/fitness-hero.webp"
+        src="../../demos/cartoon/fitness-hero.webp" srcset="../../demos/cartoon/fitness-hero-800.webp 800w, ../../demos/cartoon/fitness-hero-1100.webp 1100w, ../../demos/cartoon/fitness-hero.webp 1600w" sizes="(max-width: 600px) 374vw, (max-width: 1000px) 168vw, 105vw"
         width="1600"
         height="900"
         alt="تصویرسازی زن ورزشکار با پوشش ورزشی و حجاب در حالت استارت دویدن در باشگاه"
-        fetchpriority="high">
+        fetchpriority="high"></picture>
       <div class="hero__copy wrap">
         <h1 class="hero__title" id="hero-title">ریتم خودت <span class="keep">را پیدا کن</span></h1>
         <p class="hero__lead">
@@ -93,7 +94,7 @@
       <div class="wrap method__grid">
         <figure class="method__photo">
           <img
-            src="../../demos/cartoon/fitness-2.webp"
+            src="../../demos/cartoon/fitness-2.webp" srcset="../../demos/cartoon/fitness-2-800.webp 800w, ../../demos/cartoon/fitness-2.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 92vw, 44vw"
             width="1200"
             height="900"
             alt="تصویرسازی مربی شخصی در حال راهنمایی شاگرد با دمبل در باشگاهی روشن"
@@ -129,17 +130,17 @@
           </p>
           <ul class="routes" id="routes" aria-label="سه مسیر تمپو">
             <li class="route" data-route="base">
-              <span class="route__thumb"><img loading="lazy" src="../../demos/cartoon/fitness-hero.webp" width="1600" height="900" alt="" style="object-position:30% 30%"></span>
+              <span class="route__thumb"><img loading="lazy" src="../../demos/cartoon/fitness-hero.webp" srcset="../../demos/cartoon/fitness-hero-800.webp 800w, ../../demos/cartoon/fitness-hero.webp 1600w" sizes="114px" width="1600" height="900" alt="" style="object-position:30% 30%"></span>
               <span class="route__text"><strong>مسیر پایه</strong><span>عادت‌سازی، سه جلسهٔ کوتاه در هفته</span></span>
               <span class="route__meta">۳ روز</span>
             </li>
             <li class="route" data-route="strength">
-              <span class="route__thumb"><img loading="lazy" src="../../demos/cartoon/fitness-2.webp" width="1200" height="900" alt="" style="object-position:70% 30%"></span>
+              <span class="route__thumb"><img loading="lazy" src="../../demos/cartoon/fitness-2.webp" srcset="../../demos/cartoon/fitness-2-800.webp 800w, ../../demos/cartoon/fitness-2.webp 1200w" sizes="85px" width="1200" height="900" alt="" style="object-position:70% 30%"></span>
               <span class="route__text"><strong>مسیر قدرت</strong><span>اضافه‌بار تدریجی با وزنه</span></span>
               <span class="route__meta">۴ روز</span>
             </li>
             <li class="route" data-route="endurance">
-              <span class="route__thumb"><img loading="lazy" src="../../demos/cartoon/fitness-3.webp" width="1200" height="900" alt="" style="object-position:50% 55%"></span>
+              <span class="route__thumb"><img loading="lazy" src="../../demos/cartoon/fitness-3.webp" srcset="../../demos/cartoon/fitness-3-800.webp 800w, ../../demos/cartoon/fitness-3.webp 1200w" sizes="(max-width: 600px) 18vw, (max-width: 1000px) 8vw, 7vw" width="1200" height="900" alt="" style="object-position:50% 55%"></span>
               <span class="route__text"><strong>مسیر استقامت</strong><span>دویدن ۵ و ۱۰ کیلومتر، قلب قوی‌تر</span></span>
               <span class="route__meta">۵ روز</span>
             </li>
@@ -258,7 +259,7 @@
         <figure class="coach__photo">
           <div class="coach__frame">
             <img
-              src="../../demos/cartoon/fitness-hero.webp"
+              src="../../demos/cartoon/fitness-hero.webp" srcset="../../demos/cartoon/fitness-hero-800.webp 800w, ../../demos/cartoon/fitness-hero.webp 1600w" sizes="(max-width: 600px) 205vw, (max-width: 1000px) 128vw, 80vw"
               width="1600"
               height="900"
               alt="تصویرسازی سارا نیک‌پی با پوشش ورزشی و حجاب در حالت استارت دویدن"

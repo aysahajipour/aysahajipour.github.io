@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import type { Dictionary, Locale } from "@/i18n";
 
-const PixelLab = dynamic(() => import("./PixelLab"), { ssr: false });
 const PixelCursor = dynamic(() => import("./PixelCursor"), { ssr: false });
 type ShowcaseProps = { t: Dictionary["showcase"]; lang: Locale; initialIndex?: number };
 type ServicesProps = { t: Dictionary["services"]; kicker: string; lang: Locale; initialIndex?: number };
@@ -61,21 +60,56 @@ export function LazyServicesShowcase({ t, kicker, lang, children }: { t: Diction
   return <div ref={ref} {...handlers}>{Comp ? <Comp t={t} kicker={kicker} lang={lang} initialIndex={picked ?? 0}/> : children}</div>;
 }
 
-/** The pixel playground (400 cells + its script) loads only when the visitor scrolls near it. */
-export function LazyPixelLab({ t, demoHref, kicker }: { t: Dictionary["pixelLab"]; demoHref: string; kicker: string }) {
+/**
+ * The pixel playground (400 cells + its script) loads only when the visitor scrolls near it. The placeholder stays
+ * until the module has arrived, so the page never collapses in between (that would cut short a jump to #contact).
+ */
+type PixelLabProps = { t: Dictionary["pixelLab"]; demoHref: string; kicker: string };
+export function LazyPixelLab({ t, demoHref, kicker }: PixelLabProps) {
   const ref = useRef<HTMLElement>(null);
-  const [show, setShow] = useState(false);
+  const [Lab, setLab] = useState<ComponentType<PixelLabProps> | null>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || !("IntersectionObserver" in window)) { setShow(true); return; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShow(true); io.disconnect(); } }, { rootMargin: "800px 0px" });
+    let done = false;
+    const load = () => { if (done) return; done = true; import("./PixelLab").then(m => setLab(() => m.default)).catch(() => { done = false; }); };
+    if (!el || !("IntersectionObserver" in window) || location.hash === "#pixel-lab") { load(); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); io.disconnect(); } }, { rootMargin: "800px 0px" });
     io.observe(el);
-    // An in-page jump to #pixel-lab should land on the real section.
-    if (location.hash === "#pixel-lab") setShow(true);
     return () => io.disconnect();
   }, []);
-  if (show) return <PixelLab t={t} demoHref={demoHref} kicker={kicker}/>;
+  if (Lab) return <Lab t={t} demoHref={demoHref} kicker={kicker}/>;
   return <section ref={ref} className="pixel-lab pixel-lab-placeholder" id="pixel-lab" aria-label={t.label}/>;
+}
+
+/**
+ * A link like /en/#contact: the browser jumps (smoothly) while fonts, styles and lazy sections are still settling,
+ * so the target can end up off by a few pixels or the jump can be cut short. Once the page is quiet, put the target
+ * back at the top, unless the visitor has already scrolled on their own.
+ */
+export function HashLanding() {
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    let touched = false;
+    const mark = () => { touched = true; };
+    const opts = { passive: true, once: true } as const;
+    window.addEventListener("wheel", mark, opts);
+    window.addEventListener("touchstart", mark, opts);
+    window.addEventListener("keydown", mark, opts);
+    const fix = () => {
+      const el = document.getElementById(id);
+      if (touched || !el || location.hash.slice(1) !== id) return;
+      const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      if (Math.abs(el.getBoundingClientRect().top - margin) > 4) el.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    const timers = [700, 1600, 3000].map(ms => window.setTimeout(() => {
+      // Wait while a smooth jump is still running.
+      const y = window.scrollY;
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (window.scrollY === y) fix(); }));
+    }, ms));
+    return () => { timers.forEach(clearTimeout); window.removeEventListener("wheel", mark); window.removeEventListener("touchstart", mark); window.removeEventListener("keydown", mark); };
+  }, []);
+  return null;
 }
 
 /** The mouse pixel trail: only for a fine pointer with hover, and never on touch screens. */
@@ -89,25 +123,4 @@ export function LazyPixelCursor() {
     if (idle) idle(start); else window.setTimeout(start, 1500);
   }, []);
   return ok ? <PixelCursor/> : null;
-}
-
-const cvSections = ".studio-home>:is(.v2-work,.v2-packages,.project-brief,.v2-faq,.intro-story,.v2-approach,.v2-about,.v2-testimonials,.resume,.capabilities,.v2-contact,.pixel-lab,.v2-footer)";
-/**
- * The home sections use content-visibility:auto to skip work at load. Once a section has come near the
- * viewport it is marked .cv-shown and stays rendered, so in-page jumps, full-page screenshots and
- * find-in-page behave as on a normal page.
- */
-export function ReleaseContentVisibility() {
-  useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(cvSections);
-    if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("cv-shown")); return; }
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("cv-shown"); io.unobserve(e.target); }
-    }, { rootMargin: "100% 0px" });
-    els.forEach(el => io.observe(el));
-    const show = () => els.forEach(el => el.classList.add("cv-shown"));
-    window.addEventListener("beforeprint", show);
-    return () => { io.disconnect(); window.removeEventListener("beforeprint", show); };
-  }, []);
-  return null;
 }

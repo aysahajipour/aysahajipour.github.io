@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUpLeft, Check, ChevronLeft } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
 import { pad2 } from "@/lib/sections";
-import "./showcase-redesign.css";
 
 export const showcaseBase = [
   { slug: "restaurant", accent: "#ff9f8a" },

@@ -27,7 +27,7 @@ export default function ProfileForm({ api, profile, onSaved }: { api: Backend; p
 
   async function saveInfo(e: React.FormEvent) {
     e.preventDefault();
-    if (name.trim().length < 2) return invalid("name", "نامت را بنویس.");
+    if (name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ نویسه).");
     const cleanPhone = normalizeDigits(phone.trim()).replace(/[\s-]/g, "");
     if (!phoneOk(cleanPhone)) return invalid("phone", "شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
     setBusy(true);

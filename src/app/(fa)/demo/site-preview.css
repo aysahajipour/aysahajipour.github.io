@@ -4,7 +4,7 @@
   --bg:#f7f6f2;--fg:#14171c;--muted:#5d636d;--card:#ffffff;--line:#e3e1da;--soft:#efede7;
   --r:14px;--r-btn:999px;
   container-type:inline-size;position:relative;background:var(--bg);color:var(--fg);
-  font-family:"Vazirmatn Variable",Tahoma,sans-serif;direction:rtl;text-align:right;line-height:1.8;
+  font-family:var(--font-body);direction:rtl;text-align:right;line-height:1.8;
   -webkit-font-smoothing:antialiased;
 }
 .sp-warm{--bg:#f5eee4;--fg:#2a1c13;--muted:#76624f;--card:#fcf8f2;--line:#e5d8c6;--soft:#efe4d4}

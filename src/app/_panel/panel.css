@@ -5,7 +5,7 @@
 .p-page h1,.p-page h2,.p-page h3{margin:0;line-height:1.35}
 .p-page h1{font-size:clamp(1.45rem,1.1rem + 1.4vw,2rem);font-weight:800}
 .p-page h2{font-size:1.15rem;font-weight:750}
-.p-page h3{font-size:1rem;font-weight:750}
+.p-page h3,.p-page h2.p-h3{font-size:1rem;font-weight:750}
 .p-page p{margin:0}
 .p-page em{font-style:normal;color:var(--p-cyan)}
 .p-muted{color:var(--p-muted)}
@@ -95,7 +95,7 @@
 
 /* Auth */
 .p-auth-page{display:grid;align-content:start;gap:24px;padding:clamp(16px,3vw,36px)}
-.p-auth-logo{justify-self:start}
+.p-auth-head{justify-self:start;display:flex}
 .p-auth{display:grid;grid-template-columns:1.05fr minmax(0,460px);gap:clamp(20px,4vw,56px);align-items:center;max-width:1100px;margin:0 auto;width:100%}
 .p-auth-side{display:grid;gap:16px}
 .p-auth-side small{color:var(--p-cyan);letter-spacing:.16em;font-weight:700;font-size:.72rem}

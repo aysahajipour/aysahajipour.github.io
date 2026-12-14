@@ -67,7 +67,7 @@
 .order-send{flex:1 1 220px}
 .order-preview{border:1px solid #22345a;border-radius:12px;background:#0c1628}
 .order-preview summary{padding:12px 14px;cursor:pointer;color:#a9bcdc;font-size:14px}
-.order-preview pre{margin:0;padding:0 16px 16px;white-space:pre-wrap;font:14px/1.9 "Vazirmatn Variable",Tahoma,sans-serif;color:#dfeaff}
+.order-preview pre{margin:0;padding:0 16px 16px;white-space:pre-wrap;font:14px/1.9 var(--font-body);color:#dfeaff}
 .order-done{display:flex;gap:12px;padding:16px;border-radius:14px;background:#62f5a51a;border:1px solid #62f5a555;color:#d7ffe9}
 .order-done svg{flex:none;color:#62f5a5;margin-top:3px}
 .order-done strong{display:block;font-size:16px}

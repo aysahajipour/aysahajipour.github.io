@@ -35,6 +35,11 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 .not-found-grid .not-found-title{font-size:28px;line-height:1.3;margin:0}
 .not-found-grid .not-found-title em{font-style:normal;color:var(--brand-purple)}
 .not-found-grid p{margin:0;color:var(--brand-muted)}
+.not-found-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.not-found-actions a{min-height:44px}
+.not-found-grid .not-found-demo{display:inline-flex;align-items:center;gap:4px;padding:10px 16px;border:1.5px solid var(--brand-line);color:var(--brand-ink);font-weight:700}
+.not-found-grid .not-found-demo:hover{border-color:var(--brand-cyan)}
+.not-found-grid .not-found-demo small{font-size:12px;opacity:.8;font-weight:500}
 
 /* Header on small screens: the menu holds "start a project", so the bar keeps only logo, language and menu. */
 @media(max-width:640px){.studio-home .v2-header-contact{display:none}.studio-home .v2-header-actions{gap:8px}}

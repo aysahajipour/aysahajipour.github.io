@@ -53,7 +53,7 @@ export default function OrderThread({ api, orderId, asAdmin, closed, onSent }: {
   }
 
   return <section className="p-card p-thread" aria-label="پیام‌ها">
-    <h3>پیام‌ها</h3>
+    <h2 className="p-h3">پیام‌ها</h2>
     <p className="p-sr" role="status">{announce}</p>
     <div className="p-thread-list">
       {messages.length === 0 && <p className="p-muted">{asAdmin ? "هنوز پیامی رد و بدل نشده. سؤال یا توضیحت را برای مشتری بنویس." : "هر سؤال یا توضیحی دربارهٔ این سفارش داری همین‌جا بنویس."}</p>}

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./vazirmatn.css";
-import "@fontsource-variable/manrope";
+import "./manrope.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { contentSecurityPolicy, site } from "@/lib/site";
@@ -50,6 +50,8 @@ export const rootViewport: Viewport = { width: "device-width", initialScale: 1, 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   // Persian and Arabic pages need the Vazirmatn Arabic-script file for their first paint; React emits one <link rel=preload>.
   if (localeMeta[lang].dir === "rtl") preload("/fonts/vazirmatn-arabic-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  // English and French text is set in Manrope; preloading its Latin file avoids a late swap that reflows the text.
+  else preload("/fonts/manrope-latin-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang={lang} dir={localeMeta[lang].dir}>
       <head>

@@ -20,7 +20,8 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/markazi-text-arabic-500.woff2" crossorigin>
-  <link rel="preload" as="image" href="../../demos/cartoon/hotel-hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="../../demos/cartoon/hotel-hero-m.webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../../demos/cartoon/hotel-hero.webp" imagesrcset="../../demos/cartoon/hotel-hero-800.webp 800w, ../../demos/cartoon/hotel-hero-1100.webp 1100w, ../../demos/cartoon/hotel-hero.webp 1600w" imagesizes="1600px" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/markazi-text.css">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="style.css">
@@ -61,14 +62,14 @@
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title" data-sky="dusk">
         <div class="hero-media">
-          <img fetchpriority="high" class="hero-img" data-sky="dusk" data-active
-               src="../../demos/cartoon/hotel-hero.webp" width="1600" height="900"
-               alt="تصویرسازی اقامتگاه خشتی با بادگیر و استخر فانوس‌دار در غروب کویر">
+          <picture><source media="(max-width: 600px)" srcset="../../demos/cartoon/hotel-hero-m.webp" width="720" height="900"><img fetchpriority="high" class="hero-img" data-sky="dusk" data-active
+               src="../../demos/cartoon/hotel-hero.webp" srcset="../../demos/cartoon/hotel-hero-800.webp 800w, ../../demos/cartoon/hotel-hero-1100.webp 1100w, ../../demos/cartoon/hotel-hero.webp 1600w" sizes="1600px" width="1600" height="900"
+               alt="تصویرسازی اقامتگاه خشتی با بادگیر و استخر فانوس‌دار در غروب کویر"></picture>
           <img class="hero-img" data-sky="blue"
-               src="../../demos/cartoon/hotel-3.webp" width="1200" height="900" loading="lazy"
+               src="../../demos/cartoon/hotel-3.webp" srcset="../../demos/cartoon/hotel-3-800.webp 800w, ../../demos/cartoon/hotel-3.webp 1200w" sizes="(max-width: 600px) 294vw, (max-width: 1000px) 132vw, 100vw" width="1200" height="900" loading="lazy"
                alt="تصویرسازی کویر در شب زیر آسمان پرستاره و کهکشان راه شیری با اقامتگاهی روشن">
           <img class="hero-img" data-sky="night"
-               src="../../demos/cartoon/hotel-2.webp" width="1200" height="900" loading="lazy"
+               src="../../demos/cartoon/hotel-2.webp" srcset="../../demos/cartoon/hotel-2-800.webp 800w, ../../demos/cartoon/hotel-2.webp 1200w" sizes="(max-width: 600px) 294vw, (max-width: 1000px) 132vw, 100vw" width="1200" height="900" loading="lazy"
                alt="تصویرسازی سوئیت خشتی با طاقچه‌ها، تخت کتان، فرش ایرانی و نور فانوس">
         </div>
 
@@ -292,7 +293,7 @@
             <li class="gallery-item g-a" data-tags="room">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-2.webp" data-w="1200" data-h="900"
                       data-caption="سوئیت خشتی؛ طاقچه‌ها، تخت کتان و فرش دست‌باف">
-                <img class="crop-suite" src="../../demos/cartoon/hotel-2.webp" width="1200" height="900" loading="lazy"
+                <img class="crop-suite" src="../../demos/cartoon/hotel-2.webp" srcset="../../demos/cartoon/hotel-2-800.webp 800w, ../../demos/cartoon/hotel-2.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 92vw, 44vw" width="1200" height="900" loading="lazy"
                      alt="تصویرسازی سوئیت خشتی با طاقچه‌ها، تخت کتان، فرش ایرانی و نور فانوس">
                 <span class="gallery-cap">سوئیت خشتی؛ طاقچه‌ها، تخت کتان و فرش دست‌باف</span>
               </button>
@@ -300,7 +301,7 @@
             <li class="gallery-item g-b" data-tags="outside">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-hero.webp" data-w="1600" data-h="900"
                       data-caption="برج بادگیر بالای حیاط، در نور غروب">
-                <img class="crop-tower" src="../../demos/cartoon/hotel-hero.webp" width="1600" height="900" loading="lazy"
+                <img class="crop-tower" src="../../demos/cartoon/hotel-hero.webp" srcset="../../demos/cartoon/hotel-hero-800.webp 800w, ../../demos/cartoon/hotel-hero.webp 1600w" sizes="(max-width: 600px) 282vw, (max-width: 1000px) 181vw, 112vw" width="1600" height="900" loading="lazy"
                      alt="نمای نزدیک برج بادگیر خشتی با پنجره‌های باریک در آسمان صورتی غروب">
                 <span class="gallery-cap">برج بادگیر بالای حیاط، در نور غروب</span>
               </button>
@@ -308,7 +309,7 @@
             <li class="gallery-item g-c" data-tags="room">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-2.webp" data-w="1200" data-h="900"
                       data-caption="سینی چای و پنجره‌ای رو به بادگیرهای ده">
-                <img class="crop-tea" src="../../demos/cartoon/hotel-2.webp" width="1200" height="900" loading="lazy"
+                <img class="crop-tea" src="../../demos/cartoon/hotel-2.webp" srcset="../../demos/cartoon/hotel-2-800.webp 800w, ../../demos/cartoon/hotel-2.webp 1200w" sizes="(max-width: 600px) 139vw, (max-width: 1000px) 118vw, 56vw" width="1200" height="900" loading="lazy"
                      alt="سینی مسی چای روی میز منبت کنار پنجره‌ای رو به غروب و بادگیرها">
                 <span class="gallery-cap">سینی چای و پنجره‌ای رو به بادگیرهای ده</span>
               </button>
@@ -316,7 +317,7 @@
             <li class="gallery-item g-d" data-tags="outside">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-3.webp" data-w="1200" data-h="900"
                       data-caption="شب کویر؛ نخل‌ها و راه شیری بالای اقامتگاه">
-                <img class="crop-palms" src="../../demos/cartoon/hotel-3.webp" width="1200" height="900" loading="lazy"
+                <img class="crop-palms" src="../../demos/cartoon/hotel-3.webp" srcset="../../demos/cartoon/hotel-3-800.webp 800w, ../../demos/cartoon/hotel-3.webp 1200w" sizes="(max-width: 600px) 72vw, (max-width: 1000px) 62vw, 60vw" width="1200" height="900" loading="lazy"
                      alt="نخل‌ها و برج خشتی اقامتگاه زیر آسمان پرستاره و راه شیری">
                 <span class="gallery-cap">شب کویر؛ نخل‌ها و راه شیری بالای اقامتگاه</span>
               </button>
@@ -324,7 +325,7 @@
             <li class="gallery-item g-e" data-tags="pool">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-hero.webp" data-w="1600" data-h="900"
                       data-caption="فانوس‌ها کنار آب ساکن استخر">
-                <img class="crop-lantern" src="../../demos/cartoon/hotel-hero.webp" width="1600" height="900" loading="lazy"
+                <img class="crop-lantern" src="../../demos/cartoon/hotel-hero.webp" srcset="../../demos/cartoon/hotel-hero-800.webp 800w, ../../demos/cartoon/hotel-hero.webp 1600w" sizes="(max-width: 600px) 157vw, (max-width: 1000px) 102vw, 63vw" width="1600" height="900" loading="lazy"
                      alt="فانوس روشن کنار لبهٔ استخر با بازتاب طاق‌ها در آب">
                 <span class="gallery-cap">فانوس‌ها کنار آب ساکن استخر</span>
               </button>
@@ -332,7 +333,7 @@
             <li class="gallery-item g-f" data-tags="pool outside">
               <button type="button" class="gallery-open" data-full="../../demos/cartoon/hotel-hero.webp" data-w="1600" data-h="900"
                       data-caption="استخر رو به تپه‌های ماسه‌ای در غروب">
-                <img class="crop-dunes" src="../../demos/cartoon/hotel-hero.webp" width="1600" height="900" loading="lazy"
+                <img class="crop-dunes" src="../../demos/cartoon/hotel-hero.webp" srcset="../../demos/cartoon/hotel-hero-800.webp 800w, ../../demos/cartoon/hotel-hero.webp 1600w" sizes="(max-width: 600px) 121vw, (max-width: 1000px) 79vw, 73vw" width="1600" height="900" loading="lazy"
                      alt="استخر و تپه‌های ماسه‌ای نارنجی کویر در غروب">
                 <span class="gallery-cap">استخر رو به تپه‌های ماسه‌ای در غروب</span>
               </button>
