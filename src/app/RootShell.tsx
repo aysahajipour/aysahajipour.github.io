@@ -31,8 +31,9 @@ export function rootMetadata(lang: Locale): Metadata {
       siteName: t.meta.name,
       title,
       description: t.meta.description,
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: title }],
     },
-    twitter: { card: "summary_large_image", title, description: t.meta.description },
+    twitter: { card: "summary_large_image", title, description: t.meta.description, images: ["/opengraph-image.png"] },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
     verification: {
       ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),

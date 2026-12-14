@@ -1,0 +1,46 @@
+/* Loaded last on every public page: direction fixes for LTR languages, readable sizes, and the language UI. */
+
+/* Arrows are drawn for right-to-left reading; mirror them for English and French. */
+[dir=ltr] :is(.lucide-arrow-up-left,.lucide-arrow-down-left,.lucide-chevron-left,.lucide-arrow-left){transform:scaleX(-1)}
+[dir=ltr] .studio-home :is(.work-hero h1,.real-project-card h3){text-align:left}
+[dir=ltr] .studio-home .v2-showcase-tabs button.active{box-shadow:inset -4px 0 0 var(--brand-pink)}
+[dir=ltr] .studio-home .v2-step-rule:before{right:auto;left:0}
+[dir=ltr] .studio-home .v2-kicker{justify-content:flex-start}
+
+/* Latin headings: the Persian scale uses tall line-heights that look loose in Manrope. */
+html:is([lang=en],[lang=fr]) .studio-home :is(h1,h2,h3){line-height:1.15;letter-spacing:-.02em}
+html:is([lang=en],[lang=fr]) .studio-home .v2-hero h1{line-height:1.08}
+html:is([lang=en],[lang=fr]) .studio-home p{line-height:1.7}
+html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
+
+/* Readability: body copy never drops below 15px, small print never below 12px. */
+.studio-home :is(.v2-hero-copy>p,.v2-work-heading p,.v2-services-heading p,.v2-tech-copy>p,.v2-about-copy>p,.v2-contact p,.v2-faq p,.intro-story-copy p,.pixel-lab-copy>p,.concept-copy p,.service-feature-copy p,.capabilities-heading p,.capability-card p,.real-projects-head p,.real-project-card p,.v2-steps p){font-size:max(15px,1em)}
+.studio-home :is(.v2-nav,.v2-header-contact,.v2-primary,.v2-ghost,.v2-inline-link,.v2-hero-availability,.intro-story-outcomes p,.pixel-lab-controls>span,.pixel-color-controls>span,.project-brief-privacy,.project-brief-notice,.v2-footer>.v2-wrap){font-size:max(13px,1em)}
+.studio-home .v2-section-label>span:last-child{font-size:13px}
+
+/* Language switcher placement and notes. */
+.lang-note{font-size:.78em;font-weight:500;opacity:.8}
+.lang-note-block{font-size:13px!important;color:#9fb6d6!important;margin-top:-6px!important}
+.v2-about-links{display:flex;flex-wrap:wrap;gap:6px 26px}
+.v2-mobile-nav .v2-mobile-nav-cta{color:var(--brand-cyan,#27e6f5)}
+.v2-footer .lang-inline a{color:#c7d4ea;font-size:13px}
+.work-top-inner{gap:16px}
+.work-top-inner .work-crumbs{flex:1;min-width:0}
+
+/* 404 page (all languages on one page). */
+.not-found-page{min-height:100vh;padding:56px 24px;background:var(--brand-night);color:var(--brand-ink)}
+.not-found-code{letter-spacing:.3em;opacity:.75;text-align:center;margin:0 0 28px;font-family:var(--font-mono)}
+.not-found-grid{width:min(100%,1100px);margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.not-found-grid section{border:1px solid var(--brand-line);padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.not-found-grid section:is([lang=en],[lang=fr]){font-family:"Manrope Variable",sans-serif}
+.not-found-grid h1{font-size:28px;line-height:1.3;margin:0}
+.not-found-grid h1 em{font-style:normal;color:var(--brand-purple)}
+.not-found-grid p{margin:0;color:var(--brand-muted)}
+
+/* Header on small screens: the menu holds "start a project", so the bar keeps only logo, language and menu. */
+.v2-mobile-nav nav{left:auto!important;inset-inline-end:0;z-index:60}
+.v2-mobile-nav nav a{min-height:44px;display:flex;align-items:center;font-size:15px!important}
+@media(max-width:640px){.studio-home .v2-header-contact{display:none}.studio-home .v2-header-actions{gap:8px}}
+@media(max-width:420px){.studio-home .pixel-effect-toggle{display:none}.studio-home .v2-header{gap:12px}}
+@media(hover:none){.pixel-effect-toggle{display:none}}
+.fa-badge{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:20px;font:700 10px/1 var(--font-label);letter-spacing:.04em;opacity:.75}

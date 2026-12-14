@@ -11,7 +11,7 @@
 .project-brief-form .brief-option-card.selected{border-color:#27e6f5;background:linear-gradient(135deg,#1d4868,#283664);box-shadow:inset 3px 0 0 #ff66ac,0 0 0 1px #27e6f533}
 .project-brief-form .brief-option-card:has(input:focus-visible){outline:3px solid #62f5a5;outline-offset:2px}
 .project-brief-form .brief-option-card input[type="radio"]{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0;margin:0;pointer-events:none}
-.project-brief-form .brief-option-marker{display:grid;place-items:center;flex:none;width:31px;height:31px;border:1px solid #617ea4;color:#9bb9db;font:700 10px/1 Consolas,monospace;direction:ltr}
+.project-brief-form .brief-option-marker{display:grid;place-items:center;flex:none;width:31px;height:31px;border:1px solid #617ea4;color:#9bb9db;font:700 10px/1 var(--font-mono);direction:ltr}
 .project-brief-form .brief-option-card.selected .brief-option-marker{border-color:#27e6f5;color:#27e6f5;background:#122f4a}
 .project-brief-form .brief-option-text{display:flex;flex:1;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.45}
 .project-brief-form .brief-option-text strong{font-size:11px;font-weight:750}
@@ -33,10 +33,10 @@
 .project-brief-form .brief-extras{grid-column:1/-1;padding:0 29px;border-bottom:1px solid #486487;background:#1a3150}
 .project-brief-form .brief-extras summary{cursor:pointer;list-style:none;padding:16px 0;color:#f2f7ff;font-size:13px;font-weight:750}
 .project-brief-form .brief-extras summary::-webkit-details-marker{display:none}
-.project-brief-form .brief-extras summary:before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;margin-left:9px;border:1px solid #7d96bd;color:#62f5e5;direction:ltr}
+.project-brief-form .brief-extras summary:before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;margin-inline-end:9px;border:1px solid #7d96bd;color:#62f5e5;direction:ltr}
 .project-brief-form .brief-extras[open] summary:before{content:"−"}
 .project-brief-form .brief-extras summary:focus-visible{outline:2px solid #62f5e5;outline-offset:2px}
-.project-brief-form .brief-extras summary small{font-size:10px;font-weight:400;color:#aec3df;margin-right:8px}
+.project-brief-form .brief-extras summary small{font-size:10px;font-weight:400;color:#aec3df;margin-inline-start:8px}
 .project-brief-form .brief-extras-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 0 22px}
 .project-brief-form .brief-extra-field{min-width:0}
 .project-brief-form .brief-extra-field label,.project-brief-form .brief-extra-tech>strong{display:block;margin:0 0 9px;color:#f2f7ff;font-size:12px;font-weight:750}
