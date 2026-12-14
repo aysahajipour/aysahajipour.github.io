@@ -22,7 +22,8 @@ const ORDER_COLUMNS = "id,user_id,title,project_type,package,features,budget,tim
 const withEmptyNote = (rows: unknown[] | null) => (rows ?? []).map(r => ({ ...(r as Order), admin_note: "" }));
 
 export function createSupabaseBackend(url: string, key: string, accountUrl: string): Backend {
-  const sb: SupabaseClient = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true } });
+  // PKCE returns with ?code= instead of a #access_token hash, which the panels use for their own views.
+  const sb: SupabaseClient = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" } });
 
   async function uid() {
     const { data } = await sb.auth.getSession();
@@ -51,6 +52,9 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       return { needsConfirm: !data.session };
     },
     async signIn(email, password) { fail((await sb.auth.signInWithPassword({ email, password })).error); },
+    async signInWithGoogle() {
+      fail((await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}${window.location.pathname}`, queryParams: { prompt: "select_account" } } })).error);
+    },
     async signOut() { fail((await sb.auth.signOut()).error); },
     async requestPasswordReset(email) { fail((await sb.auth.resetPasswordForEmail(email, { redirectTo: `${accountUrl}?tab=profile` })).error); },
     async updatePassword(password) { fail((await sb.auth.updateUser({ password })).error); },

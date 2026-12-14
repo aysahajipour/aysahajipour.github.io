@@ -250,3 +250,7 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
   .p-bars button{grid-template-columns:110px 1fr 30px}
   .p-thread-form{flex-direction:column;align-items:stretch}
 }
+.p-btn-google{background:#fff;color:#1f1f1f;border-color:#dadce0}
+.p-btn-google:not(:disabled):hover{background:#f6f8fb}
+.p-or{display:flex;align-items:center;gap:10px;color:var(--p-muted);font-size:.8rem}
+.p-or::before,.p-or::after{content:"";flex:1;height:1px;background:var(--p-line)}
