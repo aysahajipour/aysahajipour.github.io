@@ -43,3 +43,13 @@ export const resume = {
   ],
   education: t("کارشناسی معماری، دانشگاه آزاد اسلامی واحد تهران شمال", "B.Arch, Islamic Azad University, Tehran North Branch"),
 };
+
+export const resumeUi = {
+  label: t("— رزومه", "— Resume"),
+  download: t("دانلود رزومهٔ کامل (PDF، انگلیسی)", "Download full resume (PDF)"),
+  languages: t("زبان‌ها", "Languages"),
+  education: t("تحصیلات", "Education"),
+  experience: t("سابقهٔ کاری", "Experience"),
+  projects: t("پروژه‌های منتخب", "Selected projects"),
+  skillsLink: t("همهٔ مهارت‌ها با توضیح ساده", "All skills, explained simply"),
+};

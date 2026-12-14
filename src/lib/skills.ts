@@ -5,7 +5,7 @@
  * everyday comparison, `used` (optional) names where it was used for real.
  * All strings are { fa, en } so more locales can be added later.
  */
-export type Text = { fa: string; en: string };
+export type Text = { fa: string; en: string; fr?: string; ar?: string };
 export type Skill = { name: string; kind: Text; what: Text; like: Text; used?: Text };
 export type SkillGroup = {
   n: string;
@@ -118,6 +118,35 @@ export const skillGroups: SkillGroup[] = [
 
 export const allSkills = skillGroups.flatMap(g => g.skills.map(s => ({ ...s, group: g.n })));
 
-export type Locale = keyof Text;
-/** Pick the string for a locale; falls back to Persian. */
-export const pick = (x: Text, locale: Locale = "fa") => x[locale] ?? x.fa;
+/** Same union as the i18n work ("@/i18n/config"); swap this for that import once it lands. */
+export type Locale = "fa" | "en" | "fr" | "ar";
+/** Pick the string for a locale; fr/ar fall back to English, anything missing to Persian. */
+export const pick = (x: Text, locale: Locale = "fa") => x[locale] ?? (locale === "fa" ? x.fa : x.en) ?? x.fa;
+
+/** UI labels of the skills section. */
+export const skillsUi = {
+  label: t("— توانایی‌ها", "— Skills"),
+  kicker: t("از رابط کاربری تا زیرساخت", "From interface to infrastructure"),
+  titleA: t("از رابط تا سرور، ", "From interface to server, "),
+  titleB: t("دست‌به‌کد.", "hands on."),
+  intro: t("در پروژه‌های واقعی با این ابزارها کار کرده‌ام. لازم نیست برنامه‌نویس باشی: روی هر نام بزن تا به زبان ساده بگویم چیست و به چه دردی می‌خورد.", "I have used these tools on real projects. No coding background needed: tap any name for a plain explanation of what it is and why it matters."),
+  statsLabel: t("خلاصهٔ مهارت‌ها", "Skills at a glance"),
+  statSkills: t("مهارت و ابزار", "skills and tools"),
+  statAreas: t("حوزهٔ تخصصی", "areas"),
+  statLive: t("محصول در حال اجرا", "live products"),
+  statLangs: t("زبان‌های همکاری", "working languages"),
+  hint: t("روی یکی از نام‌ها بزن ↑", "Tap a name above ↑"),
+  usedIn: t("در کار واقعی:", "Used for real:"),
+  glossaryTitle: t("راهنمای ساده", "Plain guide"),
+  glossaryAll: t("همهٔ {n} مهارت، بدون اصطلاح فنی", "all {n} skills, no jargon"),
+  search: t("جست‌وجوی مهارت", "Search skills"),
+  searchPlaceholder: t("مثلاً: پایگاه داده، PostgreSQL، پرداخت…", "e.g. database, PostgreSQL, payments…"),
+  filterLabel: t("فیلتر حوزه", "Filter by area"),
+  all: t("همه", "All"),
+  empty: t("چیزی پیدا نشد. واژهٔ دیگری امتحان کن یا مستقیم بپرس.", "Nothing found. Try another word or just ask."),
+  ctaProject: t("دربارهٔ پروژه‌ات صحبت کنیم", "Let's talk about your project"),
+  ctaResume: t("دیدن رزومه", "See resume"),
+};
+
+/** Format a number with the locale's digits. */
+export const num = (n: number, locale: Locale = "fa") => n.toLocaleString(locale === "fa" ? "fa-IR" : locale === "ar" ? "ar-EG" : "en-US");
