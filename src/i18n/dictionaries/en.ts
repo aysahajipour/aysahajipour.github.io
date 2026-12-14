@@ -324,14 +324,14 @@ const en: Dictionary = {
     },
     vitmeet: {
       role: "Built the whole product: chat app, admin panel and monitoring panel",
-      summary: "A ChatGPT-style AI assistant that runs entirely on-premises: the models run on the organisation’s own servers and data never leaves it. I built it from scratch to launch and still run and maintain it, with an admin panel and a monitoring panel.",
-      problem: "A real product is more than an interface: the team has to manage users and content and see the health of its services. VitMeet was built with that in mind from day one.",
+      summary: "A ChatGPT-style AI assistant where everything runs locally: the language models run on the organisation’s own servers and data never leaves. I built it from scratch to launch and maintain it in production, with an admin panel and a monitoring panel.",
+      problem: "Organisations want to use AI the way people use ChatGPT, but they can’t send their data to an outside service or depend on one. VitMeet gives the same chat experience with models that run entirely on the organisation’s own infrastructure.",
       built: [
-        "The main app, built with React and a custom back end.",
+        "A chat app built with React and a custom back end: AI conversations, conversation history and user accounts.",
         "A full admin panel for managing users, data and settings.",
         "A monitoring panel that shows service health and catches errors before users do.",
         "A document generation service (PDF, Word, Excel and PowerPoint) and an internal web search service.",
-        "Integration with an OpenAI-compatible AI gateway running on GPU servers with vLLM.",
+        "An OpenAI-compatible AI gateway that runs the models locally on GPU servers with vLLM.",
       ],
       architecture: ["React app", "Back end and API", "AI gateway", "Document service", "Admin and monitoring panels"],
       status: "Live (Production)",

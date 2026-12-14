@@ -324,14 +324,14 @@ const fr: Dictionary = {
     },
     vitmeet: {
       role: "Construction de tout le produit : application de chat, panneau d’administration et panneau de supervision",
-      summary: "Un assistant IA de type ChatGPT entièrement local : les modèles tournent sur les propres serveurs de l’organisation et les données n’en sortent jamais. Je l’ai construit de zéro jusqu’au lancement et je l’exploite et le maintiens toujours, avec un panneau d’administration et un panneau de supervision.",
-      problem: "Un vrai produit, c’est plus qu’une interface : l’équipe doit gérer les utilisateurs et le contenu, et voir l’état de ses services. VitMeet a été pensé ainsi dès le premier jour.",
+      summary: "Un assistant IA de type ChatGPT où tout tourne en local : les modèles de langage s’exécutent sur les propres serveurs de l’organisation et les données ne sortent jamais. Je l’ai construit de zéro jusqu’au lancement et je le maintiens en production, avec un panneau d’administration et un panneau de supervision.",
+      problem: "Les organisations veulent utiliser l’IA comme on utilise ChatGPT, mais elles ne peuvent ni envoyer leurs données à un service externe ni en dépendre. VitMeet offre la même expérience de conversation avec des modèles qui tournent entièrement sur leur propre infrastructure.",
       built: [
-        "L’application principale, construite avec React et un back end sur mesure.",
+        "Une application de chat en React avec un back-end sur mesure : conversations avec l’IA, historique des conversations et comptes utilisateurs.",
         "Un panneau d’administration complet pour gérer utilisateurs, données et réglages.",
         "Un panneau de supervision qui montre l’état des services et détecte les erreurs avant les utilisateurs.",
         "Un service de génération de documents (PDF, Word, Excel et PowerPoint) et un service interne de recherche web.",
-        "Intégration à une passerelle d’IA compatible OpenAI exécutée sur des serveurs GPU avec vLLM.",
+        "Une passerelle IA compatible OpenAI qui exécute les modèles en local sur des serveurs GPU avec vLLM.",
       ],
       architecture: ["Application React", "Back end et API", "Passerelle d’IA", "Service de documents", "Panneaux d’administration et de supervision"],
       status: "En ligne (Production)",
