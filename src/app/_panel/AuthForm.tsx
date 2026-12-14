@@ -55,7 +55,7 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
   };
 
   return <div className="p-page p-auth-page">
-    <Link href="/" className="p-logo p-auth-logo" aria-label="صفحه اصلی"><span className="p-logo-mark">A<span>✳</span></span><span>AYSA<br />HAJIPOUR</span></Link>
+    <Link href="/" className="p-logo p-auth-logo" aria-label="صفحه اصلی"><span className="p-logo-mark">A<span>✳</span></span><span>AISA<br />HAJIPOUR</span></Link>
     <div className="p-auth">
       <aside className="p-auth-side">
         {intro ?? <>

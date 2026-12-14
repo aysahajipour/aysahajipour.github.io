@@ -236,7 +236,7 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
   .p-side-head{display:none}
   .p-side button{flex:none;width:auto;padding:9px 12px}
   .p-side .p-signout{margin:0;border:0;border-radius:11px;padding-top:9px}
-  .p-auth{grid-template-columns:1fr}
+  .p-auth{grid-template-columns:minmax(0,1fr);max-width:560px}
   .p-auth-side ul{display:none}
   .p-packages,.p-two-col{grid-template-columns:1fr}
   .p-top-user small{display:none}
