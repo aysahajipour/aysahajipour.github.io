@@ -73,8 +73,10 @@ language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is null then return new; end if; -- SQL editor / service role
   if not public.is_admin() then
+    new.id := old.id;
     new.role := old.role;
     new.email := old.email;
+    new.created_at := old.created_at;
   end if;
   if new.id = auth.uid() and old.role = 'admin' and new.role <> 'admin' then
     raise exception 'You cannot remove your own admin role';
@@ -86,23 +88,30 @@ drop trigger if exists profiles_guard on public.profiles;
 create trigger profiles_guard before update on public.profiles
   for each row execute function public.guard_profile_update();
 
--- Customers create orders as "new" and may only cancel them; the rest is admin-only.
+-- Customers create orders as "new", may accept a quote (quoted → in_progress) or cancel;
+-- everything else is admin-only. Non-admins are limited to 5 new orders a day (spam).
 create or replace function public.guard_order_write() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is null then new.updated_at := now(); return new; end if; -- SQL editor / service role
   if tg_op = 'INSERT' then
     if not public.is_admin() then
+      if (select count(*) from public.orders where user_id = auth.uid() and created_at > now() - interval '1 day') >= 5 then
+        raise exception 'rate_limited';
+      end if;
       new.user_id := auth.uid();
       new.status := 'new';
       new.quote := '';
       new.admin_note := '';
+      new.created_at := now();
     end if;
   elsif not public.is_admin() then
-    if new.status <> old.status and not (new.status = 'cancelled' and old.status in ('new', 'reviewing', 'quoted')) then
+    if new.status <> old.status
+       and not (new.status = 'cancelled' and old.status in ('new', 'reviewing', 'quoted'))
+       and not (new.status = 'in_progress' and old.status = 'quoted') then
       raise exception 'Not allowed';
     end if;
-    new.user_id := old.user_id; new.title := old.title; new.project_type := old.project_type;
+    new.id := old.id; new.user_id := old.user_id; new.title := old.title; new.project_type := old.project_type;
     new.package := old.package; new.features := old.features; new.budget := old.budget;
     new.timeline := old.timeline; new.details := old.details; new.contact_method := old.contact_method;
     new.quote := old.quote; new.admin_note := old.admin_note; new.created_at := old.created_at;
@@ -118,6 +127,10 @@ create trigger orders_guard before insert or update on public.orders
 create or replace function public.guard_message_insert() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if not public.is_admin() and (select count(*) from public.order_messages
+      where sender_id = auth.uid() and created_at > now() - interval '10 minutes') >= 20 then
+    raise exception 'rate_limited';
+  end if;
   new.sender_id := auth.uid();
   new.from_admin := public.is_admin();
   new.created_at := now();
@@ -144,30 +157,30 @@ alter table public.order_messages enable row level security;
 
 drop policy if exists "profiles read" on public.profiles;
 create policy "profiles read" on public.profiles for select
-  using (id = auth.uid() or public.is_admin());
+  using (id = (select auth.uid()) or (select public.is_admin()));
 drop policy if exists "profiles update" on public.profiles;
 create policy "profiles update" on public.profiles for update
-  using (id = auth.uid() or public.is_admin());
+  using (id = (select auth.uid()) or (select public.is_admin()));
 
 drop policy if exists "orders read" on public.orders;
 create policy "orders read" on public.orders for select
-  using (user_id = auth.uid() or public.is_admin());
+  using (user_id = (select auth.uid()) or (select public.is_admin()));
 drop policy if exists "orders insert" on public.orders;
 create policy "orders insert" on public.orders for insert
-  with check (auth.uid() is not null and (user_id = auth.uid() or public.is_admin()));
+  with check ((select auth.uid()) is not null and (user_id = (select auth.uid()) or (select public.is_admin())));
 drop policy if exists "orders update" on public.orders;
 create policy "orders update" on public.orders for update
-  using (user_id = auth.uid() or public.is_admin());
+  using (user_id = (select auth.uid()) or (select public.is_admin()));
 drop policy if exists "orders delete" on public.orders;
 create policy "orders delete" on public.orders for delete
-  using (public.is_admin());
+  using ((select public.is_admin()));
 
 drop policy if exists "messages read" on public.order_messages;
 create policy "messages read" on public.order_messages for select
-  using (public.is_admin() or exists (select 1 from public.orders o where o.id = order_id and o.user_id = auth.uid()));
+  using ((select public.is_admin()) or exists (select 1 from public.orders o where o.id = order_id and o.user_id = (select auth.uid())));
 drop policy if exists "messages insert" on public.order_messages;
 create policy "messages insert" on public.order_messages for insert
-  with check (public.is_admin() or exists (select 1 from public.orders o where o.id = order_id and o.user_id = auth.uid()));
+  with check ((select public.is_admin()) or exists (select 1 from public.orders o where o.id = order_id and o.user_id = (select auth.uid())));
 
 -- ───────── Private admin notes ─────────
 -- RLS limits rows, not columns: without this a customer could read the
@@ -188,6 +201,27 @@ end;
 $$;
 revoke all on function public.admin_order_notes() from public, anon;
 grant execute on function public.admin_order_notes() to authenticated;
+
+-- ───────── Field limits ─────────
+-- Added NOT VALID: they apply to every new or changed row without failing on old data.
+do $$
+declare c record;
+begin
+  for c in select * from (values
+    ('orders', 'orders_project_type_len', 'char_length(project_type) <= 80'),
+    ('orders', 'orders_package_len', 'char_length(package) <= 80'),
+    ('orders', 'orders_budget_len', 'char_length(budget) <= 80'),
+    ('orders', 'orders_timeline_len', 'char_length(timeline) <= 80'),
+    ('orders', 'orders_contact_len', 'char_length(contact_method) <= 80'),
+    ('orders', 'orders_features_len', 'cardinality(features) <= 30 and char_length(array_to_string(features, '','')) <= 2000'),
+    ('profiles', 'profiles_name_len', 'char_length(full_name) <= 80'),
+    ('profiles', 'profiles_phone_len', 'char_length(phone) <= 30')
+  ) as t(tbl, name, expr) loop
+    if not exists (select 1 from pg_constraint where conname = c.name) then
+      execute format('alter table public.%I add constraint %I check (%s) not valid', c.tbl, c.name, c.expr);
+    end if;
+  end loop;
+end $$;
 
 -- ───────── Make yourself admin ─────────
 -- After you sign up on /account with your own email, run this once
