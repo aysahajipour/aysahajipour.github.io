@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowRight, ArrowUpLeft, ClipboardList, LayoutDashboard, MessageCircle, PlusCircle, Sparkles, UserRound } from "lucide-react";
-import { ORDER_DRAFT_KEY } from "@/lib/panel/backend";
+import { ArrowRight, ArrowUpLeft, CheckCircle2, ClipboardList, KeyRound, LayoutDashboard, MessageCircle, PlusCircle, RefreshCw, Sparkles, UserRound } from "lucide-react";
+import { readOrderDraft } from "@/lib/panel/backend";
+import { AFTER_LOGIN_KEY } from "@/lib/panel/keys";
 import { site } from "@/lib/site";
 import type { Order } from "@/lib/panel/types";
 import AuthForm from "@/app/_panel/AuthForm";
@@ -11,6 +12,7 @@ import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
 import ProfileForm from "./ProfileForm";
 import { DemoBanner, Empty, errorMessage, fmtDay, Loading, Shell, shortId, StatusBadge, useHashView, usePanel } from "@/app/_panel/ui";
+import type { Backend } from "@/lib/panel/types";
 
 type View = "home" | "new" | "orders" | "order" | "profile";
 
@@ -22,7 +24,15 @@ export default function AccountApp() {
   const [hasDraft, setHasDraft] = useState(false);
   const [justCreated, setJustCreated] = useState("");
 
-  useEffect(() => { setHasDraft(Boolean(sessionStorage.getItem(ORDER_DRAFT_KEY))); }, []);
+  useEffect(() => { setHasDraft(Boolean(readOrderDraft())); }, []);
+
+  // Google sign-in always returns here; send an admin who started on /admin/ back there.
+  useEffect(() => {
+    if (!profile) return;
+    let next: string | null = null;
+    try { next = sessionStorage.getItem(AFTER_LOGIN_KEY); sessionStorage.removeItem(AFTER_LOGIN_KEY); } catch { /* ignore */ }
+    if (next === "/admin/" && profile.role === "admin") window.location.replace("/admin/");
+  }, [profile]);
 
   const loadOrders = useCallback(async () => {
     if (!api || !profile) return;
@@ -35,7 +45,7 @@ export default function AccountApp() {
 
   if (loading || !api) return <Loading />;
   if (!profile) return <AuthForm api={api} intro={hasDraft ? <>
-    <small>CLIENT AREA</small>
+    <small>پنل مشتری</small>
     <h1>طرحت آماده است؛ <em>فقط وارد شو.</em></h1>
     <p className="p-auth-lead"><Sparkles size={18} /> تنظیمات دموساز ذخیره شد. بعد از ورود یا ساخت حساب، فرم سفارش با همان طرح پر شده است.</p>
   </> : undefined} />;
@@ -43,13 +53,27 @@ export default function AccountApp() {
   const open = orders?.filter(o => !["delivered", "cancelled"].includes(o.status)) ?? [];
   const current = view === "order" ? orders?.find(o => o.id === arg) : undefined;
 
+  async function signOut() {
+    try { await api!.signOut(); } catch { /* the backend already falls back to a local sign-out */ }
+    await refresh(); window.location.hash = "";
+  }
+
+  if (api.isRecovery?.()) return <Shell title="پنل کاربری" kicker="پنل مشتری" profile={profile} active="profile" onNav={() => {}} onSignOut={() => void signOut()} nav={[]}>
+    <SetNewPassword api={api} onDone={() => { api.endRecovery?.(); void refresh(); go("home"); }} />
+  </Shell>;
+
+  async function accept(order: Order) {
+    if (!api || !window.confirm("برآورد زمان و هزینه را تأیید می‌کنی؟ بعد از تأیید، کار شروع می‌شود و هماهنگی پرداخت در پیام‌ها انجام می‌شود.")) return;
+    try { await api.acceptQuote(order.id); await loadOrders(); } catch (e) { setError(errorMessage(e)); }
+  }
+
   async function cancel(order: Order) {
     if (!api || !window.confirm("این سفارش لغو شود؟")) return;
     try { await api.cancelOrder(order.id); await loadOrders(); } catch (e) { setError(errorMessage(e)); }
   }
 
-  return <Shell title="پنل کاربری" kicker="CLIENT AREA" profile={profile} active={view === "order" ? "orders" : view} onNav={v => go(v)}
-    onSignOut={async () => { await api.signOut(); await refresh(); window.location.hash = ""; }}
+  return <Shell title="پنل کاربری" kicker="پنل مشتری" profile={profile} active={view === "order" ? "orders" : view} onNav={v => go(v)}
+    onSignOut={() => void signOut()}
     nav={[
       { id: "home", label: "پیشخوان", icon: <LayoutDashboard size={18} /> },
       { id: "new", label: "ثبت سفارش جدید", icon: <PlusCircle size={18} /> },
@@ -90,14 +114,17 @@ export default function AccountApp() {
       <section className="p-card"><OrderList orders={orders} onOpen={id => go("order", id)} onNew={() => go("new")} /></section>
     </>}
 
-    {view === "order" && (orders === null ? <Loading /> : !current ? <Empty title="سفارش پیدا نشد" text="ممکن است لینک اشتباه باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>سفارش‌های من</button>} /> : <>
+    {view === "order" && (orders === null ? (error ? <Empty title="سفارش‌ها بارگذاری نشد" text="اتصال را بررسی کن و دوباره امتحان کن." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => void loadOrders()}><RefreshCw size={16} /> تلاش دوباره</button>} /> : <Loading />) : !current ? <Empty title="سفارش پیدا نشد" text="ممکن است لینک اشتباه باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>سفارش‌های من</button>} /> : <>
       <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> سفارش‌های من</button>
       {justCreated === current.id && <p className="p-notice p-success" role="status">سفارشت ثبت شد! به‌زودی بررسی می‌شود و نتیجه را همین‌جا می‌بینی.</p>}
       <div className="p-detail-grid">
         <OrderFacts order={current} />
         <div className="p-detail-side">
           <OrderThread api={api} orderId={current.id} asAdmin={false} disabled={current.status === "cancelled"} />
-          {["new", "reviewing", "quoted"].includes(current.status) && <button type="button" className="p-btn p-btn-danger-ghost" onClick={() => void cancel(current)}>لغو سفارش</button>}
+          <div className="p-quote-actions">
+            {current.status === "quoted" && <button type="button" className="p-btn p-btn-primary" onClick={() => void accept(current)}><CheckCircle2 size={17} /> تأیید برآورد و شروع کار</button>}
+            {["new", "reviewing", "quoted"].includes(current.status) && <button type="button" className="p-btn p-btn-danger-ghost" onClick={() => void cancel(current)}>لغو سفارش</button>}
+          </div>
         </div>
       </div>
     </>)}
@@ -115,4 +142,27 @@ function OrderList({ orders, onOpen, onNew }: { orders: Order[] | null; onOpen: 
       <StatusBadge status={o.status} /><ArrowUpLeft size={16} className="p-list-go" />
     </button>
   </li>)}</ul>;
+}
+
+function SetNewPassword({ api, onDone }: { api: Backend; onDone: () => void }) {
+  const [pass, setPass] = useState("");
+  const [pass2, setPass2] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    if (pass.length < 8) return setError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
+    if (pass !== pass2) return setError("تکرار رمز با خود رمز یکی نیست.");
+    setBusy(true); setError("");
+    try { await api.updatePassword(pass); onDone(); } catch (err) { setError(errorMessage(err)); setBusy(false); }
+  }
+  return <>
+    <div className="p-page-head"><h1>رمز عبور تازه</h1><p>از لینک بازیابی وارد شدی. یک رمز تازه انتخاب کن تا دفعهٔ بعد با آن وارد شوی.</p></div>
+    <form className="p-card" onSubmit={save} noValidate style={{ maxWidth: 480 }}>
+      <label className="p-field"><span>رمز تازه</span><input type="password" value={pass} onChange={e => setPass(e.target.value)} dir="ltr" autoComplete="new-password" minLength={8} maxLength={72} autoFocus aria-invalid={Boolean(error)} /></label>
+      <label className="p-field"><span>تکرار رمز تازه</span><input type="password" value={pass2} onChange={e => setPass2(e.target.value)} dir="ltr" autoComplete="new-password" maxLength={72} /></label>
+      {error && <p className="p-error" role="alert">{error}</p>}
+      <button type="submit" className="p-btn p-btn-primary" disabled={busy}><KeyRound size={17} /> {busy ? "در حال ذخیره…" : "ذخیرهٔ رمز تازه"}</button>
+    </form>
+  </>;
 }

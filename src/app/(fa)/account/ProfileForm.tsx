@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Save } from "lucide-react";
 import type { Backend, Profile } from "@/lib/panel/types";
-import { errorMessage, fmtDay } from "@/app/_panel/ui";
+import { errorMessage, fmtDay, normalizeDigits, phoneOk } from "@/app/_panel/ui";
 
 export default function ProfileForm({ api, profile, onSaved }: { api: Backend; profile: Profile; onSaved: () => void }) {
   const [name, setName] = useState(profile.full_name);
@@ -16,8 +16,10 @@ export default function ProfileForm({ api, profile, onSaved }: { api: Backend; p
   async function saveInfo(e: React.FormEvent) {
     e.preventDefault();
     if (name.trim().length < 2) return setMsg({ ok: false, text: "نامت را بنویس.", at: "info" });
+    const cleanPhone = normalizeDigits(phone.trim()).replace(/[\s-]/g, "");
+    if (!phoneOk(cleanPhone)) return setMsg({ ok: false, text: "شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.", at: "info" });
     setBusy(true);
-    try { await api.updateProfile({ full_name: name.trim(), phone: phone.trim() }); setMsg({ ok: true, text: "ذخیره شد.", at: "info" }); onSaved(); }
+    try { await api.updateProfile({ full_name: name.trim(), phone: cleanPhone }); setPhone(cleanPhone); setMsg({ ok: true, text: "ذخیره شد.", at: "info" }); onSaved(); }
     catch (err) { setMsg({ ok: false, text: errorMessage(err), at: "info" }); }
     setBusy(false);
   }

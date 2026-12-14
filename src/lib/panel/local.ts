@@ -91,6 +91,12 @@ export function createLocalBackend(): Backend {
       if (!order || !["new", "reviewing", "quoted"].includes(order.status)) throw new PanelError("این سفارش دیگر قابل لغو نیست.");
       order.status = "cancelled"; order.updated_at = now(); save(db);
     },
+    async acceptQuote(orderId) {
+      const { db, account } = await me();
+      const order = db.orders.find(o => o.id === orderId && o.user_id === account.id);
+      if (!order || order.status !== "quoted") throw new PanelError("وضعیت این سفارش عوض شده است؛ صفحه را دوباره بارگذاری کن.");
+      order.status = "in_progress"; order.updated_at = now(); save(db);
+    },
     async messages(orderId) {
       const { db, account } = await me();
       const order = db.orders.find(o => o.id === orderId);
@@ -111,10 +117,11 @@ export function createLocalBackend(): Backend {
         .map(o => { const c = db.accounts.find(a => a.id === o.user_id); return { ...o, customer: c ? { full_name: c.full_name, email: c.email, phone: c.phone } : null }; })
         .sort((a, b) => b.created_at.localeCompare(a.created_at));
     },
-    async adminUpdateOrder(orderId, patch) {
+    async adminUpdateOrder(orderId, patch, expectedUpdatedAt) {
       const { db } = await admin();
       const order = db.orders.find(o => o.id === orderId);
       if (!order) throw new PanelError("سفارش پیدا نشد.");
+      if (expectedUpdatedAt && order.updated_at !== expectedUpdatedAt) throw new PanelError("این سفارش در این فاصله تغییر کرده است. صفحه را به‌روز کن و دوباره ذخیره کن.");
       Object.assign(order, patch, { updated_at: now() }); save(db);
     },
     async adminUsers() {

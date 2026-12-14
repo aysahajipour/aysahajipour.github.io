@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpLeft, Check, CheckCircle2, Sparkles } from "lucide-react";
-import { ORDER_DRAFT_KEY } from "@/lib/panel/backend";
+import { clearOrderDraft, readOrderDraft } from "@/lib/panel/backend";
 import { contactMethods, orderBudgets, orderFeatures, orderPackages, orderTimelines, projectTypes, type OrderDraft } from "@/lib/panel/orderOptions";
 import type { Backend, Order } from "@/lib/panel/types";
 import { errorMessage } from "./ui";
@@ -24,8 +24,7 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
   const [error, setError] = useState("");
 
   useEffect(() => {
-    let draft: OrderDraft | null = null;
-    try { draft = JSON.parse(sessionStorage.getItem(ORDER_DRAFT_KEY) || "null"); } catch { draft = null; }
+    const draft = readOrderDraft<OrderDraft>();
     if (!draft) return;
     if (draft.title) setTitle(draft.title);
     if (draft.project_type) setProjectType(draft.project_type);
@@ -51,7 +50,7 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
     setBusy(true); setError("");
     try {
       const order = await api.createOrder({ title: title.trim(), project_type: projectType, package: pkg, features, budget, timeline, details: details.trim(), contact_method: contact });
-      sessionStorage.removeItem(ORDER_DRAFT_KEY);
+      clearOrderDraft();
       onCreated(order);
     } catch (err) { setError(errorMessage(err)); setBusy(false); }
   }

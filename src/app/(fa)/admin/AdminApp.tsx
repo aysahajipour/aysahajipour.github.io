@@ -22,21 +22,24 @@ export default function AdminApp() {
     if (!api || !isAdmin) return;
     try {
       const [o, u] = await Promise.all([api.adminOrders(), api.adminUsers()]);
-      setOrders(o); setUsers(u); setError("");
+      // Most recent activity first: a new customer message bumps updated_at.
+      setOrders([...o].sort((a, b) => b.updated_at.localeCompare(a.updated_at))); setUsers(u); setError("");
     } catch (e) { setError(errorMessage(e)); }
   }, [api, isAdmin]);
-  useEffect(() => { void load(); }, [load, view]);
+  // Reload when the admin opens a list, not on every click into an order.
+  useEffect(() => { if (view !== "order") void load(); }, [load, view]);
+  useEffect(() => { if (view === "order" && orders === null) void load(); }, [load, view, orders]);
 
   if (loading || !api) return <Loading />;
   if (!profile) return <AuthForm api={api} admin />;
   if (!isAdmin) return <div className="p-page p-center"><Empty title="این بخش فقط برای مدیر سایت است" text={`با حساب ${profile.email} وارد شده‌ای که دسترسی مدیریت ندارد.`}
-    action={<div className="p-row"><a className="p-btn p-btn-primary" href="/account/">رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { await api.signOut(); await refresh(); }}>خروج</button></div>} /></div>;
+    action={<div className="p-row"><a className="p-btn p-btn-primary" href="/account/">رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); }}>خروج</button></div>} /></div>;
 
   const counts = Object.fromEntries(orderStatuses.map(s => [s, orders?.filter(o => o.status === s).length ?? 0])) as Record<OrderStatus, number>;
   const current = view === "order" ? orders?.find(o => o.id === arg) : undefined;
 
-  return <Shell title="پنل مدیریت" kicker="ADMIN" profile={profile} active={view === "order" ? "orders" : view} onNav={v => go(v)}
-    onSignOut={async () => { await api.signOut(); await refresh(); window.location.hash = ""; }}
+  return <Shell title="پنل مدیریت" kicker="مدیریت" profile={profile} active={view === "order" ? "orders" : view} onNav={v => go(v)}
+    onSignOut={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); window.location.hash = ""; }}
     nav={[
       { id: "dashboard", label: "داشبورد", icon: <LayoutDashboard size={18} /> },
       { id: "orders", label: "سفارش‌ها", icon: <ClipboardList size={18} />, badge: counts.new },
@@ -74,7 +77,7 @@ export default function AdminApp() {
       <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> همهٔ سفارش‌ها</button>
       <div className="p-detail-grid">
         <div className="p-detail-main">
-          <ManageOrder key={current.id} order={current} onSave={async patch => { await api.adminUpdateOrder(current.id, patch); await load(); }} />
+          <ManageOrder key={current.id} order={current} onReload={load} onSave={async patch => { await api.adminUpdateOrder(current.id, patch, current.updated_at); await load(); }} />
           <OrderFacts order={current} />
         </div>
         <div className="p-detail-side">
@@ -83,6 +86,7 @@ export default function AdminApp() {
             <strong>{current.customer?.full_name || "—"}</strong>
             {current.customer?.email && <a href={`mailto:${current.customer.email}`} dir="ltr"><Mail size={15} /> {current.customer.email}</a>}
             {current.customer?.phone && <a href={`tel:${current.customer.phone}`} dir="ltr"><Phone size={15} /> {current.customer.phone}</a>}
+            {current.customer?.phone && /^(\+98|0)?9\d{9}$/.test(current.customer.phone) && <a href={`https://wa.me/98${current.customer.phone.replace(/^(\+98|0)/, "")}`} target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp ↗</a>}
             <small>ترجیح پیگیری: {current.contact_method}</small>
           </section>
           <OrderThread api={api} orderId={current.id} asAdmin />
@@ -96,7 +100,7 @@ export default function AdminApp() {
   </Shell>;
 }
 
-function ManageOrder({ order, onSave }: { order: Order; onSave: (patch: { status: OrderStatus; quote: string; admin_note: string }) => Promise<void> }) {
+function ManageOrder({ order, onSave, onReload }: { order: Order; onSave: (patch: Partial<Pick<Order, "status" | "quote" | "admin_note">>) => Promise<void>; onReload: () => Promise<void> }) {
   const [status, setStatus] = useState<OrderStatus>(order.status);
   const [quote, setQuote] = useState(order.quote);
   const [note, setNote] = useState(order.admin_note);
@@ -107,7 +111,12 @@ function ManageOrder({ order, onSave }: { order: Order; onSave: (patch: { status
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true); setMsg(null);
-    try { await onSave({ status, quote: quote.trim(), admin_note: note.trim() }); setMsg({ ok: true, text: "ذخیره شد؛ مشتری وضعیت تازه را در پنلش می‌بیند." }); }
+    // Send only what changed, so a field nobody touched is never overwritten.
+    const patch: Partial<Pick<Order, "status" | "quote" | "admin_note">> = {};
+    if (status !== order.status) patch.status = status;
+    if (quote.trim() !== order.quote) patch.quote = quote.trim();
+    if (note.trim() !== order.admin_note) patch.admin_note = note.trim();
+    try { await onSave(patch); setMsg({ ok: true, text: "ذخیره شد؛ مشتری وضعیت تازه را در پنلش می‌بیند." }); }
     catch (err) { setMsg({ ok: false, text: errorMessage(err) }); }
     setBusy(false);
   }
@@ -117,7 +126,7 @@ function ManageOrder({ order, onSave }: { order: Order; onSave: (patch: { status
     <div className="p-field"><span>وضعیت</span><div className="p-chips">{orderStatuses.map(s => <button key={s} type="button" aria-pressed={status === s} className={status === s ? `on p-chip-${s}` : ""} onClick={() => setStatus(s)}>{statusLabels[s]}</button>)}</div></div>
     <label className="p-field"><span>برآورد زمان و هزینه <small>برای مشتری نمایش داده می‌شود</small></span><textarea rows={3} value={quote} onChange={e => setQuote(e.target.value)} maxLength={2000} placeholder="مثلاً: ۳ هفته · ۳۵ میلیون تومان در دو قسط" /></label>
     <label className="p-field"><span>یادداشت داخلی <small>فقط برای خودت</small></span><textarea rows={2} value={note} onChange={e => setNote(e.target.value)} maxLength={2000} /></label>
-    {msg && <p className={msg.ok ? "p-notice p-success" : "p-error"} role="status">{msg.text}</p>}
+    {msg && <p className={msg.ok ? "p-notice p-success" : "p-error"} role="status">{msg.text} {!msg.ok && <button type="button" className="p-link" onClick={() => void onReload()}>به‌روزرسانی</button>}</p>}
     <button type="submit" className="p-btn p-btn-primary" disabled={busy || !dirty}><Save size={17} /> {busy ? "در حال ذخیره…" : "ذخیرهٔ تغییرات"}</button>
   </form>;
 }
@@ -135,7 +144,9 @@ function OrdersView({ orders, initialStatus, onOpen }: { orders: Order[] | null;
   function exportCsv() {
     const head = ["id", "تاریخ", "عنوان", "نوع", "اندازه", "بودجه", "زمان", "وضعیت", "مشتری", "ایمیل", "تلفن", "امکانات", "توضیحات", "برآورد"];
     const rows = filtered.map(o => [o.id, fmtDate(o.created_at), o.title, o.project_type, o.package, o.budget, o.timeline, statusLabels[o.status], o.customer?.full_name, o.customer?.email, o.customer?.phone, o.features.join(" | "), o.details, o.quote]);
-    const csv = [head, ...rows].map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    // Customer text could start with = + - @ and run as a formula in Excel; prefix it with ' to keep it text.
+    const cell = (c: unknown) => { let v = String(c ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = `'${v}`; return `"${v.replace(/"/g, '""')}"`; };
+    const csv = [head, ...rows].map(r => r.map(cell).join(",")).join("\n");
     const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url; a.download = `orders-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
@@ -148,8 +159,8 @@ function OrdersView({ orders, initialStatus, onOpen }: { orders: Order[] | null;
     <div className="p-toolbar">
       <label className="p-search"><Search size={17} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="جست‌وجو در عنوان، مشتری، ایمیل، تلفن…" aria-label="جست‌وجو" /></label>
       <div className="p-chips">
-        <button type="button" className={status === "all" ? "on" : ""} aria-pressed={status === "all"} onClick={() => setStatus("all")}>همه</button>
-        {orderStatuses.map(s => <button key={s} type="button" className={status === s ? "on" : ""} aria-pressed={status === s} onClick={() => setStatus(s)}>{statusLabels[s]}</button>)}
+        <button type="button" className={status === "all" ? "on" : ""} aria-pressed={status === "all"} onClick={() => setStatus("all")}>همه ({(orders?.length ?? 0).toLocaleString("fa-IR")})</button>
+        {orderStatuses.map(s => <button key={s} type="button" className={status === s ? "on" : ""} aria-pressed={status === s} onClick={() => setStatus(s)}>{statusLabels[s]} ({(orders?.filter(o => o.status === s).length ?? 0).toLocaleString("fa-IR")})</button>)}
       </div>
     </div>
     <section className="p-card"><AdminOrderTable orders={orders ? filtered : null} onOpen={onOpen} /></section>
@@ -160,12 +171,12 @@ function AdminOrderTable({ orders, onOpen }: { orders: Order[] | null; onOpen: (
   if (!orders) return <p className="p-muted">در حال بارگذاری…</p>;
   if (!orders.length) return <Empty title="سفارشی نیست" text="سفارش‌هایی که مشتری‌ها در پنل کاربری ثبت می‌کنند اینجا می‌آیند." />;
   return <div className="p-table-wrap"><table className="p-table">
-    <thead><tr><th>سفارش</th><th>مشتری</th><th>بودجه</th><th>تاریخ</th><th>وضعیت</th></tr></thead>
-    <tbody>{orders.map(o => <tr key={o.id} onClick={() => onOpen(o.id)} tabIndex={0} onKeyDown={e => { if (e.key === "Enter") onOpen(o.id); }}>
-      <td><strong>{o.title}</strong><small>#{shortId(o.id)} · {o.project_type}</small></td>
-      <td>{o.customer?.full_name || "—"}<small dir="ltr">{o.customer?.email}</small></td>
-      <td>{o.budget}</td>
-      <td>{fmtDay(o.created_at)}</td>
+    <thead><tr><th>سفارش</th><th>مشتری</th><th>بودجه</th><th>آخرین فعالیت</th><th>وضعیت</th></tr></thead>
+    <tbody>{orders.map(o => <tr key={o.id} onClick={() => onOpen(o.id)}>
+      <td><button type="button" className="p-row-btn" onClick={e => { e.stopPropagation(); onOpen(o.id); }}><strong>{o.title}</strong><small>#{shortId(o.id)} · {o.project_type}</small></button></td>
+      <td data-label="مشتری">{o.customer?.full_name || "—"}<small dir="ltr">{o.customer?.email}</small></td>
+      <td data-label="بودجه">{o.budget}</td>
+      <td data-label="آخرین فعالیت">{fmtDay(o.updated_at)}</td>
       <td><StatusBadge status={o.status} /></td>
     </tr>)}</tbody>
   </table></div>;
@@ -182,9 +193,9 @@ function UsersView({ users, selfId, onRole }: { users: ProfileWithCount[] | null
         <thead><tr><th>نام</th><th>تماس</th><th>سفارش‌ها</th><th>عضویت</th><th>نقش</th></tr></thead>
         <tbody>{list.map(u => <tr key={u.id}>
           <td><strong>{u.full_name || "—"}</strong></td>
-          <td><span dir="ltr">{u.email}</span><small dir="ltr">{u.phone}</small></td>
-          <td>{u.order_count.toLocaleString("fa-IR")}</td>
-          <td>{fmtDay(u.created_at)}</td>
+          <td data-label="تماس"><span dir="ltr">{u.email}</span><small dir="ltr">{u.phone}</small></td>
+          <td data-label="سفارش‌ها">{u.order_count.toLocaleString("fa-IR")}</td>
+          <td data-label="عضویت">{fmtDay(u.created_at)}</td>
           <td>{u.role === "admin" ? <span className="p-role">مدیر</span> : <span className="p-role p-role-customer">مشتری</span>}
             {u.id !== selfId && <button type="button" className="p-mini" onClick={() => { if (window.confirm(u.role === "admin" ? "دسترسی مدیریت این کاربر برداشته شود؟" : "این کاربر مدیر شود؟ به همهٔ سفارش‌ها و کاربران دسترسی پیدا می‌کند.")) onRole(u.id, u.role === "admin" ? "customer" : "admin"); }}>
               {u.role === "admin" ? <><ShieldOff size={14} /> برداشتن</> : <><ShieldCheck size={14} /> مدیر کن</>}

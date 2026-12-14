@@ -14,6 +14,22 @@ export const fmtDate = (iso: string) => dateFmt.format(new Date(iso));
 export const fmtDay = (iso: string) => shortFmt.format(new Date(iso));
 export const shortId = (id: string) => id.slice(0, 6).toUpperCase();
 
+/** Persian/Arabic digits → ASCII, so tel: links and admin search work. */
+export const normalizeDigits = (v: string) => v.replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06f0)).replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
+/** Empty is fine (phone is optional); otherwise an Iranian mobile or an international number. */
+export const phoneOk = (v: string) => !v || /^(\+98|0098|0)?9\d{9}$/.test(v.replace(/[\s-]/g, "")) || /^\+\d{8,15}$/.test(v.replace(/[\s-]/g, ""));
+
+/** Error that Supabase put in the URL after an email or OAuth link (expired or already used). */
+export function urlAuthError(): string {
+  if (typeof window === "undefined") return "";
+  const params = new URLSearchParams(window.location.search + "&" + window.location.hash.slice(1));
+  const code = params.get("error_code") || params.get("error");
+  if (!code) return "";
+  if (/otp_expired|expired/i.test(code + (params.get("error_description") ?? ""))) return "این لینک منقضی شده یا قبلاً استفاده شده است. دوباره درخواست بده.";
+  if (/access_denied/i.test(code)) return "ورود لغو شد یا اجازه داده نشد. دوباره امتحان کن.";
+  return "ورود با این لینک انجام نشد. دوباره امتحان کن؛ اگر لینک را در مرورگر دیگری باز کرده‌ای، آن را در همان مرورگری باز کن که درخواست دادی.";
+}
+
 export function errorMessage(e: unknown) {
   return e instanceof PanelError ? e.message : "خطایی پیش آمد. دوباره تلاش کن.";
 }
@@ -46,7 +62,11 @@ export function useHashView<T extends string>(fallback: T): [T, string, (view: T
   const [state, setState] = useState<[T, string]>([fallback, ""]);
   useEffect(() => {
     const read = () => {
-      const [view, arg = ""] = decodeURIComponent(window.location.hash.slice(1)).split("/");
+      let raw = window.location.hash.slice(1);
+      try { raw = decodeURIComponent(raw); } catch { raw = ""; }
+      // Supabase may leave #error=… in the URL; that is not a view.
+      if (raw.includes("=")) raw = "";
+      const [view, arg = ""] = raw.split("/");
       setState([(view || fallback) as T, arg]);
     };
     read();
@@ -56,6 +76,8 @@ export function useHashView<T extends string>(fallback: T): [T, string, (view: T
   const go = useCallback((view: T, arg?: string) => {
     window.location.hash = arg ? `${view}/${arg}` : view;
     window.scrollTo({ top: 0 });
+    // Move keyboard/screen-reader focus to the new view's heading.
+    window.setTimeout(() => { const h = document.querySelector<HTMLElement>(".p-main h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }, 60);
   }, []);
   return [state[0], state[1], go];
 }
@@ -82,7 +104,8 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
   return <div className="p-page">
     <header className="p-top">
       <Link href="/" className="p-logo" aria-label="صفحه اصلی"><span className="p-logo-mark">A<span>✳</span></span><span>AISA<br />HAJIPOUR</span></Link>
-      <div className="p-top-user"><span className="p-avatar" aria-hidden="true">{(profile.full_name || profile.email).slice(0, 1)}</span><span><strong>{profile.full_name || "کاربر"}</strong><small dir="ltr">{profile.email}</small></span></div>
+      <div className="p-top-user"><span className="p-avatar" aria-hidden="true">{(profile.full_name || profile.email).slice(0, 1)}</span><span><strong>{profile.full_name || "کاربر"}</strong><small dir="ltr">{profile.email}</small></span>
+        <button type="button" className="p-top-signout" onClick={onSignOut} aria-label="خروج از حساب" title="خروج"><LogOut size={18} /></button></div>
     </header>
     <div className="p-layout">
       <nav className="p-side" aria-label={title}>

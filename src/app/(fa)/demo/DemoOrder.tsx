@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpLeft, Check, CheckCircle2, ClipboardCopy, LayoutDashboard, Mail, MessageCircle, Pencil, Send } from "lucide-react";
-import { panelEnabled, ORDER_DRAFT_KEY } from "@/lib/panel/backend";
+import { panelEnabled, saveOrderDraft } from "@/lib/panel/backend";
 import type { OrderDraft } from "@/lib/panel/orderOptions";
 import { site } from "@/lib/site";
 import { businesses, cornerLabels, layoutLabels, surfaceLabels, type Business } from "./demoContent";
@@ -122,7 +122,7 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
       budget: budget === budgets[0] ? "پس از بررسی مشخص شود" : `${budget} تومان`,
       details: message.split("\n").filter(line => !line.startsWith("نام:") && !line.startsWith("تماس:")).slice(2).join("\n").trim(),
     };
-    sessionStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(draft));
+    saveOrderDraft(draft);
     window.location.href = panelEnabled ? "/account/#new" : "/#project-brief";
   }
   async function copy() {
@@ -184,7 +184,7 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
           {step === 2 && <div className="order-panel">
             <div className="order-two">
               <label className="order-field"><span className="order-field-label">{t.name} *</span><input value={name} maxLength={60} autoComplete="name" onChange={e => setName(e.target.value)} aria-invalid={touched && name.trim().length < 2} />{touched && name.trim().length < 2 && <em>{t.required}</em>}</label>
-              <label className="order-field"><span className="order-field-label">{t.contact} *</span><input value={contact} maxLength={80} dir="ltr" inputMode="email" autoComplete="tel" onChange={e => setContact(e.target.value)} aria-invalid={touched && contact.trim().length < 5} />{touched && contact.trim().length < 5 && <em>{t.required}</em>}</label>
+              <label className="order-field"><span className="order-field-label">{t.contact} *</span><input value={contact} maxLength={80} dir="ltr" autoComplete="tel" onChange={e => setContact(e.target.value)} aria-invalid={touched && contact.trim().length < 5} />{touched && contact.trim().length < 5 && <em>{t.required}</em>}</label>
             </div>
             <div className="order-row"><span className="order-field-label">{t.method}</span>
               <div className="order-chips">{methods.map(m => <button key={m.id} type="button" aria-pressed={method === m.id} className={method === m.id ? "on" : ""} onClick={() => setMethod(m.id)}>{m.label}</button>)}</div>
