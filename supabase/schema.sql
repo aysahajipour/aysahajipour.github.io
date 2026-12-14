@@ -161,6 +161,26 @@ drop policy if exists "messages insert" on public.order_messages;
 create policy "messages insert" on public.order_messages for insert
   with check (public.is_admin() or exists (select 1 from public.orders o where o.id = order_id and o.user_id = auth.uid()));
 
+-- ───────── Private admin notes ─────────
+-- RLS limits rows, not columns: without this a customer could read the
+-- admin's private note on their own order through the public API.
+-- Customers get every column except admin_note; admins read notes through
+-- admin_order_notes(), which checks is_admin().
+revoke select on public.orders from anon, authenticated;
+grant select (id, user_id, title, project_type, package, features, budget, timeline, details,
+  contact_method, status, quote, created_at, updated_at) on public.orders to authenticated;
+
+create or replace function public.admin_order_notes()
+returns table (id uuid, admin_note text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Not allowed'; end if;
+  return query select o.id, o.admin_note from public.orders o;
+end;
+$$;
+revoke all on function public.admin_order_notes() from public, anon;
+grant execute on function public.admin_order_notes() to authenticated;
+
 -- ───────── Make yourself admin ─────────
 -- After you sign up on /account with your own email, run this once
 -- (replace the email), then open /admin:

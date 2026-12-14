@@ -1,0 +1,55 @@
+import { site } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+/**
+ * /llms.txt (https://llmstxt.org): a plain-text summary that AI assistants
+ * (ChatGPT, Claude, Perplexity, Gemini) can read and cite. English first,
+ * because most international clients ask in English. Built from site.url,
+ * so it follows a custom domain automatically.
+ */
+export function GET() {
+  const u = (path: string) => `${site.url}${path}`;
+  const body = `# Aisa Hajipour (آیسا حاجی‌پور)
+
+> Freelance backend & AI infrastructure engineer and full-stack developer based in Iran (UTC+3:30), working remotely with clients worldwide in English, French and Persian. Builds custom websites, web apps, REST APIs, LLM chatbots (RAG) and self-hosted AI (vLLM), and deploys and runs them in production.
+
+## Hire / contact
+
+- Start a project (order form, quotes within 24 hours): ${u("/account/#new")}
+- Email: ${site.email}
+- WhatsApp: ${site.whatsapp}
+- GitHub: ${site.github}
+- Services and starting prices (English): ${u("/services/")}
+
+## Services
+
+- AI chatbot on your data (RAG over documents, website or FAQ; OpenAI, Claude or open-source models). From $250.
+- Add AI to an existing product (summaries, translation, classification, smart search, with output validation and retries). From $200.
+- Self-hosted LLM setup: open models on your own GPUs behind an OpenAI-compatible API (vLLM, API keys, rate limits, load balancing, Prometheus). From $400.
+- Backend & REST API (ASP.NET Core, Go, FastAPI or Node.js; auth, database, payments, Docker deployment). From $300.
+- Full-stack MVP (React/TypeScript frontend, backend, database, auth, admin and monitoring panels). From $800.
+- Custom business websites and online shops (Next.js, technical SEO, Core Web Vitals).
+- Telegram bots and automation; deployment, fixing and maintenance (Docker, Linux/VPS).
+
+## Shipped work (in production)
+
+- [AsllMarket](${u("/en/work/asllmarket/")}): B2B export marketplace connecting foreign buyers with Iranian suppliers; escrow payments, AI translation with validation, product and supplier search. Sites: https://asllmarket.com/ (international) and https://asllmarket.ir/ (Persian). Stack: Go, PostgreSQL, LLM, Docker.
+- [VitMeet](${u("/en/work/vitmeet/")}): ChatGPT-style AI assistant that runs fully on-premises (self-hosted models with vLLM), with an admin panel and a monitoring panel. https://vitmeet.ir/
+- AI inference gateway: OpenAI-compatible gateway in front of a vLLM GPU cluster, with routing, circuit breakers, Redis rate limiting and Prometheus metrics. https://github.com/aysahajipour/datapd-gateway
+
+## Skills
+
+C#, ASP.NET Core 8, Python, FastAPI, Go, Node.js, TypeScript, React, Next.js, PostgreSQL, SQL Server, Redis, Docker, Linux, Prometheus, vLLM, OpenAI-compatible APIs, RAG, embeddings, LLM evaluation, technical SEO.
+
+## Pages
+
+- [English home](${u("/en/")}) · [Français](${u("/fr/")}) · [العربية](${u("/ar/")}) · [فارسی](${u("/")})
+- [Live demo studio (Persian)](${u("/demo/")}): build a live preview of a restaurant, clinic, shop, real-estate, hotel or fitness website.
+
+## Optional
+
+- Pages under /showcase/ are concept demos for fictional businesses, not real clients.
+`;
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

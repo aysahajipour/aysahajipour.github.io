@@ -15,7 +15,7 @@ export const site = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/989352505353",
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
   areaServed: ["ایران", "Remote"],
-  languages: ["fa", "en"],
+  languages: ["fa", "en", "fr"],
 };
 
 /** Public profiles that identify the same person (used by search engines and AI assistants). */

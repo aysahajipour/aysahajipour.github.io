@@ -17,6 +17,10 @@ function fail(error: { message: string } | null): void {
   throw new PanelError(error.message);
 }
 
+/** Every order column a customer may read; admin_note is private (see schema.sql). */
+const ORDER_COLUMNS = "id,user_id,title,project_type,package,features,budget,timeline,details,contact_method,status,quote,created_at,updated_at";
+const withEmptyNote = (rows: unknown[] | null) => (rows ?? []).map(r => ({ ...(r as Order), admin_note: "" }));
+
 export function createSupabaseBackend(url: string, key: string, accountUrl: string): Backend {
   const sb: SupabaseClient = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true } });
 
@@ -53,14 +57,14 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
     async updateProfile(patch) { fail((await sb.from("profiles").update(patch).eq("id", await uid())).error); },
 
     async myOrders() {
-      const res = await sb.from("orders").select("*").eq("user_id", await uid()).order("created_at", { ascending: false });
+      const res = await sb.from("orders").select(ORDER_COLUMNS).eq("user_id", await uid()).order("created_at", { ascending: false });
       fail(res.error);
-      return (res.data ?? []) as Order[];
+      return withEmptyNote(res.data);
     },
     async createOrder(order) {
-      const res = await sb.from("orders").insert({ ...order, user_id: await uid() }).select("*").single();
+      const res = await sb.from("orders").insert({ ...order, user_id: await uid() }).select(ORDER_COLUMNS).single();
       fail(res.error);
-      return res.data as Order;
+      return withEmptyNote([res.data])[0];
     },
     async cancelOrder(id) { fail((await sb.from("orders").update({ status: "cancelled" }).eq("id", id)).error); },
     async messages(orderId) {
@@ -73,9 +77,14 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
     },
 
     async adminOrders() {
-      const res = await sb.from("orders").select("*, customer:profiles(full_name,email,phone)").order("created_at", { ascending: false });
+      const [res, notes] = await Promise.all([
+        sb.from("orders").select(`${ORDER_COLUMNS}, customer:profiles(full_name,email,phone)`).order("created_at", { ascending: false }),
+        sb.rpc("admin_order_notes"),
+      ]);
       fail(res.error);
-      return (res.data ?? []) as Order[];
+      fail(notes.error);
+      const noteById = new Map(((notes.data ?? []) as { id: string; admin_note: string }[]).map(n => [n.id, n.admin_note]));
+      return withEmptyNote(res.data).map(o => ({ ...o, admin_note: noteById.get(o.id) ?? "" }));
     },
     async adminUpdateOrder(id, patch) { fail((await sb.from("orders").update(patch).eq("id", id)).error); },
     async adminUsers() {
