@@ -22,6 +22,9 @@ Aysa Hajipour is a full-stack web and AI developer based in Iran who builds cust
 - [صفحهٔ اصلی و نمونه‌ها](/): معرفی، خدمات، مهارت‌ها، روش کار، پرسش‌های رایج و فرم سفارش پروژه.
 - [دموساز تعاملی](/demo/): ساخت پیش‌نمایش زندهٔ سایت رستوران، کلینیک، فروشگاه، املاک، هتل یا مربیگری ورزشی.
 
+- [رزومه / Resume (PDF)](/resume/Aisa_Hajipour_Resume.pdf): سابقهٔ کاری، پروژه‌های منتخب و مهارت‌ها به انگلیسی.
+- [مهارت‌ها با توضیح ساده](/#capabilities): بیش از ۴۰ مهارت در شش حوزه، هر کدام با توضیح غیرفنی.
+
 ## تماس / Contact
 
 - Email: aysahajipour2002@gmail.com
