@@ -43,6 +43,11 @@ export const faqs = [
  * so it is delivered with <meta http-equiv>). Next.js static pages need inline
  * bootstrap scripts, hence 'unsafe-inline'; everything else is locked to this origin.
  */
+/** Supabase origin for the customer/admin panels, when configured (see supabase/schema.sql). */
+const panelBackendOrigin = (() => {
+  try { return process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin : ""; } catch { return ""; }
+})();
+
 export function contentSecurityPolicy(isDev = false) {
   return [
     "default-src 'self'",
@@ -50,7 +55,7 @@ export function contentSecurityPolicy(isDev = false) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+    `connect-src 'self'${panelBackendOrigin ? ` ${panelBackendOrigin}` : ""}${isDev ? " ws: wss:" : ""}`,
     "media-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
