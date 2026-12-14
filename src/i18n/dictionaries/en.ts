@@ -286,6 +286,8 @@ const en: Dictionary = {
     demo: "Build a site demo",
   },
   workPage: {
+    sites: "Websites",
+    seo: "— SEO and visibility on Google",
     titlePrefix: "Case study:",
     crumbsAria: "Breadcrumb",
     home: "Home",
@@ -305,7 +307,7 @@ const en: Dictionary = {
   projects: {
     asllmarket: {
       role: "Back-end development and launch, infrastructure and AI features",
-      summary: "A B2B export marketplace that connects foreign buyers directly with Iranian manufacturers and exporters, from quote requests and chat to escrow payments.",
+      summary: "A B2B export marketplace that connects foreign buyers directly with Iranian manufacturers and exporters, from quote requests and chat to escrow payments. It runs two sites: asllmarket.com for international buyers and asllmarket.ir for Iranian suppliers.",
       problem: "Buying wholesale from Iran is hard for foreign buyers: finding a reliable supplier, a shared language and a safe way to pay. AsllMarket solves all three on one platform.",
       built: [
         "Escrow payments (Secure Pay): funds are held until delivery is confirmed, with a dispute process.",
@@ -316,6 +318,9 @@ const en: Dictionary = {
       ],
       architecture: ["Multilingual front end", "Go API", "PostgreSQL", "LLM translation service", "Docker on a dedicated server"],
       status: "Live (Production)",
+      imageAlt: "AsllMarket home page: product and supplier search, categories and the escrow payment message",
+      linkNotes: ["International site for foreign buyers", "Persian site for Iranian suppliers and the domestic market"],
+      seo: ["Pages are server-rendered, so search engines see the full text, products and links without running JavaScript.", "Titles and meta descriptions built on buyers’ real search terms (saffron, dates, pistachios, carpets), with canonical URLs and Open Graph tags for sharing.", "More than 15 product buying guides (/buy/…), plus a blog and importer guides, to capture “buy from Iran” searches.", "An interface in five languages (English, Arabic, Russian, Chinese and Persian) for buyers in different countries.", "The Persian site asllmarket.ir publishes how-to articles and trust pages (such as “What is AsllMarket” and a legitimacy review) to attract suppliers from Google.", "Monitoring with Google Search Console and Google Analytics, and running Google Ads and Telegram campaigns."],
     },
     vitmeet: {
       role: "Built the whole product: app, admin panel and monitoring panel",

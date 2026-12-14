@@ -1,8 +1,8 @@
-# آیسا حاجی‌پور (Aysa Hajipour)
+# آیسا حاجی‌پور (Aisa Hajipour)
 
 > توسعه‌دهندهٔ فول‌استک وب و هوش مصنوعی در ایران. طراحی سایت اختصاصی، فروشگاه آنلاین، وب‌اپلیکیشن، توسعهٔ API و بک‌اند، اتصال هوش مصنوعی (LLM، RAG) و سئوی فنی برای کسب‌وکارها؛ همکاری حضوری یا دورکاری، به فارسی و انگلیسی.
 
-Aysa Hajipour is a full-stack web and AI developer based in Iran who builds custom websites, online shops, web apps, APIs and AI integrations for businesses, and works remotely in Persian and English.
+Aisa Hajipour is a full-stack web and AI developer based in Iran who builds custom websites, online shops, web apps, APIs and AI integrations for businesses, and works remotely in Persian and English.
 
 ## خدمات / Services
 
@@ -14,8 +14,8 @@ Aysa Hajipour is a full-stack web and AI developer based in Iran who builds cust
 
 ## نمونه‌کارها / Case studies
 
-- [AsllMarket](/work/asllmarket/): بازارگاه B2B صادراتی (https://asllmarket.com/) با پرداخت امانی، ترجمهٔ هوش مصنوعی و جست‌وجو؛ Go، PostgreSQL، LLM، Docker.
-- [VitMeet](/work/vitmeet/): ساخت کامل اپلیکیشن، پنل مدیریت و پنل پایش؛ در حال اجرا در محیط واقعی.
+- [AsllMarket](/work/asllmarket/): بازارگاه B2B صادراتی (https://asllmarket.com/ برای خریداران خارجی، https://asllmarket.ir/ برای تأمین‌کنندگان ایرانی) با پرداخت امانی، ترجمهٔ هوش مصنوعی و جست‌وجو؛ Go، PostgreSQL، LLM، Docker.
+- [VitMeet](/work/vitmeet/) (https://vitmeet.ir/): ساخت کامل اپلیکیشن، پنل مدیریت و پنل پایش؛ در حال اجرا در محیط واقعی.
 
 ## صفحه‌ها / Pages
 

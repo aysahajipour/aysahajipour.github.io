@@ -1,7 +1,7 @@
 export const site = {
   name: "آیسا حاجی‌پور",
-  nameEn: "Aysa Hajipour",
-  shortName: "AYSA / DEV",
+  nameEn: "Aisa Hajipour",
+  shortName: "AISA / DEV",
   jobTitle: "توسعه‌دهندهٔ فول‌استک وب و هوش مصنوعی",
   tagline: "طراحی سایت و توسعه نرم‌افزار برای ایده‌های جدی",
   description:

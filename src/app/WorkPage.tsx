@@ -24,6 +24,8 @@ function localized(project: Project, lang: Locale) {
     architecture: text?.architecture ?? project.architecture,
     status: text?.status ?? project.status,
     imageAlt: text?.imageAlt ?? project.image?.alt ?? project.name,
+    linkNotes: text?.linkNotes ?? project.links?.map(l => l.note) ?? [],
+    seo: text?.seo ?? project.seo,
   };
 }
 
@@ -55,7 +57,7 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
   const pageUrl = `${site.url}${localePath(lang, `/work/${project.slug}/`)}`;
   const others = projects.filter(p => p.slug !== project.slug);
   const jsonLd = { "@context": "https://schema.org", "@graph": [
-    { "@type": "CreativeWork", "@id": `${pageUrl}#work`, name: project.name, description: text.summary, url: pageUrl, inLanguage: localeMeta[lang].bcp47, creator: { "@id": `${site.url}/#person` }, keywords: project.stack.join(", "), ...(project.url ? { sameAs: project.url } : {}) },
+    { "@type": "CreativeWork", "@id": `${pageUrl}#work`, name: project.name, description: text.summary, url: pageUrl, inLanguage: localeMeta[lang].bcp47, creator: { "@id": `${site.url}/#person` }, keywords: project.stack.join(", "), ...(project.links ? { sameAs: project.links.map(l => l.url) } : project.url ? { sameAs: project.url } : {}) },
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: t.meta.name, item: `${site.url}${home}` },
       { "@type": "ListItem", position: 2, name: t.nav.projects, item: `${site.url}${home}#projects` },
@@ -78,7 +80,9 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
         <dl className="work-meta">
           <div><dt>{w.role}</dt><dd>{text.role}</dd></div>
           <div><dt>{w.status}</dt><dd>{text.status}</dd></div>
-          {project.url && <div><dt>{w.link}</dt><dd><a href={project.url} target="_blank" rel="noopener noreferrer" dir="ltr">{project.urlLabel} <ExternalLink size={14} aria-hidden="true"/></a></dd></div>}
+          {project.links
+            ? <div><dt>{w.sites}</dt><dd className="work-links">{project.links.map((l, i) => <span key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer" dir="ltr">{l.label} <ExternalLink size={14} aria-hidden="true"/></a><small>{text.linkNotes[i] ?? l.note}</small></span>)}</dd></div>
+            : project.url && <div><dt>{w.link}</dt><dd><a href={project.url} target="_blank" rel="noopener noreferrer" dir="ltr">{project.urlLabel} <ExternalLink size={14} aria-hidden="true"/></a></dd></div>}
         </dl>
       </div></section>
 
@@ -102,6 +106,9 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
         <div><div className="v2-section-label"><span aria-hidden="true">03 / STACK</span><span>{w.stack}</span></div>
           <ul className="work-stack" dir="ltr">{project.stack.map(s => <li key={s}>{s}</li>)}</ul>
         </div>
+        {text.seo && <div className="work-seo"><div className="v2-section-label"><span aria-hidden="true">04 / SEARCH & GROWTH</span><span>{w.seo}</span></div>
+          <ul className="work-list">{text.seo.map(item => <li key={item}>{item}</li>)}</ul>
+        </div>}
       </div></section>
 
       <section className="work-cta"><div className="v2-wrap">

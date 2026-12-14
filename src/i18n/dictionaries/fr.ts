@@ -286,6 +286,8 @@ const fr: Dictionary = {
     demo: "Créer une démo de site",
   },
   workPage: {
+    sites: "Sites",
+    seo: "— SEO et visibilité sur Google",
     titlePrefix: "Étude de cas :",
     crumbsAria: "Fil d’Ariane",
     home: "Accueil",
@@ -305,7 +307,7 @@ const fr: Dictionary = {
   projects: {
     asllmarket: {
       role: "Développement back end et lancement, infrastructure et fonctions d’IA",
-      summary: "Une place de marché B2B d’export qui met directement en relation acheteurs étrangers et fabricants et exportateurs iraniens, des demandes de devis et du chat aux paiements sous séquestre.",
+      summary: "Une place de marché B2B d’export qui met directement en relation acheteurs étrangers et fabricants et exportateurs iraniens, des demandes de devis et du chat aux paiements sous séquestre. Elle compte deux sites : asllmarket.com pour les acheteurs internationaux et asllmarket.ir pour les fournisseurs iraniens.",
       problem: "Acheter en gros en Iran est difficile pour les acheteurs étrangers : trouver un fournisseur fiable, une langue commune et un moyen de payer en sécurité. AsllMarket résout ces trois points sur une seule plateforme.",
       built: [
         "Paiements sous séquestre (Secure Pay) : les fonds sont retenus jusqu’à la confirmation de la livraison, avec une procédure de litige.",
@@ -316,6 +318,9 @@ const fr: Dictionary = {
       ],
       architecture: ["Front end multilingue", "API Go", "PostgreSQL", "Service de traduction LLM", "Docker sur serveur dédié"],
       status: "En ligne (Production)",
+      imageAlt: "Page d’accueil d’AsllMarket : recherche de produits et de fournisseurs, catégories et message sur le paiement sous séquestre",
+      linkNotes: ["Site international pour les acheteurs étrangers", "Site en persan pour les fournisseurs iraniens et le marché intérieur"],
+      seo: ["Les pages sont rendues côté serveur : les moteurs de recherche voient le texte complet, les produits et les liens sans exécuter de JavaScript.", "Titres et méta-descriptions construits sur les vraies recherches des acheteurs (safran, dattes, pistaches, tapis), avec URL canoniques et balises Open Graph pour le partage.", "Plus de 15 guides d’achat produit (/buy/…), un blog et des guides pour importateurs afin de capter les recherches « acheter en Iran ».", "Une interface en cinq langues (anglais, arabe, russe, chinois et persan) pour les acheteurs de différents pays.", "Le site persan asllmarket.ir publie des articles pratiques et des pages de confiance (comme « Qu’est-ce qu’AsllMarket » et une vérification de fiabilité) pour attirer des fournisseurs depuis Google.", "Suivi avec Google Search Console et Google Analytics, et campagnes Google Ads et Telegram."],
     },
     vitmeet: {
       role: "Construction de tout le produit : application, panneau d’administration et panneau de supervision",
