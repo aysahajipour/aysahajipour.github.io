@@ -88,12 +88,16 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
     },
     async adminUpdateOrder(id, patch) { fail((await sb.from("orders").update(patch).eq("id", id)).error); },
     async adminUsers() {
-      const res = await sb.from("profiles").select("*, orders(count)").order("created_at", { ascending: false });
-      fail(res.error);
-      return (res.data ?? []).map((row: Profile & { orders?: { count: number }[] }) => {
-        const { orders, ...profile } = row;
-        return { ...profile, order_count: orders?.[0]?.count ?? 0 } as ProfileWithCount;
-      });
+      // orders(count) needs table-wide SELECT, which schema.sql withholds (admin_note is column-protected),
+      // so count from the user_id column instead.
+      const [res, owners] = await Promise.all([
+        sb.from("profiles").select("*").order("created_at", { ascending: false }),
+        sb.from("orders").select("user_id"),
+      ]);
+      fail(res.error); fail(owners.error);
+      const counts = new Map<string, number>();
+      for (const o of (owners.data ?? []) as { user_id: string }[]) counts.set(o.user_id, (counts.get(o.user_id) ?? 0) + 1);
+      return ((res.data ?? []) as Profile[]).map(profile => ({ ...profile, order_count: counts.get(profile.id) ?? 0 }) as ProfileWithCount);
     },
     async adminSetRole(userId, role) { fail((await sb.from("profiles").update({ role }).eq("id", userId)).error); },
   };
