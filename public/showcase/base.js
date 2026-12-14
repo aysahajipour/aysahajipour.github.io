@@ -32,7 +32,7 @@
     const shield = document.createElement("div");
     shield.className = "demo-shield";
     shield.setAttribute("role", "alert");
-    shield.innerHTML = '<strong>پیش‌نمایش موقتاً پنهان شد</strong><p>این صفحه پیش‌نمایش طراحی AYSA STUDIO است و برای ذخیره یا ثبت تصویر در نظر گرفته نشده.</p><a href="../../demo/#request">سفارش سایت مشابه</a>';
+    shield.innerHTML = '<strong>پیش‌نمایش موقتاً پنهان شد</strong><p>این صفحه پیش‌نمایش طراحی AISA STUDIO است و برای ذخیره یا ثبت تصویر در نظر گرفته نشده.</p><a href="../../demo/#request">سفارش سایت مشابه</a>';
     document.body.append(mark, shield);
 
     const paint = () => {
@@ -50,7 +50,7 @@
       ctx.fillText(spaced("PREVIEW"), 0, -30);
       ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-70, 26); ctx.lineTo(70, 26); ctx.stroke();
       ctx.font = "600 14px Vazirmatn, 'Helvetica Neue', Arial, sans-serif";
-      ctx.fillText(spaced("AYSA STUDIO"), 0, 56);
+      ctx.fillText(spaced("AISA STUDIO"), 0, 56);
       mark.style.backgroundImage = 'url("' + canvas.toDataURL("image/png") + '")';
     };
     paint();
@@ -81,7 +81,7 @@
     protect();
     const bar = document.querySelector(".demo-bar");
     if (!bar) document.body.insertAdjacentHTML("afterbegin",
-      '<div class="demo-bar"><span>نمونه‌کار طراحی AYSA STUDIO؛ محتوا و اطلاعات تماس نمونه‌اند.</span><a href="../../#project-brief">همین سبک را برای من بساز</a></div>');
+      '<div class="demo-bar"><span>نمونه‌کار طراحی AISA STUDIO؛ محتوا و اطلاعات تماس نمونه‌اند.</span><a href="../../#project-brief">همین سبک را برای من بساز</a></div>');
 
     document.querySelectorAll("[data-nav-toggle]").forEach((btn) => {
       const target = document.getElementById(btn.getAttribute("aria-controls"));
