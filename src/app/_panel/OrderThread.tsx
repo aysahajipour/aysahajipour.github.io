@@ -1,0 +1,56 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Send } from "lucide-react";
+import type { Backend, Message } from "@/lib/panel/types";
+import { errorMessage, fmtDate } from "./ui";
+
+/** Conversation about one order, shared by the customer and admin panels. */
+export default function OrderThread({ api, orderId, asAdmin, disabled }: { api: Backend; orderId: string; asAdmin: boolean; disabled?: boolean }) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [body, setBody] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const endRef = useRef<HTMLDivElement>(null);
+
+  const load = useCallback(async () => {
+    try { setMessages(await api.messages(orderId)); } catch (e) { setError(errorMessage(e)); }
+  }, [api, orderId]);
+
+  useEffect(() => {
+    void load();
+    const timer = window.setInterval(() => { if (document.visibilityState === "visible") void load(); }, 20000);
+    return () => window.clearInterval(timer);
+  }, [load]);
+  useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [messages.length]);
+
+  async function send(e: React.FormEvent) {
+    e.preventDefault();
+    const text = body.trim();
+    if (!text) return;
+    setBusy(true); setError("");
+    try { await api.sendMessage(orderId, text); setBody(""); await load(); } catch (err) { setError(errorMessage(err)); }
+    setBusy(false);
+  }
+
+  return <section className="p-card p-thread" aria-label="پیام‌ها">
+    <h3>پیام‌ها</h3>
+    <div className="p-thread-list" aria-live="polite">
+      {messages.length === 0 && <p className="p-muted">{asAdmin ? "هنوز پیامی رد و بدل نشده. سؤال یا توضیحت را برای مشتری بنویس." : "هر سؤال یا توضیحی دربارهٔ این سفارش داری همین‌جا بنویس."}</p>}
+      {messages.map(m => {
+        const mine = m.from_admin === asAdmin;
+        return <div key={m.id} className={`p-msg ${mine ? "mine" : ""}`}>
+          <small>{m.from_admin ? "آیسا حاجی‌پور" : asAdmin ? "مشتری" : "شما"} · {fmtDate(m.created_at)}</small>
+          <p>{m.body}</p>
+        </div>;
+      })}
+      <div ref={endRef} />
+    </div>
+    {disabled ? <p className="p-muted">گفت‌وگوی این سفارش بسته شده است.</p> : <form className="p-thread-form" onSubmit={send}>
+      <textarea rows={2} value={body} maxLength={2000} onChange={e => setBody(e.target.value)} placeholder="پیامت را بنویس…" aria-label="متن پیام"
+        onKeyDown={e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) void send(e); }} />
+      <button type="submit" className="p-btn p-btn-primary" disabled={busy || !body.trim()} aria-label="ارسال پیام"><Send size={17} /> ارسال</button>
+    </form>}
+    {error && <p className="p-error" role="alert">{error}</p>}
+  </section>;
+}
