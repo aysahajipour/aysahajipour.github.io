@@ -13,7 +13,7 @@
 .p-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
 /* Logo + top bar */
-.p-logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.72rem;line-height:1.1;letter-spacing:.08em;color:var(--p-ink)}
+.p-logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.75rem;line-height:1.1;letter-spacing:.08em;color:var(--p-ink)}
 .p-logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--p-purple),#4587ff);font-size:1.1rem;position:relative}
 .p-logo-mark span{position:absolute;top:-6px;left:-5px;color:var(--p-cyan);font-size:.8rem}
 .p-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,32px);border-bottom:1px solid var(--p-line);background:rgba(12,20,39,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
@@ -27,7 +27,7 @@
 .p-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(16px,2.5vw,32px);max-width:1320px;margin:0 auto;padding:clamp(16px,3vw,32px)}
 .p-side{position:sticky;top:90px;align-self:start;display:grid;gap:4px;padding:14px;border:1px solid var(--p-line);border-radius:var(--p-r);background:rgba(20,33,59,.7)}
 .p-side-head{display:grid;padding:4px 10px 12px;margin-bottom:6px;border-bottom:1px solid var(--p-line)}
-.p-side-head small{color:var(--p-cyan);font-size:.68rem;letter-spacing:.14em;font-weight:700}
+.p-side-head small{color:var(--p-cyan);font-size:.75rem;letter-spacing:.14em;font-weight:700}
 .p-side button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:11px;background:none;color:var(--p-muted);text-align:start;font-weight:600;transition:background .15s,color .15s}
 .p-side button span{flex:1}
 .p-side button b{min-width:22px;padding:0 6px;border-radius:99px;background:var(--p-pink);color:#160b1a;font-size:.75rem;text-align:center}
@@ -98,7 +98,7 @@
 .p-auth-head{justify-self:start;display:flex}
 .p-auth{display:grid;grid-template-columns:1.05fr minmax(0,460px);gap:clamp(20px,4vw,56px);align-items:center;max-width:1100px;margin:0 auto;width:100%}
 .p-auth-side{display:grid;gap:16px}
-.p-auth-side small{color:var(--p-cyan);letter-spacing:.16em;font-weight:700;font-size:.72rem}
+.p-auth-side small{color:var(--p-cyan);letter-spacing:.16em;font-weight:700;font-size:.75rem}
 .p-auth-side h1{font-size:clamp(1.8rem,1.2rem + 2.5vw,3rem)}
 .p-auth-side ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--p-muted)}
 .p-auth-side li{display:flex;gap:10px;align-items:center}
@@ -304,3 +304,4 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
   .p-list-main small{white-space:normal;overflow:visible}
   .p-list-go{display:none}
 }
+.p-auth-links a,.p-auth-links button{min-height:32px;display:inline-flex;align-items:center}.p-main h1,.p-auth h1{text-wrap:balance}

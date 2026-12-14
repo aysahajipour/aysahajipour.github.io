@@ -4,3 +4,4 @@ html:is([lang=en],[lang=fr]) body{line-height:1.65}a{color:inherit;text-decorati
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 /* Fine pointer decoration; it never captures clicks or touches. */
 .pixel-cursor{position:fixed;inset:0;z-index:100;pointer-events:none;user-select:none;contain:strict}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

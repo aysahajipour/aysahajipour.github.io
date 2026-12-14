@@ -90,7 +90,7 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <a className="skip-link" href="#main-content">{t.common.skip}</a>
     <header className="work-top"><div className="v2-wrap work-top-inner">
-      <Link href={home} className="v2-logo" aria-label={t.common.homeAria}><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br/>HAJIPOUR</span></Link>
+      <Link href={home} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span className="v2-logo-text" aria-hidden="true">AISA<br/>HAJIPOUR</span><span className="sr-only">{t.common.homeAria}</span></Link>
       <nav aria-label={w.crumbsAria} className="work-crumbs"><Link href={home}>{w.home}</Link><span aria-hidden="true">/</span><Link href={`${home}#projects`}>{t.nav.projects}</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>
       <LanguageSwitcher lang={lang} path={`/work/${project.slug}/`} label={t.common.chooseLanguage}/>
     </div></header>

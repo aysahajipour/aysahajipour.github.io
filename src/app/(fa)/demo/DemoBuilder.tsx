@@ -233,6 +233,6 @@ export default function DemoBuilder() {
 
     {showJump && <button type="button" className="studio-jump" onClick={jumpToPreview}>نمایش پیش‌نمایش <ArrowUp size={16} aria-hidden="true" /></button>}
     <DemoOrder config={config} tech={selectedTech} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} />
-    <footer className="studio-footer"><Link prefetch={false} href="/">AISA / DEV</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
+    <footer className="studio-footer"><Link prefetch={false} href="/" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>AISA / DEV</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
   </main>;
 }
