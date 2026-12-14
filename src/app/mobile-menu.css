@@ -51,4 +51,40 @@ html.mm-locked{overflow:hidden}
 .mm-account:hover{border-color:#b6a1ff;color:#d8ccff}
 
 @media (prefers-reduced-motion:reduce){.mm-panel,.mm-backdrop,.mm-group li,.mm-layer{transition:none}.mm-group li{transition-delay:0s}}
-@media (max-height:620px){.mm-group a{min-height:44px}.mm-icon{width:32px;height:32px}.mm-group h2{margin-top:8px}}
+
+
+/* No visible scrollbar: the menu is sized to fit; on very short screens it can still scroll, silently. */
+.mm-body{scrollbar-width:none;-ms-overflow-style:none}
+.mm-body::-webkit-scrollbar{display:none}
+.mm-lang .lang-inline{flex-wrap:wrap}
+.mm-lang .lang-inline a{min-height:38px;padding:5px 10px;font-size:13px}
+@media (max-height:860px){
+  .mm-head{padding:12px 18px}
+  .mm-head .v2-logo-mark,.mm-close{width:40px;height:40px}
+  .mm-body{padding:4px 12px 10px;gap:2px}
+  .mm-group h2{margin:10px 8px 4px;font-size:10.5px}
+  .mm-group a{min-height:44px;padding:3px 8px;font-size:15px}
+  .mm-icon{width:34px;height:34px}
+  .mm-lang{margin-top:8px;padding-top:10px}
+  .mm-foot{gap:8px;padding-top:12px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .mm-foot p{display:none}
+  .mm-order{min-height:46px;font-size:15px}
+  .mm-account{min-height:44px;font-size:14px}
+}
+@media (max-height:700px){
+  .mm-group a{min-height:40px}
+  .mm-icon{width:30px;height:30px}
+  .mm-group h2{margin:6px 8px 2px}
+  .mm-order,.mm-account{min-height:44px;font-size:14px;padding-inline:8px}
+}
+@media (max-height:620px){
+  .mm-group h2{display:none}
+  .mm-group+.mm-group{margin-top:6px;padding-top:6px;border-top:1px solid #2c4166}
+  .mm-group a{min-height:38px}
+  .mm-lang .lang-inline a{min-height:34px}
+}
+/* Language chips: one tidy row of four. Narrow panels show only the code. */
+.mm-lang .lang-inline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mm-lang .lang-inline a{justify-content:center;gap:6px;padding:5px 6px;white-space:nowrap}
+@media (max-width:460px){.mm-lang .lang-inline a span:not(.lang-code){display:none}.mm-lang .lang-inline a .lang-code{opacity:1;font-size:13px}}
+@media (max-height:700px) and (min-width:461px){.mm-foot{grid-template-columns:1fr 1fr}}
