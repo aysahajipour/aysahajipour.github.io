@@ -22,7 +22,6 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 .lang-note{font-size:.78em;font-weight:500;opacity:.8}
 .lang-note-block{font-size:13px!important;color:#9fb6d6!important;margin-top:-6px!important}
 .v2-about-links{display:flex;flex-wrap:wrap;gap:6px 26px}
-.v2-mobile-nav .v2-mobile-nav-cta{color:var(--brand-cyan,#27e6f5)}
 .v2-footer .lang-inline a{color:#c7d4ea;font-size:13px}
 .work-top-inner{gap:16px}
 .work-top-inner .work-crumbs{flex:1;min-width:0}
@@ -38,8 +37,6 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 .not-found-grid p{margin:0;color:var(--brand-muted)}
 
 /* Header on small screens: the menu holds "start a project", so the bar keeps only logo, language and menu. */
-.v2-mobile-nav nav{inset-inline-end:0;inset-inline-start:auto;z-index:60}
-.v2-mobile-nav nav a{min-height:44px;display:flex;align-items:center;font-size:15px!important}
 @media(max-width:640px){.studio-home .v2-header-contact{display:none}.studio-home .v2-header-actions{gap:8px}}
 @media(max-width:420px){.studio-home .pixel-effect-toggle{display:none}.studio-home .v2-header{gap:12px}}
 @media(hover:none){.pixel-effect-toggle{display:none}}
@@ -95,9 +92,5 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 .studio-home .v2-nav a,.studio-home .v2-header-contact{white-space:nowrap}
 .studio-home .v2-header{gap:clamp(14px,2vw,30px)}
 @media(max-width:1279px){.studio-home .v2-nav{display:none}.studio-home .v2-mobile-nav{display:block;position:relative}}
-.studio-home .v2-mobile-nav summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid #5c7bb0;border-radius:3px;cursor:pointer}
-.studio-home .v2-mobile-nav summary::-webkit-details-marker{display:none}
-.studio-home .v2-mobile-nav nav{position:absolute;top:52px;min-width:200px;display:grid;padding:10px;box-shadow:0 18px 30px #0006}
-.studio-home .v2-mobile-nav nav a{padding:9px 8px}
 html[lang=fr] .studio-home .v2-nav{gap:clamp(14px,1.4vw,28px)}
 @media(max-width:1399px){html[lang=fr] .studio-home .v2-nav{display:none}html[lang=fr] .studio-home .v2-mobile-nav{display:block;position:relative}}

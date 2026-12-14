@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, Menu, MessageCircle, UserRound } from "lucide-react";
+import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, MessageCircle, UserRound } from "lucide-react";
 import { sameAs, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
 import HomeShowcase from "./HomeShowcase";
@@ -18,6 +18,7 @@ import OrderCallout, { OrderFab } from "./OrderCallout";
 import { orderHref, panelEnabled } from "@/lib/panel/backend";
 import LanguageSwitcher from "./LanguageSwitcher";
 import LocalePreference from "./LocalePreference";
+import MobileMenu from "./MobileMenu";
 import "./home-v2.css";
 import "./hero-code.css";
 import "./brand-theme.css";
@@ -56,7 +57,12 @@ export default function HomePage({ lang }: { lang: Locale }) {
           <PixelEffectToggle t={t.pixelToggle}/>
           {panelEnabled && <Link prefetch={false} href="/account/" className="v2-header-account" aria-label={t.order.account} title={t.order.account}><UserRound size={19}/></Link>}
           <Link prefetch={false} href={orderHref} className="v2-header-contact v2-header-order">{n.start} <ArrowUpLeft size={17}/></Link>
-          <details className="v2-mobile-nav" data-autoclose=""><summary aria-label={t.common.openMenu}><Menu size={22}/></summary><nav aria-label={t.common.mobileNav}><a href="#projects">{n.projects}</a><a href="#work">{n.demos}</a><a href="#services">{n.services}</a><a href="#capabilities">{n.capabilities}</a><a href="#resume">{pick(resumeUi.nav, lang)}</a><a href="#approach">{n.approach}</a><a href="#about">{n.about}</a><a href="#contact">{n.contact}</a>{panelEnabled && <Link prefetch={false} href="/account/">{t.order.account}</Link>}<Link prefetch={false} href={orderHref} className="v2-mobile-nav-cta">{n.start}</Link></nav></details>
+          <MobileMenu lang={lang} orderHref={orderHref} accountHref={panelEnabled ? "/account/" : undefined}
+            labels={{ open: t.common.openMenu, close: t.common.closeMenu, nav: t.common.mobileNav, ready: t.common.menuReady, start: n.start, account: t.order.account, chooseLanguage: t.common.chooseLanguage }}
+            groups={[
+              { title: t.common.menuWork, items: [{ href: "#projects", label: n.projects, icon: "projects" }, { href: "#work", label: n.demos, icon: "demos" }, { href: "#services", label: n.services, icon: "services" }] },
+              { title: t.common.menuMe, items: [{ href: "#capabilities", label: n.capabilities, icon: "capabilities" }, { href: "#resume", label: pick(resumeUi.nav, lang), icon: "resume" }, { href: "#approach", label: n.approach, icon: "approach" }, { href: "#about", label: n.about, icon: "about" }, { href: "#contact", label: n.contact, icon: "contact" }] },
+            ]}/>
         </div>
       </header>
       <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> FULL-STACK DEVELOPER / WEB + AI <span>— 2026</span></div><h1>{t.hero.titleA} <em>{t.hero.titleB}</em></h1><p><strong>{t.meta.name}</strong> {t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a>{lang === "fa" ? <Link prefetch={false} href={demoHref} className="v2-ghost">{t.hero.primary} <ArrowUpLeft size={17}/></Link> : <a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a>}</div><div className="v2-hero-availability"><span className="v2-availability-icon"><Check size={14}/></span><span>{t.hero.availability}</span></div></div><div className="v2-hero-art"><HeroCodeWindow t={t.hero}/></div><div className="v2-hero-side" aria-hidden="true">SCROLL TO EXPLORE <ArrowDownLeft size={15}/></div></section>
