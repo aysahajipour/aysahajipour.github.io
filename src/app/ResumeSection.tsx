@@ -1,6 +1,6 @@
-import { ArrowUpLeft, Briefcase, Download, FileText, GraduationCap, Languages, MapPin } from "lucide-react";
+import { ArrowUpLeft, Briefcase, FileText, Languages, MapPin } from "lucide-react";
 import { pick, type Locale } from "@/lib/skills";
-import { resume, resumePdf, resumeUi as ui } from "@/lib/resume";
+import { resume, resumeUi as ui } from "@/lib/resume";
 import { site } from "@/lib/site";
 import "./resume.css";
 
@@ -14,9 +14,7 @@ export default function ResumeSection({ lang }: { lang: Locale }) {
           <h2 id="resume-title">{lang === "fa" ? site.name : "Aisa Hajipour"}</h2>
           <p className="resume-headline">{pick(resume.headline, lang)}</p>
           <p className="resume-meta"><MapPin size={15} aria-hidden="true"/> {pick(resume.availability, lang)}</p>
-          <a className="resume-download" href={resumePdf} download target="_blank" rel="noopener"><Download size={18} aria-hidden="true"/> {pick(ui.download, lang)}</a>
           <div className="resume-block"><h3><Languages size={16} aria-hidden="true"/> {pick(ui.languages, lang)}</h3><ul>{resume.languages.map(l => <li key={l.name.en}><span>{pick(l.name, lang)}</span><b>{pick(l.level, lang)}</b></li>)}</ul></div>
-          <div className="resume-block"><h3><GraduationCap size={16} aria-hidden="true"/> {pick(ui.education, lang)}</h3><p>{pick(resume.education, lang)}</p></div>
         </aside>
         <div className="resume-main">
           <p className="resume-summary">{pick(resume.summary, lang)}</p>
