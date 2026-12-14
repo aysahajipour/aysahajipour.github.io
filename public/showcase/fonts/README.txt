@@ -1,0 +1,1 @@
+Fonts in this folder are self-hosted from Google Fonts (Vazirmatn, Lalezar, Aref Ruqaa, Markazi Text, Noto Naskh Arabic), all under the SIL Open Font License 1.1. Only the Arabic and Latin subsets are kept.

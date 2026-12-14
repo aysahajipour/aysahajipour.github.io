@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpLeft, CalendarDays, ChevronDown, Menu, Phone, Quote, Search, Star, Users } from "lucide-react";
 import { businesses, type Business, type Corners, type HeroLayout, type Surface } from "./demoContent";
 import "./site-preview.css";
@@ -28,8 +30,16 @@ export function onAccent(hex: string) {
 }
 
 /* Photos are CSS backgrounds, not <img>, so there is no "save image" or drag target. */
-function Photo({ src, position, className = "" }: { src: string; position?: string; className?: string }) {
-  return <div className={`sp-photo ${className}`} style={{ backgroundImage: `url("${src}")`, backgroundPosition: position || "center" }} role="presentation" />;
+function Photo({ src, position, className = "", lazy = false }: { src: string; position?: string; className?: string; lazy?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(!lazy);
+  useEffect(() => {
+    if (visible || !ref.current || typeof IntersectionObserver === "undefined") { setVisible(true); return; }
+    const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { setVisible(true); io.disconnect(); } }, { rootMargin: "300px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [visible]);
+  return <div ref={ref} className={`sp-photo ${className}`} style={{ backgroundImage: visible ? `url("${src}")` : undefined, backgroundPosition: position || "center" }} role="presentation" />;
 }
 
 function BookingBar({ business, city, cta }: { business: Business; city: string; cta: string }) {
@@ -92,7 +102,7 @@ export default function SitePreview({ config }: { config: PreviewConfig }) {
 
     <section className="sp-section sp-items-section">
       <div className="sp-section-head sp-row"><h3>{c.itemsTitle}</h3><span className="sp-link">مشاهدهٔ همه <ArrowUpLeft size={14} /></span></div>
-      <div className="sp-items">{c.items.map((item, i) => { const img = [others[0], others[1], hero][i] || hero; return <div key={item.title} className="sp-item"><Photo src={img.src} position={img.position} /><div><small>{item.meta}</small><strong>{item.title}</strong><span>{item.price}</span></div></div>; })}</div>
+      <div className="sp-items">{c.items.map((item, i) => { const img = [others[0], others[1], hero][i] || hero; return <div key={item.title} className="sp-item"><Photo src={img.src} position={img.position} lazy /><div><small>{item.meta}</small><strong>{item.title}</strong><span>{item.price}</span></div></div>; })}</div>
     </section>
 
     <section className="sp-quote"><Quote size={30} /><p>{c.quote.text}</p><span>— {c.quote.by}</span></section>
