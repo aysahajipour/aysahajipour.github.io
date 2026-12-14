@@ -24,7 +24,7 @@ export const statusLabels: Record<OrderStatus, string> = {
 export const statusHints: Record<OrderStatus, string> = {
   new: "سفارش رسید. به‌زودی بررسی می‌شود.",
   reviewing: "جزئیات در حال بررسی است و اگر سؤالی باشد در پیام‌ها می‌پرسم.",
-  quoted: "برآورد زمان و هزینه آماده است؛ آن را ببین و تأیید کن.",
+  quoted: "برآورد زمان و هزینه آماده است؛ آن را ببین و اگر موافقی «تأیید برآورد» را بزن.",
   in_progress: "پروژه در حال ساخت است.",
   delivered: "پروژه تحویل شد.",
   cancelled: "این سفارش لغو شده است.",
@@ -69,6 +69,9 @@ export interface Backend {
   mode: "supabase" | "local";
   getProfile(): Promise<Profile | null>;
   onAuthChange(cb: () => void): () => void;
+  /** True after the visitor arrived from a password-reset link and has not set a new password yet. */
+  isRecovery?(): boolean;
+  endRecovery?(): void;
   signUp(input: { email: string; password: string; full_name: string; phone: string }): Promise<{ needsConfirm: boolean }>;
   signIn(email: string, password: string): Promise<void>;
   /** Redirects to Google; only offered when the backend supports it. */
@@ -81,11 +84,14 @@ export interface Backend {
   myOrders(): Promise<Order[]>;
   createOrder(order: NewOrder): Promise<Order>;
   cancelOrder(id: string): Promise<void>;
+  /** Customer accepts the quote: quoted → in_progress. */
+  acceptQuote(id: string): Promise<void>;
   messages(orderId: string): Promise<Message[]>;
   sendMessage(orderId: string, body: string): Promise<void>;
 
   adminOrders(): Promise<Order[]>;
-  adminUpdateOrder(id: string, patch: AdminOrderPatch): Promise<void>;
+  /** Fails with a PanelError if the order changed since `expectedUpdatedAt` (someone else saved first). */
+  adminUpdateOrder(id: string, patch: AdminOrderPatch, expectedUpdatedAt?: string): Promise<void>;
   adminUsers(): Promise<ProfileWithCount[]>;
   adminSetRole(userId: string, role: Role): Promise<void>;
 }

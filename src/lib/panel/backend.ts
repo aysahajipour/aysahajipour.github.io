@@ -24,6 +24,23 @@ export function getBackend(): Promise<Backend> {
 
 /** Hand-off from the demo builder's order form to the panel's new-order form. */
 export const ORDER_DRAFT_KEY = "aysa-order-draft";
+const DRAFT_TTL = 3 * 24 * 3600 * 1000;
+
+/**
+ * Kept in localStorage (not sessionStorage) so the draft survives the email-confirmation
+ * link opening in a new tab; it expires after three days.
+ */
+export function saveOrderDraft(draft: unknown) {
+  try { localStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify({ at: Date.now(), draft })); } catch { /* storage blocked */ }
+}
+export function readOrderDraft<T>(): T | null {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ORDER_DRAFT_KEY) || "null") as { at: number; draft: T } | null;
+    if (!raw || Date.now() - raw.at > DRAFT_TTL) { localStorage.removeItem(ORDER_DRAFT_KEY); return null; }
+    return raw.draft;
+  } catch { return null; }
+}
+export function clearOrderDraft() { try { localStorage.removeItem(ORDER_DRAFT_KEY); } catch { /* ignore */ } }
 
 /**
  * Where "order a project" buttons go. In demo mode the panel keeps orders only in
@@ -31,4 +48,10 @@ export const ORDER_DRAFT_KEY = "aysa-order-draft";
  * form instead, which opens WhatsApp or email with the order filled in.
  */
 export const orderHref = panelMode === "supabase" ? "/account/#new" : "#project-brief";
+
+/**
+ * The panel is Persian-only, so visitors on /en/, /fr/ and /ar/ go to the brief form
+ * (no sign-up, opens WhatsApp or email) instead of a Persian login wall.
+ */
+export const orderHrefFor = (lang: string) => lang === "fa" ? orderHref : "#project-brief";
 export const panelEnabled = panelMode === "supabase";

@@ -4,8 +4,8 @@
 
 1. در [supabase.com](https://supabase.com) یک پروژهٔ رایگان بساز.
 2. **SQL Editor → New query**: محتوای `schema.sql` را بچسبان و Run بزن.
-3. **Authentication → URL Configuration**: در Site URL آدرس سایت را بگذار (مثلاً `https://aysahajipour.github.io`) و `https://aysahajipour.github.io/account/` را به Redirect URLs اضافه کن.
-4. (اختیاری) **Authentication → Providers → Email**: اگر تأیید ایمیل را خاموش کنی، کاربر بلافاصله بعد از ثبت‌نام وارد می‌شود.
+3. **Authentication → URL Configuration**: در Site URL آدرس سایت را بگذار (مثلاً `https://aysahajipour.github.io`) و `https://aysahajipour.github.io/account/` را به Redirect URLs اضافه کن. (ورود با گوگل و لینک بازیابی رمز، حتی از صفحهٔ `/admin`، همیشه به همین آدرس برمی‌گردند.)
+4. **Authentication → Providers → Email**: «Confirm email» را **روشن نگه دار**. اگر خاموش باشد هر کسی می‌تواند با ایمیل دیگران حساب بسازد و بعداً حساب گوگل همان شخص به حساب او وصل می‌شود. در **Authentication → Policies / Password** حداقل طول رمز را ۸ بگذار و «Leaked password protection» را روشن کن.
 5. **Project Settings → API**: مقدار `Project URL` و کلید `anon public` را بردار.
 6. در گیت‌هاب: **Settings → Secrets and variables → Actions → Variables** دو متغیر بساز: `SUPABASE_URL` و `SUPABASE_ANON_KEY`. سپس workflow انتشار را دوباره اجرا کن.
 7. در `/account` با ایمیل خودت ثبت‌نام کن، بعد در SQL Editor اجرا کن:
@@ -22,3 +22,18 @@
 ## به‌روزرسانی امنیتی (یادداشت خصوصی ادمین)
 
 اگر `schema.sql` را قبلاً اجرا کرده‌ای، نسخهٔ جدید را یک بار دیگر در SQL Editor اجرا کن. از این به بعد مشتری‌ها فقط ستون‌های عمومی سفارش را می‌بینند و «یادداشت داخلی» ادمین (admin_note) فقط از طریق تابع `admin_order_notes()` برای مدیر خوانده می‌شود. پیش از این، مشتری می‌توانست با API عمومی یادداشت داخلی سفارش خودش را بخواند.
+
+
+## به‌روزرسانی امنیتی دوم (دی ۱۴۰۵)
+
+`schema.sql` را دوباره در SQL Editor اجرا کن (امن است و داده‌ای پاک نمی‌کند). این نسخه:
+
+- برای هر مشتری حداکثر ۵ سفارش در روز و ۲۰ پیام در ۱۰ دقیقه می‌گذارد (جلوی اسپم).
+- اجازه نمی‌دهد مشتری تاریخ سفارش یا شناسهٔ آن را دستکاری کند.
+- برای فیلدهای کوتاه سفارش و پروفایل سقف طول می‌گذارد.
+- به مشتری اجازه می‌دهد پیش‌فاکتور را «تأیید» کند (وضعیت از «پیش‌فاکتور» به «در حال انجام» می‌رود).
+- سیاست‌های RLS را سریع‌تر می‌کند.
+
+## اعلان فوری در تلگرام (پیشنهادی)
+
+برای اینکه هر سفارش یا پیام تازه همان لحظه در تلگرامت بیاید، راهنمای بالای فایل `notify-telegram.sql` را دنبال کن و آن را اجرا کن.

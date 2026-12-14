@@ -1,10 +1,20 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { AFTER_LOGIN_KEY, RECOVERY_KEY } from "./keys";
 import { PanelError, type Backend, type Message, type Order, type Profile, type ProfileWithCount } from "./types";
 
 const errorText: Record<string, string> = {
   "Invalid login credentials": "ایمیل یا رمز عبور درست نیست.",
   "Email not confirmed": "ایمیلت هنوز تأیید نشده؛ لینک تأیید را در صندوق ایمیل بزن.",
   "User already registered": "با این ایمیل قبلاً ثبت‌نام شده است. وارد شو یا رمز را بازیابی کن.",
+  "should be different from the old": "رمز تازه باید با رمز قبلی فرق داشته باشد.",
+  "Password is known to be weak": "این رمز در فهرست رمزهای لو رفته است؛ رمز دیگری انتخاب کن.",
+  "Signups not allowed": "ثبت‌نام فعلاً بسته است. از واتساپ پیام بده.",
+  "Email address is invalid": "این ایمیل معتبر نیست.",
+  "invalid format": "این ایمیل معتبر نیست.",
+  "rate_limited": "تعداد سفارش یا پیام‌ها در این مدت زیاد بود؛ کمی بعد دوباره امتحان کن یا از واتساپ پیام بده.",
+  "Not allowed": "این تغییر مجاز نیست. صفحه را دوباره بارگذاری کن.",
+  "violates check constraint": "یکی از فیلدها خیلی طولانی یا نامعتبر است.",
+  "JWT expired": "نشستت تمام شده؛ لطفاً دوباره وارد شو.",
 };
 
 function fail(error: { message: string } | null): void {
@@ -12,9 +22,10 @@ function fail(error: { message: string } | null): void {
   const known = Object.entries(errorText).find(([k]) => error.message.includes(k));
   if (known) throw new PanelError(known[1]);
   if (/rate limit/i.test(error.message)) throw new PanelError("تعداد درخواست‌ها زیاد بود؛ چند دقیقهٔ دیگر دوباره امتحان کن.");
-  if (/password/i.test(error.message)) throw new PanelError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
+  if (/password.*(at least|characters|length)/i.test(error.message)) throw new PanelError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
   if (/fetch|network/i.test(error.message)) throw new PanelError("اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.");
-  throw new PanelError(error.message);
+  console.warn("[panel]", error.message);
+  throw new PanelError("خطایی پیش آمد. دوباره تلاش کن و اگر تکرار شد از واتساپ خبر بده.");
 }
 
 /** Every order column a customer may read; admin_note is private (see schema.sql). */
@@ -24,6 +35,13 @@ const withEmptyNote = (rows: unknown[] | null) => (rows ?? []).map(r => ({ ...(r
 export function createSupabaseBackend(url: string, key: string, accountUrl: string): Backend {
   // PKCE returns with ?code= instead of a #access_token hash, which the panels use for their own views.
   const sb: SupabaseClient = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" } });
+  // Subscribe now, before the client finishes exchanging ?code=, so a PASSWORD_RECOVERY event is never missed.
+  let recovery = false;
+  try { recovery = sessionStorage.getItem(RECOVERY_KEY) === "1"; } catch { /* storage blocked */ }
+  sb.auth.onAuthStateChange(event => {
+    if (event === "PASSWORD_RECOVERY") { recovery = true; try { sessionStorage.setItem(RECOVERY_KEY, "1"); } catch { /* ignore */ } }
+    if (event === "SIGNED_OUT") { recovery = false; try { sessionStorage.removeItem(RECOVERY_KEY); } catch { /* ignore */ } }
+  });
 
   async function uid() {
     const { data } = await sb.auth.getSession();
@@ -52,11 +70,20 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       return { needsConfirm: !data.session };
     },
     async signIn(email, password) { fail((await sb.auth.signInWithPassword({ email, password })).error); },
+    isRecovery: () => recovery,
+    endRecovery() { recovery = false; try { sessionStorage.removeItem(RECOVERY_KEY); } catch { /* ignore */ } },
     async signInWithGoogle() {
-      fail((await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}${window.location.pathname}`, queryParams: { prompt: "select_account" } } })).error);
+      // Always come back to /account/ (the one redirect URL that must be allow-listed in Supabase);
+      // the account panel then forwards admins who started on /admin/ back there.
+      try { if (window.location.pathname.startsWith("/admin")) sessionStorage.setItem(AFTER_LOGIN_KEY, "/admin/"); } catch { /* ignore */ }
+      fail((await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: accountUrl, queryParams: { prompt: "select_account" } } })).error);
     },
-    async signOut() { fail((await sb.auth.signOut()).error); },
-    async requestPasswordReset(email) { fail((await sb.auth.resetPasswordForEmail(email, { redirectTo: `${accountUrl}?tab=profile` })).error); },
+    async signOut() {
+      const { error } = await sb.auth.signOut();
+      // If the server can't be reached, still forget the session on this device.
+      if (error) await sb.auth.signOut({ scope: "local" });
+    },
+    async requestPasswordReset(email) { fail((await sb.auth.resetPasswordForEmail(email, { redirectTo: accountUrl })).error); },
     async updatePassword(password) { fail((await sb.auth.updateUser({ password })).error); },
     async updateProfile(patch) { fail((await sb.from("profiles").update(patch).eq("id", await uid())).error); },
 
@@ -71,6 +98,11 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       return withEmptyNote([res.data])[0];
     },
     async cancelOrder(id) { fail((await sb.from("orders").update({ status: "cancelled" }).eq("id", id)).error); },
+    async acceptQuote(id) {
+      const res = await sb.from("orders").update({ status: "in_progress" }).eq("id", id).eq("status", "quoted").select("id");
+      fail(res.error);
+      if (!res.data?.length) throw new PanelError("وضعیت این سفارش عوض شده است؛ صفحه را دوباره بارگذاری کن.");
+    },
     async messages(orderId) {
       const res = await sb.from("order_messages").select("*").eq("order_id", orderId).order("created_at");
       fail(res.error);
@@ -90,7 +122,13 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       const noteById = new Map(((notes.data ?? []) as { id: string; admin_note: string }[]).map(n => [n.id, n.admin_note]));
       return withEmptyNote(res.data).map(o => ({ ...o, admin_note: noteById.get(o.id) ?? "" }));
     },
-    async adminUpdateOrder(id, patch) { fail((await sb.from("orders").update(patch).eq("id", id)).error); },
+    async adminUpdateOrder(id, patch, expectedUpdatedAt) {
+      let query = sb.from("orders").update(patch).eq("id", id);
+      if (expectedUpdatedAt) query = query.eq("updated_at", expectedUpdatedAt);
+      const res = await query.select("id");
+      fail(res.error);
+      if (!res.data?.length) throw new PanelError("این سفارش در این فاصله تغییر کرده است (مثلاً مشتری پیام داده یا لغو کرده). صفحه را به‌روز کن و دوباره ذخیره کن.");
+    },
     async adminUsers() {
       // orders(count) needs table-wide SELECT, which schema.sql withholds (admin_note is column-protected),
       // so count from the user_id column instead.

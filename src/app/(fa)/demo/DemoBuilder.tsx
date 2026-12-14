@@ -101,7 +101,7 @@ export default function DemoBuilder() {
 
   return <main className="studio builder-page">
     <header className="studio-header"><div className="studio-header-inner">
-      <Link href="/" className="studio-back"><ArrowLeft size={17} /> بازگشت به سایت</Link>
+      <Link prefetch={false} href="/" className="studio-back"><ArrowLeft size={17} /> بازگشت به سایت</Link>
       <span className="studio-label">AISA / LIVE DEMO STUDIO</span>
       <PixelEffectToggle />
       <a href="#request" className="studio-header-cta">سفارش طرح <ArrowUpLeft size={16} /></a>
@@ -180,6 +180,6 @@ export default function DemoBuilder() {
     </div>
 
     <DemoOrder config={config} tech={selectedTech} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} />
-    <footer className="studio-footer"><Link href="/">AISA / DEV</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
+    <footer className="studio-footer"><Link prefetch={false} href="/">AISA / DEV</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
   </main>;
 }

@@ -27,7 +27,7 @@ export default function OrderThread({ api, orderId, asAdmin, disabled }: { api: 
   async function send(e: React.FormEvent) {
     e.preventDefault();
     const text = body.trim();
-    if (!text) return;
+    if (!text || busy) return;
     setBusy(true); setError("");
     try { await api.sendMessage(orderId, text); setBody(""); await load(); } catch (err) { setError(errorMessage(err)); }
     setBusy(false);

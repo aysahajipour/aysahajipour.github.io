@@ -18,12 +18,12 @@ export function GET() {
 
 ## Hire / contact
 
-- Start a project (order form, quotes within 24 hours): ${u("/#project-brief")}
+- Start a project (short brief, no sign-up; quotes within 24 hours): ${u("/en/#project-brief")}
 - Email: ${site.email}
 - WhatsApp: ${site.whatsapp}
 ${site.telegram ? `- Telegram: ${site.telegram}\n` : ""}- GitHub: ${site.github}
 - Karlancer (Iranian freelance platform): ${site.karlancer}
-- Services and starting prices (English): ${u("/services/")}
+- Services and starting prices (English): ${u("/en/#pricing")}
 - Resume and experience: ${u("/en/#resume")}
 
 ## Starter packages (USD, fixed quote before work starts)

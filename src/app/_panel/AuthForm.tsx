@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpLeft, Eye, EyeOff, KeyRound, LogIn, MailCheck, ShieldCheck, UserPlus } from "lucide-react";
 import { panelMode } from "@/lib/panel/backend";
 import { DEMO_ADMIN } from "@/lib/panel/local";
 import type { Backend } from "@/lib/panel/types";
-import { DemoBanner, errorMessage } from "./ui";
+import { DemoBanner, errorMessage, normalizeDigits, phoneOk, urlAuthError } from "./ui";
 
 type Mode = "login" | "register" | "forgot";
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
@@ -21,6 +21,7 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  useEffect(() => { const e = urlAuthError(); if (e) setError(e); }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -28,11 +29,12 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
     if (!emailOk(email)) return setError("ایمیل معتبر وارد کن.");
     if (mode !== "forgot" && password.length < 8) return setError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
     if (mode === "register" && name.trim().length < 2) return setError("نامت را بنویس.");
+    if (mode === "register" && !phoneOk(normalizeDigits(phone.trim()))) return setError("شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
     setBusy(true);
     try {
       if (mode === "login") await api.signIn(email.trim(), password);
       else if (mode === "register") {
-        const { needsConfirm } = await api.signUp({ email: email.trim(), password, full_name: name.trim(), phone: phone.trim() });
+        const { needsConfirm } = await api.signUp({ email: email.trim(), password, full_name: name.trim(), phone: normalizeDigits(phone.trim()).replace(/[\s-]/g, "") });
         if (needsConfirm) { setNotice("لینک تأیید به ایمیلت فرستاده شد. بعد از تأیید، از همین صفحه وارد شو."); setMode("login"); }
       } else {
         await api.requestPasswordReset(email.trim());
@@ -64,7 +66,7 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
     <div className="p-auth">
       <aside className="p-auth-side">
         {intro ?? <>
-          <small>{admin ? "ADMIN / CONTROL ROOM" : "CLIENT AREA"}</small>
+          <small>{admin ? "پنل مدیریت" : "پنل مشتری"}</small>
           <h1>{admin ? <>همهٔ سفارش‌ها <em>در یک نگاه.</em></> : <>سفارش بده، <em>قدم‌به‌قدم پیگیری کن.</em></>}</h1>
           <ul>
             <li><ShieldCheck size={18} /> ثبت سفارش در چند دقیقه، بدون تماس تلفنی</li>
@@ -74,9 +76,9 @@ export default function AuthForm({ api, admin = false, intro }: { api: Backend; 
         </>}
       </aside>
       <form className="p-card p-auth-form" onSubmit={submit} noValidate>
-        {mode !== "forgot" && !admin && <div className="p-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected={mode === "login"} className={mode === "login" ? "on" : ""} onClick={() => { setMode("login"); setError(""); }}><LogIn size={16} /> ورود</button>
-          <button type="button" role="tab" aria-selected={mode === "register"} className={mode === "register" ? "on" : ""} onClick={() => { setMode("register"); setError(""); }}><UserPlus size={16} /> ثبت‌نام</button>
+        {mode !== "forgot" && !admin && <div className="p-tabs" role="group" aria-label="ورود یا ثبت‌نام">
+          <button type="button" aria-pressed={mode === "login"} className={mode === "login" ? "on" : ""} onClick={() => { setMode("login"); setError(""); }}><LogIn size={16} /> ورود</button>
+          <button type="button" aria-pressed={mode === "register"} className={mode === "register" ? "on" : ""} onClick={() => { setMode("register"); setError(""); }}><UserPlus size={16} /> ثبت‌نام</button>
         </div>}
         <h2>{titles[mode]}</h2>
         {mode !== "forgot" && api.signInWithGoogle && <>
