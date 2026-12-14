@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { formatUsd, packages } from "@/lib/packages";
 
 export const dynamic = "force-static";
 
@@ -10,6 +11,7 @@ export const dynamic = "force-static";
  */
 export function GET() {
   const u = (path: string) => `${site.url}${path}`;
+  const starter = packages.en.items.map(p => `- ${p.name}: from ${formatUsd(p.fromUsd)} (${p.time.toLowerCase()}). ${p.summary} Includes: ${p.includes.join("; ")}.`).join("\n");
   const body = `# Aisa Hajipour (آیسا حاجی‌پور)
 
 > Freelance backend & AI infrastructure engineer and full-stack developer based in Iran (UTC+3:30), working remotely with clients worldwide in English, French and Persian. Builds custom websites, web apps, REST APIs, LLM chatbots (RAG) and self-hosted AI (vLLM), and deploys and runs them in production.
@@ -19,9 +21,15 @@ export function GET() {
 - Start a project (order form, quotes within 24 hours): ${u("/#project-brief")}
 - Email: ${site.email}
 - WhatsApp: ${site.whatsapp}
-- GitHub: ${site.github}
+${site.telegram ? `- Telegram: ${site.telegram}\n` : ""}- GitHub: ${site.github}
 - Services and starting prices (English): ${u("/services/")}
 - Resume and experience: ${u("/en/#resume")}
+
+## Starter packages (USD, fixed quote before work starts)
+
+Details: ${u("/en/#pricing")}
+
+${starter}
 
 ## Services
 
