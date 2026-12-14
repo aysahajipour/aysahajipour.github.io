@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پویش | آموزشگاه زبان و دوره‌های آنلاین</title>
+  <meta name="description" content="پویش، آموزشگاه زبان انگلیسی، آیلتس، آلمانی و برنامه‌نویسی کودکان؛ آنلاین و حضوری. دمو: دوره‌ها را فیلتر کنید، تست تعیین سطح بدهید و ثبت‌نام قسطی نمایشی انجام دهید.">
+  <meta name="theme-color" content="#0f5563">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../fonts/lalezar.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../base.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">پرش به محتوا</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="پویش، صفحهٔ اول">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M6 8a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H17l-8 7v-7.4A5 5 0 0 1 6 22z" fill="#0f5563"/>
+          <path d="M13 15.5h14M13 20h8" stroke="#fbf7ee" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="33" cy="6" r="5" fill="#e9b130" stroke="#fbf7ee" stroke-width="2"/>
+        </svg>
+        <span class="brand-name">پویش</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="بخش‌های صفحه">
+        <ul>
+          <li><a href="#courses">دوره‌ها</a></li>
+          <li><a href="#placement">تعیین سطح</a></li>
+          <li><a href="#timetable">برنامهٔ هفته</a></li>
+          <li><a href="#teachers">استادها</a></li>
+          <li><a href="#online">کلاس آنلاین</a></li>
+          <li><a href="#faq">پرسش‌ها</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="#enroll">ثبت‌نام</a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="باز کردن منو">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img class="hero-img" src="../../demos/cartoon/education-hero.webp" width="1600" height="900" fetchpriority="high"
+             alt="تصویرسازی زن جوانی با روسری سبک که پشت میز با لپ‌تاپ، هدفون و دفترچه با لبخند درس می‌خواند">
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="sticker sticker-mustard"><span class="dot" aria-hidden="true"></span>ثبت‌نام ترم زمستان باز است</p>
+          <h1 class="hero-title" id="hero-title">زبان را با <span class="scribble">برنامه</span> یاد بگیر، نه با شانس</h1>
+          <p class="hero-lead">انگلیسی، آیلتس، آلمانی و برنامه‌نویسی برای بچه‌ها؛ در کلاس‌های کوچک، آنلاین یا حضوری. اول سطحت را در هشت سؤال پیدا کن، بعد دوره‌ای را بردار که دقیقاً برای همان سطح است.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#placement">
+              تست تعیین سطح رایگان
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#courses">دیدن دوره‌ها</a>
+          </div>
+          <ul class="hero-facts">
+            <li><strong class="num">۸</strong><span>نفر، سقف هر کلاس</span></li>
+            <li><strong class="num">۴</strong><span>دقیقه، زمان تست سطح</span></li>
+            <li><strong class="num">۳</strong><span>قسط بدون کارمزد</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECT STRIP -->
+    <section class="subjects" aria-label="رشته‌ها">
+      <div class="wrap">
+        <ul class="subject-strip">
+          <li><button type="button" class="subject-tile" data-jump="english" style="--c:var(--teal-500)">
+            <span class="subject-icon"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12.5l2-5 2 5M9.2 11h2.6M14.5 8v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="subject-name">زبان انگلیسی</span><span class="subject-meta">از پایه تا پیشرفته</span></button></li>
+          <li><button type="button" class="subject-tile" data-jump="ielts" style="--c:var(--coral)">
+            <span class="subject-icon"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l9 4.5-9 4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 9.5V15c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V9.5M21 7.5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="subject-name">آیلتس</span><span class="subject-meta">آکادمیک و جنرال</span></button></li>
+          <li><button type="button" class="subject-tile" data-jump="german" style="--c:var(--mustard-700)">
+            <span class="subject-icon"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.5-3.5-8.5s1-5.9 3.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <span class="subject-name">آلمانی</span><span class="subject-meta">A1 تا آمادگی گوته</span></button></li>
+          <li><button type="button" class="subject-tile" data-jump="kids" style="--c:var(--teal-700)">
+            <span class="subject-icon"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9l-2.5 2.5L9 14M15 9l2.5 2.5L15 14M8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="subject-name">برنامه‌نویسی کودکان</span><span class="subject-meta">۸ تا ۱۵ سال</span></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="courses section" id="courses" aria-labelledby="courses-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">کاتالوگ ترم زمستان</p>
+          <h2 class="section-title" id="courses-title">دوره‌ای که به سطح و ساعتت می‌خورد</h2>
+          <p class="section-lead">قیمت‌ها برای کل دوره است و با سه قسط بدون کارمزد هم پرداخت می‌شود. ظرفیت هر کلاس هشت نفر است.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="فیلتر دوره‌ها">
+          <div class="filter-row" role="group" aria-label="رشته">
+            <button type="button" class="chip" data-subject="all" aria-pressed="true">همه</button>
+            <button type="button" class="chip" data-subject="english" aria-pressed="false">زبان انگلیسی</button>
+            <button type="button" class="chip" data-subject="ielts" aria-pressed="false">آیلتس</button>
+            <button type="button" class="chip" data-subject="german" aria-pressed="false">آلمانی</button>
+            <button type="button" class="chip" data-subject="kids" aria-pressed="false">برنامه‌نویسی کودکان</button>
+          </div>
+          <div class="filter-row filter-row-2">
+            <fieldset class="seg">
+              <legend class="sr-only">نوع کلاس</legend>
+              <label><input type="radio" name="mode" value="all" checked><span>همه</span></label>
+              <label><input type="radio" name="mode" value="online"><span>آنلاین</span></label>
+              <label><input type="radio" name="mode" value="inperson"><span>حضوری</span></label>
+            </fieldset>
+            <label class="select-wrap">
+              <span class="sr-only">سطح</span>
+              <select id="level-filter">
+                <option value="all">همهٔ سطح‌ها</option>
+                <option value="beginner">مبتدی</option>
+                <option value="intermediate">متوسط</option>
+                <option value="advanced">پیشرفته</option>
+              </select>
+            </label>
+            <p class="result-count" id="result-count" role="status"></p>
+          </div>
+        </div>
+
+        <ul class="course-grid" id="course-grid"></ul>
+        <div class="empty" id="course-empty" hidden>
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="15" fill="#fbf0d2" stroke="#0f5563" stroke-width="3"/><path d="M35 35l12 12" stroke="#0f5563" stroke-width="4" stroke-linecap="round"/><path d="M19 22h.01M29 22h.01M19 30c3-2.5 7-2.5 10 0" stroke="#0f5563" stroke-width="3" stroke-linecap="round"/></svg>
+          <p>با این ترکیب فیلتر دوره‌ای نداریم. شاید همین دوره در حالت دیگری (آنلاین یا حضوری) باز باشد.</p>
+          <button type="button" class="btn btn-ghost" id="reset-filters">پاک کردن فیلترها</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEMENT TEST -->
+    <section class="placement section" id="placement" aria-labelledby="placement-title">
+      <div class="wrap placement-grid">
+        <div class="placement-intro">
+          <p class="eyebrow eyebrow-light">تست تعیین سطح انگلیسی</p>
+          <h2 class="section-title" id="placement-title">هشت سؤال، چهار دقیقه، یک پیشنهاد روشن</h2>
+          <p class="section-lead">سؤال‌ها از ساده به سخت می‌روند. اگر جواب را نمی‌دانی، حدس نزن؛ گزینهٔ «نمی‌دانم» را بزن تا نتیجه دقیق‌تر شود.</p>
+          <ol class="cefr" aria-label="سطح‌های استاندارد اروپایی">
+            <li data-lv="A1"><b>A1</b><span>شروع</span></li>
+            <li data-lv="A2"><b>A2</b><span>پایه</span></li>
+            <li data-lv="B1"><b>B1</b><span>متوسط</span></li>
+            <li data-lv="B2"><b>B2</b><span>بالای متوسط</span></li>
+            <li data-lv="C1"><b>C1</b><span>پیشرفته</span></li>
+          </ol>
+        </div>
+
+        <div class="quiz-card" id="quiz">
+          <div class="quiz-start" id="quiz-start">
+            <svg class="quiz-art" width="120" height="96" viewBox="0 0 120 96" aria-hidden="true" focusable="false">
+              <rect x="10" y="14" width="76" height="70" rx="10" fill="#fbf0d2" stroke="#13313a" stroke-width="3"/>
+              <path d="M24 34h40M24 48h48M24 62h30" stroke="#13313a" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="90" cy="28" r="20" fill="#ee6a55" stroke="#13313a" stroke-width="3"/>
+              <path d="M81 28l6 6 12-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>آماده‌ای؟</h3>
+            <p>بدون ثبت‌نام و بدون ذخیرهٔ پاسخ‌ها. در پایان سطح تقریبی و دورهٔ پیشنهادی را می‌بینی.</p>
+            <button class="btn btn-primary btn-lg" type="button" id="quiz-begin">شروع تست</button>
+          </div>
+
+          <form class="quiz-run" id="quiz-run" novalidate hidden>
+            <div class="quiz-top">
+              <p class="quiz-step num" id="quiz-step"></p>
+              <div class="quiz-bar" aria-hidden="true"><span id="quiz-bar"></span></div>
+            </div>
+            <fieldset class="quiz-q" aria-describedby="quiz-error">
+              <legend class="quiz-legend" id="quiz-legend" tabindex="-1"></legend>
+              <p class="quiz-prompt" id="quiz-prompt" dir="ltr" lang="en"></p>
+              <div class="quiz-options" id="quiz-options"></div>
+            </fieldset>
+            <p class="field-error" id="quiz-error" role="alert"></p>
+            <div class="quiz-nav">
+              <button type="button" class="btn btn-quiet" id="quiz-back">سؤال قبل</button>
+              <button type="submit" class="btn btn-primary" id="quiz-next">بعدی</button>
+            </div>
+          </form>
+
+          <div class="quiz-result" id="quiz-result" tabindex="-1" hidden>
+            <p class="result-kicker">سطح تقریبی تو</p>
+            <div class="result-badge"><span id="result-level">B1</span></div>
+            <p class="result-name" id="result-name"></p>
+            <p class="result-score num" id="result-score"></p>
+            <div class="result-scale" aria-hidden="true" id="result-scale">
+              <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span>
+            </div>
+            <p class="result-desc" id="result-desc"></p>
+            <div class="result-rec" id="result-rec"></div>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="result-enroll">ثبت‌نام در دورهٔ پیشنهادی</button>
+              <button class="btn btn-quiet btn-on-dark" type="button" id="quiz-again">تست دوباره</button>
+            </div>
+            <p class="result-note">این تست کوتاه فقط گرامر و واژه را می‌سنجد. قبل از شروع کلاس، یک گفت‌وگوی ده‌دقیقه‌ای رایگان با استاد سطح را دقیق می‌کند.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section class="timetable section" id="timetable" aria-labelledby="tt-title">
+      <div class="wrap">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">برنامهٔ کلاس‌ها</p>
+            <h2 class="section-title" id="tt-title">هفتهٔ ترم، روز به روز</h2>
+          </div>
+          <div class="week-nav">
+            <button type="button" class="icon-btn" id="week-prev" aria-label="هفتهٔ قبل">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="week-label" id="week-label" aria-live="polite"></p>
+            <button type="button" class="icon-btn" id="week-next" aria-label="هفتهٔ بعد">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="tt-legend" role="group" aria-label="نمایش رشته‌ها در برنامه">
+          <button type="button" class="legend-chip" data-tt="english" aria-pressed="true"><i style="--c:var(--teal-500)"></i>انگلیسی</button>
+          <button type="button" class="legend-chip" data-tt="ielts" aria-pressed="true"><i style="--c:var(--coral)"></i>آیلتس</button>
+          <button type="button" class="legend-chip" data-tt="german" aria-pressed="true"><i style="--c:var(--mustard)"></i>آلمانی</button>
+          <button type="button" class="legend-chip" data-tt="kids" aria-pressed="true"><i style="--c:var(--teal-700)"></i>کودکان</button>
+          <span class="legend-note"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>آنلاین</span>
+        </div>
+
+        <div class="tt-days" id="tt-days" role="tablist" aria-label="روزهای هفته"></div>
+        <div class="tt-grid" id="tt-grid"></div>
+        <div class="tt-list" id="tt-list" role="tabpanel" aria-live="polite"></div>
+        <p class="tt-note">روی هر کلاس بزنید تا همان دوره در فرم ثبت‌نام انتخاب شود. جمعه‌ها آموزشگاه تعطیل است.</p>
+      </div>
+    </section>
+
+    <!-- PROMISES / TRUST -->
+    <section class="promises section" aria-labelledby="promises-title">
+      <div class="wrap promises-grid">
+        <figure class="promise-figure">
+          <img src="../../demos/cartoon/education-2.webp" width="1200" height="900" loading="lazy"
+               alt="تصویرسازی کلاس کوچک و روشن با چند زبان‌آموز دور میزهای گرد و استادی کنار تخته">
+          <figcaption class="sticker sticker-coral">کلاس حضوری، طبقهٔ دوم</figcaption>
+        </figure>
+        <div class="promises-copy">
+          <p class="eyebrow">قول‌های ما</p>
+          <h2 class="section-title" id="promises-title">چیزهایی که در قرارداد ثبت‌نام می‌نویسیم</h2>
+          <ul class="promise-list">
+            <li>
+              <span class="promise-num">۸</span>
+              <div><h3>کلاس هیچ‌وقت بیشتر از هشت نفر نمی‌شود</h3><p>تا هر نفر در هر جلسه دست‌کم ده دقیقه حرف بزند.</p></div>
+            </li>
+            <li>
+              <span class="promise-num">۲</span>
+              <div><h3>تا پایان جلسهٔ دوم، شهریه کامل برمی‌گردد</h3><p>اگر کلاس مناسبت نبود، بدون سؤال و بدون کسر هزینه.</p></div>
+            </li>
+            <li>
+              <span class="promise-num">۴۸</span>
+              <div><h3>غیبت با ۴۸ ساعت خبر، جبرانی دارد</h3><p>در کلاس هم‌سطح دیگری می‌نشینی یا ضبط جلسه را با تمرین می‌گیری.</p></div>
+            </li>
+            <li>
+              <span class="promise-num">۱</span>
+              <div><h3>جابه‌جایی آنلاین و حضوری، یک بار رایگان</h3><p>اگر وسط ترم شهر یا ساعت کارت عوض شد، کلاس با تو می‌آید.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHERS -->
+    <section class="teachers section" id="teachers" aria-labelledby="teachers-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">استادها</p>
+          <h2 class="section-title" id="teachers-title">چهار نفر که کلاس را می‌چرخانند</h2>
+          <p class="section-lead">هر استاد پیش از شروع ترم، برنامهٔ جلسه‌به‌جلسه را منتشر می‌کند تا بدانی هر هفته به کجا می‌رسی.</p>
+        </div>
+        <ul class="teacher-grid">
+          <li class="teacher" style="--tc:var(--coral-50);--ta:var(--coral)">
+            <svg class="portrait" viewBox="0 0 160 160" role="img" aria-label="تصویرسازی چهرهٔ مریم کاظمی با روسری سبک">
+              <circle cx="80" cy="80" r="80" fill="var(--tc)"/>
+              <path d="M30 160c4-30 24-46 50-46s46 16 50 46z" fill="#0f5563"/>
+              <path d="M44 92c-4-34 12-58 36-58s40 24 36 58c-2 16-8 26-14 30H58c-6-4-12-14-14-30z" fill="#ee6a55"/>
+              <ellipse cx="80" cy="84" rx="25" ry="29" fill="#f2c9a7"/>
+              <path d="M55 76c2-18 12-28 25-28s23 10 25 28c-8-10-16-14-25-14s-17 4-25 14z" fill="#3a2a25"/>
+              <path d="M52 80c0-26 12-40 28-40s28 14 28 40" fill="none" stroke="#ee6a55" stroke-width="8"/>
+              <circle cx="71" cy="86" r="2.6" fill="#13313a"/><circle cx="89" cy="86" r="2.6" fill="#13313a"/>
+              <path d="M73 98c4 3 10 3 14 0" fill="none" stroke="#13313a" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M62 118l18 10 18-10" fill="none" stroke="#fbf7ee" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <h3>مریم کاظمی</h3>
+            <p class="teacher-role">انگلیسی پیشرفته و آیلتس</p>
+            <ul class="teacher-tags"><li>مدرک CELTA</li><li><span class="num">۹</span> سال تدریس</li></ul>
+            <p>تمرکزش رایتینگ آیلتس است؛ هر نوشته را با یک چک‌لیست هفت‌بندی برمی‌گرداند.</p>
+          </li>
+          <li class="teacher" style="--tc:var(--mustard-50);--ta:var(--mustard)">
+            <svg class="portrait" viewBox="0 0 160 160" role="img" aria-label="تصویرسازی چهرهٔ آرش نیک‌نام">
+              <circle cx="80" cy="80" r="80" fill="var(--tc)"/>
+              <path d="M30 160c4-30 24-46 50-46s46 16 50 46z" fill="#e9b130"/>
+              <path d="M68 112h24v14H68z" fill="#e8b994"/>
+              <ellipse cx="80" cy="82" rx="26" ry="30" fill="#e8b994"/>
+              <path d="M54 78c-2-22 10-34 27-34 16 0 28 10 25 34-4-10-12-15-26-15-12 0-20 5-26 15z" fill="#2b211d"/>
+              <rect x="63" y="80" width="14" height="10" rx="4" fill="none" stroke="#13313a" stroke-width="2.4"/>
+              <rect x="83" y="80" width="14" height="10" rx="4" fill="none" stroke="#13313a" stroke-width="2.4"/>
+              <path d="M77 84h6" stroke="#13313a" stroke-width="2.4"/>
+              <path d="M66 98c3 9 25 9 28 0-2 12-26 12-28 0z" fill="#2b211d"/>
+              <path d="M74 100c4 2 8 2 12 0" fill="none" stroke="#f6e8dc" stroke-width="2" stroke-linecap="round"/>
+              <path d="M62 120l18 12 18-12" fill="none" stroke="#13313a" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <h3>آرش نیک‌نام</h3>
+            <p class="teacher-role">زبان آلمانی</p>
+            <ul class="teacher-tags"><li>گوته C2</li><li><span class="num">۶</span> سال در لایپزیگ</li></ul>
+            <p>کلاس آلمانی را از روز اول با جمله‌های واقعی اداره و دانشگاه شروع می‌کند.</p>
+          </li>
+          <li class="teacher" style="--tc:var(--teal-100);--ta:var(--teal-500)">
+            <svg class="portrait" viewBox="0 0 160 160" role="img" aria-label="تصویرسازی چهرهٔ نگار صالحی با روسری سبک">
+              <circle cx="80" cy="80" r="80" fill="var(--tc)"/>
+              <path d="M30 160c4-30 24-46 50-46s46 16 50 46z" fill="#ee6a55"/>
+              <path d="M46 94c-4-34 10-58 34-58s38 24 34 58c-2 14-8 24-14 28H60c-6-4-12-14-14-28z" fill="#1f7a86"/>
+              <ellipse cx="80" cy="85" rx="24" ry="28" fill="#d9a47f"/>
+              <path d="M56 80c3-16 12-25 24-25s21 9 24 25c-6-6-14-10-24-10s-18 4-24 10z" fill="#4a2f26"/>
+              <path d="M54 82c0-26 11-40 26-40s26 14 26 40" fill="none" stroke="#1f7a86" stroke-width="7"/>
+              <circle cx="71" cy="88" r="2.6" fill="#13313a"/><circle cx="89" cy="88" r="2.6" fill="#13313a"/>
+              <path d="M72 99c5 4 11 4 16 0" fill="none" stroke="#13313a" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="66" cy="95" r="3.4" fill="#ee6a55" opacity=".35"/><circle cx="94" cy="95" r="3.4" fill="#ee6a55" opacity=".35"/>
+            </svg>
+            <h3>نگار صالحی</h3>
+            <p class="teacher-role">برنامه‌نویسی کودکان و نوجوانان</p>
+            <ul class="teacher-tags"><li>مهندسی نرم‌افزار</li><li><span class="num">۵</span> سال با بچه‌ها</li></ul>
+            <p>هر جلسه با یک بازی کوچک تمام می‌شود که بچه‌ها خودشان ساخته‌اند و به خانه می‌برند.</p>
+          </li>
+          <li class="teacher" style="--tc:#e5e9df;--ta:var(--teal-700)">
+            <svg class="portrait" viewBox="0 0 160 160" role="img" aria-label="تصویرسازی چهرهٔ بهرام توکلی">
+              <circle cx="80" cy="80" r="80" fill="var(--tc)"/>
+              <path d="M30 160c4-30 24-46 50-46s46 16 50 46z" fill="#0f5563"/>
+              <path d="M68 112h24v14H68z" fill="#c98f6b"/>
+              <ellipse cx="80" cy="82" rx="26" ry="30" fill="#c98f6b"/>
+              <path d="M54 74c0-18 12-28 26-28s26 10 26 28c-2-4-6-8-10-9-4 4-14 6-24 4-8-2-14 1-18 5z" fill="#6b6461"/>
+              <circle cx="70" cy="84" r="2.6" fill="#13313a"/><circle cx="90" cy="84" r="2.6" fill="#13313a"/>
+              <path d="M64 77h10M86 77h10" stroke="#4a4441" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M70 100c6 5 14 5 20 0" fill="none" stroke="#13313a" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M58 118c6 6 14 8 22 8s16-2 22-8" fill="none" stroke="#e9b130" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <h3>بهرام توکلی</h3>
+            <p class="teacher-role">مکالمهٔ انگلیسی</p>
+            <ul class="teacher-tags"><li>ارشد آموزش زبان</li><li><span class="num">۱۲</span> سال تدریس</li></ul>
+            <p>در کلاسش فارسی حرف نمی‌زنند؛ ولی هیچ‌کس هم برای اشتباه خجالت نمی‌کشد.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HOW ONLINE WORKS -->
+    <section class="online section" id="online" aria-labelledby="online-title">
+      <div class="wrap online-grid">
+        <div class="online-copy">
+          <p class="eyebrow">کلاس آنلاین چطور برگزار می‌شود</p>
+          <h2 class="section-title" id="online-title">زنده، کوچک، و با تمرینی که دنبالت می‌کند</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-icon"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 9.5l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><h3>لینک ثابت کلاس با پیامک</h3><p>یک لینک برای کل ترم؛ روی گوشی، تبلت یا لپ‌تاپ باز می‌شود و نصب برنامه لازم نیست.</p></div>
+            </li>
+            <li>
+              <span class="step-icon"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M11 19c.8-3 3-4.5 5.5-4.5S21.2 16 22 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <div><h3>اتاق‌های گفت‌وگوی دونفره</h3><p>نیمی از هر جلسه در اتاق‌های کوچک می‌گذرد و استاد بین آن‌ها می‌چرخد.</p></div>
+            </li>
+            <li>
+              <span class="step-icon"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg></span>
+              <div><h3>ضبط جلسه تا پایان ترم</h3><p>اگر جایی را جا انداختی، ضبط و تخته‌نویسی همان شب در پنل است.</p></div>
+            </li>
+            <li>
+              <span class="step-icon"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <div><h3>گزارش پیشرفت هر چهار جلسه</h3><p>استاد کوتاه می‌نویسد کجا جلو رفته‌ای و تمرین هفتهٔ بعد چیست.</p></div>
+            </li>
+          </ol>
+          <dl class="online-req">
+            <div><dt>اینترنت لازم</dt><dd class="num">۲ مگابیت</dd></div>
+            <div><dt>مدت هر جلسه</dt><dd class="num">۹۰ دقیقه</dd></div>
+            <div><dt>تمرین هفتگی</dt><dd class="num">حدود ۳ ساعت</dd></div>
+          </dl>
+        </div>
+        <figure class="online-figure">
+          <div class="frame frame-a">
+            <img src="../../demos/cartoon/education-3.webp" width="1200" height="900" loading="lazy"
+                 alt="تصویرسازی ابزار درس روی میز: دفتر باز، تبلت با نمودار پیشرفت، ماژیک‌های رنگی و کلاه فارغ‌التحصیلی">
+          </div>
+          <div class="frame frame-b">
+            <img src="../../demos/cartoon/education-2.webp" width="1200" height="900" loading="lazy"
+                 alt="نمای نزدیک استاد کنار تخته با شکل‌ها و فلش‌های ساده">
+          </div>
+          <div class="live-pill" aria-hidden="true"><span></span>کلاس زنده</div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ENROLL -->
+    <section class="enroll section" id="enroll" aria-labelledby="enroll-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">ثبت‌نام</p>
+          <h2 class="section-title" id="enroll-title" tabindex="-1">جای خودت را در کلاس نگه دار</h2>
+          <p class="section-lead">با ثبت فرم، جا تا ۴۸ ساعت برایت نگه داشته می‌شود. پرداخت یکجا ۵٪ تخفیف دارد؛ قسطی هم بدون کارمزد است.</p>
+        </div>
+
+        <div class="enroll-grid">
+          <form class="enroll-form" id="enroll-form" novalidate>
+            <div class="field">
+              <label for="f-name">نام و نام خانوادگی زبان‌آموز</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="مثلاً سارا محمدی" aria-describedby="f-name-error">
+              <p class="field-error" id="f-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">شمارهٔ موبایل</label>
+              <input id="f-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" aria-describedby="f-phone-error">
+              <p class="field-error" id="f-phone-error"></p>
+            </div>
+            <div class="field field-wide">
+              <label for="f-course">دوره</label>
+              <div class="select-wrap select-full">
+                <select id="f-course" name="course" aria-describedby="f-course-error"></select>
+              </div>
+              <p class="field-error" id="f-course-error"></p>
+            </div>
+            <div class="field field-wide level-note" id="level-note" hidden></div>
+
+            <fieldset class="field field-wide plan" aria-describedby="f-plan-error">
+              <legend>روش پرداخت</legend>
+              <div class="plan-options">
+                <label class="plan-card">
+                  <input type="radio" name="plan" value="full">
+                  <span class="plan-body">
+                    <span class="plan-title">یکجا</span>
+                    <span class="plan-sub">۵٪ تخفیف روی کل شهریه</span>
+                  </span>
+                </label>
+                <label class="plan-card">
+                  <input type="radio" name="plan" value="install">
+                  <span class="plan-body">
+                    <span class="plan-title">سه قسط</span>
+                    <span class="plan-sub">۴۰٪ حالا، بقیه در دو ماه بعد</span>
+                  </span>
+                </label>
+              </div>
+              <p class="field-error" id="f-plan-error"></p>
+            </fieldset>
+
+            <div class="field field-wide">
+              <label for="f-note">توضیح برای آموزشگاه <span class="optional">(اختیاری)</span></label>
+              <textarea id="f-note" name="note" rows="3" placeholder="مثلاً هدفم مهاجرت تحصیلی است، یا فرزندم قبلاً با اسکرچ کار کرده"></textarea>
+            </div>
+
+            <div class="field field-wide">
+              <label class="check">
+                <input type="checkbox" id="f-terms" aria-describedby="f-terms-error">
+                <span class="check-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" focusable="false"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span>قوانین آموزشگاه را خوانده‌ام: بازگشت کامل شهریه تا پایان جلسهٔ دوم.</span>
+              </label>
+              <p class="field-error" id="f-terms-error"></p>
+            </div>
+
+            <div class="form-actions field-wide">
+              <button class="btn btn-primary btn-lg" type="submit">ثبت‌نام و نگه‌داشتن جا</button>
+              <p class="form-hint">دمو است؛ اطلاعات به جایی ارسال نمی‌شود.</p>
+            </div>
+          </form>
+
+          <aside class="summary" id="summary" aria-labelledby="summary-title">
+            <h3 class="summary-title" id="summary-title">خلاصهٔ ثبت‌نام</h3>
+            <div id="summary-body"></div>
+          </aside>
+
+          <div class="success" id="success" tabindex="-1" hidden>
+            <svg class="success-art" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+              <circle cx="48" cy="48" r="44" fill="#fbf0d2" stroke="#13313a" stroke-width="3"/>
+              <path d="M30 50l12 12 24-26" fill="none" stroke="#0f5563" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="82" cy="18" r="6" fill="#ee6a55"/><circle cx="12" cy="76" r="4" fill="#e9b130"/><path d="M86 70l4 4M90 70l-4 4" stroke="#0f5563" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <h3 class="success-title">جایت در کلاس نگه داشته شد</h3>
+            <p class="success-lead">این ثبت‌نام نمایشی است؛ پیامکی ارسال نمی‌شود و پرداختی انجام نشده.</p>
+            <dl class="success-list" id="success-list"></dl>
+            <ol class="next-steps">
+              <li>تا ۲۴ ساعت مشاور تماس می‌گیرد و ساعت گفت‌وگوی سطح را هماهنگ می‌کند.</li>
+              <li>لینک پرداخت <span id="success-pay">قسط اول</span> با پیامک می‌آید.</li>
+              <li>یک روز قبل از جلسهٔ اول، لینک کلاس یا نشانی حضوری را می‌گیری.</li>
+            </ol>
+            <button class="btn btn-ghost" type="button" id="new-enroll">ثبت‌نام دیگر</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-head">
+          <p class="eyebrow">پرسش‌های پرتکرار</p>
+          <h2 class="section-title" id="faq-title">قبل از ثبت‌نام می‌پرسند</h2>
+          <p class="section-lead">جوابت اینجا نبود؟ شنبه تا پنجشنبه از ۹ تا ۲۱ پاسخ می‌دهیم.</p>
+          <a class="btn btn-ghost" href="tel:+982100000000"><span class="num" dir="ltr">۰۲۱ ۰۰۰۰ ۰۰۰۰</span></a>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>تست تعیین سطح آنلاین کافی است؟</summary>
+            <p>برای انتخاب دوره بله، برای شروع کلاس نه. قبل از جلسهٔ اول یک گفت‌وگوی ده‌دقیقه‌ای رایگان با استاد داری که مهارت شنیداری و گفتاری را هم می‌سنجد. اگر سطح فرق کرد، بدون هزینه جابه‌جا می‌شوی.</p>
+          </details>
+          <details>
+            <summary>قسط‌ها چطور است و چک لازم دارد؟</summary>
+            <p>چک لازم نیست. ۴۰٪ شهریه هنگام ثبت‌نام، ۳۰٪ یک ماه بعد و ۳۰٪ دو ماه بعد پرداخت می‌شود. تاریخ هر قسط را در خلاصهٔ ثبت‌نام می‌بینی و یک روز قبلش پیامک یادآوری می‌آید.</p>
+          </details>
+          <details>
+            <summary>اگر کلاس به حد نصاب نرسد چه می‌شود؟</summary>
+            <p>هر کلاس با چهار نفر شروع می‌شود. اگر تا سه روز قبل از شروع به این عدد نرسد، یا به کلاس هم‌سطح دیگری می‌روی یا کل شهریه همان روز برمی‌گردد.</p>
+          </details>
+          <details>
+            <summary>کلاس‌های کودکان را والدین هم می‌بینند؟</summary>
+            <p>بله. در کلاس آنلاین، والدین در جلسهٔ اول و آخر می‌توانند کنار بچه بنشینند و ضبط همهٔ جلسه‌ها در پنل والدین هست. در حضوری، سالن انتظار رو به کلاس شیشه‌ای است.</p>
+          </details>
+          <details>
+            <summary>مدرک پایان دوره می‌دهید؟</summary>
+            <p>گواهی پایان دورهٔ آموزشگاه با سطح و تعداد جلسه‌های حاضرشده صادر می‌شود. برای آیلتس و گوته، آزمون رسمی را خودت در مرکز برگزارکننده ثبت‌نام می‌کنی و ما فقط آمادگی می‌دهیم.</p>
+          </details>
+          <details>
+            <summary>اگر وسط ترم نتوانم ادامه بدهم؟</summary>
+            <p>تا پایان جلسهٔ دوم کل شهریه برمی‌گردد. بعد از آن، شهریهٔ جلسه‌های باقی‌مانده به‌صورت اعتبار برای ترم بعد می‌ماند و تا یک سال معتبر است.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-col footer-about">
+        <a class="footer-brand" href="#top">
+          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <path d="M6 8a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H17l-8 7v-7.4A5 5 0 0 1 6 22z" fill="#fbf7ee"/>
+            <path d="M13 15.5h14M13 20h8" stroke="#0b3a45" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="33" cy="6" r="5" fill="#e9b130" stroke="#0b3a45" stroke-width="2"/>
+          </svg>
+          پویش
+        </a>
+        <p class="footer-text">آموزشگاه زبان و دوره‌های آنلاین؛ انگلیسی، آیلتس، آلمانی و برنامه‌نویسی کودکان در کلاس‌های حداکثر هشت‌نفره.</p>
+        <ul class="social" aria-label="شبکه‌های اجتماعی">
+          <li><a href="#top" aria-label="اینستاگرام پویش"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></li>
+          <li><a href="#top" aria-label="کانال تلگرام پویش"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 13l12-9" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+          <li><a href="#top" aria-label="کانال آپارات پویش"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a></li>
+          <li><a href="#top" aria-label="واتس‌اپ مشاوره"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">نشانی و تماس</h2>
+        <address class="footer-text">
+          <p>تهران، خیابان فرضی بهار، کوچهٔ نهم، پلاک ۱۲، طبقهٔ دوم</p>
+          <p><a class="num" href="tel:+982100000000" dir="ltr">۰۲۱ ۰۰۰۰ ۰۰۰۰</a></p>
+          <p><a href="#top" dir="ltr">hello@pouyesh.example</a></p>
+        </address>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">ساعت پاسخ‌گویی</h2>
+        <dl class="footer-hours">
+          <div><dt>شنبه تا چهارشنبه</dt><dd class="num">۹ تا ۲۱</dd></div>
+          <div><dt>پنجشنبه</dt><dd class="num">۹ تا ۱۴</dd></div>
+          <div><dt>جمعه</dt><dd>تعطیل</dd></div>
+        </dl>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">در این صفحه</h2>
+        <ul class="footer-links">
+          <li><a href="#courses">دوره‌ها و شهریه</a></li>
+          <li><a href="#placement">تست تعیین سطح</a></li>
+          <li><a href="#timetable">برنامهٔ هفتگی</a></li>
+          <li><a href="#enroll">ثبت‌نام قسطی</a></li>
+          <li><a href="#faq">پرسش‌های پرتکرار</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© ۱۴۰۵ آموزشگاه پویش</p>
+      <p>نام، نشانی، استادها و شماره‌ها فرضی‌اند و فقط برای نمایش طراحی آمده‌اند.</p>
+    </div>
+  </footer>
+</body>
+</html>

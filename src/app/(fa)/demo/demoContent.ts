@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
-import { Activity, BedDouble, CalendarCheck, ChefHat, Dumbbell, Gem, HeartPulse, Home, KeyRound, Leaf, MapPin, Mountain, Package, ShieldCheck, ShoppingBag, Sparkles, Stethoscope, Timer, Truck, UtensilsCrossed, Waves, Wine } from "lucide-react";
+import { Activity, BedDouble, CalendarCheck, ChefHat, Dumbbell, Gem, HeartPulse, Home, KeyRound, Leaf, MapPin, Mountain, Package, ShieldCheck, ShoppingBag, Sparkles, Stethoscope, Timer, Truck, UtensilsCrossed, Waves, Wine, Scissors, Hammer, Scale, Sofa, Ruler, GraduationCap, BookOpen, Languages, Palette, FileSignature, Laptop, Lock, Clock } from "lucide-react";
 
-export type Business = "restaurant" | "clinic" | "shop" | "realestate" | "hotel" | "fitness";
+export type Business = "restaurant" | "clinic" | "shop" | "realestate" | "hotel" | "fitness" | "beauty" | "law" | "interior" | "education";
 export type HeroLayout = "cover" | "split" | "editorial";
 export type Surface = "light" | "dark" | "warm";
 export type Corners = "sharp" | "soft" | "round";
@@ -210,9 +210,121 @@ export const businesses: Record<Business, BusinessContent> = {
     people: ["ف", "ا", "ن"],
     band: "جلسهٔ مشاورهٔ اول رایگان است",
   },
+  beauty: {
+    label: "سالن زیبایی و اسپا", icon: Scissors, name: "ماه‌بانو", headline: "زمانی برای خودت، با دقت و آرامش",
+    subline: "خدمات مو، پوست، ناخن و اسپا با متخصصان باتجربه؛ نوبت آنلاین، استریل کامل ابزار و محصولات اصل.",
+    cta: "رزرو نوبت", secondary: "منوی خدمات", nav: ["خدمات", "متخصصان", "کارت هدیه"], eyebrow: "سالن زیبایی و اسپای بانوان", accent: "#c98b8b", layout: "split", surface: "warm",
+    images: [
+      { src: "/demos/cartoon/beauty-hero.webp", label: "سالن", position: "18% 50%" },
+      { src: "/demos/cartoon/beauty-2.webp", label: "اسپا", position: "50% 50%" },
+      { src: "/demos/cartoon/beauty-3.webp", label: "ناخن", position: "50% 50%" },
+    ],
+    badge: { value: "استریل کامل", label: "ابزار یک‌بارمصرف" },
+    stats: [["۱۷", "خدمت تخصصی"], ["۴", "متخصص"], ["۷ روز", "ترمیم رایگان"]],
+    cards: [
+      { icon: Sparkles, title: "متخصص هر خدمت", text: "رنگ، پوست و ناخن، هر کدام با کارشناس خودش." },
+      { icon: ShieldCheck, title: "بهداشت سخت‌گیرانه", text: "اتوکلاو، حوله و سوهان یک‌بارمصرف برای هر نفر." },
+      { icon: CalendarCheck, title: "نوبت دقیق", text: "زمان هر خدمت از قبل معلوم است؛ بدون انتظار." },
+    ],
+    itemsTitle: "خدمات محبوب",
+    items: [
+      { title: "رنگ و لایت مو", meta: "۳ ساعت • متخصص رنگ", price: "از ۲٫۸ میلیون" },
+      { title: "پاکسازی و آبرسانی پوست", meta: "۷۵ دقیقه", price: "۱٫۲ میلیون" },
+      { title: "مانیکور و کاشت ناخن", meta: "۹۰ دقیقه", price: "۹۵۰ هزار" },
+    ],
+    quote: { text: "هر نوبت با مشاورهٔ کوتاه شروع می‌شود تا نتیجه دقیقاً همانی باشد که می‌خواهید.", by: "قول ماه‌بانو" },
+    why: "آرامش، بهداشت و دقت در یک جا", search: "دیدن زمان‌های خالی",
+    feature: { eyebrow: "کارت هدیه", title: "یک هدیهٔ آرام", text: "کارت هدیه با مبلغ دلخواه، یک سال اعتبار.", rows: [["کارت گل‌سرخی", "مبلغ دلخواه", "از ۵۰۰ هزار"], ["روز اسپا", "ماساژ و پاکسازی", "۲٫۴ میلیون"], ["بستهٔ عروس", "مو، پوست و ناخن", "تماس"], ["ترمیم رایگان", "تا ۷ روز بعد", "رایگان"]] },
+    people: ["م", "ن", "س"],
+    band: "اولین نوبت خود را آنلاین رزرو کنید",
+  },
+  law: {
+    label: "دفتر وکالت", icon: Scale, name: "دادآور", headline: "پیش از هر تصمیم، مشورت درست",
+    subline: "مشاوره و وکالت در امور خانواده، ملکی، تجاری و قراردادها؛ با قرارداد کتبی حق‌الوکاله و گزارش مرحله‌به‌مرحله.",
+    cta: "درخواست مشاوره", secondary: "حوزه‌های کاری", nav: ["حوزه‌ها", "وکلا", "مقالات"], eyebrow: "مؤسسهٔ حقوقی و دفتر وکالت", accent: "#b8925a", layout: "cover", surface: "light",
+    images: [
+      { src: "/demos/cartoon/law-hero.webp", label: "دفتر", position: "25% 50%" },
+      { src: "/demos/cartoon/law-2.webp", label: "اتاق جلسه", position: "50% 50%" },
+      { src: "/demos/cartoon/law-3.webp", label: "قرارداد", position: "50% 50%" },
+    ],
+    badge: { value: "۴۵ دقیقه", label: "جلسهٔ مشاورهٔ اول" },
+    stats: [["۶", "حوزهٔ تخصصی"], ["۲۴ ساعت", "پاسخ به درخواست"], ["کتبی", "قرارداد حق‌الوکاله"]],
+    cards: [
+      { icon: Lock, title: "محرمانگی کامل", text: "اطلاعات پرونده فقط نزد وکیل مسئول می‌ماند." },
+      { icon: FileSignature, title: "قرارداد شفاف", text: "هزینه و مراحل کار پیش از شروع، کتبی." },
+      { icon: Clock, title: "گزارش منظم", text: "بعد از هر جلسه یا اقدام، خبرتان می‌کنیم." },
+    ],
+    itemsTitle: "خدمات حقوقی",
+    items: [
+      { title: "مشاورهٔ حضوری یا آنلاین", meta: "۴۵ دقیقه", price: "۱٫۵ میلیون" },
+      { title: "تنظیم و بررسی قرارداد", meta: "تجاری و ملکی", price: "از ۴ میلیون" },
+      { title: "وکالت دعاوی خانواده", meta: "مهریه، حضانت، طلاق توافقی", price: "پس از مشاوره" },
+    ],
+    quote: { text: "ما نتیجهٔ پرونده را وعده نمی‌دهیم؛ مسیر، هزینه و ریسک را از روز اول روشن می‌گوییم.", by: "اصول کار دادآور" },
+    why: "حرفهٔ ما، روشن کردن مسیر است", search: "تعیین وقت مشاوره",
+    feature: { eyebrow: "مسیر کار", title: "از اولین تماس تا نتیجه", text: "چهار قدم ساده؛ در هر مرحله می‌دانید کجای کار هستید.", rows: [["۱. درخواست مشاوره", "فرم کوتاه آنلاین", "۵ دقیقه"], ["۲. جلسهٔ بررسی", "حضوری، تلفنی یا آنلاین", "۴۵ دقیقه"], ["۳. قرارداد", "هزینه و مراحل کتبی", "همان هفته"], ["۴. پیگیری", "گزارش هر اقدام", "تا پایان کار"]] },
+    people: ["د", "ر", "ک"],
+    band: "سؤال حقوقی دارید؟ وقت مشاوره بگیرید",
+  },
+  interior: {
+    label: "طراحی داخلی", icon: Sofa, name: "کاشانه", headline: "خانه‌ای که شبیه شما باشد",
+    subline: "طراحی و اجرای فضاهای مسکونی و تجاری؛ از ایدهٔ اول و انتخاب متریال تا تحویل کلید، با زمان‌بندی کتبی.",
+    cta: "درخواست مشاوره", secondary: "نمونه‌کارها", nav: ["پروژه‌ها", "خدمات", "برآورد هزینه"], eyebrow: "استودیو معماری و طراحی داخلی", accent: "#c4673f", layout: "editorial", surface: "warm",
+    images: [
+      { src: "/demos/cartoon/interior-hero.webp", label: "نشیمن", position: "25% 50%" },
+      { src: "/demos/cartoon/interior-2.webp", label: "میز طراحی", position: "50% 50%" },
+      { src: "/demos/cartoon/interior-3.webp", label: "آشپزخانه", position: "50% 50%" },
+    ],
+    badge: { value: "۱۲ ماه", label: "پشتیبانی پس از تحویل" },
+    stats: [["۵ مرحله", "از ایده تا اجرا"], ["۳ بعدی", "پیش از اجرا ببینید"], ["کتبی", "زمان‌بندی پروژه"]],
+    cards: [
+      { icon: Palette, title: "سبک شخصی", text: "طرحی که از سلیقه و روزمرهٔ شما می‌آید." },
+      { icon: Ruler, title: "نقشهٔ دقیق", text: "نقشه‌های اجرایی که مال خود شماست." },
+      { icon: Hammer, title: "اجرای مرحله‌ای", text: "پرداخت و تحویل در مرحله‌های مشخص." },
+    ],
+    itemsTitle: "خدمات استودیو",
+    items: [
+      { title: "طراحی داخلی آپارتمان", meta: "طرح، متریال و نورپردازی", price: "از ۹۰۰ هزار/متر" },
+      { title: "بازسازی کامل", meta: "طراحی و اجرا", price: "پس از بازدید" },
+      { title: "طراحی کافه و فروشگاه", meta: "هویت فضا و اجرا", price: "پس از بازدید" },
+    ],
+    quote: { text: "قبل از هر خط، زندگی شما را می‌شنویم؛ طرح خوب از عادت‌های روزمره شروع می‌شود.", by: "روش کار کاشانه" },
+    why: "از ایدهٔ اول تا تحویل کلید", search: "برآورد هزینه",
+    feature: { eyebrow: "مسیر پروژه", title: "پنج قدم تا خانهٔ تازه", text: "هر مرحله تحویل‌دادنی و زمان مشخص دارد.", rows: [["بازدید و گفت‌وگو", "شناخت فضا و نیاز", "۱ هفته"], ["طرح اولیه", "چیدمان و مودبورد", "۲ هفته"], ["طرح سه‌بعدی", "متریال و نور", "۳ هفته"], ["اجرا و تحویل", "نظارت کامل", "طبق قرارداد"]] },
+    people: ["ک", "ش", "آ"],
+    band: "فضای خود را برای ما توصیف کنید",
+  },
+  education: {
+    label: "آموزشگاه و آموزش آنلاین", icon: GraduationCap, name: "پویش", headline: "زبان جدید، با برنامه‌ای که پیش می‌رود",
+    subline: "کلاس‌های زبان انگلیسی، آیلتس، آلمانی و برنامه‌نویسی کودکان؛ آنلاین یا حضوری، با تعیین سطح رایگان.",
+    cta: "ثبت‌نام", secondary: "تعیین سطح رایگان", nav: ["دوره‌ها", "برنامهٔ کلاس", "اساتید"], eyebrow: "آموزشگاه زبان و دوره‌های آنلاین", accent: "#2f8a8f", layout: "split", surface: "light",
+    images: [
+      { src: "/demos/cartoon/education-hero.webp", label: "مطالعه", position: "18% 50%" },
+      { src: "/demos/cartoon/education-2.webp", label: "کلاس", position: "50% 50%" },
+      { src: "/demos/cartoon/education-3.webp", label: "ابزار", position: "50% 50%" },
+    ],
+    badge: { value: "۸ نفر", label: "حداکثر هر کلاس" },
+    stats: [["۹", "دورهٔ فعال"], ["۸ نفر", "ظرفیت هر کلاس"], ["۳ قسط", "بدون سود"]],
+    cards: [
+      { icon: Languages, title: "کلاس‌های کوچک", text: "هر زبان‌آموز در هر جلسه چند بار صحبت می‌کند." },
+      { icon: Laptop, title: "آنلاین یا حضوری", text: "یک بار در ترم، رایگان جابه‌جا شوید." },
+      { icon: BookOpen, title: "جلسهٔ جبرانی", text: "با ۴۸ ساعت خبر، جلسه را جبران کنید." },
+    ],
+    itemsTitle: "دوره‌های این ترم",
+    items: [
+      { title: "انگلیسی عمومی B1", meta: "۲۰ جلسه • آنلاین", price: "۴٫۲ میلیون" },
+      { title: "آمادگی آیلتس", meta: "۱۶ جلسه • حضوری", price: "۶٫۸ میلیون" },
+      { title: "برنامه‌نویسی کودکان", meta: "۱۲ جلسه • ۸ تا ۱۲ سال", price: "۳٫۵ میلیون" },
+    ],
+    quote: { text: "تا پایان جلسهٔ دوم اگر کلاس مناسبتان نبود، کل شهریه برمی‌گردد.", by: "تعهد پویش" },
+    why: "یادگیری‌ای که ادامه پیدا می‌کند", search: "پیدا کردن دوره",
+    feature: { eyebrow: "برنامهٔ هفته", title: "کلاس‌های این هفته", text: "زمان‌ها به وقت تهران؛ کلاس‌های آنلاین ضبط هم می‌شوند.", rows: [["شنبه ۱۸:۰۰", "انگلیسی B1 • آنلاین", "۲ جای خالی"], ["یکشنبه ۱۷:۰۰", "برنامه‌نویسی کودکان", "۴ جای خالی"], ["دوشنبه ۱۹:۳۰", "آمادگی آیلتس", "تکمیل"], ["چهارشنبه ۱۸:۰۰", "آلمانی A1", "۵ جای خالی"]] },
+    people: ["پ", "ر", "ه"],
+    band: "تعیین سطح رایگان؛ از همین امروز",
+  },
 };
 
-export const businessOrder: Business[] = ["restaurant", "clinic", "shop", "realestate", "hotel", "fitness"];
+export const businessOrder: Business[] = ["restaurant", "clinic", "shop", "realestate", "hotel", "fitness", "beauty", "law", "interior", "education"];
 
 export const accentPresets = ["#e0a15a", "#1f8f84", "#8c6a4a", "#c8975a", "#d9825b", "#ff5a4e", "#6c5ce7", "#2f6fed", "#e84393", "#111827"];
 

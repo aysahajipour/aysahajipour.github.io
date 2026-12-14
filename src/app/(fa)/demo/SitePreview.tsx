@@ -58,6 +58,10 @@ function BookingBar({ business, city, action }: { business: Business; city: stri
     : business === "restaurant" ? [["تاریخ", "امشب", CalendarDays], ["ساعت", "۲۰:۳۰", ChevronDown], ["نفرات", "۴ نفر", Users]]
     : business === "clinic" ? [["تخصص", "پوست و مو", ChevronDown], ["پزشک", "همهٔ پزشکان", ChevronDown], ["زمان", "نزدیک‌ترین", CalendarDays]]
     : business === "shop" ? [["دسته", "مراقبت پوست", ChevronDown], ["نوع پوست", "همه", ChevronDown], ["مرتب‌سازی", "پرفروش", ChevronDown]]
+    : business === "beauty" ? [["خدمت", "رنگ و لایت", ChevronDown], ["متخصص", "فرقی ندارد", ChevronDown], ["روز", "پنجشنبه", CalendarDays]]
+    : business === "law" ? [["موضوع", "ملکی", ChevronDown], ["نوع جلسه", "آنلاین", ChevronDown], ["زمان", "نزدیک‌ترین", CalendarDays]]
+    : business === "interior" ? [["نوع فضا", "آپارتمان", ChevronDown], ["متراژ", "۱۲۰ متر", ChevronDown], ["خدمت", "طراحی و اجرا", ChevronDown]]
+    : business === "education" ? [["دوره", "انگلیسی", ChevronDown], ["سطح", "متوسط", ChevronDown], ["نوع کلاس", "آنلاین", ChevronDown]]
     : [["هدف", "کاهش وزن", ChevronDown], ["سطح", "مبتدی", ChevronDown], ["نوع", "آنلاین", ChevronDown]];
   return <div className="sp-booking">
     {fields.map(([label, value, Icon]) => <div key={label}><small>{label}</small><strong>{value}<Icon size={14} /></strong></div>)}
