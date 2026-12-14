@@ -81,7 +81,7 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
 }) {
   return <div className="p-page">
     <header className="p-top">
-      <Link href="/" className="p-logo" aria-label="صفحه اصلی"><span className="p-logo-mark">A<span>✳</span></span><span>AYSA<br />HAJIPOUR</span></Link>
+      <Link href="/" className="p-logo" aria-label="صفحه اصلی"><span className="p-logo-mark">A<span>✳</span></span><span>AISA<br />HAJIPOUR</span></Link>
       <div className="p-top-user"><span className="p-avatar" aria-hidden="true">{(profile.full_name || profile.email).slice(0, 1)}</span><span><strong>{profile.full_name || "کاربر"}</strong><small dir="ltr">{profile.email}</small></span></div>
     </header>
     <div className="p-layout">

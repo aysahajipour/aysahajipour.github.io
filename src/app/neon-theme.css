@@ -66,7 +66,7 @@
 .studio-home .v2-code-status{border-color:#465e87;color:#b7d2f0}
 .studio-home .v2-code-status span{background:var(--brand-green);box-shadow:0 0 12px var(--brand-green)}
 .studio-home .v2-tech-float{background:var(--brand-green);color:#091c2a;box-shadow:7px 7px 0 #4587ff66}
-.studio-home .v2-steps article>span{color:var(--brand-purple)}
+.studio-home .v2-steps article>span{color:#c9a6ff}
 .studio-home .v2-step-rule{background:#43618c}
 .studio-home .v2-step-rule:before{border-radius:0;background:var(--brand-green);box-shadow:0 0 12px var(--brand-green)}
 .studio-home .v2-about{background:#1c2f4d;color:var(--brand-ink)}

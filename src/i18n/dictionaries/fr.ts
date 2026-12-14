@@ -3,8 +3,8 @@ import type { Dictionary } from "./fa";
 const fr: Dictionary = {
   meta: {
     name: "Aisa Hajipour",
-    titleSuffix: "Création de sites web et développement",
-    description: "Sites web et applications web sur mesure avec React et Next.js : développement d’API, intégration d’IA, optimisation des performances et SEO technique pour les entreprises.",
+    titleSuffix: "Développeuse full-stack & IA freelance",
+    description: "Développeuse full-stack et IA freelance : sites sur mesure, applications web, API, chatbots LLM et IA auto-hébergée, de l’idée à la production. Devis fixe.",
     jobTitle: "Développeuse web full-stack et IA",
     keywords: ["création de site web sur mesure", "création de site internet", "développeur full-stack freelance", "développement d’applications web", "développeur React et Next.js", "développeur TypeScript", "développement d’API", "SEO technique", "développeur web freelance", "intégration IA site web", "Aisa Hajipour"],
     servicesCatalog: "Services",
