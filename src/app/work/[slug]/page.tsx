@@ -30,7 +30,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   if (!project) notFound();
   const others = projects.filter(p => p.slug !== project.slug);
   const jsonLd = { "@context": "https://schema.org", "@graph": [
-    { "@type": "CreativeWork", "@id": `${site.url}/work/${project.slug}/#work`, name: project.name, description: project.summary, url: `${site.url}/work/${project.slug}/`, inLanguage: "fa-IR", creator: { "@id": `${site.url}/#person` }, keywords: project.stack.join(", "), ...(project.url ? { sameAs: project.url } : {}) },
+    { "@type": "CreativeWork", "@id": `${site.url}/work/${project.slug}/#work`, name: project.name, description: project.summary, url: `${site.url}/work/${project.slug}/`, inLanguage: "fa-IR", creator: { "@id": `${site.url}/#person` }, keywords: project.stack.join(", "), ...(project.links ? { sameAs: project.links.map(l => l.url) } : project.url ? { sameAs: project.url } : {}) },
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: site.name, item: `${site.url}/` },
       { "@type": "ListItem", position: 2, name: "نمونه‌کارها", item: `${site.url}/#projects` },
@@ -51,7 +51,9 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         <dl className="work-meta">
           <div><dt>نقش من</dt><dd>{project.role}</dd></div>
           <div><dt>وضعیت</dt><dd>{project.status}</dd></div>
-          {project.url && <div><dt>لینک</dt><dd><a href={project.url} target="_blank" rel="noopener noreferrer" dir="ltr">{project.urlLabel} <ExternalLink size={14} aria-hidden="true"/></a></dd></div>}
+          {project.links
+            ? <div><dt>سایت‌ها</dt><dd className="work-links">{project.links.map(l => <span key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer" dir="ltr">{l.label} <ExternalLink size={14} aria-hidden="true"/></a><small>{l.note}</small></span>)}</dd></div>
+            : project.url && <div><dt>لینک</dt><dd><a href={project.url} target="_blank" rel="noopener noreferrer" dir="ltr">{project.urlLabel} <ExternalLink size={14} aria-hidden="true"/></a></dd></div>}
         </dl>
       </div></section>
 
@@ -75,6 +77,9 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         <div><div className="v2-section-label"><span>03 / STACK</span><span>— فناوری‌ها</span></div>
           <ul className="work-stack" dir="ltr">{project.stack.map(t => <li key={t}>{t}</li>)}</ul>
         </div>
+        {project.seo && <div className="work-seo"><div className="v2-section-label"><span>04 / SEARCH & GROWTH</span><span>— سئو و دیده‌شدن در گوگل</span></div>
+          <ul className="work-list">{project.seo.map(item => <li key={item}>{item}</li>)}</ul>
+        </div>}
       </div></section>
 
       <section className="work-cta"><div className="v2-wrap">

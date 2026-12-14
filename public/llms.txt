@@ -14,7 +14,7 @@ Aisa Hajipour is a full-stack web and AI developer based in Iran who builds cust
 
 ## نمونه‌کارها / Case studies
 
-- [AsllMarket](/work/asllmarket/): بازارگاه B2B صادراتی (https://asllmarket.com/) با پرداخت امانی، ترجمهٔ هوش مصنوعی و جست‌وجو؛ Go، PostgreSQL، LLM، Docker.
+- [AsllMarket](/work/asllmarket/): بازارگاه B2B صادراتی (https://asllmarket.com/ برای خریداران خارجی، https://asllmarket.ir/ برای تأمین‌کنندگان ایرانی) با پرداخت امانی، ترجمهٔ هوش مصنوعی و جست‌وجو؛ Go، PostgreSQL، LLM، Docker.
 - [VitMeet](/work/vitmeet/) (https://vitmeet.ir/): ساخت کامل اپلیکیشن، پنل مدیریت و پنل پایش؛ در حال اجرا در محیط واقعی.
 
 ## صفحه‌ها / Pages
