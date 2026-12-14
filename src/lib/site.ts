@@ -11,6 +11,7 @@ export const site = {
   phone: "09352505353",
   phoneIntl: "+989352505353",
   github: "https://github.com/aysahajipour",
+  karlancer: "https://www.karlancer.com/profile/932869",
   telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL || "",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/989352505353",
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
@@ -19,7 +20,7 @@ export const site = {
 };
 
 /** Public profiles that identify the same person (used by search engines and AI assistants). */
-export const sameAs = [site.github, site.linkedin, site.telegram].filter(Boolean);
+export const sameAs = [site.github, site.karlancer, site.linkedin, site.telegram].filter(Boolean);
 
 export const services = [
   { name: "طراحی سایت اختصاصی", description: "سایت معرفی کسب‌وکار، واکنش‌گرا و سریع، با صفحه‌های هدفمند و مسیر روشن تماس یا خرید." },
