@@ -295,7 +295,7 @@ const fr: Dictionary = {
       { title: "Suivez l’avancement", text: "Chaque étape et chaque message restent accessibles." },
     ],
   },
-  footer: { rights: "Conçu et réalisé avec soin.", top: "Retour en haut ↑" },
+  footer: { rights: "Conçu et réalisé avec soin.", top: "Retour en haut ↑" , privacy: "Confidentialité", terms: "Conditions" },
   notFound: {
     title: "Page introuvable",
     headingA: "Cette page",

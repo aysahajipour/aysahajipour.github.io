@@ -3,6 +3,7 @@ import { ArrowUpLeft, ClipboardCheck, MessagesSquare, PenLine, UserRound } from 
 import type { Dictionary } from "@/i18n";
 import "./order-callout.css";
 import { orderHref, panelEnabled } from "@/lib/panel/backend";
+export { default as OrderFab } from "./OrderFab";
 
 const icons = [UserRound, PenLine, ClipboardCheck, MessagesSquare];
 
@@ -28,8 +29,4 @@ export default function OrderCallout({ t, note }: { t: Dictionary["order"]; note
       })}</ol>
     </div>
   </section>;
-}
-
-export function OrderFab({ label }: { label: string }) {
-  return <Link prefetch={false} href={orderHref} className="order-fab">{label} <ArrowUpLeft size={17} /></Link>;
 }

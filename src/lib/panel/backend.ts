@@ -31,4 +31,10 @@ export const ORDER_DRAFT_KEY = "aysa-order-draft";
  * form instead, which opens WhatsApp or email with the order filled in.
  */
 export const orderHref = panelMode === "supabase" ? "/account/#new" : "#project-brief";
+
+/**
+ * The panel is Persian-only, so visitors on /en/, /fr/ and /ar/ go to the brief form
+ * (no sign-up, opens WhatsApp or email) instead of a Persian login wall.
+ */
+export const orderHrefFor = (lang: string) => lang === "fa" ? orderHref : "#project-brief";
 export const panelEnabled = panelMode === "supabase";

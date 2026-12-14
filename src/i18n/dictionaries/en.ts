@@ -295,7 +295,7 @@ const en: Dictionary = {
       { title: "Track progress", text: "Every status change and message stays in one place." },
     ],
   },
-  footer: { rights: "Designed and built with care.", top: "Back to top ↑" },
+  footer: { rights: "Designed and built with care.", top: "Back to top ↑" , privacy: "Privacy", terms: "Terms" },
   notFound: {
     title: "Page not found",
     headingA: "This page",

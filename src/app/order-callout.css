@@ -14,6 +14,8 @@
 .order-callout-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:rgba(39,230,245,.14);color:#27e6f5}
 .order-fab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:10px 20px;border-radius:99px;background:linear-gradient(135deg,#27e6f5,#4cc3ff);color:#06131f;font-weight:800;font-size:.92rem;box-shadow:0 14px 34px -12px rgba(39,230,245,.9);transition:transform .2s}
 .order-fab:hover{transform:translateY(-2px)}
+.order-fab.is-hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
+.order-fab{transition:transform .2s,opacity .2s}
 .v2-header-account{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #999dd282;border-radius:4px;transition:border-color .2s,color .2s}
 .v2-header-account:hover{border-color:#27e6f5;color:#27e6f5}
 @media (max-width:860px){.order-callout-box{grid-template-columns:1fr}}

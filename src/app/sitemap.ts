@@ -9,12 +9,11 @@ const absolute = (languages: Record<string, string>) => Object.fromEntries(Objec
 
 // Only indexable, canonical URLs belong here. The /showcase/* demos are
 // fictional businesses marked noindex, so they are deliberately left out.
+// No lastModified: a build-time stamp on every URL teaches crawlers to ignore it.
 // Every page except the Persian-only demo studio exists in fa, en, fr and ar.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   const localized = (path: string, priority: number) => locales.map(lang => ({
     url: `${site.url}${localePath(lang, path)}`,
-    lastModified,
     changeFrequency: "monthly" as const,
     priority: lang === "fa" ? priority : Math.round(priority * 9) / 10,
     alternates: { languages: absolute(languageAlternates(path)) },
@@ -22,8 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...localized("/", 1),
     ...projects.flatMap(p => localized(`/work/${p.slug}/`, 0.8)),
-    { url: `${site.url}/demo/`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${site.url}/privacy/`, lastModified, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${site.url}/terms/`, lastModified, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${site.url}/demo/`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${site.url}/privacy/`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${site.url}/terms/`, changeFrequency: "yearly", priority: 0.2 },
   ];
 }
