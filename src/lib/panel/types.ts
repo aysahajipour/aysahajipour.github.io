@@ -71,6 +71,8 @@ export interface Backend {
   onAuthChange(cb: () => void): () => void;
   signUp(input: { email: string; password: string; full_name: string; phone: string }): Promise<{ needsConfirm: boolean }>;
   signIn(email: string, password: string): Promise<void>;
+  /** Redirects to Google; only offered when the backend supports it. */
+  signInWithGoogle?(): Promise<void>;
   signOut(): Promise<void>;
   requestPasswordReset(email: string): Promise<void>;
   updatePassword(password: string): Promise<void>;
