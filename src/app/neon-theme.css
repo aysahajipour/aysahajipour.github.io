@@ -9,8 +9,6 @@
 .studio-home .v2-nav a:hover,.studio-home .v2-ghost:hover,.studio-home .v2-inline-link:hover{color:var(--brand-cyan)}
 .studio-home .v2-header-contact{border-radius:3px;border-color:#5c7bb0}
 .studio-home .v2-header-contact:hover{background:var(--brand-cyan);color:#081123;box-shadow:0 0 22px #27e6f57a}
-.studio-home .v2-mobile-nav summary{border-radius:3px;border-color:#5c7bb0}
-.studio-home .v2-mobile-nav nav{background:#1c2f4d;border-color:#5c7bb0}
 .studio-home .v2-kicker{color:#d6e7f5}
 .studio-home .v2-live-dot{background:var(--brand-green);box-shadow:0 0 0 4px #62f5a521,0 0 15px var(--brand-green)}
 .studio-home .v2-hero h1 em{color:var(--brand-purple);text-shadow:0 0 26px #ad5cff82}
