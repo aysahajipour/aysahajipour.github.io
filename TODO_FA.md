@@ -12,8 +12,9 @@
 - [ ] (اختیاری) همین کار را در Bing Webmaster Tools انجام بده؛ متغیرش `BING_SITE_VERIFICATION` است. Bing منبع جست‌وجوی ChatGPT هم هست.
 
 ## نمونه‌کارها
-- [ ] اسکرین‌شات AsllMarket و VitMeet را (ترجیحاً WebP با عرض ۱۶۰۰ پیکسل) در `public/work/` بگذار و در `src/lib/projects.ts` فیلد `image` را پر کن.
-- [ ] لینک عمومی VitMeet را در `src/lib/projects.ts` اضافه کن (اگر عمومی است).
+- [x] اسکرین‌شات AsllMarket
+- [ ] اسکرین‌شات VitMeet: vitmeet.ir از خارج ایران باز نمی‌شود؛ یک اسکرین‌شات ۱۶۰۰×۱۰۰۰ را WebP کن، در `public/work/vitmeet.webp` بگذار و در `src/lib/projects.ts` فیلد `image` را پر کن.
+- [x] لینک VitMeet
 
 ## بعداً
 - [ ] ساخت پروفایل لینکدین و گذاشتن آدرسش در متغیر `NEXT_PUBLIC_LINKEDIN_URL` (خودکار به دادهٔ ساختاری اضافه می‌شود).
