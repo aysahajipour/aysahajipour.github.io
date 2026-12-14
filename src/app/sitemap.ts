@@ -3,11 +3,12 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+// Only indexable, canonical URLs belong here. The /showcase/* demos are
+// fictional businesses marked noindex, so they are deliberately left out.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const showcases = ["restaurant", "clinic", "shop", "realestate", "hotel", "fitness"];
+  const lastModified = new Date();
   return [
-    { url: site.url, changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}/demo`, changeFrequency: "monthly", priority: 0.7 },
-    ...showcases.map(slug => ({ url: `${site.url}/showcase/${slug}/index.html`, changeFrequency: "monthly" as const, priority: 0.5 })),
+    { url: `${site.url}/`, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}/demo/`, lastModified, changeFrequency: "monthly", priority: 0.7 },
   ];
 }
