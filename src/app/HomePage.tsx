@@ -3,12 +3,13 @@ import Link from "next/link";
 import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, MessageCircle, Send, UserRound } from "lucide-react";
 import { sameAs, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
-import { HashLanding, LazyHomeShowcase, LazyPixelLab, LazyServicesShowcase } from "./LazyClient";
+import { HashLanding, LazyPixelLab, LazyServicesShowcase } from "./LazyClient";
 import ProjectBrief from "./ProjectBrief";
 // The section CSS is imported here, not in the views: the lazy client chunks reuse the views, and a CSS import
 // there would re-insert the stylesheet at the end of <head> on swap, change the cascade and shift the layout.
 import "./showcase-redesign.css";
-import ShowcaseView from "./ShowcaseView";
+import ShowcaseBento from "./ShowcaseBento";
+import "./demo-bento.css";
 import "./services-showcase.css";
 import ServicesView from "./ServicesView";
 import HeroCodeWindow from "./HeroCodeWindow";
@@ -88,7 +89,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
       <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> {homeUi.heroKicker[lang]} <span>— {num(2026, lang).replace(/[,٬]/g, "")}</span></div><h1>{t.hero.titleA} <em>{t.hero.titleB}</em></h1><p><strong>{t.meta.name}</strong> {t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a>{lang === "fa" ? <Link prefetch={false} href={demoHref} className="v2-ghost">{t.hero.primary} <ArrowUpLeft size={17}/></Link> : <a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a>}</div><p className="v2-hero-proof">{t.hero.proof}</p><div className="v2-hero-availability"><span className="v2-availability-icon"><Check size={14}/></span><span>{t.hero.availability}</span></div></div><div className="v2-hero-art"><HeroCodeWindow t={t.hero}/></div><div className="v2-hero-side" aria-hidden="true">{homeUi.scroll[lang]} <ArrowDownLeft size={15}/></div></section>
     </div>
     <Suspense><RealProjects lang={lang} kicker={k("projects")} after={<aside className="v2-mini-brief" aria-labelledby="mini-brief-title"><p><strong id="mini-brief-title">{homeUi.miniTitle[lang]}</strong><span>{homeUi.miniBody[lang]}</span></p><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18} aria-hidden="true"/></a></aside>}/></Suspense>
-    <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><LazyHomeShowcase t={t.showcase} lang={lang}><ShowcaseView t={t.showcase} lang={lang} index={2}/></LazyHomeShowcase></div></section></Suspense>
+    <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><ShowcaseBento t={t.showcase} lang={lang}/></div></section></Suspense>
     <Suspense><LazyServicesShowcase t={t.services} kicker={k("services")} lang={lang}><ServicesView t={t.services} kicker={k("services")} lang={lang}/></LazyServicesShowcase></Suspense>
     <Suspense><StarterPackages lang={lang} kicker={k("pricing")}/></Suspense>
     <Suspense><ProjectBrief t={t.brief} lang={lang} kicker={k("brief")}/></Suspense>
