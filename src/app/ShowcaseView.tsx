@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpLeft, Check, ChevronLeft } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
 import { pad2 } from "@/lib/sections";
+import LivePreview from "./LivePreview";
 
 export const showcaseBase = [
   { slug: "restaurant", accent: "#ff9f8a" },
@@ -47,15 +48,11 @@ export default function ShowcaseView({ t, lang, index, onSelect, onTabKey, wrap 
         <a href={`/showcase/${active.slug}/index.html`} className="concept-cta" hrefLang="fa">{t.fullSite} {active.label} <ArrowUpLeft size={18} aria-hidden="true"/></a>
         <Link prefetch={false} href={`/demo?business=${active.slug}`} className="concept-cta concept-cta-secondary">{t.customize}</Link>
       </div>
-      <div className={`concept-browser concept-${active.slug}`} role="img" aria-label={`${t.browserAria} ${active.label}`}>
-        <div className="concept-browser-bar"><span><i/><i/><i/></span><small>{active.brand}</small><b>↗</b></div>
-        <div className="concept-browser-body">
-          <div className="concept-browser-copy"><span>{active.eyebrow}</span><strong>{active.mockTitle}</strong><p>{active.mockText}</p><small>{active.action} <ArrowUpLeft size={12}/></small></div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="concept-art" aria-hidden="true"><img className="concept-thumb" src={`/demos/cartoon/${active.slug}-hero-thumb.webp`} alt="" width={240} height={240} loading="lazy" decoding="async"/><span className="concept-art-spark"/></div>
-        </div>
-        <div className="concept-browser-footer"><span>{active.tags[0]}</span><span>{active.tags[1]}</span><span>{active.tags[2]}</span></div>
-      </div>
+      {/* The real demo, live and scaled down; the whole frame opens the full site. */}
+      <a href={`/showcase/${active.slug}/index.html`} hrefLang="fa" className={`concept-browser concept-${active.slug}`} aria-label={`${t.browserAria} ${active.label}`}>
+        <div className="concept-browser-bar" aria-hidden="true"><span><i/><i/><i/></span><small>{active.brand}</small><b>↗</b></div>
+        <div className="concept-browser-body concept-browser-live"><LivePreview slug={active.slug} title={`${t.browserAria} ${active.label}`}/></div>
+      </a>
     </div>
     <div className="concept-bottom" aria-hidden="true"><span>{t.footerLine}</span><span>↗ {active.n} / {total}</span></div>
   </>;

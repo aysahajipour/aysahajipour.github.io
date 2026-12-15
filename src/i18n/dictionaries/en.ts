@@ -84,7 +84,7 @@ const en: Dictionary = {
     demoLabel: "Interactive demo",
     fullSite: "Open the full site:",
     customize: "Customise this style in the demo studio",
-    browserAria: "Illustration of the site:",
+    browserAria: "Live preview of the site:",
     demoLanguageNote: "The sample sites and the demo studio are in Persian.",
     items: [
       { label: "Restaurant", brand: "Toranj", title: "From the menu to a booked table.", text: "Show the atmosphere, lay out a readable menu and bring reservations one step closer.", mockTitle: "Every flavour, a memory", mockText: "The menu, the space and your table are right here.", action: "See the menu", tags: ["Menu", "Booking", "Location"] },
