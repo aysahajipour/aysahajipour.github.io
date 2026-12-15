@@ -1,48 +1,66 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ArrowUpLeft, ClipboardList, Download, LayoutDashboard, Mail, Phone, RefreshCw, Save, Search, ShieldCheck, ShieldOff, Users } from "lucide-react";
-import { orderStatuses, statusLabels, type Order, type OrderStatus, type ProfileWithCount } from "@/lib/panel/types";
+import { isUnread, orderStatuses, PanelError, statusLabels, type AdminOrderPatch, type Order, type OrderStatus, type ProfileWithCount } from "@/lib/panel/types";
 import AuthForm from "@/app/_panel/AuthForm";
 import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
-import { DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, Shell, shortId, StatusBadge, useHashView, usePanel } from "@/app/_panel/ui";
+import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 
 type View = "dashboard" | "orders" | "order" | "users";
+type Reads = Map<string, string> | null;
+
+const activity = (o: Order) => o.last_activity_at || o.updated_at;
 
 export default function AdminApp() {
   const { api, profile, loading, refresh } = usePanel();
   const [view, arg, go] = useHashView<View>("dashboard");
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [users, setUsers] = useState<ProfileWithCount[] | null>(null);
+  const [reads, setReads] = useState<Reads>(null);
   const [error, setError] = useState("");
   const isAdmin = profile?.role === "admin";
 
   const load = useCallback(async () => {
     if (!api || !isAdmin) return;
     try {
-      const [o, u] = await Promise.all([api.adminOrders(), api.adminUsers()]);
-      // Most recent activity first: a new customer message bumps updated_at.
-      setOrders([...o].sort((a, b) => b.updated_at.localeCompare(a.updated_at))); setUsers(u); setError("");
+      const [o, u, seen] = await Promise.all([api.adminOrders(), api.adminUsers(), api.reads().catch(() => null)]);
+      // Most recent activity (message or status change) first.
+      setOrders([...o].sort((a, b) => Date.parse(activity(b)) - Date.parse(activity(a)))); setUsers(u); if (seen) setReads(seen); setError("");
     } catch (e) { setError(errorMessage(e)); }
   }, [api, isAdmin]);
   // Reload when the admin opens a list, not on every click into an order.
   useEffect(() => { if (view !== "order") void load(); }, [load, view]);
   useEffect(() => { if (view === "order" && orders === null) void load(); }, [load, view, orders]);
+  // New orders and customer messages show up without a manual refresh.
+  usePolling(useCallback(() => { void load(); }, [load]), 30000, Boolean(api && isAdmin));
+
+  const openOrder = view === "order" ? orders?.find(o => o.id === arg) : undefined;
+  const openId = openOrder?.id;
+  const openActivity = openOrder ? activity(openOrder) : undefined;
+  useEffect(() => {
+    if (!api || !openId || !openActivity) return;
+    void api.markRead(openId).then(() => {
+      const at = new Date(Math.max(Date.now(), Date.parse(openActivity))).toISOString();
+      setReads(prev => new Map(prev ?? []).set(openId, at));
+    }).catch(() => { /* unread markers are best-effort */ });
+  }, [api, openId, openActivity]);
 
   if (loading || !api) return <Loading />;
   if (!profile) return <AuthForm api={api} admin />;
-  if (!isAdmin) return <div className="p-page p-center"><Empty title="این بخش فقط برای مدیر سایت است" text={`با حساب ${profile.email} وارد شده‌ای که دسترسی مدیریت ندارد.`}
-    action={<div className="p-row"><a className="p-btn p-btn-primary" href="/account/">رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); }}>خروج</button></div>} /></div>;
+  if (!isAdmin) return <div className="p-page p-center"><Empty heading title="این بخش فقط برای مدیر سایت است" text={`با حساب ${profile.email} وارد شده‌ای که دسترسی مدیریت ندارد.`}
+    action={<div className="p-row"><a className="p-btn p-btn-primary" href="/account/">رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); clearViewHash(); }}>خروج</button></div>} /></div>;
 
   const counts = Object.fromEntries(orderStatuses.map(s => [s, orders?.filter(o => o.status === s).length ?? 0])) as Record<OrderStatus, number>;
-  const current = view === "order" ? orders?.find(o => o.id === arg) : undefined;
+  const current = openOrder;
+  const unreadCount = orders?.filter(o => isUnread(o, reads, true)).length ?? 0;
 
   return <Shell title="پنل مدیریت" kicker="مدیریت" profile={profile} active={view === "order" ? "orders" : view} onNav={v => go(v)}
-    onSignOut={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); window.location.hash = ""; }}
+    onSignOut={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); clearViewHash(); }}
     nav={[
       { id: "dashboard", label: "داشبورد", icon: <LayoutDashboard size={18} /> },
-      { id: "orders", label: "سفارش‌ها", icon: <ClipboardList size={18} />, badge: counts.new },
+      { id: "orders", label: "سفارش‌ها", icon: <ClipboardList size={18} />, badge: unreadCount },
       { id: "users", label: "کاربران", icon: <Users size={18} /> },
     ]}>
     <DemoBanner admin />
@@ -67,29 +85,29 @@ export default function AdminApp() {
       </section>
       <section className="p-card">
         <div className="p-card-head"><h2>آخرین سفارش‌ها</h2><button type="button" className="p-link" onClick={() => go("orders")}>همه <ArrowUpLeft size={15} /></button></div>
-        <AdminOrderTable orders={orders?.slice(0, 6) ?? null} onOpen={id => go("order", id)} />
+        <AdminOrderTable orders={orders?.slice(0, 6) ?? null} reads={reads} onOpen={id => go("order", id)} />
       </section>
     </>}
 
-    {view === "orders" && <OrdersView orders={orders} initialStatus={(orderStatuses as readonly string[]).includes(arg) ? arg as OrderStatus : "all"} onOpen={id => go("order", id)} />}
+    {view === "orders" && <OrdersView orders={orders} reads={reads} initialStatus={(orderStatuses as readonly string[]).includes(arg) ? arg as OrderStatus : "all"} onOpen={id => go("order", id)} />}
 
-    {view === "order" && (orders === null ? <Loading /> : !current ? <Empty title="سفارش پیدا نشد" text="ممکن است حذف شده باشد." /> : <>
+    {view === "order" && (orders === null ? <Loading /> : !current ? <Empty heading title="سفارش پیدا نشد" text="ممکن است حذف شده باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>همهٔ سفارش‌ها</button>} /> : <>
       <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> همهٔ سفارش‌ها</button>
       <div className="p-detail-grid">
         <div className="p-detail-main">
-          <ManageOrder key={current.id} order={current} onReload={load} onSave={async patch => { await api.adminUpdateOrder(current.id, patch, current.updated_at); await load(); }} />
           <OrderFacts order={current} />
+          <ManageOrder key={current.id} order={current} onReload={load} onSave={async (patch, seen) => { await api.adminUpdateOrder(current.id, patch, seen); await load(); }} />
         </div>
         <div className="p-detail-side">
           <section className="p-card p-customer">
-            <h3>مشتری</h3>
-            <strong>{current.customer?.full_name || "—"}</strong>
+            <h2 className="p-h3">مشتری</h2>
+            <strong dir="auto">{current.user_id ? current.customer?.full_name || "—" : "حساب مشتری حذف شده است"}</strong>
             {current.customer?.email && <a href={`mailto:${current.customer.email}`} dir="ltr"><Mail size={15} /> {current.customer.email}</a>}
             {current.customer?.phone && <a href={`tel:${current.customer.phone}`} dir="ltr"><Phone size={15} /> {current.customer.phone}</a>}
-            {current.customer?.phone && /^(\+98|0)?9\d{9}$/.test(current.customer.phone) && <a href={`https://wa.me/98${current.customer.phone.replace(/^(\+98|0)/, "")}`} target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp ↗</a>}
-            <small>ترجیح پیگیری: {current.contact_method}</small>
+            {current.customer?.phone && /^(\+98|0)?9\d{9}$/.test(current.customer.phone) && <a href={`https://wa.me/98${current.customer.phone.replace(/^(\+98|0)/, "")}`} target="_blank" rel="noopener noreferrer" dir="rtl">واتساپ ↗</a>}
+            {current.contact_method && <small>ترجیح پیگیری: {current.contact_method}</small>}
           </section>
-          <OrderThread api={api} orderId={current.id} asAdmin />
+          <OrderThread api={api} orderId={current.id} asAdmin onSent={() => void load()} />
         </div>
       </div>
     </>)}
@@ -100,38 +118,65 @@ export default function AdminApp() {
   </Shell>;
 }
 
-function ManageOrder({ order, onSave, onReload }: { order: Order; onSave: (patch: Partial<Pick<Order, "status" | "quote" | "admin_note">>) => Promise<void>; onReload: () => Promise<void> }) {
+function ManageOrder({ order, onSave, onReload }: { order: Order; onSave: (patch: AdminOrderPatch, expectedUpdatedAt: string) => Promise<void>; onReload: () => Promise<void> }) {
+  // `base` is the version of the order this form edits. Background reloads refresh it only while
+  // the form is untouched, so a save never silently overwrites a change the admin has not seen.
+  const [base, setBase] = useState(order);
   const [status, setStatus] = useState<OrderStatus>(order.status);
   const [quote, setQuote] = useState(order.quote);
   const [note, setNote] = useState(order.admin_note);
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const dirty = status !== order.status || quote !== order.quote || note !== order.admin_note;
+  const [msg, setMsg] = useState<{ ok: boolean; text: string; stale?: boolean } | null>(null);
+  const [sync, setSync] = useState<"none" | "reset" | "rebase">("none");
+  const quoteRef = useRef<HTMLTextAreaElement>(null);
+  const dirty = status !== base.status || quote !== base.quote || note !== base.admin_note;
+
+  useEffect(() => {
+    if (order.updated_at === base.updated_at && order.admin_note === base.admin_note) return;
+    if (!dirty || sync === "reset") {
+      setBase(order); setStatus(order.status); setQuote(order.quote); setNote(order.admin_note); setSync("none");
+    } else if (sync === "rebase") {
+      // Reloaded after a conflict: keep the admin's edits, now on top of the latest version.
+      setBase(order); setSync("none");
+      setMsg({ ok: true, text: "نسخهٔ تازهٔ سفارش بارگذاری شد و تغییرات تو هنوز اینجاست. وضعیت و پیام‌ها را ببین و دوباره ذخیره کن." });
+    }
+  }, [order, base, dirty, sync]);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    if (status === "quoted" && !quote.trim() && (base.status !== "quoted" || quote.trim() !== base.quote)) {
+      setMsg({ ok: false, text: "برای وضعیت «پیش‌فاکتور» اول متن برآورد زمان و هزینه را بنویس؛ مشتری همین را تأیید می‌کند." });
+      quoteRef.current?.focus();
+      return;
+    }
     setBusy(true); setMsg(null);
     // Send only what changed, so a field nobody touched is never overwritten.
-    const patch: Partial<Pick<Order, "status" | "quote" | "admin_note">> = {};
-    if (status !== order.status) patch.status = status;
-    if (quote.trim() !== order.quote) patch.quote = quote.trim();
-    if (note.trim() !== order.admin_note) patch.admin_note = note.trim();
-    try { await onSave(patch); setMsg({ ok: true, text: "ذخیره شد؛ مشتری وضعیت تازه را در پنلش می‌بیند." }); }
-    catch (err) { setMsg({ ok: false, text: errorMessage(err) }); }
+    const patch: AdminOrderPatch = {};
+    if (status !== base.status) patch.status = status;
+    if (quote.trim() !== base.quote) patch.quote = quote.trim();
+    if (note.trim() !== base.admin_note) patch.admin_note = note.trim();
+    try { setSync("reset"); await onSave(patch, base.updated_at); setMsg({ ok: true, text: "ذخیره شد؛ مشتری وضعیت تازه را در پنلش می‌بیند." }); }
+    catch (err) { setSync("none"); setMsg({ ok: false, text: errorMessage(err), stale: err instanceof PanelError && err.code === "stale" }); }
     setBusy(false);
   }
 
-  return <form className="p-card p-manage" onSubmit={save}>
-    <h3>مدیریت سفارش</h3>
-    <div className="p-field"><span>وضعیت</span><div className="p-chips">{orderStatuses.map(s => <button key={s} type="button" aria-pressed={status === s} className={status === s ? `on p-chip-${s}` : ""} onClick={() => setStatus(s)}>{statusLabels[s]}</button>)}</div></div>
-    <label className="p-field"><span>برآورد زمان و هزینه <small>برای مشتری نمایش داده می‌شود</small></span><textarea rows={3} value={quote} onChange={e => setQuote(e.target.value)} maxLength={2000} placeholder="مثلاً: ۳ هفته · ۳۵ میلیون تومان در دو قسط" /></label>
-    <label className="p-field"><span>یادداشت داخلی <small>فقط برای خودت</small></span><textarea rows={2} value={note} onChange={e => setNote(e.target.value)} maxLength={2000} /></label>
-    {msg && <p className={msg.ok ? "p-notice p-success" : "p-error"} role="status">{msg.text} {!msg.ok && <button type="button" className="p-link" onClick={() => void onReload()}>به‌روزرسانی</button>}</p>}
+  async function reload() {
+    setSync("rebase"); setMsg(null);
+    await onReload();
+  }
+
+  return <form className="p-card p-manage" onSubmit={save} noValidate>
+    <h2 className="p-h3">مدیریت سفارش</h2>
+    <div className="p-field"><span id="manage-status-label">وضعیت</span><div className="p-chips" role="group" aria-labelledby="manage-status-label">{orderStatuses.map(s => <button key={s} type="button" aria-pressed={status === s} className={status === s ? `on p-chip-${s}` : ""} onClick={() => setStatus(s)}>{statusLabels[s]}</button>)}</div></div>
+    <label className="p-field"><span>برآورد زمان و هزینه <small>برای مشتری نمایش داده می‌شود{status === "quoted" ? " · لازم" : ""}</small></span><textarea ref={quoteRef} rows={3} value={quote} onChange={e => setQuote(e.target.value)} maxLength={2000} dir="auto" placeholder="مثلاً: ۳ هفته · ۳۵ میلیون تومان در دو قسط"
+      aria-invalid={msg && !msg.ok && status === "quoted" && !quote.trim() ? true : undefined} aria-describedby={msg ? "manage-msg" : undefined} /></label>
+    <label className="p-field"><span>یادداشت داخلی <small>فقط برای خودت</small></span><textarea rows={2} value={note} onChange={e => setNote(e.target.value)} maxLength={2000} dir="auto" /></label>
+    {msg && <p id="manage-msg" className={msg.ok ? "p-notice p-success" : "p-error"} role={msg.ok ? "status" : "alert"}>{msg.text} {msg.stale && <button type="button" className="p-link" onClick={() => void reload()}><RefreshCw size={14} /> بارگذاری نسخهٔ تازه</button>}</p>}
     <button type="submit" className="p-btn p-btn-primary" disabled={busy || !dirty}><Save size={17} /> {busy ? "در حال ذخیره…" : "ذخیرهٔ تغییرات"}</button>
   </form>;
 }
 
-function OrdersView({ orders, initialStatus, onOpen }: { orders: Order[] | null; initialStatus: OrderStatus | "all"; onOpen: (id: string) => void }) {
+function OrdersView({ orders, reads, initialStatus, onOpen }: { orders: Order[] | null; reads: Reads; initialStatus: OrderStatus | "all"; onOpen: (id: string) => void }) {
   const [status, setStatus] = useState<OrderStatus | "all">(initialStatus);
   const [q, setQ] = useState("");
   useEffect(() => setStatus(initialStatus), [initialStatus]);
@@ -150,7 +195,8 @@ function OrdersView({ orders, initialStatus, onOpen }: { orders: Order[] | null;
     const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url; a.download = `orders-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
-    URL.revokeObjectURL(url);
+    // Revoking right away can cancel the download in some browsers.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return <>
@@ -158,27 +204,27 @@ function OrdersView({ orders, initialStatus, onOpen }: { orders: Order[] | null;
       <button type="button" className="p-btn p-btn-ghost" onClick={exportCsv} disabled={!filtered.length}><Download size={16} /> خروجی Excel (CSV)</button></div>
     <div className="p-toolbar">
       <label className="p-search"><Search size={17} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="جست‌وجو در عنوان، مشتری، ایمیل، تلفن…" aria-label="جست‌وجو" /></label>
-      <div className="p-chips">
+      <div className="p-chips" role="group" aria-label="فیلتر وضعیت">
         <button type="button" className={status === "all" ? "on" : ""} aria-pressed={status === "all"} onClick={() => setStatus("all")}>همه ({(orders?.length ?? 0).toLocaleString("fa-IR")})</button>
         {orderStatuses.map(s => <button key={s} type="button" className={status === s ? "on" : ""} aria-pressed={status === s} onClick={() => setStatus(s)}>{statusLabels[s]} ({(orders?.filter(o => o.status === s).length ?? 0).toLocaleString("fa-IR")})</button>)}
       </div>
     </div>
-    <section className="p-card"><AdminOrderTable orders={orders ? filtered : null} onOpen={onOpen} /></section>
+    <section className="p-card"><AdminOrderTable orders={orders ? filtered : null} reads={reads} onOpen={onOpen} /></section>
   </>;
 }
 
-function AdminOrderTable({ orders, onOpen }: { orders: Order[] | null; onOpen: (id: string) => void }) {
+function AdminOrderTable({ orders, reads, onOpen }: { orders: Order[] | null; reads: Reads; onOpen: (id: string) => void }) {
   if (!orders) return <p className="p-muted">در حال بارگذاری…</p>;
   if (!orders.length) return <Empty title="سفارشی نیست" text="سفارش‌هایی که مشتری‌ها در پنل کاربری ثبت می‌کنند اینجا می‌آیند." />;
   return <div className="p-table-wrap"><table className="p-table">
     <thead><tr><th>سفارش</th><th>مشتری</th><th>بودجه</th><th>آخرین فعالیت</th><th>وضعیت</th></tr></thead>
-    <tbody>{orders.map(o => <tr key={o.id} onClick={() => onOpen(o.id)}>
-      <td><button type="button" className="p-row-btn" onClick={e => { e.stopPropagation(); onOpen(o.id); }}><strong>{o.title}</strong><small>#{shortId(o.id)} · {o.project_type}</small></button></td>
-      <td data-label="مشتری">{o.customer?.full_name || "—"}<small dir="ltr">{o.customer?.email}</small></td>
+    <tbody>{orders.map(o => { const unread = isUnread(o, reads, true); return <tr key={o.id} onClick={() => onOpen(o.id)}>
+      <td><button type="button" className="p-row-btn" onClick={e => { e.stopPropagation(); onOpen(o.id); }}><strong>{unread && <UnreadDot />}<bdi dir="auto">{o.title}</bdi></strong><small><bdi dir="ltr">#{shortId(o.id)}</bdi>{o.project_type && <> · {o.project_type}</>}</small></button></td>
+      <td data-label="مشتری">{o.user_id ? <><bdi dir="auto">{o.customer?.full_name || "—"}</bdi><small dir="ltr">{o.customer?.email}</small></> : <span className="p-muted">حساب حذف شده</span>}</td>
       <td data-label="بودجه">{o.budget}</td>
-      <td data-label="آخرین فعالیت">{fmtDay(o.updated_at)}</td>
+      <td data-label="آخرین فعالیت">{fmtDay(activity(o))}</td>
       <td><StatusBadge status={o.status} /></td>
-    </tr>)}</tbody>
+    </tr>; })}</tbody>
   </table></div>;
 }
 
@@ -192,7 +238,7 @@ function UsersView({ users, selfId, onRole }: { users: ProfileWithCount[] | null
       <div className="p-table-wrap"><table className="p-table p-table-static">
         <thead><tr><th>نام</th><th>تماس</th><th>سفارش‌ها</th><th>عضویت</th><th>نقش</th></tr></thead>
         <tbody>{list.map(u => <tr key={u.id}>
-          <td><strong>{u.full_name || "—"}</strong></td>
+          <td><strong dir="auto">{u.full_name || "—"}</strong></td>
           <td data-label="تماس"><span dir="ltr">{u.email}</span><small dir="ltr">{u.phone}</small></td>
           <td data-label="سفارش‌ها">{u.order_count.toLocaleString("fa-IR")}</td>
           <td data-label="عضویت">{fmtDay(u.created_at)}</td>

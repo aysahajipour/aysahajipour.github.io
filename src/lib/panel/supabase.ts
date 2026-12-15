@@ -14,13 +14,39 @@ const errorText: Record<string, string> = {
   "rate_limited": "تعداد سفارش یا پیام‌ها در این مدت زیاد بود؛ کمی بعد دوباره امتحان کن یا از واتساپ پیام بده.",
   "Not allowed": "این تغییر مجاز نیست. صفحه را دوباره بارگذاری کن.",
   "violates check constraint": "یکی از فیلدها خیلی طولانی یا نامعتبر است.",
+  "captcha": "تأیید «ربات نیستم» انجام نشد یا منقضی شد؛ دوباره تیک بزن و ادامه بده.",
   "JWT expired": "نشستت تمام شده؛ لطفاً دوباره وارد شو.",
+  "quote_required": "برای وضعیت «پیش‌فاکتور» اول متن برآورد زمان و هزینه را بنویس.",
+  "order_closed": "این سفارش بسته شده است و دیگر نمی‌شود برایش پیام فرستاد. اگر کار تازه‌ای داری سفارش جدید ثبت کن یا از واتساپ پیام بده.",
+  "stale": "این سفارش در این فاصله تغییر کرده است (مثلاً برآورد عوض شده). صفحه را به‌روز کن، برآورد تازه را ببین و دوباره تأیید کن.",
+  "You cannot remove your own admin role": "نمی‌توانی دسترسی مدیریت خودت را برداری.",
 };
 
-function fail(error: { message: string } | null): void {
+/** Supabase Auth error codes (more stable than their English messages). */
+const authCodeText: Record<string, string> = {
+  reauthentication_needed: "برای تغییر رمز باید دوباره وارد شوی: خارج شو، دوباره وارد شو و بعد رمز را عوض کن.",
+  same_password: "رمز تازه باید با رمز قبلی فرق داشته باشد.",
+  over_email_send_rate_limit: "ایمیل‌های زیادی در این مدت فرستاده شد؛ کمی بعد (حدود یک ساعت) دوباره امتحان کن.",
+  over_request_rate_limit: "تعداد درخواست‌ها زیاد بود؛ چند دقیقهٔ دیگر دوباره امتحان کن.",
+  email_not_confirmed: "ایمیلت هنوز تأیید نشده؛ لینک تأیید را در صندوق ایمیل بزن.",
+  weak_password: "این رمز ضعیف یا لو رفته است؛ رمز دیگری انتخاب کن.",
+  user_already_exists: "با این ایمیل قبلاً ثبت‌نام شده است. وارد شو یا رمز را بازیابی کن.",
+  email_exists: "با این ایمیل قبلاً ثبت‌نام شده است. وارد شو یا رمز را بازیابی کن.",
+  session_expired: "نشستت تمام شده؛ لطفاً دوباره وارد شو.",
+  captcha_failed: "تأیید «ربات نیستم» انجام نشد یا منقضی شد؛ دوباره تیک بزن و ادامه بده.",
+};
+
+type ApiError = { message: string; code?: string } | null;
+
+function fail(error: ApiError): void {
   if (!error) return;
+  const code = error.code === "email_not_confirmed" || error.message.includes("Email not confirmed") ? "email_not_confirmed"
+    : error.message.includes("stale") ? "stale" : undefined;
+  if (error.code && authCodeText[error.code]) throw new PanelError(authCodeText[error.code], code);
   const known = Object.entries(errorText).find(([k]) => error.message.includes(k));
-  if (known) throw new PanelError(known[1]);
+  if (known) throw new PanelError(known[1], code);
+  if (/email rate limit/i.test(error.message)) throw new PanelError(authCodeText.over_email_send_rate_limit);
+  if (/reauthenticat/i.test(error.message)) throw new PanelError(authCodeText.reauthentication_needed);
   if (/rate limit/i.test(error.message)) throw new PanelError("تعداد درخواست‌ها زیاد بود؛ چند دقیقهٔ دیگر دوباره امتحان کن.");
   if (/password.*(at least|characters|length)/i.test(error.message)) throw new PanelError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
   if (/fetch|network/i.test(error.message)) throw new PanelError("اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.");
@@ -29,8 +55,18 @@ function fail(error: { message: string } | null): void {
 }
 
 /** Every order column a customer may read; admin_note is private (see schema.sql). */
-const ORDER_COLUMNS = "id,user_id,title,project_type,package,features,budget,timeline,details,contact_method,status,quote,created_at,updated_at";
-const withEmptyNote = (rows: unknown[] | null) => (rows ?? []).map(r => ({ ...(r as Order), admin_note: "" }));
+const ORDER_COLUMNS = "id,user_id,title,project_type,package,features,budget,timeline,details,contact_method,status,quote,accepted_quote,accepted_at,created_at,updated_at,last_activity_at";
+/** Columns of a database that has not run the latest schema.sql yet, so the panels keep working meanwhile. */
+const LEGACY_COLUMNS = "id,user_id,title,project_type,package,features,budget,timeline,details,contact_method,status,quote,created_at,updated_at";
+/** Postgres "undefined column" / PostgREST "function not found": the database is on an older schema.sql. */
+const isOldSchema = (error: ApiError) => Boolean(error && (error.code === "42703" || error.code === "PGRST202" || error.code === "42P01" || error.code === "PGRST205"));
+const normalize = (rows: unknown[] | null): Order[] => (rows ?? []).map(r => {
+  const o = r as Partial<Order> & Order;
+  return { ...o, admin_note: "", accepted_quote: o.accepted_quote ?? "", accepted_at: o.accepted_at ?? null, last_activity_at: o.last_activity_at ?? o.updated_at };
+});
+
+/** Passes a CAPTCHA answer to Supabase Auth only when there is one (see turnstileSiteKey). */
+const captcha = (captchaToken?: string) => (captchaToken ? { captchaToken } : {});
 
 export function createSupabaseBackend(url: string, key: string, accountUrl: string): Backend {
   // PKCE returns with ?code= instead of a #access_token hash, which the panels use for their own views.
@@ -64,12 +100,16 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       const { data } = sb.auth.onAuthStateChange(() => cb());
       return () => data.subscription.unsubscribe();
     },
-    async signUp({ email, password, full_name, phone }) {
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, phone }, emailRedirectTo: accountUrl } });
+    async signUp({ email, password, full_name, phone, captchaToken }) {
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, phone }, emailRedirectTo: accountUrl, ...captcha(captchaToken) } });
       fail(error);
+      // With "Confirm email" on, Supabase answers an existing address with a fake user that has no
+      // identities (so addresses cannot be probed) and sends no email: say so instead of "check your inbox".
+      if (data.user && data.user.identities?.length === 0) throw new PanelError(errorText["User already registered"], "user_exists");
       return { needsConfirm: !data.session };
     },
-    async signIn(email, password) { fail((await sb.auth.signInWithPassword({ email, password })).error); },
+    async signIn(email, password, captchaToken) { fail((await sb.auth.signInWithPassword({ email, password, options: captcha(captchaToken) })).error); },
+    async resendConfirmation(email, captchaToken) { fail((await sb.auth.resend({ type: "signup", email, options: { emailRedirectTo: accountUrl, ...captcha(captchaToken) } })).error); },
     isRecovery: () => recovery,
     endRecovery() { recovery = false; try { sessionStorage.removeItem(RECOVERY_KEY); } catch { /* ignore */ } },
     async signInWithGoogle() {
@@ -83,25 +123,37 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       // If the server can't be reached, still forget the session on this device.
       if (error) await sb.auth.signOut({ scope: "local" });
     },
-    async requestPasswordReset(email) { fail((await sb.auth.resetPasswordForEmail(email, { redirectTo: accountUrl })).error); },
+    async requestPasswordReset(email, captchaToken) { fail((await sb.auth.resetPasswordForEmail(email, { redirectTo: accountUrl, ...captcha(captchaToken) })).error); },
     async updatePassword(password) { fail((await sb.auth.updateUser({ password })).error); },
     async updateProfile(patch) { fail((await sb.from("profiles").update(patch).eq("id", await uid())).error); },
 
     async myOrders() {
-      const res = await sb.from("orders").select(ORDER_COLUMNS).eq("user_id", await uid()).order("created_at", { ascending: false });
+      const me = await uid();
+      const list = (columns: string) => sb.from("orders").select(columns).eq("user_id", me).order("created_at", { ascending: false });
+      let res = await list(ORDER_COLUMNS);
+      if (isOldSchema(res.error)) res = await list(LEGACY_COLUMNS);
       fail(res.error);
-      return withEmptyNote(res.data);
+      return normalize(res.data);
     },
     async createOrder(order) {
-      const res = await sb.from("orders").insert({ ...order, user_id: await uid() }).select(ORDER_COLUMNS).single();
+      const me = await uid();
+      const insert = (columns: string) => sb.from("orders").insert({ ...order, user_id: me }).select(columns).single();
+      let res = await insert(ORDER_COLUMNS);
+      if (isOldSchema(res.error)) res = await insert(LEGACY_COLUMNS);
       fail(res.error);
-      return withEmptyNote([res.data])[0];
+      return normalize([res.data])[0];
     },
     async cancelOrder(id) { fail((await sb.from("orders").update({ status: "cancelled" }).eq("id", id)).error); },
-    async acceptQuote(id) {
-      const res = await sb.from("orders").update({ status: "in_progress" }).eq("id", id).eq("status", "quoted").select("id");
+    async acceptQuote(id, seen) {
+      const { error } = await sb.rpc("accept_quote", { p_id: id, p_quote: seen.quote });
+      if (!isOldSchema(error)) return fail(error);
+      // The previous schema.sql had accept_quote(p_id, p_seen updated_at).
+      const prev = await sb.rpc("accept_quote", { p_id: id, p_seen: seen.updated_at });
+      if (!isOldSchema(prev.error)) return fail(prev.error);
+      // Older schema.sql without accept_quote(): the row trigger still allows quoted → in_progress.
+      const res = await sb.from("orders").update({ status: "in_progress" }).eq("id", id).eq("status", "quoted").eq("quote", seen.quote).select("id");
       fail(res.error);
-      if (!res.data?.length) throw new PanelError("وضعیت این سفارش عوض شده است؛ صفحه را دوباره بارگذاری کن.");
+      if (!res.data?.length) throw new PanelError(errorText.stale, "stale");
     },
     async messages(orderId) {
       const res = await sb.from("order_messages").select("*").eq("order_id", orderId).order("created_at");
@@ -111,23 +163,36 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
     async sendMessage(orderId, body) {
       fail((await sb.from("order_messages").insert({ order_id: orderId, body, sender_id: await uid() })).error);
     },
+    async markRead(orderId) {
+      // read_at is set by the database (see schema.sql), so every upsert stamps "now".
+      const { error } = await sb.from("order_reads").upsert({ order_id: orderId, user_id: await uid() }, { onConflict: "order_id,user_id" });
+      if (!isOldSchema(error)) fail(error);
+    },
+    async reads() {
+      const res = await sb.from("order_reads").select("order_id,read_at").eq("user_id", await uid());
+      if (isOldSchema(res.error)) return new Map();
+      fail(res.error);
+      return new Map(((res.data ?? []) as { order_id: string; read_at: string }[]).map(r => [r.order_id, r.read_at]));
+    },
 
     async adminOrders() {
-      const [res, notes] = await Promise.all([
-        sb.from("orders").select(`${ORDER_COLUMNS}, customer:profiles(full_name,email,phone)`).order("created_at", { ascending: false }),
-        sb.rpc("admin_order_notes"),
-      ]);
+      // Name the foreign key: order_reads is a second path from orders to profiles, and an
+      // unnamed embed would fail as ambiguous (PGRST201).
+      const list = (columns: string) => sb.from("orders").select(`${columns}, customer:profiles!orders_user_id_fkey(full_name,email,phone)`).order("created_at", { ascending: false });
+      const [first, notes] = await Promise.all([list(ORDER_COLUMNS), sb.rpc("admin_order_notes")]);
+      const res = isOldSchema(first.error) ? await list(LEGACY_COLUMNS) : first;
       fail(res.error);
-      fail(notes.error);
+      // A database without admin_order_notes() still lists its orders, just without private notes.
+      if (!isOldSchema(notes.error)) fail(notes.error);
       const noteById = new Map(((notes.data ?? []) as { id: string; admin_note: string }[]).map(n => [n.id, n.admin_note]));
-      return withEmptyNote(res.data).map(o => ({ ...o, admin_note: noteById.get(o.id) ?? "" }));
+      return normalize(res.data).map(o => ({ ...o, admin_note: noteById.get(o.id) ?? "" }));
     },
     async adminUpdateOrder(id, patch, expectedUpdatedAt) {
       let query = sb.from("orders").update(patch).eq("id", id);
       if (expectedUpdatedAt) query = query.eq("updated_at", expectedUpdatedAt);
       const res = await query.select("id");
       fail(res.error);
-      if (!res.data?.length) throw new PanelError("این سفارش در این فاصله تغییر کرده است (مثلاً مشتری پیام داده یا لغو کرده). صفحه را به‌روز کن و دوباره ذخیره کن.");
+      if (!res.data?.length) throw new PanelError("این سفارش در این فاصله تغییر کرده است (مثلاً مشتری پیام داده یا لغو کرده). صفحه را به‌روز کن و دوباره ذخیره کن.", "stale");
     },
     async adminUsers() {
       // orders(count) needs table-wide SELECT, which schema.sql withholds (admin_note is column-protected),
@@ -138,7 +203,7 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       ]);
       fail(res.error); fail(owners.error);
       const counts = new Map<string, number>();
-      for (const o of (owners.data ?? []) as { user_id: string }[]) counts.set(o.user_id, (counts.get(o.user_id) ?? 0) + 1);
+      for (const o of (owners.data ?? []) as { user_id: string | null }[]) if (o.user_id) counts.set(o.user_id, (counts.get(o.user_id) ?? 0) + 1);
       return ((res.data ?? []) as Profile[]).map(profile => ({ ...profile, order_count: counts.get(profile.id) ?? 0 }) as ProfileWithCount);
     },
     async adminSetRole(userId, role) { fail((await sb.from("profiles").update({ role }).eq("id", userId)).error); },

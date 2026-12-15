@@ -75,7 +75,7 @@
 @media(max-width:1050px){.studio-home .showcase-redesign{grid-template-columns:160px minmax(0,1fr)}.studio-home .showcase-redesign .v2-showcase-tabs button{padding:11px;min-height:72px}.studio-home .showcase-redesign .v2-showcase-tabs button strong{font-size:13px}.concept-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}.concept-browser{min-height:310px}}
 @media(max-width:800px){.studio-home .showcase-redesign{grid-template-columns:1fr}.studio-home .showcase-redesign .v2-showcase-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.studio-home .showcase-redesign .v2-showcase-tabs button{min-width:0;width:100%;min-height:58px}.studio-home .showcase-redesign .v2-showcase-panel{min-height:510px}.concept-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
 @media(max-width:600px){.studio-home .showcase-redesign .v2-showcase-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-home .showcase-redesign .v2-showcase-inner{padding:16px;position:relative;min-height:690px}.studio-home .showcase-redesign .v2-showcase-panel{min-height:0}.concept-layout{grid-template-columns:1fr;gap:18px;align-content:start}.studio-home .concept-copy h3{font-size:25px}.studio-home .concept-copy>p{font-size:12px}.concept-tags{margin-top:10px}.studio-home .concept-cta{margin-top:16px}.concept-browser{min-height:260px}.concept-browser-body{min-height:200px}.concept-browser-copy strong{font-size:22px}.concept-bottom span:first-child{display:none}}
-@media(max-width:390px){.concept-browser-body{padding:13px}.concept-browser-copy strong{font-size:19px}.studio-home .concept-cta{font-size:11px}}
+@media(max-width:390px){.concept-browser-body{padding:13px}.concept-browser-copy strong{font-size:19px}.studio-home .concept-cta{font-size:12px;padding-inline:12px}}
 
 .studio-home .concept-cta.concept-cta-secondary {
   margin-top: 12px;
@@ -86,3 +86,18 @@
   font-size: 12px;
   font-weight: 700;
 }
+
+/* Readable mockup text: nothing on the home page goes below 12px. */
+.studio-home .concept-eyebrow,.studio-home .concept-tags span,.studio-home .concept-browser-bar small,.studio-home .concept-browser-copy>span,.studio-home .concept-browser-copy p,.studio-home .concept-browser-copy small,.studio-home .concept-browser-footer{font-size:12px}
+.studio-home .concept-browser-copy p{line-height:1.75}
+[dir=rtl] .studio-home :is(.concept-header,.concept-bottom,.concept-browser-copy>span){direction:rtl;letter-spacing:0}
+/* The demo's real illustration instead of a CSS drawing. */
+.concept-art{display:grid;place-items:center}
+.concept-thumb{position:relative;z-index:1;width:min(100%,240px);height:auto;aspect-ratio:1;object-fit:cover;border:3px solid color-mix(in srgb,var(--concept-accent),#fff 35%);box-shadow:8px 8px 0 #0716294d}
+/* Desktop: a compact list of ten the same height as the stage, so the stage never stretches into empty space. */
+@media(min-width:801px){
+  .studio-home .showcase-redesign{align-items:start;min-height:0}
+  .studio-home .showcase-redesign .v2-showcase-tabs button{flex:none;min-height:56px;padding:10px 16px}
+  .studio-home .showcase-redesign .v2-showcase-panel{position:sticky;top:20px;height:561px;min-height:0}
+}
+@media(max-width:600px){.concept-art{min-height:0}.concept-thumb{width:min(60%,200px)}}

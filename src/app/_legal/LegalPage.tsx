@@ -1,20 +1,41 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { languageAlternates, localeMeta, localePath, type Locale } from "@/i18n";
+import { legal, legalUi, type LegalKind } from "./content";
 import "./legal.css";
 
-export default function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
+export function legalMetadata(kind: LegalKind, lang: Locale): Metadata {
+  const doc = legal[kind][lang];
+  const path = `/${kind}/`;
+  return {
+    title: doc.metaTitle,
+    description: doc.description,
+    alternates: { canonical: localePath(lang, path), languages: languageAlternates(path) },
+    openGraph: { type: "website", locale: localeMeta[lang].og, url: localePath(lang, path), title: doc.title, description: doc.description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
+  };
+}
+
+export default function LegalPage({ kind, lang = "fa" }: { kind: LegalKind; lang?: Locale }) {
+  const doc = legal[kind][lang];
+  const ui = legalUi[lang];
   return (
-    <main className="legal" dir="rtl">
-      <nav>
-        <Link href="/">صفحهٔ اصلی</Link>
-        <Link href="/privacy/">حریم خصوصی</Link>
-        <Link href="/terms/">شرایط استفاده</Link>
+    <main className="legal" dir={localeMeta[lang].dir} lang={localeMeta[lang].bcp47}>
+      <nav aria-label={ui.home}>
+        <Link href={localePath(lang, "/")}>{ui.home}</Link>
+        <Link href={localePath(lang, "/privacy/")} aria-current={kind === "privacy" ? "page" : undefined}>{ui.privacy}</Link>
+        <Link href={localePath(lang, "/terms/")} aria-current={kind === "terms" ? "page" : undefined}>{ui.terms}</Link>
       </nav>
-      <h1>{title}</h1>
-      <p className="legal-meta">آخرین به‌روزرسانی: ۲۳ آذر ۱۴۰۵</p>
-      {children}
-      <h2>تماس</h2>
-      <p>برای هر پرسش دربارهٔ این صفحه به <a href={`mailto:${site.email}`}>{site.email}</a> ایمیل بزنید.</p>
+      <h1>{doc.title}</h1>
+      <p className="legal-meta">{ui.updated}</p>
+      <p>{doc.intro}</p>
+      {doc.blocks.map(b => <section key={b.h}>
+        <h2>{b.h}</h2>
+        {b.p && <p>{b.p}</p>}
+        {b.ul && <ul>{b.ul.map(li => <li key={li}>{li}</li>)}</ul>}
+      </section>)}
+      <h2>{ui.contactTitle}</h2>
+      <p>{ui.contactA} <a href={`mailto:${site.email}`}>{site.email}</a>{ui.contactB ? ` ${ui.contactB}` : "."}</p>
     </main>
   );
 }

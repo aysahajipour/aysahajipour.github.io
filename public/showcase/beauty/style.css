@@ -28,7 +28,7 @@
   --font-display: "Noto Naskh Arabic", "Vazirmatn", Tahoma, serif;
   --font-mark: "Aref Ruqaa", "Noto Naskh Arabic", serif;
 
-  --bar-h: 34px;
+  --bar-h: 44px;
   --header-h: 4.5rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --wrap: 74rem;
@@ -1148,7 +1148,8 @@ p {
   gap: 1.25rem;
 }
 
-.pick-group h4 {
+.pick-group h3,
+.pick-group .pick-group-title {
   margin: 0 0 0.6rem;
   color: var(--gold-ink);
   font-size: 0.875rem;
@@ -1385,7 +1386,7 @@ input:checked + .check-box,
 }
 
 .day-mo {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--ink-soft);
 }
 
@@ -1878,7 +1879,7 @@ input:checked + .check-box,
   }
 
   .day-wd {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   .day-mo {
@@ -2695,8 +2696,11 @@ input:checked + .check-box,
   }
 }
 
-/* critic pass: hair tab shows the brushes and tools instead of repeating the hero chair */
-.crop-hair { object-position: 12% 40%; }
+/* critic pass: hair tab shows the brushes and tools instead of repeating the hero chair.
+   Each tab zooms into a different corner so the shared illustration never reads as a repeat. */
+.crop-hair { object-position: 12% 40%; scale: 1.5; transform-origin: 10% 38%; }
+.crop-skin { scale: 1.55; transform-origin: 82% 62%; }
+.crop-nails { scale: 1.35; transform-origin: 30% 58%; }
 @media (max-width: 52rem) {
   .menu-figure-cap { inset-inline: .75rem auto; max-width: 60%; padding: .5rem .75rem; bottom: .75rem; }
 }

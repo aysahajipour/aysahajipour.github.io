@@ -14,59 +14,57 @@
   const CATEGORY_LABEL = { serum: "سرم", cream: "کرم و ماسک", body: "لب و بدن", cleanser: "شوینده و میست", set: "ست هدیه" };
   const BADGE_LABEL = { new: "جدید", best: "پرفروش", gift: "هدیه" };
 
-  const SIZES = [
-    { ml: 30, factor: 1 },
-    { ml: 50, factor: 1.55 },
-    { ml: 100, factor: 2.6 },
-  ];
+  /* Each product has its own realistic pack sizes (first = the listed price). `ml` keeps the
+     cart key name for stored carts; for balms, butters and powders the unit is grams. */
+  const UNIT_LABEL = { ml: "میلی‌لیتر", g: "گرم" };
 
   // art: crop of the painted shop artwork. cx/cy = focal point (0..1), z = zoom.
   const PRODUCTS = [
-    { id: "p01", name: "سرم نیاسینامید ۱۰٪", cat: "serum", price: 890000, order: 12, badge: "best", rating: 4.8, reviews: 214,
+    { id: "p01", sizes: [30, 50], unit: "ml", name: "سرم نیاسینامید ۱۰٪", cat: "serum", price: 890000, order: 12, badge: "best", rating: 4.8, reviews: 214,
       art: { img: "shop-hero", cx: 0.165, cy: 0.56, z: 4.2 },
       blurb: "منافذ را یکدست‌تر و پوست را روشن‌تر نشان می‌دهد؛ بافتی آبکی که زود جذب می‌شود.",
       inci: "آب چشمه، نیاسینامید، زینک، عصاره‌ی بومادران" },
-    { id: "p02", name: "سرم هیالورونیک سه‌وزنه", cat: "serum", price: 760000, order: 11, badge: "new", rating: 4.7, reviews: 88,
+    { id: "p02", sizes: [30, 50], unit: "ml", name: "سرم هیالورونیک سه‌وزنه", cat: "serum", price: 760000, order: 11, badge: "new", rating: 4.7, reviews: 88,
       art: { img: "shop-2", cx: 0.6, cy: 0.42, z: 2.1 },
       blurb: "سه وزن مولکولی هیالورونیک برای آبرسانی سطحی و عمیق در یک قطره.",
       inci: "آب چشمه، هیالورونیک اسید، گلیسرین، عصاره‌ی آلوئه" },
-    { id: "p03", name: "کرم آبرسان روزانه SPF ۳۰", cat: "cream", price: 1150000, order: 9, rating: 4.6, reviews: 131,
+    { id: "p03", sizes: [50, 100], unit: "ml", name: "کرم آبرسان روزانه SPF ۳۰", cat: "cream", price: 1150000, order: 9, rating: 4.6, reviews: 131,
       art: { img: "shop-3", cx: 0.69, cy: 0.8, z: 3.0 },
       blurb: "کرم روزانه با فیلتر معدنی که زیر آرایش سنگین نمی‌شود و رد سفید نمی‌گذارد.",
       inci: "آب چشمه، فیلتر معدنی، نیاسینامید، عصاره‌ی چای سبز" },
-    { id: "p04", name: "ژل شست‌وشوی گل‌محمدی", cat: "cleanser", price: 520000, order: 10, badge: "best", rating: 4.9, reviews: 302,
+    { id: "p04", sizes: [150, 300], unit: "ml", name: "ژل شست‌وشوی گل‌محمدی", cat: "cleanser", price: 520000, order: 10, badge: "best", rating: 4.9, reviews: 302,
       art: { img: "shop-hero", cx: 0.275, cy: 0.36, z: 3.6 },
       blurb: "کف سبک بدون خشکی بعد از شست‌وشو؛ مناسب صبح و شب، با بوی ملایم گل‌محمدی.",
       inci: "آب چشمه، بتائین، گلیسرین، عرق گل‌محمدی" },
-    { id: "p05", name: "کرم سد دفاعی سرامید", cat: "cream", price: 1180000, order: 8, rating: 4.8, reviews: 176,
+    { id: "p05", sizes: [50, 100], unit: "ml", name: "کرم سد دفاعی سرامید", cat: "cream", price: 1180000, order: 8, rating: 4.8, reviews: 176,
       art: { img: "shop-hero", cx: 0.4, cy: 0.58, z: 3.4 },
       blurb: "کرم غنی برای پوست خشک و حساس؛ سرامید و کره‌ی شیا لایه‌ی محافظ را تقویت می‌کند.",
       inci: "سرامید، کره‌ی شیا، اسکوالان، روغن زیتون" },
-    { id: "p06", name: "ماسک شبانه‌ی ترمیمی", cat: "cream", price: 1420000, order: 7, badge: "new", rating: 4.7, reviews: 64,
+    { id: "p06", sizes: [50, 100], unit: "ml", name: "ماسک شبانه‌ی ترمیمی", cat: "cream", price: 1420000, order: 7, badge: "new", rating: 4.7, reviews: 64,
       art: { img: "shop-3", cx: 0.49, cy: 0.45, z: 2.6 },
       blurb: "لایه‌ی ضخیم‌تر قبل از خواب؛ صبح پوست نرم و آرام‌تر است.",
       inci: "پپتید، پانتنول، اسکوالان، عصاره‌ی گل ختمی" },
-    { id: "p07", name: "بالم صورتی لب و گونه", cat: "body", price: 340000, order: 6, rating: 4.5, reviews: 97,
+    { id: "p07", sizes: [15], unit: "g", name: "بالم صورتی لب و گونه", cat: "body", price: 340000, order: 6, rating: 4.5, reviews: 97,
       art: { img: "shop-3", cx: 0.27, cy: 0.58, z: 3.0 },
       blurb: "یک بالم کوچک برای کیف دستی؛ لب و پوست خشک را در سرما نرم نگه می‌دارد.",
       inci: "موم زنبور، کره‌ی کاکائو، روغن بادام، عصاره‌ی گل‌سرخ" },
-    { id: "p08", name: "کرم دور چشم کافئین", cat: "cream", price: 980000, order: 5, rating: 4.4, reviews: 58,
+    { id: "p08", sizes: [15, 30], unit: "ml", name: "کرم دور چشم کافئین", cat: "cream", price: 980000, order: 5, rating: 4.4, reviews: 58,
       art: { img: "shop-3", cx: 0.73, cy: 0.38, z: 3.2 },
       blurb: "پف صبحگاهی و تیرگی دور چشم را کمتر نشان می‌دهد؛ بافتی سبک زیر کانسیلر.",
       inci: "کافئین، پپتید، نیاسینامید، عصاره‌ی خیار" },
-    { id: "p09", name: "کره‌ی بدن شیا و بادام", cat: "body", price: 690000, order: 4, rating: 4.8, reviews: 143,
+    { id: "p09", sizes: [100, 200], unit: "g", name: "کره‌ی بدن شیا و بادام", cat: "body", price: 690000, order: 4, rating: 4.8, reviews: 143,
       art: { img: "shop-3", cx: 0.26, cy: 0.22, z: 2.6 },
       blurb: "کره‌ی غلیظ برای بعد از حمام؛ زانو و آرنج خشک را تا فردا نرم نگه می‌دارد.",
       inci: "کره‌ی شیا، روغن بادام شیرین، ویتامین E، گلیسرین" },
-    { id: "p10", name: "میست گلاب و آلوئه", cat: "cleanser", price: 450000, order: 3, rating: 4.6, reviews: 189,
+    { id: "p10", sizes: [100, 200], unit: "ml", name: "میست گلاب و آلوئه", cat: "cleanser", price: 450000, order: 3, rating: 4.6, reviews: 189,
       art: { img: "shop-2", cx: 0.26, cy: 0.22, z: 2.6 },
       blurb: "مه‌ی خنک برای میانه‌ی روز یا قبل از سرم؛ بوی ملایم گلاب کاشان.",
       inci: "گلاب، آلوئه‌ورا، گلیسرین، عصاره‌ی خیار" },
-    { id: "p11", name: "ست روتین سه‌مرحله‌ای", cat: "set", price: 2350000, order: 2, badge: "gift", rating: 4.9, reviews: 72,
+    { id: "p11", sizes: [1], unit: "set", name: "ست روتین سه‌مرحله‌ای", cat: "set", price: 2350000, order: 2, badge: "gift", rating: 4.9, reviews: 72,
       art: { img: "shop-hero", cx: 0.27, cy: 0.55, z: 2.45 },
       blurb: "ژل شست‌وشو، سرم نیاسینامید و کرم سرامید در جعبه‌ی هدیه؛ یک روتین کامل.",
       inci: "شامل سه محصول کامل؛ فهرست مواد هر کدام در صفحه‌ی خودش" },
-    { id: "p12", name: "ماسک زعفران و گلاب", cat: "cream", price: 870000, order: 1, badge: "new", rating: 4.7, reviews: 41,
+    { id: "p12", sizes: [50], unit: "g", name: "ماسک زعفران و گلاب", cat: "cream", price: 870000, order: 1, badge: "new", rating: 4.7, reviews: 41,
       art: { img: "shop-3", cx: 0.13, cy: 0.84, z: 3.6 },
       blurb: "ماسک پودری که با گلاب فعال می‌شود؛ ده دقیقه برای پوستی روشن‌تر و شاداب.",
       inci: "زعفران قائنات، خاک رس سفید، پودر جو، گلاب" },
@@ -83,10 +81,13 @@
   const fmt = (n) => nf.format(n);
   const toman = (n) => fmt(n) + " تومان";
   const productById = (id) => PRODUCTS.find((p) => p.id === id);
-  const sizeByMl = (ml) => SIZES.find((s) => s.ml === ml);
+  const hasSize = (product, ml) => product.sizes.includes(ml);
+  const sizeLabel = (product, ml) => product.unit === "set" ? "جعبه‌ی هدیه" : `${fmt(ml)} ${UNIT_LABEL[product.unit]}`;
 
   function priceFor(product, ml) {
-    return Math.round((product.price * sizeByMl(ml).factor) / 1000) * 1000;
+    // larger packs cost less per millilitre/gram
+    const factor = Math.pow(ml / product.sizes[0], 0.85);
+    return Math.round((product.price * factor) / 1000) * 1000;
   }
 
   function el(tag, className, text) {
@@ -203,7 +204,7 @@
     top.append(el("span", "product__cat", CATEGORY_LABEL[p.cat]), ratingNode(p, "rating"));
     const name = el("h3", "product__name", p.name);
     const price = el("p", "product__price num");
-    price.append(el("span", "product__from", p.cat === "set" ? "" : "از "), el("strong", null, toman(priceFor(p, SIZES[0].ml))));
+    price.append(el("span", "product__from", p.sizes.length > 1 ? "از " : ""), el("strong", null, toman(priceFor(p, p.sizes[0]))));
     info.append(top, name, price);
 
     li.append(media, info);
@@ -252,7 +253,7 @@
       const add = e.target.closest("[data-add]");
       if (add) {
         const p = productById(add.dataset.add);
-        addToCart(p.id, SIZES[0].ml);
+        addToCart(p.id, p.sizes[0]);
         flashAdded(add);
         bumpCart();
         if (window.toast) window.toast(`«${p.name}» به سبد اضافه شد`);
@@ -309,13 +310,13 @@
 
   /* ---------- Quick view ---------- */
 
-  const qv = { product: null, ml: SIZES[0].ml };
+  const qv = { product: null, ml: 0 };
 
   function openQuickView(id, opener) {
     const p = productById(id);
     if (!p) return;
     qv.product = p;
-    qv.ml = SIZES[0].ml;
+    qv.ml = p.sizes[0];
 
     $("#qv-cat").textContent = CATEGORY_LABEL[p.cat];
     $("#qv-title").textContent = p.name;
@@ -326,16 +327,16 @@
     if (p.badge) $("#qv-art").append(el("span", `badge badge--${p.badge}`, BADGE_LABEL[p.badge]));
 
     const sizes = $("#qv-sizes");
-    sizes.closest(".options").hidden = p.cat === "set";
+    sizes.closest(".options").hidden = p.unit === "set";
     sizes.replaceChildren(
-      ...SIZES.map((s, i) => {
+      ...p.sizes.map((ml, i) => {
         const label = el("label", "size");
         const input = document.createElement("input");
         input.type = "radio";
         input.name = "size";
-        input.value = String(s.ml);
+        input.value = String(ml);
         input.checked = i === 0;
-        label.append(input, el("span", "size__text num", `${fmt(s.ml)} میلی‌لیتر`));
+        label.append(input, el("span", "size__text num", sizeLabel(p, ml)));
         return label;
       })
     );
@@ -379,7 +380,7 @@
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       return Array.isArray(raw)
-        ? raw.filter((l) => productById(l.id) && sizeByMl(l.ml) && l.qty > 0)
+        ? raw.filter((l) => productById(l.id) && hasSize(productById(l.id), l.ml) && l.qty > 0)
         : [];
     } catch (err) {
       return [];
@@ -458,7 +459,7 @@
     const info = el("div", "line__info");
     info.append(
       el("p", "line__name", p.name),
-      el("p", "line__meta num", p.cat === "set" ? "جعبه‌ی هدیه" : `${fmt(l.ml)} میلی‌لیتر`)
+      el("p", "line__meta num", sizeLabel(p, l.ml))
     );
 
     const qty = el("div", "qty");

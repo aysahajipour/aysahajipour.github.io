@@ -28,8 +28,8 @@ function drawMark(_brand: string, code: string) {
   ctx.textBaseline = "middle";
   ctx.shadowColor = "rgba(0,0,0,0.18)";
   ctx.shadowBlur = 10;
-  ctx.fillStyle = "rgba(255,255,255,0.55)";
-  ctx.strokeStyle = "rgba(255,255,255,0.55)";
+  ctx.fillStyle = "rgba(255,255,255,0.45)";
+  ctx.strokeStyle = "rgba(255,255,255,0.45)";
   const spaced = (text: string) => text.split("").join("\u200A\u2009");
   ctx.font = "250 68px 'Vazirmatn Variable', 'Helvetica Neue', Arial, sans-serif";
   ctx.fillText(spaced("PREVIEW"), 0, -30);

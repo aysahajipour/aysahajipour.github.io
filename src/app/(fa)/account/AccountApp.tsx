@@ -5,13 +5,13 @@ import { ArrowRight, ArrowUpLeft, CheckCircle2, ClipboardList, KeyRound, LayoutD
 import { readOrderDraft } from "@/lib/panel/backend";
 import { AFTER_LOGIN_KEY } from "@/lib/panel/keys";
 import { site } from "@/lib/site";
-import type { Order } from "@/lib/panel/types";
+import { isUnread, type Order } from "@/lib/panel/types";
 import AuthForm from "@/app/_panel/AuthForm";
 import OrderForm from "@/app/_panel/OrderForm";
 import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
 import ProfileForm from "./ProfileForm";
-import { DemoBanner, Empty, errorMessage, fmtDay, Loading, Shell, shortId, StatusBadge, useHashView, usePanel } from "@/app/_panel/ui";
+import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 import type { Backend } from "@/lib/panel/types";
 
 type View = "home" | "new" | "orders" | "order" | "profile";
@@ -20,6 +20,7 @@ export default function AccountApp() {
   const { api, profile, loading, refresh } = usePanel();
   const [view, arg, go] = useHashView<View>("home");
   const [orders, setOrders] = useState<Order[] | null>(null);
+  const [reads, setReads] = useState<Map<string, string> | null>(null);
   const [error, setError] = useState("");
   const [hasDraft, setHasDraft] = useState(false);
   const [justCreated, setJustCreated] = useState("");
@@ -36,9 +37,27 @@ export default function AccountApp() {
 
   const loadOrders = useCallback(async () => {
     if (!api || !profile) return;
-    try { setOrders(await api.myOrders()); setError(""); } catch (e) { setError(errorMessage(e)); }
+    try {
+      // Unread markers are a nicety: if they fail to load, the orders still show.
+      const [list, seen] = await Promise.all([api.myOrders(), api.reads().catch(() => null)]);
+      setOrders(list); if (seen) setReads(seen); setError("");
+    } catch (e) { setError(errorMessage(e)); }
   }, [api, profile]);
   useEffect(() => { void loadOrders(); }, [loadOrders, view]);
+  // Pick up the admin's replies and status changes while the panel stays open.
+  usePolling(useCallback(() => { void loadOrders(); }, [loadOrders]), 30000, Boolean(api && profile));
+
+  // Opening an order (or seeing it change while open) marks it read.
+  const openOrder = view === "order" ? orders?.find(o => o.id === arg) : undefined;
+  const openId = openOrder?.id;
+  const openActivity = openOrder?.last_activity_at;
+  useEffect(() => {
+    if (!api || !openId || !openActivity) return;
+    void api.markRead(openId).then(() => {
+      const at = new Date(Math.max(Date.now(), Date.parse(openActivity))).toISOString();
+      setReads(prev => new Map(prev ?? []).set(openId, at));
+    }).catch(() => { /* unread markers are best-effort */ });
+  }, [api, openId, openActivity]);
 
   // A design handed over from the demo builder goes straight to the order form.
   useEffect(() => { if (profile && hasDraft && view === "home") go("new"); }, [profile, hasDraft, view, go]);
@@ -51,20 +70,24 @@ export default function AccountApp() {
   </> : undefined} />;
 
   const open = orders?.filter(o => !["delivered", "cancelled"].includes(o.status)) ?? [];
-  const current = view === "order" ? orders?.find(o => o.id === arg) : undefined;
+  const current = openOrder;
+  // Orders that need the customer: something new happened, or a quote waits for their answer.
+  const attention = orders?.filter(o => o.status === "quoted" || isUnread(o, reads, false)).length ?? 0;
 
   async function signOut() {
     try { await api!.signOut(); } catch { /* the backend already falls back to a local sign-out */ }
-    await refresh(); window.location.hash = "";
+    await refresh(); clearViewHash();
   }
 
   if (api.isRecovery?.()) return <Shell title="پنل کاربری" kicker="پنل مشتری" profile={profile} active="profile" onNav={() => {}} onSignOut={() => void signOut()} nav={[]}>
-    <SetNewPassword api={api} onDone={() => { api.endRecovery?.(); void refresh(); go("home"); }} />
+    <SetNewPassword api={api} email={profile.email} onDone={() => { api.endRecovery?.(); void refresh(); go("home"); }} />
   </Shell>;
 
   async function accept(order: Order) {
     if (!api || !window.confirm("برآورد زمان و هزینه را تأیید می‌کنی؟ بعد از تأیید، کار شروع می‌شود و هماهنگی پرداخت در پیام‌ها انجام می‌شود.")) return;
-    try { await api.acceptQuote(order.id); await loadOrders(); } catch (e) { setError(errorMessage(e)); }
+    try { await api.acceptQuote(order.id, { quote: order.quote, updated_at: order.updated_at }); await loadOrders(); }
+    // On a conflict, show the order as it is now so the customer sees what changed.
+    catch (e) { await loadOrders(); setError(errorMessage(e)); }
   }
 
   async function cancel(order: Order) {
@@ -77,7 +100,7 @@ export default function AccountApp() {
     nav={[
       { id: "home", label: "پیشخوان", icon: <LayoutDashboard size={18} /> },
       { id: "new", label: "ثبت سفارش جدید", icon: <PlusCircle size={18} /> },
-      { id: "orders", label: "سفارش‌های من", icon: <ClipboardList size={18} />, badge: open.length },
+      { id: "orders", label: "سفارش‌های من", icon: <ClipboardList size={18} />, badge: attention },
       { id: "profile", label: "حساب کاربری", icon: <UserRound size={18} /> },
     ]}>
     <DemoBanner />
@@ -96,7 +119,7 @@ export default function AccountApp() {
       </div>
       <section className="p-card">
         <div className="p-card-head"><h2>آخرین سفارش‌ها</h2>{(orders?.length ?? 0) > 0 && <button type="button" className="p-link" onClick={() => go("orders")}>همه <ArrowUpLeft size={15} /></button>}</div>
-        <OrderList orders={orders?.slice(0, 4) ?? null} onOpen={id => go("order", id)} onNew={() => go("new")} />
+        <OrderList orders={orders?.slice(0, 4) ?? null} reads={reads} onOpen={id => go("order", id)} onNew={() => go("new")} />
       </section>
       <section className="p-card p-help-card">
         <div><h2>سؤالی داری؟</h2><p>قبل از ثبت سفارش هم می‌توانی مستقیم پیام بدهی.</p></div>
@@ -111,16 +134,18 @@ export default function AccountApp() {
 
     {view === "orders" && <>
       <div className="p-page-head p-page-head-row"><div><h1>سفارش‌های من</h1><p>روی هر سفارش بزن تا جزئیات، وضعیت و پیام‌هایش را ببینی.</p></div><button type="button" className="p-btn p-btn-primary" onClick={() => go("new")}><PlusCircle size={17} /> سفارش جدید</button></div>
-      <section className="p-card"><OrderList orders={orders} onOpen={id => go("order", id)} onNew={() => go("new")} /></section>
+      <section className="p-card"><OrderList orders={orders} reads={reads} onOpen={id => go("order", id)} onNew={() => go("new")} /></section>
     </>}
 
-    {view === "order" && (orders === null ? (error ? <Empty title="سفارش‌ها بارگذاری نشد" text="اتصال را بررسی کن و دوباره امتحان کن." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => void loadOrders()}><RefreshCw size={16} /> تلاش دوباره</button>} /> : <Loading />) : !current ? <Empty title="سفارش پیدا نشد" text="ممکن است لینک اشتباه باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>سفارش‌های من</button>} /> : <>
+    {view === "order" && (orders === null ? (error ? <Empty heading title="سفارش‌ها بارگذاری نشد" text="اتصال را بررسی کن و دوباره امتحان کن." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => void loadOrders()}><RefreshCw size={16} /> تلاش دوباره</button>} /> : <Loading />) : !current ? <Empty heading title="سفارش پیدا نشد" text="ممکن است لینک اشتباه باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>سفارش‌های من</button>} /> : <>
       <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> سفارش‌های من</button>
       {justCreated === current.id && <p className="p-notice p-success" role="status">سفارشت ثبت شد! به‌زودی بررسی می‌شود و نتیجه را همین‌جا می‌بینی.</p>}
       <div className="p-detail-grid">
         <OrderFacts order={current} />
         <div className="p-detail-side">
-          <OrderThread api={api} orderId={current.id} asAdmin={false} disabled={current.status === "cancelled"} />
+          <OrderThread api={api} orderId={current.id} asAdmin={false} onSent={() => void loadOrders()}
+            closed={current.status === "cancelled" ? "گفت‌وگوی این سفارش بسته شده است."
+              : current.status === "delivered" ? "این سفارش تحویل شده و گفت‌وگویش بسته است. برای کار تازه یا پشتیبانی، سفارش جدید ثبت کن یا از واتساپ پیام بده." : undefined} />
           <div className="p-quote-actions">
             {current.status === "quoted" && <button type="button" className="p-btn p-btn-primary" onClick={() => void accept(current)}><CheckCircle2 size={17} /> تأیید برآورد و شروع کار</button>}
             {["new", "reviewing", "quoted"].includes(current.status) && <button type="button" className="p-btn p-btn-danger-ghost" onClick={() => void cancel(current)}>لغو سفارش</button>}
@@ -133,18 +158,25 @@ export default function AccountApp() {
   </Shell>;
 }
 
-function OrderList({ orders, onOpen, onNew }: { orders: Order[] | null; onOpen: (id: string) => void; onNew: () => void }) {
+function OrderList({ orders, reads, onOpen, onNew }: { orders: Order[] | null; reads: Map<string, string> | null; onOpen: (id: string) => void; onNew: () => void }) {
   if (!orders) return <p className="p-muted">در حال بارگذاری…</p>;
   if (orders.length === 0) return <Empty title="هنوز سفارشی ثبت نکرده‌ای" text="اولین سفارشت را در کمتر از سه دقیقه ثبت کن." action={<button type="button" className="p-btn p-btn-primary" onClick={onNew}><PlusCircle size={17} /> ثبت سفارش</button>} />;
-  return <ul className="p-list">{orders.map(o => <li key={o.id}>
-    <button type="button" onClick={() => onOpen(o.id)}>
-      <span className="p-list-main"><strong>{o.title}</strong><small>#{shortId(o.id)} · {o.project_type} · {fmtDay(o.created_at)}</small></span>
+  return <ul className="p-list">{orders.map(o => {
+    const unread = isUnread(o, reads, false);
+    const waiting = o.status === "quoted";
+    return <li key={o.id}>
+    <button type="button" onClick={() => onOpen(o.id)} className={[unread && "p-unread", waiting && "p-await"].filter(Boolean).join(" ") || undefined}>
+      {unread && <UnreadDot />}
+      <span className="p-list-main"><strong><bdi dir="auto">{o.title}</bdi>{waiting && <span className="p-await-tag">منتظر تأیید تو</span>}</strong><small><bdi dir="ltr">#{shortId(o.id)}</bdi>{o.project_type && <> · {o.project_type}</>} · {fmtDay(o.created_at)}</small></span>
       <StatusBadge status={o.status} /><ArrowUpLeft size={16} className="p-list-go" />
     </button>
-  </li>)}</ul>;
+  </li>;
+  })}</ul>;
 }
 
-function SetNewPassword({ api, onDone }: { api: Backend; onDone: () => void }) {
+const MISMATCH = "تکرار رمز با خود رمز یکی نیست.";
+
+function SetNewPassword({ api, email, onDone }: { api: Backend; email: string; onDone: () => void }) {
   const [pass, setPass] = useState("");
   const [pass2, setPass2] = useState("");
   const [busy, setBusy] = useState(false);
@@ -152,16 +184,20 @@ function SetNewPassword({ api, onDone }: { api: Backend; onDone: () => void }) {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (pass.length < 8) return setError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
-    if (pass !== pass2) return setError("تکرار رمز با خود رمز یکی نیست.");
+    if (email && pass.trim().toLowerCase() === email.trim().toLowerCase()) return setError("رمز عبور نباید با ایمیلت یکی باشد؛ رمز دیگری انتخاب کن.");
+    if (pass !== pass2) return setError(MISMATCH);
     setBusy(true); setError("");
     try { await api.updatePassword(pass); onDone(); } catch (err) { setError(errorMessage(err)); setBusy(false); }
   }
   return <>
     <div className="p-page-head"><h1>رمز عبور تازه</h1><p>از لینک بازیابی وارد شدی. یک رمز تازه انتخاب کن تا دفعهٔ بعد با آن وارد شوی.</p></div>
     <form className="p-card" onSubmit={save} noValidate style={{ maxWidth: 480 }}>
-      <label className="p-field"><span>رمز تازه</span><input type="password" value={pass} onChange={e => setPass(e.target.value)} dir="ltr" autoComplete="new-password" minLength={8} maxLength={72} autoFocus aria-invalid={Boolean(error)} /></label>
-      <label className="p-field"><span>تکرار رمز تازه</span><input type="password" value={pass2} onChange={e => setPass2(e.target.value)} dir="ltr" autoComplete="new-password" maxLength={72} /></label>
-      {error && <p className="p-error" role="alert">{error}</p>}
+      <label className="p-field"><span>رمز تازه</span><input type="password" value={pass} onChange={e => { setPass(e.target.value); setError(""); }} dir="ltr" autoComplete="new-password" minLength={8} maxLength={72} autoFocus
+        aria-invalid={error ? true : undefined} aria-describedby={["new-pass-help", error ? "new-pass-error" : ""].filter(Boolean).join(" ")} />
+        <small className="p-help" id="new-pass-help">دست‌کم ۸ نویسه، و نه خودِ ایمیلت</small></label>
+      <label className="p-field"><span>تکرار رمز تازه</span><input type="password" value={pass2} onChange={e => { setPass2(e.target.value); setError(""); }} dir="ltr" autoComplete="new-password" maxLength={72}
+        aria-invalid={error === MISMATCH ? true : undefined} aria-describedby={error === MISMATCH ? "new-pass-error" : undefined} /></label>
+      {error && <p className="p-error" id="new-pass-error" role="alert">{error}</p>}
       <button type="submit" className="p-btn p-btn-primary" disabled={busy}><KeyRound size={17} /> {busy ? "در حال ذخیره…" : "ذخیرهٔ رمز تازه"}</button>
     </form>
   </>;

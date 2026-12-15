@@ -62,10 +62,10 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
     </li>)}</ol>
 
     {step === 0 && <div className="p-form-step">
-      <label className="p-field"><span>نام پروژه یا کسب‌وکار *</span><input value={title} onChange={e => setTitle(e.target.value)} maxLength={120} placeholder="مثلاً: سایت کافه نارنج" autoFocus /></label>
-      <div className="p-field"><span>نوع پروژه</span><div className="p-chips">{projectTypes.map(t => <button key={t} type="button" aria-pressed={projectType === t} className={projectType === t ? "on" : ""} onClick={() => setProjectType(t)}>{t}</button>)}</div></div>
-      <div className="p-field"><span>اندازهٔ پروژه</span>
-        <div className="p-packages" role="radiogroup" aria-label="اندازهٔ پروژه">{orderPackages.map(p => <label key={p.id} className={pkg === p.id ? "on" : ""}>
+      <label className="p-field"><span>نام پروژه یا کسب‌وکار *</span><input value={title} onChange={e => setTitle(e.target.value)} maxLength={120} dir="auto" placeholder="مثلاً: سایت کافه نارنج" autoFocus /></label>
+      <div className="p-field"><span id="of-type-label">نوع پروژه</span><div className="p-chips" role="group" aria-labelledby="of-type-label">{projectTypes.map(t => <button key={t} type="button" aria-pressed={projectType === t} className={projectType === t ? "on" : ""} onClick={() => setProjectType(t)}>{t}</button>)}</div></div>
+      <div className="p-field"><span id="of-package-label">اندازهٔ پروژه</span>
+        <div className="p-packages" role="radiogroup" aria-labelledby="of-package-label">{orderPackages.map(p => <label key={p.id} className={pkg === p.id ? "on" : ""}>
           <input type="radio" name="pkg" checked={pkg === p.id} onChange={() => setPkg(p.id)} />
           <small>{p.tag}</small><strong>{p.id}</strong><p>{p.text}</p><CheckCircle2 className="p-pkg-check" size={19} />
         </label>)}</div>
@@ -73,16 +73,16 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
     </div>}
 
     {step === 1 && <div className="p-form-step">
-      <div className="p-field"><span>امکانات لازم <small>هر چند تا که لازم است</small></span><div className="p-chips">{allFeatures.map(f => <button key={f} type="button" aria-pressed={features.includes(f)} className={features.includes(f) ? "on" : ""} onClick={() => toggle(f)}>{features.includes(f) && <Check size={14} />}{f}</button>)}</div></div>
-      <div className="p-field"><span>بودجهٔ تقریبی</span><div className="p-chips">{orderBudgets.map(b => <button key={b} type="button" aria-pressed={budget === b} className={budget === b ? "on" : ""} onClick={() => setBudget(b)}>{b}</button>)}</div></div>
-      <div className="p-field"><span>زمان‌بندی</span><div className="p-chips">{orderTimelines.map(t => <button key={t} type="button" aria-pressed={timeline === t} className={timeline === t ? "on" : ""} onClick={() => setTimeline(t)}>{t}</button>)}</div></div>
+      <div className="p-field"><span id="of-features-label">امکانات لازم <small>هر چند تا که لازم است</small></span><div className="p-chips" role="group" aria-labelledby="of-features-label">{allFeatures.map(f => <button key={f} type="button" aria-pressed={features.includes(f)} className={features.includes(f) ? "on" : ""} onClick={() => toggle(f)}>{features.includes(f) && <Check size={14} />}{f}</button>)}</div></div>
+      <div className="p-field"><span id="of-budget-label">بودجهٔ تقریبی</span><div className="p-chips" role="group" aria-labelledby="of-budget-label">{orderBudgets.map(b => <button key={b} type="button" aria-pressed={budget === b} className={budget === b ? "on" : ""} onClick={() => setBudget(b)}>{b}</button>)}</div></div>
+      <div className="p-field"><span id="of-timeline-label">زمان‌بندی</span><div className="p-chips" role="group" aria-labelledby="of-timeline-label">{orderTimelines.map(t => <button key={t} type="button" aria-pressed={timeline === t} className={timeline === t ? "on" : ""} onClick={() => setTimeline(t)}>{t}</button>)}</div></div>
     </div>}
 
     {step === 2 && <div className="p-form-step">
-      <label className="p-field"><span>توضیح پروژه <small>اختیاری، ولی هر چه دقیق‌تر بهتر</small></span><textarea rows={6} value={details} onChange={e => setDetails(e.target.value)} maxLength={4000} placeholder="هدف سایت، مخاطبان، سایت‌های نمونه‌ای که دوست داری، یا هر چیزی که در لیست نبود." /></label>
-      <div className="p-field"><span>از چه راهی پیگیری کنم؟</span><div className="p-chips">{contactMethods.map(c => <button key={c} type="button" aria-pressed={contact === c} className={contact === c ? "on" : ""} onClick={() => setContact(c)}>{c}</button>)}</div></div>
+      <label className="p-field"><span>توضیح پروژه <small>اختیاری، ولی هر چه دقیق‌تر بهتر</small></span><textarea rows={6} dir="auto" value={details} onChange={e => setDetails(e.target.value)} maxLength={4000} placeholder="هدف سایت، مخاطبان، سایت‌های نمونه‌ای که دوست داری، یا هر چیزی که در لیست نبود." /></label>
+      <div className="p-field"><span id="of-contact-label">از چه راهی پیگیری کنم؟</span><div className="p-chips" role="group" aria-labelledby="of-contact-label">{contactMethods.map(c => <button key={c} type="button" aria-pressed={contact === c} className={contact === c ? "on" : ""} onClick={() => setContact(c)}>{c}</button>)}</div></div>
       <div className="p-review">
-        <div><small>پروژه</small><strong>{title || "—"}</strong></div>
+        <div><small>پروژه</small><strong dir="auto">{title || "—"}</strong></div>
         <div><small>نوع و اندازه</small><strong>{projectType} · {pkg}</strong></div>
         <div><small>بودجه و زمان</small><strong>{budget} · {timeline}</strong></div>
         {features.length > 0 && <div><small>امکانات</small><strong>{features.join("، ")}</strong></div>}

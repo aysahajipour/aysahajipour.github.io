@@ -4,11 +4,11 @@ import { formatUsd, packagesFor } from "@/lib/packages";
 import "./starter-packages.css";
 
 /** USD starter packages for the international pages (EN, FR, AR). */
-export default function StarterPackages({ lang }: { lang: Locale }) {
+export default function StarterPackages({ lang, kicker }: { lang: Locale; kicker: string }) {
   const p = packagesFor(lang);
   if (!p) return null;
   return <section className="v2-packages" id="pricing" aria-labelledby="pricing-title"><div className="v2-wrap">
-    <div className="v2-section-label"><span aria-hidden="true">PRICING / STARTER PACKAGES</span><span>{p.label}</span></div>
+    <div className="v2-section-label"><span aria-hidden="true">{kicker}</span><span>{p.label}</span></div>
     <div className="v2-packages-heading"><h2 id="pricing-title">{p.titleA} <em>{p.titleB}</em></h2><p>{p.body}</p></div>
     <div className="v2-packages-grid">{p.items.map((item, i) => <article key={item.id} className="v2-package">
       <span className="v2-package-n" aria-hidden="true">0{i + 1}</span>

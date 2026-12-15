@@ -61,7 +61,7 @@
     media.textContent = "";
     const src = item.querySelector(".work-media img, .work-media svg");
     const clone = src.cloneNode(true);
-    if (clone.tagName === "IMG") { clone.removeAttribute("loading"); clone.className = ""; clone.style.objectPosition = getComputedStyle(src).objectPosition; }
+    if (clone.tagName === "IMG") { clone.removeAttribute("loading"); clone.removeAttribute("srcset"); clone.removeAttribute("sizes"); clone.className = ""; clone.style.objectPosition = getComputedStyle(src).objectPosition; }
     media.className = "lb-media " + Array.from(item.querySelector(".work-media").classList).filter((c) => c.startsWith("tint-")).join(" ");
     media.append(clone);
     $("[data-lb-cat]", lb).textContent = item.querySelector(".work-cat").textContent + " · " + p.year;

@@ -36,6 +36,8 @@ jobs:
           # Row Level Security in supabase/schema.sql protects the data. Repository variables override them.
           # Never put the secret / service_role key here.
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://qmpkvzyjmegskzvqrmls.supabase.co' }}
+          # Optional CAPTCHA on sign-up/login (see supabase/README.md). Leave unset to disable.
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_PlpcrslLbA-Um3dulTHo0w_lEd7UyKv' }}
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -2,10 +2,11 @@
  * Demo backend kept in this browser's localStorage. It lets the panels work
  * before a real backend is connected; nothing leaves the visitor's device.
  */
-import { PanelError, type Backend, type Message, type Order, type Profile } from "./types";
+import { PanelError, type AdminOrderPatch, type Backend, type Message, type Order, type Profile } from "./types";
 
 type Account = Profile & { password: string };
-type Db = { accounts: Account[]; orders: Order[]; messages: Message[]; session: string | null };
+/** reads: account id → order id → when that account last opened the order. */
+type Db = { accounts: Account[]; orders: Order[]; messages: Message[]; session: string | null; reads?: Record<string, Record<string, string>> };
 
 const KEY = "aysa-panel-demo-v1";
 export const DEMO_ADMIN = { email: "admin@demo.local", password: "demo-admin" };
@@ -16,6 +17,9 @@ async function hash(text: string) {
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
 }
 const now = () => new Date().toISOString();
+// Same texts as supabase.ts so the demo behaves exactly like the live panel.
+const STALE_QUOTE = "این سفارش در این فاصله تغییر کرده است (مثلاً برآورد عوض شده). صفحه را به‌روز کن، برآورد تازه را ببین و دوباره تأیید کن.";
+const STALE_ADMIN = "این سفارش در این فاصله تغییر کرده است (مثلاً مشتری پیام داده یا لغو کرده). صفحه را به‌روز کن و دوباره ذخیره کن.";
 const id = () => crypto.randomUUID();
 
 async function load(): Promise<Db> {
@@ -26,6 +30,9 @@ async function load(): Promise<Db> {
     db.accounts.push({ id: id(), email: DEMO_ADMIN.email, full_name: "مدیر نمایشی", phone: "", role: "admin", created_at: now(), password: await hash(DEMO_ADMIN.password) });
     save(db);
   }
+  // Demo data saved by an older version of the panel lacks the newer order fields.
+  db.orders = db.orders.map(o => ({ ...o, accepted_quote: o.accepted_quote ?? "", accepted_at: o.accepted_at ?? null, last_activity_at: o.last_activity_at ?? o.updated_at }));
+  db.reads ??= {};
   return db;
 }
 function save(db: Db) { localStorage.setItem(KEY, JSON.stringify(db)); }
@@ -70,6 +77,7 @@ export function createLocalBackend(): Backend {
       db.session = account.id;
       save(db); emit();
     },
+    async resendConfirmation() { throw new PanelError("در حالت نمایشی ایمیلی فرستاده نمی‌شود."); },
     async signOut() { const db = await load(); db.session = null; save(db); emit(); },
     async requestPasswordReset() { throw new PanelError("در حالت نمایشی ایمیل بازیابی فرستاده نمی‌شود."); },
     async updatePassword(password) { const { db, account } = await me(); account.password = await hash(password); save(db); },
@@ -81,7 +89,8 @@ export function createLocalBackend(): Backend {
     },
     async createOrder(input) {
       const { db, account } = await me();
-      const order: Order = { ...input, id: id(), user_id: account.id, status: "new", quote: "", admin_note: "", created_at: now(), updated_at: now() };
+      const at = now();
+      const order: Order = { ...input, id: id(), user_id: account.id, status: "new", quote: "", admin_note: "", accepted_quote: "", accepted_at: null, created_at: at, updated_at: at, last_activity_at: at };
       db.orders.push(order); save(db);
       return order;
     },
@@ -89,13 +98,16 @@ export function createLocalBackend(): Backend {
       const { db, account } = await me();
       const order = db.orders.find(o => o.id === orderId && o.user_id === account.id);
       if (!order || !["new", "reviewing", "quoted"].includes(order.status)) throw new PanelError("این سفارش دیگر قابل لغو نیست.");
-      order.status = "cancelled"; order.updated_at = now(); save(db);
+      const at = now();
+      Object.assign(order, { status: "cancelled", updated_at: at, last_activity_at: at }); save(db);
     },
-    async acceptQuote(orderId) {
+    async acceptQuote(orderId, seen) {
       const { db, account } = await me();
       const order = db.orders.find(o => o.id === orderId && o.user_id === account.id);
-      if (!order || order.status !== "quoted") throw new PanelError("وضعیت این سفارش عوض شده است؛ صفحه را دوباره بارگذاری کن.");
-      order.status = "in_progress"; order.updated_at = now(); save(db);
+      // Same rule as accept_quote() in schema.sql: only a changed quote text makes it stale.
+      if (!order || order.status !== "quoted" || !order.quote.trim() || order.quote !== seen.quote) throw new PanelError(STALE_QUOTE, "stale");
+      const at = now();
+      Object.assign(order, { status: "in_progress", accepted_quote: order.quote, accepted_at: at, updated_at: at, last_activity_at: at }); save(db);
     },
     async messages(orderId) {
       const { db, account } = await me();
@@ -106,9 +118,24 @@ export function createLocalBackend(): Backend {
     async sendMessage(orderId, body) {
       const { db, account } = await me();
       const order = db.orders.find(o => o.id === orderId);
-      if (!order || (order.user_id !== account.id && account.role !== "admin")) throw new PanelError("سفارش پیدا نشد.");
-      db.messages.push({ id: id(), order_id: orderId, sender_id: account.id, from_admin: account.role === "admin", body, created_at: now() });
-      order.updated_at = now(); save(db);
+      const asAdmin = account.role === "admin";
+      if (!order || (order.user_id !== account.id && !asAdmin)) throw new PanelError("سفارش پیدا نشد.");
+      if (!asAdmin && ["cancelled", "delivered"].includes(order.status)) throw new PanelError("این سفارش بسته شده است و دیگر نمی‌شود برایش پیام فرستاد.");
+      const at = now();
+      db.messages.push({ id: id(), order_id: orderId, sender_id: account.id, from_admin: asAdmin, body, created_at: at });
+      // Same rule as schema.sql: only a customer's message counts as a change to the order row.
+      order.last_activity_at = at;
+      if (!asAdmin) order.updated_at = at;
+      save(db);
+    },
+    async markRead(orderId) {
+      const { db, account } = await me();
+      const reads = (db.reads ??= {});
+      (reads[account.id] ??= {})[orderId] = now(); save(db);
+    },
+    async reads() {
+      const { db, account } = await me();
+      return new Map(Object.entries(db.reads?.[account.id] ?? {}));
     },
 
     async adminOrders() {
@@ -121,8 +148,13 @@ export function createLocalBackend(): Backend {
       const { db } = await admin();
       const order = db.orders.find(o => o.id === orderId);
       if (!order) throw new PanelError("سفارش پیدا نشد.");
-      if (expectedUpdatedAt && order.updated_at !== expectedUpdatedAt) throw new PanelError("این سفارش در این فاصله تغییر کرده است. صفحه را به‌روز کن و دوباره ذخیره کن.");
-      Object.assign(order, patch, { updated_at: now() }); save(db);
+      if (expectedUpdatedAt && order.updated_at !== expectedUpdatedAt) throw new PanelError(STALE_ADMIN, "stale");
+      const next = { ...order, ...patch };
+      if (next.status === "quoted" && !next.quote.trim() && (order.status !== "quoted" || next.quote !== order.quote)) throw new PanelError("برای وضعیت «پیش‌فاکتور» اول متن برآورد زمان و هزینه را بنویس.", "quote_required");
+      // Same rule as schema.sql: a save that changes nothing keeps updated_at as it was.
+      if ((Object.keys(patch) as (keyof AdminOrderPatch)[]).every(k => patch[k] === order[k])) return;
+      const at = now();
+      Object.assign(order, patch, { updated_at: at }, next.status !== order.status ? { last_activity_at: at } : {}); save(db);
     },
     async adminUsers() {
       const { db } = await admin();

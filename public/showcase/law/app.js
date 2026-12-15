@@ -361,6 +361,10 @@
     const err = $("#err-" + state.step);
     if (!validate(state.step)) {
       if (err) err.hidden = false;
+      // move focus to the first control of the step that still needs an answer
+      const panel = panels[state.step - 1];
+      const target = $("input:checked", panel) || $("input:not([disabled]), select, textarea, button:not([disabled]):not([hidden])", panel);
+      if (target) target.focus();
       return;
     }
     if (err) err.hidden = true;

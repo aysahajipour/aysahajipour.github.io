@@ -369,45 +369,52 @@ function saveFavs() {
 
 const favs = loadFavs();
 
-/* ---------- painted photos: three illustrations, each listing gets its own crop ---------- */
+/* ---------- painted photos: a few illustrations, each listing gets its own crop ---------- */
 
 const IMG = {
   villa: "../../demos/cartoon/realestate-hero.webp",
   block: "../../demos/cartoon/realestate-3.webp",
-  room: "../../demos/cartoon/realestate-2.webp"
+  room: "../../demos/cartoon/realestate-2.webp",
+  living: "../../demos/cartoon/interior-hero.webp",
+  kitchen: "../../demos/cartoon/interior-3.webp",
+  office: "../../demos/cartoon/law-2.webp"
 };
+const IMG_W = { villa: 1600, living: 1600 };
 
 /* [image, object-position, zoom, optional filter] */
 const CROPS = {
   "l-niavaran": ["villa", "12% 50%", 1],
   "l-zaferan": ["block", "60% 50%", 1],
   "l-nowshahr": ["room", "50% 60%", 1],
-  "l-zaferan-apt": ["block", "88% 30%", 1.7],
+  "l-zaferan-apt": ["kitchen", "70% 55%", 1.15],
   "l-vanak-apt": ["block", "55% 100%", 1.6, "brightness(1.08) saturate(.95)"],
-  "l-pasdaran-apt": ["room", "14% 72%", 1.6, "saturate(.9) brightness(1.06)"],
-  "l-elahiyeh-pent": ["villa", "26% 82%", 1.7],
+  "l-pasdaran-apt": ["living", "22% 62%", 1.1],
+  "l-elahiyeh-pent": ["room", "20% 75%", 1.6],
   "l-lavasan-villa": ["villa", "4% 18%", 1.5, "hue-rotate(-8deg) saturate(1.05)"],
-  "l-vanak-office": ["room", "72% 20%", 1.9],
+  "l-vanak-office": ["office", "45% 55%", 1],
   "l-lavasan-land": ["villa", "60% 60%", 2.4, "saturate(1.1)"],
-  "l-nowshahr-land": ["block", "6% 62%", 2.2, "brightness(1.05)"],
-  "l-pasdaran-office-rent": ["room", "6% 18%", 1.9],
+  "l-nowshahr-land": ["villa", "72% 100%", 1.3, "brightness(1.05)"],
+  "l-pasdaran-office-rent": ["office", "88% 40%", 1.5],
   "l-zaferan-rent": ["room", "42% 70%", 1.35],
   "l-vanak-rent": ["block", "12% 62%", 1.7, "saturate(.92)"],
-  "l-pasdaran-rent": ["room", "96% 66%", 1.9],
-  "l-lavasan-rent": ["villa", "22% 62%", 1.35, "brightness(1.05) saturate(.95)"]
+  "l-pasdaran-rent": ["kitchen", "50% 60%", 1.05],
+  "l-lavasan-rent": ["living", "72% 62%", 1.25]
 };
 
 const ALTS = {
   villa: "تصویرسازی ویلای شیشه‌ای با استخر و منظره‌ی شهر در غروب",
   block: "تصویرسازی ساختمان آپارتمانی با بالکن‌های روشن و درختان",
-  room: "تصویرسازی نشیمن گرم با پنجره‌ی بلند رو به شهر"
+  room: "تصویرسازی نشیمن گرم با پنجره‌ی بلند رو به شهر",
+  living: "تصویرسازی نشیمن روشن با کاناپه‌ی سفالی و درخت زیتون",
+  kitchen: "تصویرسازی آشپزخانه با جزیره‌ی مرمر و صندلی‌های مخمل",
+  office: "تصویرسازی اتاق جلسه با قفسه‌ی کتاب و صندلی‌های چرمی"
 };
 
 function photoHtml(l, alt, eager) {
   const c = CROPS[l.id] || ["block", "50% 50%", 1];
   const style = `--pos:${c[1]};--z:${c[2]};${c[3] ? "--fx:" + c[3] + ";" : ""}`;
-  const w = c[0] === "villa" ? 1600 : 1200;
-  return `<img class="crop" src="${IMG[c[0]]}" alt="${esc(alt)}" width="${w}" height="900" style="${style}">`;
+  const w = IMG_W[c[0]] || 1200;
+  return `<img class="crop" src="${IMG[c[0]]}" alt="${esc(alt)}" width="${w}" height="900"${eager ? "" : ' loading="lazy" decoding="async"'} style="${style}">`;
 }
 
 function altFor(l) {

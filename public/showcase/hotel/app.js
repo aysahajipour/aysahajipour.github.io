@@ -1064,6 +1064,7 @@
 
   const lightbox = $("lightbox");
   const lightboxImg = $("lightbox-img");
+  const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
   let lightboxIndex = 0;
 
   function visibleGalleryButtons() {
@@ -1140,7 +1141,8 @@
       const buttons = visibleGalleryButtons();
       const opener = buttons[lightboxIndex];
       if (opener) opener.focus();
-      lightboxImg.removeAttribute("src");
+      lightboxImg.src = BLANK_IMG;
+      lightboxImg.alt = "";
     });
   }
 

@@ -4,7 +4,7 @@
   --bg:#f7f6f2;--fg:#14171c;--muted:#5d636d;--card:#ffffff;--line:#e3e1da;--soft:#efede7;
   --r:14px;--r-btn:999px;
   container-type:inline-size;position:relative;background:var(--bg);color:var(--fg);
-  font-family:"Vazirmatn Variable",Tahoma,sans-serif;direction:rtl;text-align:right;line-height:1.8;
+  font-family:var(--font-body);direction:rtl;text-align:right;line-height:1.8;
   -webkit-font-smoothing:antialiased;
 }
 .sp-warm{--bg:#f5eee4;--fg:#2a1c13;--muted:#76624f;--card:#fcf8f2;--line:#e5d8c6;--soft:#efe4d4}
@@ -87,7 +87,7 @@
 .sp-split .sp-booking,.sp-editorial .sp-booking{margin-top:24px}
 .sp-booking>div{padding:6px 18px;border-inline-start:1px solid var(--line)}
 .sp-booking>div:first-child{border:0}
-.sp-booking small{display:block;font-size:11px;color:var(--muted)}
+.sp-booking small{display:block;font-size:12px;color:var(--muted)}
 .sp-booking strong{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
 .sp-booking strong svg{color:var(--muted)}
 
@@ -174,7 +174,7 @@
   .sp-stats{gap:10px;padding-top:40px}
   .sp-stats div{padding-inline-start:10px}
   .sp-stats strong{font-size:20px}
-  .sp-stats span{font-size:11px}
+  .sp-stats span{font-size:12px}
   .sp-section{padding:36px 6%}
   .sp-cards,.sp-items{grid-template-columns:1fr;gap:12px}
   .sp-card{padding:20px;display:grid;grid-template-columns:auto 1fr;column-gap:14px}

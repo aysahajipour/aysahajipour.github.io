@@ -11,6 +11,7 @@ export const dynamic = "force-static";
  */
 export function GET() {
   const u = (path: string) => `${site.url}${path}`;
+  const price = (id: string) => formatUsd(packages.en.items.find(p => p.id === id)!.fromUsd);
   const starter = packages.en.items.map(p => `- ${p.name}: from ${formatUsd(p.fromUsd)} (${p.time.toLowerCase()}). ${p.summary} Includes: ${p.includes.join("; ")}.`).join("\n") + `\n- ${packages.en.custom.name}: ${packages.en.custom.price.toLowerCase()}. ${packages.en.custom.summary} Examples: ${packages.en.custom.includes.slice(0, 3).join("; ")}.`;
   const body = `# Aisa Hajipour (آیسا حاجی‌پور)
 
@@ -34,12 +35,12 @@ ${starter}
 
 ## Services
 
-- AI chatbot on your data (RAG over documents, website or FAQ; OpenAI, Claude or open-source models). From $250.
-- Add AI to an existing product (summaries, translation, classification, smart search, with output validation and retries). From $200.
+- AI chatbot on your data (RAG over documents, website or FAQ; OpenAI, Claude or open-source models). From ${price("ai-assistant")}.
+- Add AI to an existing product (summaries, translation, classification, smart search, with output validation and retries). Quote after review.
 - Self-hosted LLM setup: open models on your own GPUs behind an OpenAI-compatible API (vLLM, API keys, rate limits, load balancing, Prometheus). Quote after review.
-- Backend & REST API (ASP.NET Core, Go, FastAPI or Node.js; auth, database, payments, Docker deployment). From $300.
+- Backend & REST API (ASP.NET Core, Go, FastAPI or Node.js; auth, database, payments, Docker deployment). Custom web apps from ${price("web-app")}.
 - Full-stack MVP (React/TypeScript frontend, backend, database, auth, admin and monitoring panels). Quote after review.
-- Custom business websites and online shops (Next.js, technical SEO, Core Web Vitals).
+- Custom business websites and online shops (Next.js, technical SEO, Core Web Vitals). One-page sites from ${price("landing")}.
 - Telegram bots and automation; deployment, fixing and maintenance (Docker, Linux/VPS).
 
 ## Shipped work (in production)
@@ -55,7 +56,7 @@ C#, ASP.NET Core 8, Python, FastAPI, Go, Node.js, TypeScript, React, Next.js, Po
 ## Pages
 
 - [English home](${u("/en/")}) · [Français](${u("/fr/")}) · [العربية](${u("/ar/")}) · [فارسی](${u("/")})
-- [Live demo studio (Persian)](${u("/demo/")}): build a live preview of a restaurant, clinic, shop, real-estate, hotel or fitness website.
+- [Live demo studio (Persian)](${u("/demo/")}): build a live preview of a restaurant, clinic, online shop, real-estate, hotel, fitness, beauty salon, law firm, interior design or education website (10 templates).
 
 ## Optional
 

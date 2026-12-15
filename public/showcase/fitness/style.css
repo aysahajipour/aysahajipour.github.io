@@ -60,7 +60,7 @@ p {
 }
 
 main section {
-  scroll-margin-top: 100px;
+  scroll-margin-top: 112px;
 }
 
 /* ---------- Type ---------- */
@@ -196,7 +196,7 @@ main section {
 
 .site-header {
   position: sticky;
-  top: 37px;
+  top: 44px;
   z-index: 50;
   background: rgba(251, 250, 247, 0.9);
   backdrop-filter: blur(14px) saturate(1.4);

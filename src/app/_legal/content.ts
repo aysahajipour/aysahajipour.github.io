@@ -1,0 +1,108 @@
+import type { Locale } from "@/i18n/config";
+
+/** Privacy policy and terms, translated faithfully from the Persian originals. */
+type Block = { h: string; p?: string; ul?: string[] };
+export type LegalDoc = { metaTitle: string; title: string; description: string; intro: string; blocks: Block[] };
+export type LegalKind = "privacy" | "terms";
+
+export const legalUi: Record<Locale, { home: string; privacy: string; terms: string; updated: string; contactTitle: string; contactA: string; contactB: string }> = {
+  fa: { home: "صفحهٔ اصلی", privacy: "حریم خصوصی", terms: "شرایط استفاده", updated: "آخرین به‌روزرسانی: ۲۳ آذر ۱۴۰۵", contactTitle: "تماس", contactA: "برای هر پرسش دربارهٔ این صفحه به", contactB: "ایمیل بزنید." },
+  en: { home: "Home", privacy: "Privacy", terms: "Terms of use", updated: "Last updated: 14 December 2026", contactTitle: "Contact", contactA: "For any question about this page, email", contactB: "" },
+  fr: { home: "Accueil", privacy: "Confidentialité", terms: "Conditions d’utilisation", updated: "Dernière mise à jour : 14 décembre 2026", contactTitle: "Contact", contactA: "Pour toute question sur cette page, écrivez à", contactB: "" },
+  ar: { home: "الصفحة الرئيسية", privacy: "الخصوصية", terms: "شروط الاستخدام", updated: "آخر تحديث: ١٤ ديسمبر ٢٠٢٦", contactTitle: "التواصل", contactA: "لأي سؤال حول هذه الصفحة، راسلني على", contactB: "" },
+};
+
+export const legal: Record<LegalKind, Record<Locale, LegalDoc>> = {
+  privacy: {
+    fa: {
+      metaTitle: "حریم خصوصی", title: "سیاست حریم خصوصی",
+      description: "چه اطلاعاتی در سایت آیسا حاجی‌پور ذخیره می‌شود و چطور از آن استفاده می‌شود.",
+      intro: "این سایت متعلق به آیسا حاجی‌پور، طراح و توسعه‌دهندهٔ مستقل وب، است. این صفحه توضیح می‌دهد وقتی حساب می‌سازید یا سفارش ثبت می‌کنید چه اطلاعاتی نگه داشته می‌شود.",
+      blocks: [
+        { h: "چه اطلاعاتی جمع می‌شود", ul: ["نام، ایمیل و (اگر وارد کنید) شمارهٔ تماس، هنگام ثبت‌نام.", "اگر با گوگل وارد شوید: فقط نام، ایمیل و تصویر پروفایل حساب گوگل شما. به هیچ دادهٔ دیگری از حساب گوگل شما دسترسی ندارم.", "جزئیات سفارش‌ها و پیام‌هایی که در پنل می‌نویسید."] },
+        { h: "برای چه استفاده می‌شود", p: "فقط برای ورود شما به پنل، انجام سفارش و پاسخ دادن به پیام‌ها. اطلاعات شما فروخته نمی‌شود، برای تبلیغات استفاده نمی‌شود و در اختیار کسی جز مدیر سایت قرار نمی‌گیرد." },
+        { h: "کجا نگه داشته می‌شود", p: "داده‌ها در سرویس Supabase (سرور اروپا) با دسترسی محدود نگه داشته می‌شوند. هر کاربر فقط سفارش‌ها و پیام‌های خودش را می‌بیند." },
+        { h: "حذف اطلاعات", p: "هر زمان بخواهید، با یک ایمیل حساب و همهٔ اطلاعاتتان حذف می‌شود." },
+      ],
+    },
+    en: {
+      metaTitle: "Privacy", title: "Privacy policy",
+      description: "What information the Aisa Hajipour website stores and how it is used.",
+      intro: "This website belongs to Aisa Hajipour, an independent web designer and developer. This page explains what information is kept when you create an account or place an order.",
+      blocks: [
+        { h: "What is collected", ul: ["Your name, email and (if you enter it) phone number when you sign up.", "If you sign in with Google: only your Google account’s name, email and profile picture. I have no access to any other data in your Google account.", "The details of your orders and the messages you write in the panel."] },
+        { h: "What it is used for", p: "Only to sign you in to the panel, carry out your order and reply to your messages. Your information is never sold, never used for advertising and never shared with anyone other than the site’s administrator." },
+        { h: "Where it is stored", p: "Data is kept on Supabase (servers in Europe) with restricted access. Each user sees only their own orders and messages." },
+        { h: "Deleting your data", p: "Whenever you like, one email is enough to delete your account and all of your information." },
+      ],
+    },
+    fr: {
+      metaTitle: "Confidentialité", title: "Politique de confidentialité",
+      description: "Les informations conservées par le site d’Aisa Hajipour et la façon dont elles sont utilisées.",
+      intro: "Ce site appartient à Aisa Hajipour, conceptrice et développeuse web indépendante. Cette page explique quelles informations sont conservées lorsque vous créez un compte ou passez une commande.",
+      blocks: [
+        { h: "Informations collectées", ul: ["Votre nom, votre e-mail et (si vous le saisissez) votre numéro de téléphone lors de l’inscription.", "Si vous vous connectez avec Google : uniquement le nom, l’e-mail et la photo de profil de votre compte Google. Je n’ai accès à aucune autre donnée de votre compte Google.", "Le détail de vos commandes et les messages que vous écrivez dans l’espace client."] },
+        { h: "À quoi elles servent", p: "Uniquement à vous connecter à l’espace client, à réaliser votre commande et à répondre à vos messages. Vos informations ne sont jamais vendues, jamais utilisées à des fins publicitaires et ne sont communiquées à personne d’autre que l’administratrice du site." },
+        { h: "Où elles sont conservées", p: "Les données sont conservées sur Supabase (serveurs en Europe) avec un accès restreint. Chaque utilisateur ne voit que ses propres commandes et messages." },
+        { h: "Suppression des données", p: "À tout moment, un simple e-mail suffit pour supprimer votre compte et l’ensemble de vos informations." },
+      ],
+    },
+    ar: {
+      metaTitle: "الخصوصية", title: "سياسة الخصوصية",
+      description: "ما المعلومات التي يحفظها موقع آيسا حاجي بور وكيف تُستخدم.",
+      intro: "هذا الموقع ملك لآيسا حاجي بور، مصمّمة ومطوّرة ويب مستقلة. توضّح هذه الصفحة ما المعلومات التي تُحفظ عند إنشاء حساب أو تقديم طلب.",
+      blocks: [
+        { h: "ما المعلومات التي تُجمع", ul: ["الاسم والبريد الإلكتروني و(إن أدخلته) رقم الهاتف عند التسجيل.", "إذا سجّلت الدخول بحساب Google: الاسم والبريد الإلكتروني وصورة الملف الشخصي لحسابك فقط. لا أصل إلى أي بيانات أخرى في حسابك على Google.", "تفاصيل الطلبات والرسائل التي تكتبها في اللوحة."] },
+        { h: "فيمَ تُستخدم", p: "فقط لتسجيل دخولك إلى اللوحة، وتنفيذ طلبك، والرد على رسائلك. لا تُباع معلوماتك، ولا تُستخدم للإعلانات، ولا يطّلع عليها أحد سوى مديرة الموقع." },
+        { h: "أين تُحفظ", p: "تُحفظ البيانات في خدمة Supabase (خوادم في أوروبا) بصلاحيات وصول محدودة. لا يرى كل مستخدم إلا طلباته ورسائله." },
+        { h: "حذف المعلومات", p: "متى شئت، تكفي رسالة بريد إلكتروني واحدة لحذف حسابك وجميع معلوماتك." },
+      ],
+    },
+  },
+  terms: {
+    fa: {
+      metaTitle: "شرایط استفاده", title: "شرایط استفاده",
+      description: "شرایط استفاده از سایت و پنل سفارش آیسا حاجی‌پور.",
+      intro: "با ساخت حساب یا ثبت سفارش در این سایت، این شرایط را می‌پذیرید.",
+      blocks: [
+        { h: "ثبت سفارش", p: "ثبت سفارش در پنل یک درخواست است و تعهدی ایجاد نمی‌کند. قیمت و زمان تحویل بعد از بررسی اعلام می‌شود و کار فقط پس از تأیید شما شروع می‌شود." },
+        { h: "حساب کاربری", p: "شما مسئول درستی اطلاعات حساب و حفظ رمز آن هستید. حساب‌هایی که برای سوءاستفاده یا ارسال هرزنامه استفاده شوند غیرفعال می‌شوند." },
+        { h: "محتوا و مالکیت", p: "محتوایی که برای پروژه می‌فرستید متعلق به خود شماست. پس از تسویه، حق استفاده از کار تحویل‌شده با شماست، مگر آنکه در توافق پروژه چیز دیگری آمده باشد." },
+        { h: "تغییرات", p: "این شرایط ممکن است به‌روز شود. تاریخ آخرین تغییر بالای همین صفحه نوشته می‌شود." },
+      ],
+    },
+    en: {
+      metaTitle: "Terms of use", title: "Terms of use",
+      description: "Terms of use for Aisa Hajipour’s website and order panel.",
+      intro: "By creating an account or placing an order on this website, you accept these terms.",
+      blocks: [
+        { h: "Placing an order", p: "An order placed in the panel is a request and creates no obligation. The price and delivery time are given after review, and work starts only once you approve them." },
+        { h: "Your account", p: "You are responsible for keeping your account details accurate and your password safe. Accounts used for abuse or spam are deactivated." },
+        { h: "Content and ownership", p: "The content you send for a project remains yours. Once the project is paid for, you hold the right to use the delivered work, unless the project agreement says otherwise." },
+        { h: "Changes", p: "These terms may be updated. The date of the latest change is shown at the top of this page." },
+      ],
+    },
+    fr: {
+      metaTitle: "Conditions d’utilisation", title: "Conditions d’utilisation",
+      description: "Conditions d’utilisation du site et de l’espace de commande d’Aisa Hajipour.",
+      intro: "En créant un compte ou en passant une commande sur ce site, vous acceptez ces conditions.",
+      blocks: [
+        { h: "Passer une commande", p: "Une commande passée dans l’espace client est une demande et n’engage à rien. Le prix et le délai de livraison sont communiqués après étude, et le travail ne commence qu’après votre accord." },
+        { h: "Votre compte", p: "Vous êtes responsable de l’exactitude des informations de votre compte et de la confidentialité de votre mot de passe. Les comptes utilisés de manière abusive ou pour envoyer du spam sont désactivés." },
+        { h: "Contenus et propriété", p: "Les contenus que vous envoyez pour un projet restent les vôtres. Une fois le projet réglé, le droit d’utiliser le travail livré vous revient, sauf mention contraire dans l’accord de projet." },
+        { h: "Modifications", p: "Ces conditions peuvent être mises à jour. La date de la dernière modification figure en haut de cette page." },
+      ],
+    },
+    ar: {
+      metaTitle: "شروط الاستخدام", title: "شروط الاستخدام",
+      description: "شروط استخدام موقع آيسا حاجي بور ولوحة الطلبات.",
+      intro: "بإنشاء حساب أو تقديم طلب في هذا الموقع، فإنك توافق على هذه الشروط.",
+      blocks: [
+        { h: "تقديم الطلب", p: "تقديم الطلب في اللوحة هو مجرد طلب ولا يُنشئ أي التزام. يُعلَن السعر وموعد التسليم بعد المراجعة، ولا يبدأ العمل إلا بعد موافقتك." },
+        { h: "الحساب", p: "أنت مسؤول عن صحة معلومات حسابك والحفاظ على كلمة مروره. تُعطَّل الحسابات التي تُستخدم لإساءة الاستخدام أو لإرسال الرسائل المزعجة." },
+        { h: "المحتوى والملكية", p: "المحتوى الذي ترسله للمشروع ملك لك. بعد السداد، يعود إليك حق استخدام العمل المسلَّم، ما لم ينص اتفاق المشروع على خلاف ذلك." },
+        { h: "التغييرات", p: "قد تُحدَّث هذه الشروط. يُذكر تاريخ آخر تغيير أعلى هذه الصفحة." },
+      ],
+    },
+  },
+};

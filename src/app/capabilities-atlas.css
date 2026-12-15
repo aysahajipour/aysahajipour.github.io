@@ -9,21 +9,21 @@
 .cap-stats>div:last-child b{font:800 clamp(16px,1.6vw,21px)/1.6 Arial,sans-serif;letter-spacing:.06em;text-align:start}
 .cap-stats span{font-size:12px;color:#a9c0dd}
 .cap-stats>div:nth-child(1) b{color:#7cecf1}.cap-stats>div:nth-child(2) b{color:#b6a1ff}.cap-stats>div:nth-child(3) b{color:#75f0b4}.cap-stats>div:nth-child(4) b{color:#ff91bf}
-.cap-hint{margin-top:12px;font-size:11px;color:#8ea7c7}
+.cap-hint{margin-top:12px;font-size:12px;color:#8ea7c7}
 .cap-explain{margin-top:12px;padding:13px 14px;background:#22395b;border-inline-start:3px solid var(--cap-accent);font-size:12px;line-height:1.85;color:#d3e2f3;animation:capIn .22s ease-out}
 @keyframes capIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.cap-explain{animation:none}}
 .cap-explain-head,.cap-g-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px}
 .cap-explain-head strong,.cap-g-head strong{font:700 13px Arial,sans-serif;color:var(--cap-accent);direction:ltr}
-.cap-explain-head span,.cap-g-head span{font-size:10.5px;color:#9fb6d4;border:1px solid #4b6690;padding:1px 7px;white-space:nowrap}
+.cap-explain-head span,.cap-g-head span{font-size:12px;color:#9fb6d4;border:1px solid #4b6690;padding:1px 7px;white-space:nowrap}
 .capabilities .cap-explain p,.capabilities .cap-glossary-list p{margin:0;font-size:12px;line-height:1.9;color:inherit;max-width:none}
 .capabilities .cap-explain-like{margin-top:6px;color:#f3e7ff;display:flex;gap:6px;align-items:baseline}
 .cap-explain-like svg{color:var(--cap-accent);flex:none;transform:translateY(2px)}
-.capabilities .cap-explain-used{margin-top:6px;font-size:11px;color:#a6f1cc}
+.capabilities .cap-explain-used{margin-top:6px;font-size:12px;color:#a6f1cc}
 .cap-explain-used span{color:#7ea0c8}
 /* card 06 visual */
 .cap-visual-bot{flex-direction:column;gap:10px;background:linear-gradient(130deg,#3a3420,#1d2c4b 70%)}
-.cap-bot-flow{display:flex;align-items:center;gap:6px;font-size:10px;color:#f8ebc4}
+.cap-bot-flow{display:flex;align-items:center;gap:6px;font-size:12px;color:#f8ebc4}
 .cap-bot-flow span{border:1px dashed #d8b85b;padding:6px 8px;white-space:nowrap}
 .cap-bot-flow strong{background:#ffd36e;color:#2a2312;padding:6px 9px;white-space:nowrap}
 .cap-bot-flow i{width:14px;height:2px;background:#ffd36e}
@@ -42,19 +42,31 @@
 .cap-search input{all:unset;flex:1;font:inherit;font-size:13px;color:#fff;min-width:0}
 .cap-search:focus-within{border-color:#7cecf1}
 .cap-filters{display:flex;flex-wrap:wrap;gap:6px}
-.cap-filters button{border:1px solid #577198;background:transparent;color:#cfe0f3;font:inherit;font-size:11.5px;padding:6px 10px;min-height:34px;cursor:pointer}
+.cap-filters button{border:1px solid #577198;background:transparent;color:#cfe0f3;font:inherit;font-size:12px;padding:6px 10px;min-height:34px;cursor:pointer}
 .cap-filters button[aria-pressed="true"]{background:#7cecf1;border-color:#7cecf1;color:#1a1530;font-weight:700}
 .cap-filters button:focus-visible{outline:2px solid #7cecf1;outline-offset:2px}
 .cap-glossary-list{list-style:none;margin:0;padding:18px 24px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .cap-glossary-list li{border:1px solid #3c5780;border-top:3px solid var(--cap-accent);background:#1b3153;padding:13px 14px;color:#d3e2f3}
 .cap-g-01{--cap-accent:#7cecf1}.cap-g-02{--cap-accent:#b6a1ff}.cap-g-03{--cap-accent:#ff91bf}.cap-g-04{--cap-accent:#75f0b4}.cap-g-05{--cap-accent:#84b4ff}.cap-g-06{--cap-accent:#ffd36e}
 .cap-glossary-list .cap-explain-like{margin-top:6px;color:#f3e7ff;display:flex;gap:6px;align-items:baseline}
-.cap-glossary-list .cap-explain-used{margin-top:6px;font-size:11px;color:#a6f1cc}
+.cap-glossary-list .cap-explain-used{margin-top:6px;font-size:12px;color:#a6f1cc}
 .cap-empty{padding:0 24px 24px;color:#a9c0dd;font-size:13px}
 .cap-actions{display:flex;gap:28px;flex-wrap:wrap}
 @media(max-width:1100px){.cap-glossary-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.capabilities .capability-card,.capabilities .capability-card:nth-child(4),.capabilities .capability-card:nth-child(5),.capabilities .capability-card:last-child{grid-column:auto;min-height:400px}.cap-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.capabilities .capability-card,.capabilities .capability-card:nth-child(4),.capabilities .capability-card:nth-child(5),.capabilities .capability-card:last-child{min-height:0}.cap-glossary-list{grid-template-columns:1fr;padding:14px}.cap-glossary>summary{padding:16px;font-size:13px}.cap-glossary-tools{padding:4px 14px 14px}.cap-bot-flow{font-size:9px;gap:4px}.cap-bot-flow i{width:8px}.cap-stats>div{padding:12px 14px}}
+@media(max-width:650px){.capabilities .capability-card,.capabilities .capability-card:nth-child(4),.capabilities .capability-card:nth-child(5),.capabilities .capability-card:last-child{min-height:0}.cap-glossary-list{grid-template-columns:1fr;padding:14px}.cap-glossary>summary{padding:16px;font-size:13px}.cap-glossary-tools{padding:4px 14px 14px}.cap-bot-flow{font-size:12px;gap:4px}.cap-bot-flow i{width:8px}.cap-stats>div{padding:12px 14px}}
 .capabilities .capability-card,.capabilities .capability-card:nth-child(4),.capabilities .capability-card:nth-child(5),.capabilities .capability-card:last-child{min-height:0}
 .capabilities .capability-tags{margin-top:0}
 .capabilities .capability-card .cap-hint{margin-top:auto;padding-top:12px}
+/* Cards: chips + explanation live in .cap-card-body; on phones only the opened card shows them. */
+.cap-card-body{display:contents}
+.cap-card-more{display:none}
+@media(max-width:639px){
+  .capability-card:not(.is-open) :is(.cap-visual,.capability-tags,.cap-hint,.cap-explain){display:none}
+  .cap-card-more{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;min-height:44px;margin-top:14px;padding:8px 16px;border:1px solid var(--cap-accent,#7cecf1);background:transparent;color:#e9f3ff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .cap-card-more span{font-size:18px;line-height:1;color:var(--cap-accent,#7cecf1)}
+}
+.capabilities .capability-card-top span{font-size:12px;direction:auto;unicode-bidi:plaintext;letter-spacing:.04em}
+@media(max-width:639px){.capabilities .capability-card:not(.is-open){min-height:0}}
+.cap-card-head{display:contents}
+.cap-stats b.cap-stat-langs{font-size:clamp(15px,4.2vw,22px);white-space:nowrap;direction:ltr;unicode-bidi:isolate}

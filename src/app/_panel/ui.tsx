@@ -30,6 +30,32 @@ export function urlAuthError(): string {
   return "ورود با این لینک انجام نشد. دوباره امتحان کن؛ اگر لینک را در مرورگر دیگری باز کرده‌ای، آن را در همان مرورگری باز کن که درخواست دادی.";
 }
 
+/** Removes Supabase's ?error=… / #error=… from the address bar once the message is on screen. */
+export function clearUrlAuthError() {
+  if (typeof window === "undefined") return;
+  const { pathname, search, hash } = window.location;
+  const params = new URLSearchParams(search);
+  for (const key of ["error", "error_code", "error_description"]) params.delete(key);
+  const query = params.toString();
+  const keepHash = hash && !/(^#|&)error/.test(hash) ? hash : "";
+  window.history.replaceState(window.history.state, "", pathname + (query ? `?${query}` : "") + keepHash);
+}
+
+/** Runs `fn` every `ms` while the tab is visible, and once more when the visitor comes back to it. */
+export function usePolling(fn: () => void, ms: number, enabled = true) {
+  useEffect(() => {
+    if (!enabled) return;
+    const timer = window.setInterval(() => { if (document.visibilityState === "visible") fn(); }, ms);
+    const onVisible = () => { if (document.visibilityState === "visible") fn(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
+  }, [fn, ms, enabled]);
+}
+
+export function UnreadDot() {
+  return <span className="p-dot" role="img" aria-label="تازه" title="پیام یا تغییر تازه" />;
+}
+
 export function errorMessage(e: unknown) {
   return e instanceof PanelError ? e.message : "خطایی پیش آمد. دوباره تلاش کن.";
 }
@@ -57,6 +83,13 @@ export function usePanel() {
   return { api, profile, loading, refresh };
 }
 
+/** After sign-out: back to the default view, with no bare "#" left in the address bar. */
+export function clearViewHash() {
+  window.history.replaceState(null, "", window.location.pathname);
+  // replaceState does not fire hashchange; useHashView listens for it to reset the view.
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+
 /** Keeps the current view in the URL hash so reloads and the back button work. */
 export function useHashView<T extends string>(fallback: T): [T, string, (view: T, arg?: string) => void] {
   const [state, setState] = useState<[T, string]>([fallback, ""]);
@@ -76,8 +109,12 @@ export function useHashView<T extends string>(fallback: T): [T, string, (view: T
   const go = useCallback((view: T, arg?: string) => {
     window.location.hash = arg ? `${view}/${arg}` : view;
     window.scrollTo({ top: 0 });
-    // Move keyboard/screen-reader focus to the new view's heading.
-    window.setTimeout(() => { const h = document.querySelector<HTMLElement>(".p-main h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }, 60);
+    // Move keyboard/screen-reader focus to the new view's heading (every view has exactly one h1;
+    // while a view is still loading, to the main region instead).
+    window.setTimeout(() => {
+      const h = document.querySelector<HTMLElement>(".p-main h1") ?? document.querySelector<HTMLElement>(".p-main");
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    }, 60);
   }, []);
   return [state[0], state[1], go];
 }
@@ -101,9 +138,19 @@ type NavItem<T extends string> = { id: T; label: string; icon: React.ReactNode; 
 export function Shell<T extends string>({ title, kicker, profile, nav, active, onNav, onSignOut, children }: {
   title: string; kicker: string; profile: Profile; nav: NavItem<T>[]; active: T; onNav: (id: T) => void; onSignOut: () => void; children: React.ReactNode;
 }) {
+  // After sign-in/sign-up the auth form unmounts and focus would fall back to <body>:
+  // land it on the first view's heading instead.
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const h = document.querySelector<HTMLElement>(".p-main h1") ?? document.querySelector<HTMLElement>(".p-main");
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    }, 60);
+    return () => window.clearTimeout(t);
+  }, []);
   return <div className="p-page">
     <header className="p-top">
-      <Link href="/" className="p-logo" aria-label="صفحه اصلی"><span className="p-logo-mark">A<span>✳</span></span><span>AISA<br />HAJIPOUR</span></Link>
+      <Link prefetch={false} href="/" className="p-logo" ><span className="p-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA <br />HAJIPOUR</span><span className="p-sr"> · صفحهٔ اصلی</span></Link>
       <div className="p-top-user"><span className="p-avatar" aria-hidden="true">{(profile.full_name || profile.email).slice(0, 1)}</span><span><strong>{profile.full_name || "کاربر"}</strong><small dir="ltr">{profile.email}</small></span>
         <button type="button" className="p-top-signout" onClick={onSignOut} aria-label="خروج از حساب" title="خروج"><LogOut size={18} /></button></div>
     </header>
@@ -111,7 +158,7 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
       <nav className="p-side" aria-label={title}>
         <div className="p-side-head"><small>{kicker}</small><strong>{title}</strong></div>
         {nav.map(item => <button key={item.id} type="button" className={active === item.id ? "on" : ""} aria-current={active === item.id ? "page" : undefined} onClick={() => onNav(item.id)}>
-          {item.icon}<span>{item.label}</span>{item.badge ? <b>{item.badge.toLocaleString("fa-IR")}</b> : null}
+          {item.icon}<span>{item.label}</span>{item.badge ? <b>{item.badge.toLocaleString("fa-IR")}<span className="p-sr"> مورد تازه</span></b> : null}
         </button>)}
         <button type="button" className="p-signout" onClick={onSignOut}><LogOut size={18} /><span>خروج</span></button>
       </nav>
@@ -124,6 +171,7 @@ export function Loading() {
   return <div className="p-page p-center" aria-busy="true"><div className="p-spinner" /><p>در حال بارگذاری…</p></div>;
 }
 
-export function Empty({ title, text, action }: { title: string; text: string; action?: React.ReactNode }) {
-  return <div className="p-empty"><strong>{title}</strong><p>{text}</p>{action}</div>;
+/** `heading`: the empty state is the whole view, so its title is the view's h1. */
+export function Empty({ title, text, action, heading = false }: { title: string; text: string; action?: React.ReactNode; heading?: boolean }) {
+  return <div className="p-empty">{heading ? <h1 className="p-empty-title">{title}</h1> : <strong>{title}</strong>}<p>{text}</p>{action}</div>;
 }

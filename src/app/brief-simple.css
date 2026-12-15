@@ -26,7 +26,7 @@
 .brief-simple-form .brief-option-card.selected{border-color:#27e6f5;background:#173a52}
 .brief-simple-form .brief-option-card:has(input:focus-visible){outline:3px solid #27e6f5;outline-offset:2px}
 .brief-simple-form .brief-option-card input{position:absolute;opacity:0;pointer-events:none}
-.brief-simple-form .brief-option-marker{flex:none;min-width:34px;height:28px;padding:0 4px;display:grid;place-items:center;border-radius:6px;background:#22375a;color:#b9cbe6;font:700 11px/1 var(--font-mono)}
+.brief-simple-form .brief-option-marker{flex:none;min-width:34px;height:28px;padding:0 4px;display:grid;place-items:center;border-radius:6px;background:#22375a;color:#b9cbe6;font:700 12px/1 var(--font-mono)}
 .brief-simple-form .brief-option-card.selected .brief-option-marker{background:#27e6f5;color:#06202a}
 .brief-simple-form .brief-option-text{display:grid;min-width:0}
 .brief-simple-form .brief-option-text strong{font-size:14px;font-weight:650;color:#eef4ff;line-height:1.35}
@@ -57,3 +57,6 @@
 .brief-simple-notice{color:#7ff3d0!important}
 @media(max-width:950px){.brief-simple-grid{grid-template-columns:1fr;gap:32px}.brief-simple-copy{position:static}}
 @media(max-width:600px){.studio-home .project-brief.brief-simple{padding:64px 0 72px}.brief-simple-form{padding:18px;border-radius:12px}.brief-simple-two{grid-template-columns:1fr}.brief-simple-form .brief-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brief-simple-email{flex:1 1 100%}.brief-simple-form .brief-option-text small{display:none}.brief-simple-form .brief-option-card{min-height:48px;padding:6px 10px}}
+.brief-simple-error{margin:6px 0 0;font-size:13px;line-height:1.7;font-weight:600;color:#ffb4c8}
+.brief-simple-error-summary{margin-top:12px}
+.brief-simple-field :is(input,textarea)[aria-invalid=true]{border-color:#ff7aa2!important;box-shadow:0 0 0 1px #ff7aa2}
