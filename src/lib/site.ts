@@ -64,7 +64,8 @@ export function contentSecurityPolicy(isDev = false) {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https://wa.me mailto:",
-    turnstileOrigin ? `frame-src ${turnstileOrigin}` : "frame-src 'none'",
+    // 'self' lets the home showcase frame the static demos in /showcase.
+    `frame-src 'self'${turnstileOrigin ? ` ${turnstileOrigin}` : ""}`,
     "manifest-src 'self'",
     ...(isDev ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");

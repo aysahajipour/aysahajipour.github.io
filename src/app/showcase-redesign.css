@@ -101,3 +101,15 @@
   .studio-home .showcase-redesign .v2-showcase-panel{position:sticky;top:20px;height:561px;min-height:0}
 }
 @media(max-width:600px){.concept-art{min-height:0}.concept-thumb{width:min(60%,200px)}}
+/* Live preview: the real demo page, scaled into the frame (see LivePreview.tsx). */
+.studio-home a.concept-browser{color:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.studio-home a.concept-browser:hover{transform:translate(-2px,-2px);box-shadow:11px 11px 0 #071323,0 0 45px color-mix(in srgb,var(--concept-accent),transparent 78%)}
+.studio-home a.concept-browser:focus-visible{outline:3px solid var(--concept-accent);outline-offset:4px}
+.concept-browser-body.concept-browser-live{display:block;padding:0;background:#0d1729}
+.concept-live{position:absolute;inset:0;overflow:hidden}
+.concept-live-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.concept-live iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff;opacity:0;transition:opacity .4s ease}
+.concept-live.is-ready iframe{opacity:1}
+@media(prefers-reduced-motion:reduce){.concept-live iframe{transition:none}.studio-home a.concept-browser{transition:none}}
+@media(min-width:1051px){.studio-home .concept-browser{min-height:390px}}
+@media(max-width:600px){.studio-home .concept-browser{min-height:440px}.studio-home .showcase-redesign .v2-showcase-inner{min-height:0}}
