@@ -225,7 +225,7 @@ const fr: Dictionary = {
     timelineTitle: "Début souhaité",
     timelines: ["Décidons ensemble", "Dès que possible", "Dans un mois", "Dans 1 à 3 mois", "Je me renseigne simplement"],
     budgetTitle: "Fourchette de budget",
-    budgets: ["Après examen du projet", "Moins de 500 $", "500 $ – 1 500 $", "1 500 $ – 4 000 $", "Plus de 4 000 $"],
+    budgets: ["Après examen du projet", "Moins de 150 $", "150 $ – 300 $", "300 $ – 1 000 $", "Plus de 1 000 $"],
     budgetMarkers: ["?", "500", "1,5 k", "4 k", "+"],
     extras: "Détails supplémentaires",
     extrasHint: "facultatif : budget, délais, fonctionnalités et exemples",

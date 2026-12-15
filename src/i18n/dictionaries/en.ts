@@ -225,7 +225,7 @@ const en: Dictionary = {
     timelineTitle: "Preferred start",
     timelines: ["Let’s decide together", "As soon as possible", "Within a month", "In 1–3 months", "Just exploring"],
     budgetTitle: "Budget range",
-    budgets: ["After reviewing the project", "Under $500", "$500–$1,500", "$1,500–$4,000", "Over $4,000"],
+    budgets: ["After reviewing the project", "Under $150", "$150–$300", "$300–$1,000", "Over $1,000"],
     budgetMarkers: ["?", "500", "1.5K", "4K", "+"],
     extras: "More details",
     extrasHint: "optional: budget, timing, features and examples",

@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { formatUsd, packages } from "@/lib/packages";
+import { formatUsd, packages, usdOf, type PackageId } from "@/lib/packages";
 
 export const dynamic = "force-static";
 
@@ -11,8 +11,8 @@ export const dynamic = "force-static";
  */
 export function GET() {
   const u = (path: string) => `${site.url}${path}`;
-  const price = (id: string) => formatUsd(packages.en.items.find(p => p.id === id)!.fromUsd);
-  const starter = packages.en.items.map(p => `- ${p.name}: from ${formatUsd(p.fromUsd)} (${p.time.toLowerCase()}). ${p.summary} Includes: ${p.includes.join("; ")}.`).join("\n") + `\n- ${packages.en.custom.name}: ${packages.en.custom.price.toLowerCase()}. ${packages.en.custom.summary} Examples: ${packages.en.custom.includes.slice(0, 3).join("; ")}.`;
+  const price = (id: PackageId) => formatUsd(usdOf(id));
+  const starter = packages.en.items.map(p => `- ${p.name}: from ${price(p.id)} (${p.time.toLowerCase()}). ${p.summary} Includes: ${p.base ? `${p.base.toLowerCase()} ` : ""}${p.includes.join("; ")}.`).join("\n") + `\n- ${packages.en.custom.name}: ${packages.en.custom.price.toLowerCase()}. ${packages.en.custom.summary} Examples: ${packages.en.custom.includes.slice(0, 3).join("; ")}.`;
   const body = `# Aisa Hajipour (آیسا حاجی‌پور)
 
 > Freelance backend & AI infrastructure engineer and full-stack developer based in Iran (UTC+3:30), working remotely with clients worldwide in English, French and Persian. Builds custom websites, web apps, REST APIs, LLM chatbots (RAG) and self-hosted AI (vLLM), and deploys and runs them in production.
@@ -35,10 +35,10 @@ ${starter}
 
 ## Services
 
-- AI chatbot on your data (RAG over documents, website or FAQ; OpenAI, Claude or open-source models). From ${price("ai-assistant")}.
+- AI chatbot on your data (RAG over documents, website or FAQ; OpenAI, Claude or open-source models). Included in the Website + Online System package (from ${price("platform")}); custom assistants quoted after review.
 - Add AI to an existing product (summaries, translation, classification, smart search, with output validation and retries). Quote after review.
 - Self-hosted LLM setup: open models on your own GPUs behind an OpenAI-compatible API (vLLM, API keys, rate limits, load balancing, Prometheus). Quote after review.
-- Backend & REST API (ASP.NET Core, Go, FastAPI or Node.js; auth, database, payments, Docker deployment). Custom web apps from ${price("web-app")}.
+- Backend & REST API (ASP.NET Core, Go, FastAPI or Node.js; auth, database, payments, Docker deployment). Online systems from ${price("platform")}.
 - Full-stack MVP (React/TypeScript frontend, backend, database, auth, admin and monitoring panels). Quote after review.
 - Custom business websites and online shops (Next.js, technical SEO, Core Web Vitals). One-page sites from ${price("landing")}.
 - Telegram bots and automation; deployment, fixing and maintenance (Docker, Linux/VPS).
