@@ -9,7 +9,10 @@
 .v2-package-custom .v2-package-price strong{font-size:26px;line-height:1.2;color:#c9a6ff}
 .v2-package{display:flex;flex-direction:column;gap:12px;border:1px solid #405778;border-radius:4px;background:#182944;padding:28px 26px}
 .v2-package:hover{border-color:var(--brand-cyan);box-shadow:0 0 0 1px #27e6f533}
-.v2-package-n{font:13px var(--font-label);color:#c9a6ff}
+.v2-package-n{font:13px var(--font-label);color:#c9a6ff;min-height:24px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.v2-package-featured{border-color:var(--brand-cyan);box-shadow:0 0 0 1px #27e6f544,0 18px 40px -20px #27e6f566}
+.v2-package-badge{font:700 12px/1 var(--font-body,inherit);background:var(--brand-cyan);color:#081123;border-radius:99px;padding:6px 10px}
+.v2-package-base{font-size:13px;font-weight:700;color:var(--brand-ink);margin:4px 0 -4px!important}
 .v2-package h3{font-size:24px;line-height:1.35;letter-spacing:-.02em!important}
 .v2-package-price{display:flex;align-items:baseline;gap:8px;margin:4px 0 0!important}
 .v2-package-price small{font-size:13px;color:var(--brand-muted)}

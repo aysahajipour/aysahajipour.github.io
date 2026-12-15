@@ -1,29 +1,47 @@
 /**
- * Starter packages with "from" prices, shown on every home page. Visitors can
- * switch the prices between US dollars and Toman; the Persian page starts in
- * Toman, the others in dollars. Toman prices are the USD price times
- * TOMAN_PER_USD, so update that one number when the exchange rate moves.
- * Prices are starting points: the final quote is fixed before work starts.
+ * Starter packages with "from" prices, shown on every home page. Three tiers
+ * that build on each other (each includes everything in the one before), plus
+ * specialised work quoted after review.
+ *
+ * Prices are set in Toman (fromToman). Visitors can switch to US dollars; the
+ * dollar price is fromToman / TOMAN_PER_USD, rounded to $5, so update that one
+ * number when the exchange rate moves. The Persian page starts in Toman, the
+ * others in dollars. Prices are starting points: the final quote is fixed
+ * before work starts.
  */
 import type { Locale } from "@/i18n";
 
 export type PackageLocale = Locale;
 
-/** Exchange rate used for the Toman prices (Toman per 1 USD). */
+/** Exchange rate used to show dollar prices (Toman per 1 USD). */
 export const TOMAN_PER_USD = 300_000;
 
 export type Currency = "usd" | "irt";
 export const defaultCurrency = (lang: Locale): Currency => (lang === "fa" ? "irt" : "usd");
 
+export type PackageId = "landing" | "business" | "platform";
+
+/** Starting prices in Toman, shared by every language. */
+export const tierPrices: Record<PackageId, number> = {
+  landing: 40_000_000,
+  business: 80_000_000,
+  platform: 120_000_000,
+};
+
+/** Dollar price of a tier, rounded to the nearest $5. */
+export const usdOf = (id: PackageId) => Math.round(tierPrices[id] / TOMAN_PER_USD / 5) * 5;
+
 export type StarterPackage = {
-  id: "landing" | "ai-assistant" | "web-app";
-  /** Starting price in USD, used for the text and for the JSON-LD offer. */
-  fromUsd: number;
+  id: PackageId;
   name: string;
   /** Delivery time, or how the quote is made. */
   time: string;
   summary: string;
+  /** First line, "Everything in …", for tiers that build on the previous one. */
+  base?: string;
   includes: string[];
+  /** Highlighted as the recommended tier. */
+  featured?: boolean;
 };
 
 type PackagesCopy = {
@@ -33,8 +51,11 @@ type PackagesCopy = {
   body: string;
   from: string;
   cta: string;
+  /** Badge on the featured tier. */
+  popular: string;
+  /** Note shown while prices are in dollars; {rate} becomes TOMAN_PER_USD. */
   note: string;
-  /** Note shown while prices are in Toman; {rate} becomes TOMAN_PER_USD. */
+  /** Note shown while prices are in Toman. */
   noteIrt: string;
   /** Labels of the currency switch. */
   currency: { label: string; usd: string; irt: string };
@@ -47,14 +68,12 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const formatUsd = usd;
 
 const numLocale = (lang: Locale) => (lang === "fa" ? "fa-IR" : lang === "ar" ? "ar-EG" : lang === "fr" ? "fr-FR" : "en-US");
-/** The Toman note with the current rate filled in. */
-export const tomanNote = (p: { noteIrt: string }, lang: Locale) => p.noteIrt.replace("{rate}", TOMAN_PER_USD.toLocaleString(numLocale(lang)));
+/** A note with the current rate filled in. */
+export const withRate = (text: string, lang: Locale) => text.replace("{rate}", TOMAN_PER_USD.toLocaleString(numLocale(lang)));
 
-/** Toman price for a USD amount, e.g. "۶۰ میلیون تومان" or "60 million Toman". */
-export function formatToman(fromUsd: number, lang: Locale): string {
-  const toman = fromUsd * TOMAN_PER_USD;
-  const m = toman / 1_000_000;
-  const n = m.toLocaleString(numLocale(lang), { maximumFractionDigits: 1 });
+/** Toman price of a tier, e.g. "۴۰ میلیون تومان" or "40 million Toman". */
+export function formatToman(id: PackageId, lang: Locale): string {
+  const n = (tierPrices[id] / 1_000_000).toLocaleString(numLocale(lang), { maximumFractionDigits: 1 });
   return { fa: `${n} میلیون تومان`, en: `${n} million Toman`, fr: `${n} millions de tomans`, ar: `${n} مليون تومان` }[lang];
 }
 
@@ -63,69 +82,73 @@ export const packages: Record<PackageLocale, PackagesCopy> = {
     label: "— بسته‌های شروع",
     titleA: "قیمت شفاف،",
     titleB: "بدون غافلگیری.",
-    body: "سه نقطه‌ی شروع رایج، به‌علاوه‌ی قیمت اختصاصی برای پروژه‌های تخصصی. هر پروژه قبل از شروع کار قیمت قطعی می‌گیرد، پس از اول می‌دانی چقدر هزینه دارد.",
+    body: "سه بسته که هر کدام همه‌ی امکانات بسته‌ی قبلی را دارد، به‌علاوه‌ی قیمت اختصاصی برای پروژه‌های تخصصی. هر پروژه قبل از شروع کار قیمت قطعی می‌گیرد.",
     from: "از",
     cta: "شروع با این بسته",
-    note: "قیمت‌ها به دلار آمریکاست. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
-    noteIrt: "قیمت‌ها به تومان و با دلار {rate} تومانی حساب شده‌اند. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
+    popular: "پیشنهادی",
+    note: "قیمت‌ها به دلار و با دلار {rate} تومانی حساب شده‌اند. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
+    noteIrt: "مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
     currency: { label: "نمایش قیمت به", usd: "دلار", irt: "تومان" },
     items: [
-      { id: "landing", fromUsd: 200, name: "صفحه‌ی فرود سریع", time: "حدود ۷ روز", summary: "سایت یک‌صفحه‌ای و سریع که کارت را معرفی می‌کند و بازدیدکننده را به مشتری تبدیل می‌کند.", includes: ["سایت یک‌صفحه‌ای، سریع و مناسب موبایل", "فرم تماس یا ثبت سفارش", "زبان‌های اضافه به انتخاب (فارسی، انگلیسی، فرانسوی، عربی)", "سئوی فنی پایه و راه‌اندازی سرچ کنسول"] },
-      { id: "ai-assistant", fromUsd: 400, name: "دستیار هوش مصنوعی برای کسب‌وکارت", time: "حدود ۱۰ روز", summary: "چت‌باتی که از روی محتوای خودت به مشتری‌ها جواب می‌دهد؛ روی سایت، تلگرام یا واتس‌اپ.", includes: ["پاسخ از روی اسناد، سؤال‌های پرتکرار یا سایتت (RAG)", "ابزارک سایت، تلگرام یا واتس‌اپ", "به‌جای جواب ساختگی می‌گوید «نمی‌دانم»", "مدل ابری یا نصب روی سرور خودت، به انتخاب تو"] },
-      { id: "web-app", fromUsd: 600, name: "وب‌اپلیکیشن یا فروشگاه اختصاصی", time: "زمان‌بندی بعد از یک تماس رایگان ۲۰ دقیقه‌ای", summary: "فروشگاه اینترنتی، سامانه‌ی نوبت‌دهی یا ابزار داخلی، از طراحی تا راه‌اندازی کامل.", includes: ["حساب کاربری، پنل مدیریت و پایگاه داده", "درگاه پرداخت و اتصال به سرویس‌ها", "راه‌اندازی با Docker روی سرور خودت", "پایش و راهنمای تحویل"] },
+      { id: "landing", name: "صفحه‌ی معرفی", time: "حدود ۷ روز", summary: "یک صفحه‌ی سریع و شیک که کارت را معرفی می‌کند و بازدیدکننده را به تماس می‌رساند.", includes: ["سایت یک‌صفحه‌ای، سریع و مناسب موبایل", "معرفی خدمات، گالری کوچک و نقشه", "فرم تماس و دکمه‌ی واتس‌اپ و تلگرام", "سئوی پایه و ثبت در گوگل"] },
+      { id: "business", name: "سایت کامل کسب‌وکار", time: "حدود ۲ تا ۳ هفته", summary: "سایت چندصفحه‌ای که محتوایش را خودت از پنل مدیریت به‌روز می‌کنی.", base: "همه‌ی امکانات صفحه‌ی معرفی، به‌علاوه:", includes: ["تا ۸ صفحه: خدمات، درباره، نمونه‌کار، وبلاگ و تماس", "پنل مدیریت برای ویرایش متن، عکس و مقاله", "دو زبان، مثلاً فارسی و انگلیسی", "سئوی کامل، گوگل آنالیتیکس و سرچ کنسول"], featured: true },
+      { id: "platform", name: "سایت + سیستم آنلاین", time: "حدود ۴ تا ۶ هفته", summary: "فروشگاه، رزرو یا نوبت‌دهی آنلاین با پرداخت، حساب مشتری و پنل مدیریت.", base: "همه‌ی امکانات سایت کامل، به‌علاوه:", includes: ["فروشگاه، رزرو یا نوبت‌دهی آنلاین", "درگاه پرداخت و حساب کاربری مشتری", "پنل مدیریت سفارش‌ها و گزارش فروش", "چت‌بات هوش مصنوعی روی محتوای سایت", "یک ماه پشتیبانی رایگان"] },
     ],
-    custom: { name: "پروژه‌های تخصصی", price: "قیمت بعد از بررسی", time: "اول نیازهایت را رایگان بررسی می‌کنم", summary: "کارهای پیچیده یا خیلی فنی بعد از بررسی دامنه‌ی کار قیمت دقیق می‌گیرند.", includes: ["مدل‌های زبانی روی سرور خودت و زیرساخت هوش مصنوعی روی GPU", "مارکت‌پلیس، پلتفرم چندفروشنده و سامانه‌های بزرگ", "اتصال‌های پیچیده، مهاجرت داده و بک‌اند پرترافیک", "قیمت و زمان قطعی قبل از شروع کار"], cta: "درخواست قیمت" },
+    custom: { name: "پروژه‌های تخصصی", price: "قیمت بعد از بررسی", time: "اول نیازهایت را رایگان بررسی می‌کنم", summary: "کارهای بزرگ یا خیلی فنی بعد از بررسی دامنه‌ی کار قیمت دقیق می‌گیرند.", includes: ["دستیار هوش مصنوعی اختصاصی روی اسناد و داده‌های شرکت", "مدل‌های زبانی روی سرور و GPU خودت", "مارکت‌پلیس، پلتفرم چندفروشنده و سامانه‌های بزرگ", "اتصال‌های پیچیده، مهاجرت داده و بک‌اند پرترافیک"], cta: "درخواست قیمت" },
   },
   en: {
     label: "— Starter packages",
     titleA: "Clear prices,",
     titleB: "no surprises.",
-    body: "Three common starting points, plus custom quotes for specialised work. Every project gets a fixed quote before any work begins, so you know the price up front.",
+    body: "Three packages, each including everything in the one before, plus custom quotes for specialised work. Every project gets a fixed quote before any work begins.",
     from: "from",
     cta: "Start with this package",
-    note: "Prices in US dollars. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
-    noteIrt: "Prices in Toman, converted at 1 USD = {rate} Toman. The final quote is fixed before work starts.",
+    popular: "Most popular",
+    note: "Prices in US dollars, converted at 1 USD = {rate} Toman. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
+    noteIrt: "Prices in Toman. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
     currency: { label: "Show prices in", usd: "USD", irt: "Toman" },
     items: [
-      { id: "landing", fromUsd: 200, name: "Landing Page Sprint", time: "About 7 days", summary: "A fast one-page site that explains what you do and turns visitors into enquiries.", includes: ["One-page website, mobile-first and fast", "Contact or order form", "Optional extra languages (EN, FR, AR, FA)", "Basic technical SEO and Search Console setup"] },
-      { id: "ai-assistant", fromUsd: 400, name: "AI Assistant for Your Business", time: "About 10 days", summary: "A chatbot that answers your customers from your own content, on your site, Telegram or WhatsApp.", includes: ["Answers from your documents, FAQ or website (RAG)", "Website widget, Telegram or WhatsApp", "Says “I don’t know” instead of making things up", "Hosted model or self-hosted, your choice"] },
-      { id: "web-app", fromUsd: 600, name: "Custom Web App / Shop", time: "Scoped after a free 20-minute call", summary: "An online shop, booking system or internal tool, built and deployed end to end.", includes: ["Accounts, admin panel and database", "Payments and integrations", "Deployment with Docker on your server", "Monitoring and a handover guide"] },
+      { id: "landing", name: "Landing Page", time: "About 7 days", summary: "One fast, polished page that explains what you do and turns visitors into enquiries.", includes: ["One-page website, fast and mobile-first", "Services, a small gallery and a map", "Contact form plus WhatsApp and Telegram buttons", "Basic SEO and Google indexing"] },
+      { id: "business", name: "Full Business Website", time: "About 2–3 weeks", summary: "A multi-page site whose content you update yourself from an admin panel.", base: "Everything in Landing Page, plus:", includes: ["Up to 8 pages: services, about, portfolio, blog, contact", "Admin panel to edit text, images and articles", "Two languages, e.g. English and French", "Full SEO, Google Analytics and Search Console"], featured: true },
+      { id: "platform", name: "Website + Online System", time: "About 4–6 weeks", summary: "An online shop, booking or appointment system with payments, customer accounts and an admin panel.", base: "Everything in Full Business Website, plus:", includes: ["Online shop, booking or appointments", "Payment gateway and customer accounts", "Admin panel for orders and sales reports", "AI chatbot trained on your site’s content", "One month of free support"] },
     ],
-    custom: { name: "Specialised projects", price: "Quote after review", time: "Free review of your requirements first", summary: "Complex or highly technical work gets an exact price once I’ve reviewed the scope.", includes: ["Self-hosted LLMs and AI infrastructure on your GPUs", "Marketplaces, multi-vendor platforms and large systems", "Complex integrations, migrations and high-load backends", "Fixed price and timeline before work starts"], cta: "Request a quote" },
+    custom: { name: "Specialised projects", price: "Quote after review", time: "Free review of your requirements first", summary: "Large or highly technical work gets an exact price once I’ve reviewed the scope.", includes: ["Custom AI assistant on your company’s documents and data", "Self-hosted LLMs on your own servers and GPUs", "Marketplaces, multi-vendor platforms and large systems", "Complex integrations, migrations and high-load backends"], cta: "Request a quote" },
   },
   fr: {
     label: "— Formules de départ",
     titleA: "Des prix clairs,",
     titleB: "sans surprise.",
-    body: "Trois points de départ fréquents, et des devis sur mesure pour les projets spécialisés. Chaque projet reçoit un devis fixe avant le début du travail : vous connaissez le prix dès le départ.",
+    body: "Trois formules, chacune incluant tout ce que contient la précédente, et des devis sur mesure pour les projets spécialisés. Chaque projet reçoit un devis fixe avant le début du travail.",
     from: "à partir de",
     cta: "Commencer avec cette formule",
-    note: "Prix en dollars américains. Vous hésitez ? Décrivez votre projet ci-dessous et je vous réponds avec un devis fixe sous 24 heures.",
-    noteIrt: "Prix en tomans, au taux de 1 USD = {rate} tomans. Le devis final est fixé avant le début du travail.",
+    popular: "La plus choisie",
+    note: "Prix en dollars américains, au taux de 1 USD = {rate} tomans. Vous hésitez ? Décrivez votre projet ci-dessous et je vous réponds avec un devis fixe sous 24 heures.",
+    noteIrt: "Prix en tomans. Vous hésitez ? Décrivez votre projet ci-dessous et je vous réponds avec un devis fixe sous 24 heures.",
     currency: { label: "Afficher les prix en", usd: "USD", irt: "Tomans" },
     items: [
-      { id: "landing", fromUsd: 200, name: "Landing page express", time: "Environ 7 jours", summary: "Un site d’une page, rapide, qui explique votre activité et transforme les visiteurs en demandes.", includes: ["Site d’une page, pensé mobile et rapide", "Formulaire de contact ou de commande", "Langues supplémentaires en option (EN, FR, AR, FA)", "SEO technique de base et configuration de Search Console"] },
-      { id: "ai-assistant", fromUsd: 400, name: "Assistant IA pour votre entreprise", time: "Environ 10 jours", summary: "Un chatbot qui répond à vos clients à partir de vos propres contenus, sur votre site, Telegram ou WhatsApp.", includes: ["Réponses tirées de vos documents, FAQ ou site (RAG)", "Widget sur le site, Telegram ou WhatsApp", "Dit « je ne sais pas » plutôt que d’inventer", "Modèle hébergé ou auto-hébergé, au choix"] },
-      { id: "web-app", fromUsd: 600, name: "Application web / boutique sur mesure", time: "Cadrée après un appel gratuit de 20 minutes", summary: "Une boutique en ligne, un système de réservation ou un outil interne, conçu et déployé de bout en bout.", includes: ["Comptes, panneau d’administration et base de données", "Paiements et intégrations", "Déploiement avec Docker sur votre serveur", "Supervision et guide de passation"] },
+      { id: "landing", name: "Page de présentation", time: "Environ 7 jours", summary: "Une page rapide et soignée qui présente votre activité et transforme les visiteurs en demandes.", includes: ["Site d’une page, rapide et pensé mobile", "Services, petite galerie et carte", "Formulaire de contact et boutons WhatsApp et Telegram", "SEO de base et indexation Google"] },
+      { id: "business", name: "Site d’entreprise complet", time: "Environ 2 à 3 semaines", summary: "Un site de plusieurs pages dont vous modifiez vous-même le contenu depuis un panneau d’administration.", base: "Tout ce que contient la page de présentation, plus :", includes: ["Jusqu’à 8 pages : services, à propos, réalisations, blog, contact", "Panneau d’administration pour textes, images et articles", "Deux langues, par exemple français et anglais", "SEO complet, Google Analytics et Search Console"], featured: true },
+      { id: "platform", name: "Site + système en ligne", time: "Environ 4 à 6 semaines", summary: "Boutique en ligne, réservation ou prise de rendez-vous avec paiement, comptes clients et administration.", base: "Tout ce que contient le site complet, plus :", includes: ["Boutique, réservation ou rendez-vous en ligne", "Paiement en ligne et comptes clients", "Gestion des commandes et rapports de ventes", "Chatbot IA entraîné sur le contenu du site", "Un mois d’assistance gratuite"] },
     ],
-    custom: { name: "Projets spécialisés", price: "Devis après étude", time: "Étude gratuite de vos besoins d’abord", summary: "Les projets complexes ou très techniques reçoivent un prix exact après étude du périmètre.", includes: ["LLM auto-hébergés et infrastructure IA sur vos GPU", "Marketplaces, plateformes multi-vendeurs et grands systèmes", "Intégrations complexes, migrations et back-ends à forte charge", "Prix et délai fixes avant le début du travail"], cta: "Demander un devis" },
+    custom: { name: "Projets spécialisés", price: "Devis après étude", time: "Étude gratuite de vos besoins d’abord", summary: "Les projets importants ou très techniques reçoivent un prix exact après étude du périmètre.", includes: ["Assistant IA sur mesure pour les documents et données de l’entreprise", "LLM auto-hébergés sur vos serveurs et GPU", "Marketplaces, plateformes multi-vendeurs et grands systèmes", "Intégrations complexes, migrations et back-ends à forte charge"], cta: "Demander un devis" },
   },
   ar: {
     label: "— باقات البداية",
     titleA: "أسعار واضحة،",
     titleB: "بلا مفاجآت.",
-    body: "ثلاث نقاط بداية شائعة، وعروض أسعار مخصصة للمشاريع المتخصصة. يحصل كل مشروع على عرض سعر ثابت قبل بدء العمل، فتعرف السعر من البداية.",
+    body: "ثلاث باقات، كل واحدة تشمل كل ما في الباقة السابقة، وعروض أسعار مخصصة للمشاريع المتخصصة. يحصل كل مشروع على عرض سعر ثابت قبل بدء العمل.",
     from: "ابتداءً من",
     cta: "ابدأ بهذه الباقة",
-    note: "الأسعار بالدولار الأمريكي. لست متأكدًا أيها يناسبك؟ صف مشروعك في الأسفل وسأرد بعرض سعر ثابت خلال 24 ساعة.",
-    noteIrt: "الأسعار بالتومان، بسعر صرف 1 دولار = {rate} تومان. يُحدَّد عرض السعر النهائي قبل بدء العمل.",
+    popular: "الأكثر طلبًا",
+    note: "الأسعار بالدولار الأمريكي، بسعر صرف 1 دولار = {rate} تومان. لست متأكدًا أيها يناسبك؟ صف مشروعك في الأسفل وسأرد بعرض سعر ثابت خلال 24 ساعة.",
+    noteIrt: "الأسعار بالتومان. لست متأكدًا أيها يناسبك؟ صف مشروعك في الأسفل وسأرد بعرض سعر ثابت خلال 24 ساعة.",
     currency: { label: "عرض الأسعار بـ", usd: "دولار", irt: "تومان" },
     items: [
-      { id: "landing", fromUsd: 200, name: "صفحة هبوط سريعة", time: "نحو 7 أيام", summary: "موقع من صفحة واحدة، سريع، يشرح ما تقدمه ويحوّل الزوار إلى طلبات.", includes: ["موقع من صفحة واحدة، مصمم للجوال وسريع", "نموذج تواصل أو طلب", "لغات إضافية اختيارية (EN، FR، AR، FA)", "تحسين تقني أساسي لمحركات البحث وإعداد Search Console"] },
-      { id: "ai-assistant", fromUsd: 400, name: "مساعد ذكاء اصطناعي لعملك", time: "نحو 10 أيام", summary: "روبوت محادثة يجيب عملاءك من محتواك أنت، على موقعك أو تيليجرام أو واتساب.", includes: ["إجابات من مستنداتك أو الأسئلة الشائعة أو موقعك (RAG)", "نافذة على الموقع أو تيليجرام أو واتساب", "يقول «لا أعرف» بدل اختلاق الإجابات", "نموذج مستضاف أو على خادمك، حسب اختيارك"] },
-      { id: "web-app", fromUsd: 600, name: "تطبيق ويب أو متجر مخصص", time: "يُحدَّد بعد مكالمة مجانية مدتها 20 دقيقة", summary: "متجر إلكتروني أو نظام حجز أو أداة داخلية، يُبنى ويُنشر من البداية إلى النهاية.", includes: ["حسابات ولوحة إدارة وقاعدة بيانات", "مدفوعات وتكاملات", "نشر باستخدام Docker على خادمك", "مراقبة ودليل تسليم"] },
+      { id: "landing", name: "صفحة تعريفية", time: "نحو 7 أيام", summary: "صفحة واحدة سريعة وأنيقة تعرّف بعملك وتحوّل الزوار إلى طلبات.", includes: ["موقع من صفحة واحدة، سريع ومصمم للجوال", "الخدمات ومعرض صغير وخريطة", "نموذج تواصل وأزرار واتساب وتيليجرام", "تحسين أساسي لمحركات البحث وفهرسة في جوجل"] },
+      { id: "business", name: "موقع أعمال متكامل", time: "نحو 2 إلى 3 أسابيع", summary: "موقع متعدد الصفحات تحدّث محتواه بنفسك من لوحة الإدارة.", base: "كل ما في الصفحة التعريفية، إضافة إلى:", includes: ["حتى 8 صفحات: الخدمات، من نحن، الأعمال، المدونة، التواصل", "لوحة إدارة لتعديل النصوص والصور والمقالات", "لغتان، مثل العربية والإنجليزية", "تحسين كامل لمحركات البحث مع Google Analytics وSearch Console"], featured: true },
+      { id: "platform", name: "موقع + نظام إلكتروني", time: "نحو 4 إلى 6 أسابيع", summary: "متجر إلكتروني أو نظام حجز ومواعيد مع دفع إلكتروني وحسابات للعملاء ولوحة إدارة.", base: "كل ما في موقع الأعمال المتكامل، إضافة إلى:", includes: ["متجر أو حجز أو مواعيد عبر الإنترنت", "بوابة دفع وحسابات للعملاء", "إدارة الطلبات وتقارير المبيعات", "روبوت محادثة بالذكاء الاصطناعي من محتوى موقعك", "شهر دعم مجاني"] },
     ],
-    custom: { name: "مشاريع متخصصة", price: "السعر بعد المراجعة", time: "مراجعة مجانية لمتطلباتك أولًا", summary: "الأعمال المعقدة أو التقنية جدًا تحصل على سعر دقيق بعد مراجعة النطاق.", includes: ["نماذج لغوية مستضافة ذاتيًا وبنية ذكاء اصطناعي على خوادمك", "أسواق إلكترونية ومنصات متعددة البائعين وأنظمة كبيرة", "تكاملات معقدة وترحيل بيانات وأنظمة خلفية عالية الحمل", "سعر ومدة ثابتان قبل بدء العمل"], cta: "اطلب عرض سعر" },
+    custom: { name: "مشاريع متخصصة", price: "السعر بعد المراجعة", time: "مراجعة مجانية لمتطلباتك أولًا", summary: "الأعمال الكبيرة أو التقنية جدًا تحصل على سعر دقيق بعد مراجعة النطاق.", includes: ["مساعد ذكاء اصطناعي مخصص لمستندات شركتك وبياناتها", "نماذج لغوية مستضافة على خوادمك ووحدات GPU لديك", "أسواق إلكترونية ومنصات متعددة البائعين وأنظمة كبيرة", "تكاملات معقدة وترحيل بيانات وأنظمة خلفية عالية الحمل"], cta: "اطلب عرض سعر" },
   },
 };
 
