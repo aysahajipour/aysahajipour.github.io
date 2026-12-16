@@ -1,0 +1,103 @@
+/* Sealed demos (see scripts/seal-demos.mjs). At deploy each demo's page, styles and scripts move into a
+   private Supabase Storage bucket that only signed-in users can read; the public page is only this loader.
+   Signed in: download the demo with the visitor's own token and show it. Signed out: a blurred screenshot
+   and a sign-up card that comes back here afterwards. The "__AISA_*__" values are filled in at deploy. */
+(function () {
+  const SB_URL = "__AISA_SB_URL__";
+  const SB_KEY = "__AISA_SB_KEY__";
+  const AUTH_KEY = "__AISA_AUTH_KEY__";
+  const BUCKET = "demos";
+  const slug = document.documentElement.getAttribute("data-demo") || "";
+  const next = encodeURIComponent(location.pathname);
+  const inFrame = window.top !== window.self;
+
+  const TEXT = {
+    fa: ["این دمو مخصوص کاربران ثبت‌نام‌شده است", "با یک ثبت‌نام رایگان (کمتر از یک دقیقه) همهٔ دموها برایت باز می‌شود و بعد از ثبت‌نام مستقیم به همین صفحه برمی‌گردی.", "ثبت‌نام و دیدن دمو", "حساب دارم، ورود", "بازگشت به سایت", "rtl", "دمو باز نشد", "اتصال به سرور برقرار نشد یا نشستت تمام شده است. دوباره امتحان کن یا یک بار دیگر وارد شو.", "دوباره امتحان کن"],
+    en: ["This demo is for registered users", "Create a free account (takes under a minute) to open every demo. You will come straight back to this page afterwards. The sign-up form is in Persian.", "Sign up & view demo", "I have an account", "Back to the site", "ltr", "The demo did not open", "The server could not be reached or your session ended. Try again or sign in once more.", "Try again"],
+    fr: ["Cette démo est réservée aux membres", "Créez un compte gratuit (moins d’une minute) pour ouvrir toutes les démos ; vous reviendrez ensuite directement ici. Le formulaire est en persan.", "S’inscrire et voir la démo", "J’ai déjà un compte", "Retour au site", "ltr", "La démo ne s’est pas ouverte", "Le serveur est injoignable ou votre session a expiré. Réessayez ou reconnectez-vous.", "Réessayer"],
+    ar: ["هذا العرض متاح للمستخدمين المسجّلين فقط", "أنشئ حسابًا مجانيًا (أقل من دقيقة) لفتح جميع العروض، وستعود بعدها مباشرة إلى هذه الصفحة. نموذج التسجيل بالفارسية.", "سجّل وشاهد العرض", "لدي حساب", "العودة إلى الموقع", "rtl", "لم يُفتح العرض", "تعذّر الاتصال بالخادم أو انتهت جلستك. حاول مرة أخرى أو سجّل الدخول من جديد.", "حاول مرة أخرى"],
+  };
+  let lang = "";
+  try { const r = new URL(document.referrer); const m = r.pathname.match(/^\/(en|fr|ar)\//); if (m && r.host === location.host) lang = m[1]; } catch (e) { /* no referrer */ }
+  if (!lang) try { lang = localStorage.getItem("site-lang") || ""; } catch (e) { /* storage blocked */ }
+  if (!TEXT[lang]) lang = "fa";
+  const t = TEXT[lang];
+
+  function readSession() {
+    try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch (e) { return null; }
+  }
+
+  /* An access token lasts an hour; refresh it the way supabase-js does and store the new session. */
+  async function freshToken(session) {
+    if (session.expires_at && session.expires_at * 1000 > Date.now() + 30000) return session.access_token;
+    const res = await fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { apikey: SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: session.refresh_token }),
+    });
+    if (!res.ok) throw new Error("refresh " + res.status);
+    const s = await res.json();
+    if (!s.access_token) throw new Error("refresh");
+    if (!s.expires_at && s.expires_in) s.expires_at = Math.round(Date.now() / 1000) + s.expires_in;
+    try { localStorage.setItem(AUTH_KEY, JSON.stringify(s)); } catch (e) { /* storage blocked */ }
+    return s.access_token;
+  }
+
+  async function download(token) {
+    return fetch(SB_URL + "/storage/v1/object/authenticated/" + BUCKET + "/" + encodeURIComponent(slug) + ".html", {
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + token },
+      cache: "no-store",
+    });
+  }
+
+  function card(title, body, actions) {
+    const box = document.querySelector(".demo-gate") || document.createElement("div");
+    box.className = "demo-gate";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", title);
+    box.innerHTML = '<div class="demo-gate-card" dir="' + t[5] + '" lang="' + lang + '"><strong></strong><p></p><div></div></div>';
+    box.querySelector("strong").textContent = title;
+    box.querySelector("p").textContent = body;
+    const row = box.querySelector(".demo-gate-card > div");
+    actions.forEach(([label, href, cls]) => {
+      const a = document.createElement("a");
+      a.className = cls; a.href = href; a.textContent = label;
+      row.append(a);
+    });
+    const back = document.createElement("a");
+    back.className = "demo-gate-back"; back.href = (lang === "fa" ? "/" : "/" + lang + "/") + "#work"; back.textContent = t[4];
+    box.querySelector(".demo-gate-card").append(back);
+    document.body.append(box);
+    document.documentElement.classList.remove("demo-loading");
+  }
+
+  function locked() {
+    if (inFrame) { document.documentElement.classList.remove("demo-loading"); return; }
+    card(t[0], t[1], [[t[2], "/account/?signup=1&next=" + next, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
+  }
+
+  function failed() {
+    if (inFrame) { document.documentElement.classList.remove("demo-loading"); return; }
+    card(t[6], t[7], [[t[8], location.pathname, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
+  }
+
+  async function open() {
+    const session = readSession();
+    if (!session || !session.refresh_token || !slug) return locked();
+    let token;
+    try { token = await freshToken(session); } catch (e) { return locked(); }
+    let res;
+    try { res = await download(token); } catch (e) { return failed(); }
+    if (res.status === 400 || res.status === 401 || res.status === 403) {
+      // Token refused (e.g. revoked): try once with a forced refresh, else ask to sign in again.
+      try { token = await freshToken(Object.assign({}, session, { expires_at: 0 })); res = await download(token); } catch (e) { return locked(); }
+    }
+    if (!res.ok) return failed();
+    const html = await res.text();
+    document.open();
+    document.write(html);
+    document.close();
+  }
+
+  open();
+})();
