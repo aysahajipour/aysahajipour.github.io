@@ -14,8 +14,8 @@ type Field = "name" | "phone" | "email" | "password";
 const RESEND_COOLDOWN = 60;
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
-export default function AuthForm({ api, admin = false, intro }: { api: Backend; admin?: boolean; intro?: React.ReactNode }) {
-  const [mode, setMode] = useState<Mode>("login");
+export default function AuthForm({ api, admin = false, intro, initialMode = "login" }: { api: Backend; admin?: boolean; intro?: React.ReactNode; initialMode?: "login" | "register" }) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");

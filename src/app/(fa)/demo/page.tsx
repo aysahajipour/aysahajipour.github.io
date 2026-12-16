@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import DemoBuilder from "./DemoBuilder";
+import DemoGate from "./DemoGate";
 import { businesses, businessOrder } from "./demoContent";
 
 const title = "ساخت دموی سایت";
@@ -37,5 +38,5 @@ function DemoIntro() {
 }
 
 export default function DemoPage() {
-  return <Suspense fallback={<DemoIntro />}><DemoBuilder /></Suspense>;
+  return <Suspense fallback={<DemoIntro />}><DemoGate><DemoBuilder /></DemoGate></Suspense>;
 }

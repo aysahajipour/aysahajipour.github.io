@@ -85,7 +85,8 @@ const en: Dictionary = {
     fullSite: "Open the full site:",
     customize: "Customise this style in the demo studio",
     browserAria: "Live preview of the site:",
-    demoLanguageNote: "The sample sites and the demo studio are in Persian.",
+    demoLanguageNote: "The sample sites and the demo studio are in Persian. Viewing them needs a free account (sign-up form in Persian).",
+    lockedPreview: "Sign up free to open the full demo",
     items: [
       { label: "Restaurant", brand: "Toranj", title: "From the menu to a booked table.", text: "Show the atmosphere, lay out a readable menu and bring reservations one step closer.", mockTitle: "Every flavour, a memory", mockText: "The menu, the space and your table are right here.", action: "See the menu", tags: ["Menu", "Booking", "Location"] },
       { label: "Clinic", brand: "Susan Clinic", title: "Trust, before the first visit.", text: "Put services, doctors and the way to book an appointment side by side, calmly and clearly.", mockTitle: "Care starts here", mockText: "Find the right service and book a visit.", action: "Book a visit", tags: ["Services", "Doctors", "Appointments"] },

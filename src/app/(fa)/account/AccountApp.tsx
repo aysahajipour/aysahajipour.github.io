@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowRight, ArrowUpLeft, CheckCircle2, ClipboardList, KeyRound, LayoutDashboard, MessageCircle, PlusCircle, RefreshCw, Sparkles, UserRound } from "lucide-react";
 import { readOrderDraft } from "@/lib/panel/backend";
 import { AFTER_LOGIN_KEY } from "@/lib/panel/keys";
+import { rememberDemoReturn, takeDemoReturn } from "@/lib/demoAccess";
 import { site } from "@/lib/site";
 import { isUnread, type Order } from "@/lib/panel/types";
 import AuthForm from "@/app/_panel/AuthForm";
@@ -26,6 +27,27 @@ export default function AccountApp() {
   const [justCreated, setJustCreated] = useState("");
 
   useEffect(() => { setHasDraft(Boolean(readOrderDraft())); }, []);
+
+  // Sent here by a locked demo (?next=/showcase/law/index.html&signup=1): remember where to go back,
+  // in localStorage so it also works from the e-mail confirmation link, and open the sign-up form.
+  const [fromDemo, setFromDemo] = useState(false);
+  const [wantsSignup, setWantsSignup] = useState(false);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const next = url.searchParams.get("next");
+    if (!next && !url.searchParams.has("signup")) return;
+    if (next) { rememberDemoReturn(next); setFromDemo(true); }
+    setWantsSignup(url.searchParams.get("signup") === "1");
+    url.searchParams.delete("next"); url.searchParams.delete("signup");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }, []);
+
+  // Signed in (or just confirmed the e-mail): go back to the demo that asked for an account.
+  useEffect(() => {
+    if (!profile || hasDraft) return;
+    const back = takeDemoReturn();
+    if (back) window.location.replace(back);
+  }, [profile, hasDraft]);
 
   // Google sign-in always returns here; send an admin who started on /admin/ back there.
   useEffect(() => {
@@ -63,7 +85,11 @@ export default function AccountApp() {
   useEffect(() => { if (profile && hasDraft && view === "home") go("new"); }, [profile, hasDraft, view, go]);
 
   if (loading || !api) return <Loading />;
-  if (!profile) return <AuthForm api={api} intro={hasDraft ? <>
+  if (!profile) return <AuthForm api={api} key={wantsSignup ? "register" : "login"} initialMode={wantsSignup ? "register" : "login"} intro={fromDemo && !hasDraft ? <>
+    <small>دسترسی به دموها</small>
+    <h1>دموها مخصوص اعضاست؛ <em>رایگان ثبت‌نام کن.</em></h1>
+    <p className="p-auth-lead"><Sparkles size={18} /> بعد از ثبت‌نام یا ورود، مستقیم به همان دمویی برمی‌گردی که باز کرده بودی.</p>
+  </> : hasDraft ? <>
     <small>پنل مشتری</small>
     <h1>طرحت آماده است؛ <em>فقط وارد شو.</em></h1>
     <p className="p-auth-lead"><Sparkles size={18} /> تنظیمات دموساز ذخیره شد. بعد از ورود یا ساخت حساب، فرم سفارش با همان طرح پر شده است.</p>
