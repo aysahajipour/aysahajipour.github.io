@@ -70,7 +70,7 @@ body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;backgrou
 
 /* Members-only demos (see base.js gate()): until the visitor's account is confirmed the page stays
    blurred; signed-out visitors keep the blurred teaser with a sign-up card on top. */
-html:not(.demo-open) body>*:not(.demo-gate):not(.demo-shield){filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
+html:not(.demo-open) body>*:not(.demo-gate):not(.demo-shield):not(.demo-spinner){filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
 body>*{transition:filter .25s ease}
 .demo-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0b111f80;font-family:Vazirmatn,Tahoma,sans-serif}
 .demo-gate-card{width:min(100%,480px);padding:28px 24px;border-radius:20px;background:#0f1b36f7;color:#eef4ff;text-align:center;box-shadow:0 30px 80px #0009;border:1px solid #33476f}
@@ -82,3 +82,9 @@ body>*{transition:filter .25s ease}
 .demo-gate-alt{border:1px solid #33476f;color:#eef4ff}
 .demo-gate-card .demo-gate-back{display:block;min-height:0;padding:0;margin-top:14px;color:#8fa6c9;font-weight:600;font-size:.85rem}
 @media(prefers-reduced-motion:reduce){body>*{transition:none}}
+
+/* Sealed demos: the public page is only a loader (see loader.js) with a blurred screenshot behind it. */
+.demo-poster{position:fixed;inset:-30px;background:#0b111f center top/cover no-repeat}
+.demo-spinner{display:none}
+.demo-loading .demo-spinner{display:block;position:fixed;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid #ffffff40;border-top-color:#27e6f5;animation:demo-spin .8s linear infinite;z-index:101}
+@keyframes demo-spin{to{transform:rotate(360deg)}}

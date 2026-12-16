@@ -39,6 +39,10 @@ jobs:
           # Optional CAPTCHA on sign-up/login (see supabase/README.md). Leave unset to disable.
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_PlpcrslLbA-Um3dulTHo0w_lEd7UyKv' }}
+          # Server-side demo lock (scripts/seal-demos.mjs): uploads the demos to the private Storage bucket
+          # "demos" and publishes only a loader. A repository *secret*, used only during this build step and
+          # never written into the site. Without it the demos keep the front-end sign-up gate.
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out
