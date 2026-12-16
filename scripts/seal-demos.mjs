@@ -20,7 +20,8 @@ import path from "node:path";
 const root = path.resolve("out/showcase");
 const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
 const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
-const service = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+// Trimmed: a key pasted into GitHub with a trailing newline or spaces is otherwise sent as a broken token.
+const service = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim().replace(/^["']|["']$/g, "");
 const BUCKET = "demos";
 const warn = (msg) => console.log(`::warning title=Demos not sealed::${msg}`);
 
@@ -31,6 +32,9 @@ if (!url || !anon || !service) {
 try { await stat(root); } catch { console.log("seal-demos: no out/showcase, skipped"); process.exit(0); }
 
 const ref = new URL(url).hostname.split(".")[0];
+// Which kind of key was given (never the key itself), to make a failed setup easy to diagnose.
+const keyKind = service.startsWith("sb_secret_") ? "secret key (sb_secret_)" : service.startsWith("sb_publishable_") ? "PUBLISHABLE key: wrong key, use the secret one" : /^eyJ[\w-]+\.[\w-]+\.[\w-]+$/.test(service) ? "legacy JWT key" : `unrecognised key format (length ${service.length})`;
+console.log(`seal-demos: using ${keyKind}`);
 const authKey = `sb-${ref}-auth-token`;
 const sha = (text) => `'sha256-${createHash("sha256").update(text, "utf8").digest("base64")}'`;
 const safeScript = (js) => js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
@@ -89,7 +93,7 @@ if (!demos.length) { console.log("seal-demos: no demos found"); process.exit(0);
 let res = await api("POST", "/storage/v1/bucket", { body: JSON.stringify({ id: BUCKET, name: BUCKET, public: false }), headers: { "Content-Type": "application/json" } });
 if (!res.ok) {
   res = await api("PUT", `/storage/v1/bucket/${BUCKET}`, { body: JSON.stringify({ id: BUCKET, public: false }), headers: { "Content-Type": "application/json" } });
-  if (!res.ok) { warn(`could not create or update the "${BUCKET}" bucket (${res.status} ${await res.text()})`); process.exit(0); }
+  if (!res.ok) { warn(`could not create or update the "${BUCKET}" bucket (${res.status} ${await res.text()}); key: ${keyKind}`); process.exit(0); }
 }
 for (const d of demos) {
   res = await api("POST", `/storage/v1/object/${BUCKET}/${d.slug}.html`, { body: d.bundle, headers: { "Content-Type": "text/html; charset=utf-8", "x-upsert": "true", "cache-control": "no-cache" } });
