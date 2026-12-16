@@ -67,3 +67,18 @@ body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;backgrou
 .demo-nudge-close{position:absolute;top:10px;left:10px;width:30px;height:30px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;font-size:18px;line-height:1;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.demo-nudge{transition:none}}
 @media print{.demo-nudge{display:none}}
+
+/* Members-only demos (see base.js gate()): until the visitor's account is confirmed the page stays
+   blurred; signed-out visitors keep the blurred teaser with a sign-up card on top. */
+html:not(.demo-open) body>*:not(.demo-gate):not(.demo-shield){filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
+body>*{transition:filter .25s ease}
+.demo-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0b111f80;font-family:Vazirmatn,Tahoma,sans-serif}
+.demo-gate-card{width:min(100%,480px);padding:28px 24px;border-radius:20px;background:#0f1b36f7;color:#eef4ff;text-align:center;box-shadow:0 30px 80px #0009;border:1px solid #33476f}
+.demo-gate-card strong{display:block;font-size:1.3rem;line-height:1.6;margin-bottom:8px}
+.demo-gate-card p{margin:0 0 18px;color:#c4d3ea;line-height:1.9;font-size:.95rem}
+.demo-gate-card div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.demo-gate-card a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.95rem}
+.demo-gate-main{background:#27e6f5;color:#081525}
+.demo-gate-alt{border:1px solid #33476f;color:#eef4ff}
+.demo-gate-card .demo-gate-back{display:block;min-height:0;padding:0;margin-top:14px;color:#8fa6c9;font-weight:600;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){body>*{transition:none}}

@@ -23,6 +23,16 @@ try {
   if (custom) { hosts.add(custom); hosts.add(custom.startsWith("www.") ? custom.slice(4) : `www.${custom}`); }
 } catch { /* no custom domain */ }
 
+/** Members-only demos: the localStorage key supabase-js keeps the session under (sb-<project ref>-auth-token).
+ *  Only when the panel is configured (both Supabase values set), as in src/lib/demoAccess.ts. */
+let authKey = "";
+try {
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    authKey = `sb-${new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
+  }
+} catch { /* no Supabase: demos stay open */ }
+console.log(authKey ? "protect-demos: demos are members-only" : "protect-demos: no Supabase, demos stay open");
+
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -45,7 +55,11 @@ for await (const file of walk(root)) {
   if (![".js", ".css", ".html"].includes(ext)) continue;
   let src = await readFile(file, "utf8");
   before += Buffer.byteLength(src);
-  if (ext === ".js" && path.basename(file) === "base.js") src = src.replace('"__AISA_HOSTS__"', JSON.stringify([...hosts]));
+  if (ext === ".js" && path.basename(file) === "base.js") {
+    // Match the assignments, not the comments that mention the placeholders.
+    src = src.replace('const HOSTS = "__AISA_HOSTS__"', `const HOSTS = ${JSON.stringify([...hosts])}`);
+    if (authKey) src = src.replace('const AUTH_KEY = "__AISA_AUTH_KEY__"', `const AUTH_KEY = ${JSON.stringify(authKey)}`);
+  }
   let out = src;
   try {
     if (ext === ".js" && terser) {

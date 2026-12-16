@@ -85,7 +85,8 @@ const fr: Dictionary = {
     fullSite: "Ouvrir le site complet :",
     customize: "Personnaliser ce style dans le studio de démo",
     browserAria: "Aperçu en direct du site :",
-    demoLanguageNote: "Les sites d’exemple et le studio de démo sont en persan.",
+    demoLanguageNote: "Les sites d’exemple et le studio de démo sont en persan. Un compte gratuit est nécessaire pour les voir (formulaire en persan).",
+    lockedPreview: "Inscrivez-vous gratuitement pour ouvrir la démo complète",
     items: [
       { label: "Restaurant", brand: "Toranj", title: "De la carte à la table réservée.", text: "Montrez l’ambiance, présentez une carte lisible et rapprochez les réservations d’un pas.", mockTitle: "Chaque saveur, un souvenir", mockText: "La carte, le lieu et votre table sont ici.", action: "Voir la carte", tags: ["Carte", "Réservation", "Adresse"] },
       { label: "Clinique", brand: "Susan Clinic", title: "La confiance, avant la première visite.", text: "Réunissez services, médecins et prise de rendez-vous, dans un cadre calme et clair.", mockTitle: "Les soins commencent ici", mockText: "Trouvez le bon service et prenez rendez-vous.", action: "Prendre rendez-vous", tags: ["Services", "Médecins", "Rendez-vous"] },

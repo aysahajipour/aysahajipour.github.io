@@ -51,7 +51,7 @@ export default function ShowcaseView({ t, lang, index, onSelect, onTabKey, wrap 
       {/* The real demo, live and scaled down; the whole frame opens the full site. */}
       <a href={`/showcase/${active.slug}/index.html`} hrefLang="fa" className={`concept-browser concept-${active.slug}`} aria-label={`${t.browserAria} ${active.label}`}>
         <div className="concept-browser-bar" aria-hidden="true"><span><i/><i/><i/></span><small>{active.brand}</small><b>↗</b></div>
-        <div className="concept-browser-body concept-browser-live"><LivePreview slug={active.slug} title={`${t.browserAria} ${active.label}`}/></div>
+        <div className="concept-browser-body concept-browser-live"><LivePreview slug={active.slug} title={`${t.browserAria} ${active.label}`} lockedLabel={t.lockedPreview}/></div>
       </a>
     </div>
     <div className="concept-bottom" aria-hidden="true"><span>{t.footerLine}</span><span>↗ {active.n} / {total}</span></div>
