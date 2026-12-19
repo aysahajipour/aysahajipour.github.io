@@ -207,7 +207,7 @@ const fr: Dictionary = {
     projectTypes: [
       { label: "Site d’entreprise", detail: "Services et marque" },
       { label: "Boutique en ligne", detail: "Produits et paiements" },
-      { label: "Sport et coaching", detail: "Programmes et inscriptions" },
+      { label: "Assistant IA", detail: "Chatbot sur vos données" },
       { label: "Application web ou tableau de bord", detail: "Un outil sur mesure" },
       { label: "Refonte de site", detail: "Une expérience renouvelée" },
       { label: "Besoin de conseils", detail: "Nous trouverons ensemble" },

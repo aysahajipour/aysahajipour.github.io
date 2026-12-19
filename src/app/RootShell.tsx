@@ -5,6 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import "./light-theme.css";
 import "./light-tweaks.css";
+import "./responsive.css";
 import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, languageAlternates, localeMeta, localePath, locales, type Locale } from "@/i18n";
 import { preload } from "react-dom";

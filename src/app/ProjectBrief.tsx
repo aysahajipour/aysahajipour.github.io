@@ -10,7 +10,7 @@ import { localeMeta } from "@/i18n/config";
 import fa from "@/i18n/dictionaries/fa";
 import "./brief-simple.css";
 
-const projectMarkers = ["WWW", "BAG", "FIT", "APP", "R2", "?"];
+const projectMarkers = ["WWW", "BAG", "AI", "APP", "R2", "?"];
 const pageMarkers = ["?", "01", "04", "08+"];
 const timelineMarkers = ["?", "NOW", "1M", "3M", "..."];
 const contactMarkers = ["WA", "TEL", "@", "TG"];
@@ -167,8 +167,14 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
           </div>
         </details>
         <div className="brief-simple-actions">
-          <button type="submit" className="brief-simple-send">{t.sendWhatsapp} <MessageCircle size={18} aria-hidden="true"/></button>
-          <button type="button" className="brief-simple-email" onClick={sendEmail}>{t.sendEmail} <Mail size={16} aria-hidden="true"/></button>
+          {lang === "fa" ? <>
+            <button type="submit" className="brief-simple-send">{t.sendWhatsapp} <MessageCircle size={18} aria-hidden="true"/></button>
+            <button type="button" className="brief-simple-email" onClick={sendEmail}>{t.sendEmail} <Mail size={16} aria-hidden="true"/></button>
+          </> : <>
+            {/* Outside Iran e-mail comes first; WhatsApp stays as the second option. */}
+            <button type="button" className="brief-simple-send" onClick={sendEmail}>{t.sendEmail} <Mail size={18} aria-hidden="true"/></button>
+            <button type="submit" className="brief-simple-email">{t.sendWhatsapp} <MessageCircle size={16} aria-hidden="true"/></button>
+          </>}
         </div>
         {showSummary && Object.keys(errors).length > 0 && <p className="brief-simple-error brief-simple-error-summary" role="alert">{t.errors.summary}</p>}
         <p className="brief-simple-hint">{t.sideNote}</p>

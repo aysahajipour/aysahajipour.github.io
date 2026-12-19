@@ -2,9 +2,25 @@
 html[data-theme=light]{color-scheme:light}
 html[data-theme=light] body{background:#ffffff}
 /* Actions keep the bright brand lime with dark text in both themes. */
-html[data-theme=light] .studio-home :is(.v2-primary,.v2-header-contact:hover,.hero-dev-note,.hero-editor-mark,.concept-cta,.brief-simple-send,.v2-cur-toggle button[aria-pressed=true]),
+html[data-theme=light] .studio-home :is(.v2-primary,.v2-header-contact:hover,.hero-dev-note,.hero-editor-mark,.concept-cta:not(.concept-cta-secondary),.brief-simple-send,.v2-cur-toggle button[aria-pressed=true]),
 html[data-theme=light] .ct-lang-hint a{background:#a3e635!important;color:#0d1117!important}
 html[data-theme=light] .studio-home .v2-primary:hover{background:#bef264!important}
 html[data-theme=light] .v2-cursor{background:#65a30d}
 html[data-theme=light] .theme-toggle{border-color:#d0d7de;color:#1f2328}
 html[data-theme=light] .theme-toggle:hover{border-color:#4d7c0f;color:#4d7c0f}
+html[data-theme=light] .studio-home :is(h1 em,h2 em,.v2-services-heading h2 span){color:#4d7c0f!important}
+html[data-theme=light] .studio-home :is(.v2-section-label span:first-child,.v2-steps article>span,.capabilities-kicker){color:#b45309!important}
+html[data-theme=light] .studio-home .real-project-card{background:#fafbfc!important;background-image:none!important}
+html[data-theme=light] .studio-home .real-project-card *{background-image:none}
+html[data-theme=light] .studio-home :is(.service-feature,.service-feature-copy){background:#ffffff!important;background-image:none!important}
+html[data-theme=light] .studio-home .concept-eyebrow{color:#b45309}
+html[data-theme=light] .studio-home .concept-cta-secondary{background:transparent!important;color:#1f2328!important;border:1px solid #d0d7de!important}
+html[data-theme=light] .studio-home .v2-contact-slim .v2-contact-info{color:#424a53}
+html[data-theme=light] .studio-home .v2-package:not(.v2-package-featured){background:#ffffff!important;background-image:none!important}
+html[data-theme=light] .studio-home :is(.v2-work-heading p,.v2-services-heading p,.v2-packages-heading p,.v2-packages-note,.v2-faq-grid>div:first-child>p,.v2-about-copy>p,.v2-package-summary){color:#424a53!important}
+html[data-theme=light] .studio-home .v2-header-actions :is(.mm-trigger,.lang-switch>summary,.theme-toggle,.v2-header-account){border-color:#d0d7de!important}
+
+/* round 6 */
+html[data-theme=light] .v2-about-facts,html[data-theme=light] .v2-packages-note{background:#fff;border-color:#d0d7de}
+html[data-theme=light] :is(.v2-package,.real-project-card,.resume-card,.v2-faq-list details){border-color:#d4d8de!important;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+html[data-theme=light] .studio-home .real-project-card{background:#fff!important}

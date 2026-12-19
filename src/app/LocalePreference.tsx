@@ -19,7 +19,10 @@ export default function LocalePreference({ lang, path }: { lang: Locale; path: s
       const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
       // Many visitors in Iran run an English browser, so the time zone counts as a Persian signal too.
       if (langs.some(l => /^fa\b/i.test(l)) || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tehran") return;
-      setHint(true);
+      // Shown once the visitor starts reading, so it never covers the first screen.
+      const onScroll = () => { if (window.scrollY > 600) { setHint(true); window.removeEventListener("scroll", onScroll); } };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
     } catch {}
   }, [lang, path]);
   if (!hint) return null;

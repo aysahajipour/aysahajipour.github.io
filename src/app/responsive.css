@@ -1,0 +1,83 @@
+/* Responsive polish across widths (phones, tablets). Not part of the generated light theme. */
+
+/* Home hero: let the editor keep its full height on tablets. */
+@media (min-width:761px) and (max-width:1023px){html .studio-home .v2-hero-art{height:auto!important;min-height:0!important}html .studio-home .v2-hero-art .hero-dev-scene{height:auto}}
+
+/* Pricing: two columns on tablets instead of four stretched cards. */
+@media (min-width:640px) and (max-width:1023px){html .studio-home .v2-packages-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html .studio-home .v2-package-price small{font-size:13px!important}
+
+/* Demo category tabs: no lone item on tablets. */
+@media (min-width:600px) and (max-width:1023px){html .studio-home .v2-showcase-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+/* Brief form option grids: 2 across in the narrow column, 1 across on small phones. */
+@media (min-width:861px) and (max-width:1200px){html .studio-home .brief-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:380px){html .studio-home .brief-option-grid{grid-template-columns:1fr!important}}
+
+/* Contact strip and footer on phones. */
+@media (max-width:760px){
+  html .studio-home .v2-contact-slim .v2-contact-info{display:flex!important;flex-wrap:wrap;gap:14px 22px;justify-content:flex-start}
+  html .studio-home .v2-contact-slim .v2-contact-info a{padding:0;min-height:40px;display:inline-flex;align-items:center;margin:0!important}
+  html .studio-home .v2-contact-slim .v2-contact-info{gap:4px 22px!important}
+  html .studio-home .v2-footer .v2-wrap{display:flex!important;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:flex-start!important}
+  html .studio-home .v2-footer .v2-wrap>span{flex-basis:100%;order:9;margin:0!important}
+  html .studio-home .v2-footer .v2-wrap>.v2-logo{flex-basis:100%;justify-content:flex-start;margin-bottom:6px}
+  html .studio-home .v2-footer .v2-wrap>a:not(.v2-logo){margin:0!important}
+  html .studio-home .v2-footer{padding-bottom:20px!important}
+}
+html .studio-home .v2-footer .v2-wrap>a:not(.v2-logo){white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+
+/* "View in English" hint: a slim bottom bar on phones. */
+@media (max-width:760px){.ct-lang-hint{inset-inline:12px!important;bottom:12px!important;max-width:none!important;padding:8px 10px!important;font-size:12px!important}}
+
+/* Case-study pages. */
+@media (max-width:767px){
+  html .studio-home .work-crumbs{display:none!important}
+  html .studio-home .work-meta{padding-inline:0!important;margin-inline:0!important}
+  html .studio-home .work-cta h2{max-width:none!important}
+}
+@media (min-width:600px) and (max-width:1023px){html .studio-home .work-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:1199px){html .studio-home .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html .studio-home .work-grid>:is(.work-decisions,.work-seo,.work-outcomes){grid-column:1/-1}}
+@media (max-width:760px){html .studio-home .work-grid{grid-template-columns:1fr!important}}
+html[dir=ltr] .studio-home .work-arch-node:not(:last-child):after{content:"→";left:auto;right:-13px}
+html .studio-home :is(.work-mid-cta,.work-cta){scroll-margin-top:80px}
+@media (max-width:760px){html .studio-home :is(.work-mid-cta){margin-bottom:0!important}html .studio-home .work-cta{padding-top:56px!important}}
+
+/* Account page: no iOS zoom on focus, bigger tap targets. */
+@media (max-width:767px){.p-page input,.p-page select,.p-page textarea{font-size:16px!important}}
+.p-page .p-auth-logo{min-height:44px}
+.p-page form button[type=button]:not(.p-btn){min-width:44px;min-height:44px}
+
+/* Sign-up popup and mobile menu tap targets. */
+.sp-bar button{width:40px;height:40px;display:inline-grid;place-items:center}
+.sp-later{padding:12px 18px!important}
+.mm-lang a{min-height:44px;display:inline-flex;align-items:center}
+
+/* Demo preview CTA: dark label on lime in both themes. */
+html[data-theme=light] :is(.ps-ribbon a,.ps-order){color:#0d1117!important}
+
+/* ---- responsive round 2 ---- */
+/* Persian/Arabic script must never be letter-spaced: it breaks the joins between letters. */
+html:is([lang=fa],[lang=ar]) body *:not(code):not(pre):not(.v2-logo-text):not(.v2-logo-text *){letter-spacing:0!important}
+@media (max-width:479px){html .studio-home .brief-option-grid{grid-template-columns:1fr!important}}
+@media (max-width:760px){html .studio-home .v2-hero{padding-bottom:0!important}html .studio-home .v2-dark-top+:is(#work,#projects){padding-top:32px!important}}
+/* Case study: no double gap after the mid-page CTA band; readable problem text. */
+html .studio-home .work-mid-cta+*{padding-top:clamp(40px,6vw,64px)!important;margin-top:0!important}
+html .studio-home .work-problem{color:#b1bac4!important}
+html[data-theme=light] .studio-home .work-problem{color:#424a53!important}
+/* Legal pages in light mode. */
+html[data-theme=light] .legal a{color:#3f6212}
+/* Sign-up popup: 44px close button, theme-coloured window dots. */
+.sp-bar button{width:44px!important;height:44px!important}
+.sp-bar{height:48px!important}
+.sp-bar i{background:#30363d!important}.sp-bar i:nth-child(2){background:#f59e0b!important}.sp-bar i:nth-child(3){background:#a3e635!important}
+.sp-later{text-decoration:underline;text-underline-offset:4px;font-size:14px!important}
+/* Mobile menu: dim the page beside the drawer. */
+.mm-backdrop{background:rgba(1,4,9,.7)!important}
+html[data-theme=light] .mm-backdrop{background:rgba(13,17,23,.35)!important}
+/* Panel/account: back link tap target; solid lime primary button in light mode. */
+.p-page a[href="/"],.p-page a[href="/en/"]{display:inline-flex;align-items:center;min-height:44px}
+html[data-theme=light] .p-btn-primary{background:#a3e635!important;color:#0d1117!important;border:1px solid #65a30d}
+html .studio-home .work-cta .v2-ghost{border:1px solid var(--ct-line)!important;border-radius:var(--r-sm);padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+/* Persian/Arabic text set in the mono font falls back without shaping: use Vazirmatn first there. */
+html:is([lang=fa],[lang=ar]) :is(.v2-kicker,.v2-about-facts dt,.about-code-foot span,.brief-option-marker){font-family:"Vazirmatn Variable",Vazirmatn,"JetBrains Mono Variable","JetBrains Mono",monospace!important;word-spacing:normal!important}

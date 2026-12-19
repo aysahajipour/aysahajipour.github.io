@@ -57,6 +57,8 @@ type PackagesCopy = {
   note: string;
   /** Note shown while prices are in Toman. */
   noteIrt: string;
+  /** Pages outside Iran: no Toman switch and no exchange rate. */
+  noteUsd?: string;
   /** Labels of the currency switch. */
   currency: { label: string; usd: string; irt: string };
   items: StarterPackage[];
@@ -79,15 +81,15 @@ export function formatToman(id: PackageId, lang: Locale): string {
 
 export const packages: Record<PackageLocale, PackagesCopy> = {
   fa: {
-    label: "— بسته‌های شروع",
+    label: "— خدمات و قیمت‌ها",
     titleA: "قیمت شفاف،",
     titleB: "بدون غافلگیری.",
     body: "سه بسته که هر کدام همه‌ی امکانات بسته‌ی قبلی را دارد، به‌علاوه‌ی قیمت اختصاصی برای پروژه‌های تخصصی. هر پروژه قبل از شروع کار قیمت قطعی می‌گیرد.",
     from: "از",
     cta: "شروع با این بسته",
     popular: "پیشنهادی",
-    note: "قیمت‌ها به دلار و با دلار {rate} تومانی حساب شده‌اند. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
-    noteIrt: "مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
+    note: "قیمت‌ها پایه‌اند و قیمت قطعی پیش از شروع، کتبی اعلام می‌شود. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
+    noteIrt: "قیمت‌ها پایه‌اند و قیمت قطعی پیش از شروع، کتبی اعلام می‌شود. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
     currency: { label: "نمایش قیمت به", usd: "دلار", irt: "تومان" },
     items: [
       { id: "landing", name: "صفحه‌ی معرفی", time: "حدود ۷ روز", summary: "یک صفحه‌ی سریع و شیک که کارت را معرفی می‌کند و بازدیدکننده را به تماس می‌رساند.", includes: ["سایت یک‌صفحه‌ای، سریع و مناسب موبایل", "معرفی خدمات، گالری کوچک و نقشه", "فرم تماس و دکمه‌ی واتس‌اپ و تلگرام", "سئوی پایه و ثبت در گوگل"] },
@@ -97,14 +99,15 @@ export const packages: Record<PackageLocale, PackagesCopy> = {
     custom: { name: "پروژه‌های تخصصی", price: "قیمت بعد از بررسی", time: "اول نیازهایت را رایگان بررسی می‌کنم", summary: "کارهای بزرگ یا خیلی فنی بعد از بررسی دامنه‌ی کار قیمت دقیق می‌گیرند.", includes: ["دستیار هوش مصنوعی اختصاصی روی اسناد و داده‌های شرکت", "مدل‌های زبانی روی سرور و GPU خودت", "مارکت‌پلیس، پلتفرم چندفروشنده و سامانه‌های بزرگ", "اتصال‌های پیچیده، مهاجرت داده و بک‌اند پرترافیک"], cta: "درخواست قیمت" },
   },
   en: {
-    label: "— Starter packages",
+    label: "— Services & pricing",
     titleA: "Clear prices,",
     titleB: "no surprises.",
     body: "Three packages, each including everything in the one before, plus custom quotes for specialised work. Every project gets a fixed quote before any work begins.",
     from: "from",
     cta: "Start with this package",
-    popular: "Most popular",
+    popular: "Recommended",
     note: "Prices in US dollars, converted at 1 USD = {rate} Toman. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
+    noteUsd: "Prices in US dollars. Fixed scope, price and timeline in writing before work starts. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
     noteIrt: "Prices in Toman. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
     currency: { label: "Show prices in", usd: "USD", irt: "Toman" },
     items: [
@@ -115,14 +118,15 @@ export const packages: Record<PackageLocale, PackagesCopy> = {
     custom: { name: "Specialised projects", price: "Quote after review", time: "Free review of your requirements first", summary: "Large or highly technical work gets an exact price once I’ve reviewed the scope.", includes: ["Custom AI assistant on your company’s documents and data", "Self-hosted LLMs on your own servers and GPUs", "Marketplaces, multi-vendor platforms and large systems", "Complex integrations, migrations and high-load backends"], cta: "Request a quote" },
   },
   fr: {
-    label: "— Formules de départ",
+    label: "— Services et tarifs",
     titleA: "Des prix clairs,",
     titleB: "sans surprise.",
     body: "Trois formules, chacune incluant tout ce que contient la précédente, et des devis sur mesure pour les projets spécialisés. Chaque projet reçoit un devis fixe avant le début du travail.",
     from: "à partir de",
     cta: "Commencer avec cette formule",
-    popular: "La plus choisie",
+    popular: "Recommandée",
     note: "Prix en dollars américains, au taux de 1 USD = {rate} tomans. Vous hésitez ? Décrivez votre projet ci-dessous et je vous réponds avec un devis fixe sous 24 heures.",
+    noteUsd: "Prix en dollars américains. Vous hésitez ? Décrivez votre projet ci-dessous et je vous réponds avec un devis fixe sous 24 heures.",
     noteIrt: "Prix en tomans. Vous hésitez ? Décrivez votre projet ci-dessous et je vous réponds avec un devis fixe sous 24 heures.",
     currency: { label: "Afficher les prix en", usd: "USD", irt: "Tomans" },
     items: [
@@ -133,14 +137,15 @@ export const packages: Record<PackageLocale, PackagesCopy> = {
     custom: { name: "Projets spécialisés", price: "Devis après étude", time: "Étude gratuite de vos besoins d’abord", summary: "Les projets importants ou très techniques reçoivent un prix exact après étude du périmètre.", includes: ["Assistant IA sur mesure pour les documents et données de l’entreprise", "LLM auto-hébergés sur vos serveurs et GPU", "Marketplaces, plateformes multi-vendeurs et grands systèmes", "Intégrations complexes, migrations et back-ends à forte charge"], cta: "Demander un devis" },
   },
   ar: {
-    label: "— باقات البداية",
+    label: "— الخدمات والأسعار",
     titleA: "أسعار واضحة،",
     titleB: "بلا مفاجآت.",
     body: "ثلاث باقات، كل واحدة تشمل كل ما في الباقة السابقة، وعروض أسعار مخصصة للمشاريع المتخصصة. يحصل كل مشروع على عرض سعر ثابت قبل بدء العمل.",
     from: "ابتداءً من",
     cta: "ابدأ بهذه الباقة",
-    popular: "الأكثر طلبًا",
+    popular: "مُوصى بها",
     note: "الأسعار بالدولار الأمريكي، بسعر صرف 1 دولار = {rate} تومان. لست متأكدًا أيها يناسبك؟ صف مشروعك في الأسفل وسأرد بعرض سعر ثابت خلال 24 ساعة.",
+    noteUsd: "الأسعار بالدولار الأمريكي. لست متأكدًا أيها يناسبك؟ صف مشروعك في الأسفل وسأرد بعرض سعر ثابت خلال 24 ساعة.",
     noteIrt: "الأسعار بالتومان. لست متأكدًا أيها يناسبك؟ صف مشروعك في الأسفل وسأرد بعرض سعر ثابت خلال 24 ساعة.",
     currency: { label: "عرض الأسعار بـ", usd: "دولار", irt: "تومان" },
     items: [
