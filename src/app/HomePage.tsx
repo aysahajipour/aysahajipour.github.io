@@ -16,7 +16,7 @@ import StarterPackages from "./StarterPackages";
 import Testimonials from "./Testimonials";
 import { packagesFor, usdOf } from "@/lib/packages";
 import { allSkills, num, pick } from "@/lib/skills";
-import { aboutFacts, homeUi, sectionKickers, type SectionKey } from "@/lib/sections";
+import { homeUi, sectionKickers, type SectionKey } from "@/lib/sections";
 import { testimonials } from "@/lib/testimonials";
 import { resumeUi } from "@/lib/resume";
 import OrderFab, { MobileCtaBar } from "./OrderFab";
@@ -54,8 +54,8 @@ export default function HomePage({ lang }: { lang: Locale }) {
   ] };
   const n = t.nav;
   const order: SectionKey[] = lang === "fa"
-    ? ["concepts", "projects", ...(pk ? ["pricing" as const] : []), "about", ...(testimonials.length ? ["testimonials" as const] : []), "faq", "brief"]
-    : ["projects", ...(pk ? ["pricing" as const] : []), "resume", ...(testimonials.length ? ["testimonials" as const] : []), "faq", "brief"];
+    ? ["concepts", "projects", ...(pk ? ["pricing" as const] : []), ...(testimonials.length ? ["testimonials" as const] : []), "brief", "faq"]
+    : ["projects", ...(pk ? ["pricing" as const] : []), "resume", ...(testimonials.length ? ["testimonials" as const] : []), "brief", "faq"];
   const k = sectionKickers(order, lang);
   const conceptCount = num(t.showcase.items.length, lang);
   const legal = (path: string) => localePath(lang, path);
@@ -73,7 +73,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
     <div className="v2-dark-top">
       <header className="v2-header v2-wrap">
         <Link href={localePath(lang, "/")} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span className="v2-logo-text" aria-hidden="true">limestack<b>.dev</b></span><span className="sr-only">{t.common.homeAria}</span></Link>
-        <nav className="v2-nav" aria-label={t.common.mainNav}>{lang === "fa" && <a href="#work">{n.demos}</a>}<a href="#projects">{n.projects}</a>{pk && <a href="#pricing">{homeUi.pricingNav[lang]}</a>}<a href={lang === "fa" ? "#about" : "#resume"}>{n.about}</a><a href="#faq">{homeUi.faqNav[lang]}</a></nav>
+        <nav className="v2-nav" aria-label={t.common.mainNav}>{lang === "fa" && <a href="#work">{n.demos}</a>}<a href="#projects">{n.projects}</a>{pk && <a href="#pricing">{homeUi.pricingNav[lang]}</a>}{lang !== "fa" && <a href="#resume">{n.about}</a>}<a href="#faq">{homeUi.faqNav[lang]}</a></nav>
         <div className="v2-header-actions">
           <ThemeToggle lang={lang}/><LanguageSwitcher lang={lang} path="/" label={t.common.chooseLanguage}/>
           {accountHref && <Link prefetch={false} href={accountHref} className="v2-header-account" aria-label={t.order.account} title={t.order.account}><UserRound size={19}/></Link>}
@@ -82,7 +82,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
             labels={{ open: t.common.openMenu, close: t.common.closeMenu, nav: t.common.mobileNav, ready: t.common.menuReady, start: n.start, account: t.order.account, chooseLanguage: t.common.chooseLanguage }}
             groups={[
               { title: t.common.menuWork, items: [{ href: "#projects", label: n.projects, icon: "projects" }, ...(lang === "fa" ? [{ href: "#work", label: n.demos, icon: "demos" as const }] : []), { href: "#pricing", label: homeUi.pricingNav[lang], icon: "approach" }] },
-              { title: t.common.menuMe, items: [{ href: lang === "fa" ? "#about" : "#resume", label: n.about, icon: "about" }, { href: "#faq", label: homeUi.faqNav[lang], icon: "approach" }, { href: "#project-brief", label: n.contact, icon: "contact" }] },
+              { title: t.common.menuMe, items: [...(lang !== "fa" ? [{ href: "#resume", label: n.about, icon: "about" as const }] : []), { href: "#faq", label: homeUi.faqNav[lang], icon: "approach" }, { href: "#project-brief", label: n.contact, icon: "contact" }] },
             ]}/>
         </div>
       </header>
@@ -92,11 +92,10 @@ export default function HomePage({ lang }: { lang: Locale }) {
     <Suspense><RealProjects lang={lang} kicker={k("projects")} after={<aside className="v2-mini-brief" aria-labelledby="mini-brief-title"><p><strong id="mini-brief-title">{homeUi.miniTitle[lang]}</strong><span>{homeUi.miniBody[lang]}</span></p><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18} aria-hidden="true"/></a></aside>}/></Suspense>
     <Suspense><StarterPackages lang={lang} kicker={k("pricing")}/></Suspense>
     {lang !== "fa" && <Suspense><ResumeSection lang={lang} kicker={k("resume")}/></Suspense>}
-    {lang === "fa" && <Suspense><section className="v2-about" id="about"><div className="v2-wrap v2-about-grid"><div className="v2-about-graphic about-code-card" aria-hidden="true"><div className="about-code-top"><span><i/><i/><i/></span><small>about.ts</small><b>↗</b></div><div className="about-code-body"><span className="about-code-line"><small>01</small><code><em>const</em> developer = &#123;</code></span><span className="about-code-line"><small>02</small><code>&nbsp;&nbsp;role: <strong>"Full-Stack Developer"</strong>,</code></span><span className="about-code-line"><small>03</small><code>&nbsp;&nbsp;focus: <strong>"Backend + AI"</strong>,</code></span><span className="about-code-line"><small>04</small><code>&nbsp;&nbsp;work: [<strong>"VitMeet"</strong>, <strong>"AsllMarket"</strong>],</code></span><span className="about-code-line"><small>05</small><code>&nbsp;&nbsp;approach: <strong>"build → ship → improve"</strong></code></span><span className="about-code-line"><small>06</small><code>&#125;;</code></span></div><div className="about-code-foot"><span><i/> {homeUi.available[lang]}</span><span>FA · EN · FR · AR</span></div></div><div className="v2-about-copy"><div className="v2-section-label"><span aria-hidden="true">{k("about")}</span><span>{t.about.label}</span></div><h2>{t.about.titleA} <em>{t.about.titleB}</em></h2><p>{t.about.p1}</p><p>{t.about.p2}</p><dl className="v2-about-facts">{aboutFacts[lang].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><div className="v2-about-links"><a href="#projects" className="v2-inline-link">{t.about.projectsLink} <ArrowUpLeft size={18}/></a><a href={site.github} target="_blank" rel="noopener noreferrer" className="v2-inline-link">{t.about.githubLink} <Github size={18}/></a></div></div></div></section></Suspense>}
     <Suspense><Testimonials lang={lang} kicker={k("testimonials")}/></Suspense>
-    <Suspense><section className="v2-faq v2-wrap" id="faq"><div className="v2-section-label"><span aria-hidden="true">{k("faq")}</span><span>{t.faq.label}</span></div><div className="v2-faq-grid"><div><h2>{t.faq.titleA} <em>{t.faq.titleB}</em></h2><p>{t.faq.body}</p></div><div className="v2-faq-list">{t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section></Suspense>
     <Suspense><ProjectBrief t={t.brief} lang={lang} kicker={k("brief")}/></Suspense>
     <Suspense>{accountHref && <p className="brief-account-line"><Link prefetch={false} href={accountHref}>{t.order.trackLine} <ArrowUpLeft size={15} aria-hidden="true"/></Link></p>}</Suspense>
+    <Suspense><section className="v2-faq v2-wrap" id="faq"><div className="v2-section-label"><span aria-hidden="true">{k("faq")}</span><span>{t.faq.label}</span></div><div className="v2-faq-grid"><div><h2>{t.faq.titleA} <em>{t.faq.titleB}</em></h2><p>{t.faq.body}</p></div><div className="v2-faq-list">{t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section></Suspense>
     <Suspense><section className="v2-contact v2-contact-slim" id="contact" aria-label={t.nav.contact}><div className="v2-wrap"><div className="v2-contact-info"><a href={`mailto:${site.email}`}>{site.email} <ArrowUpLeft size={17}/></a><a href={`tel:${site.phoneIntl}`} dir="ltr">{lang === "fa" ? site.phone : site.phoneIntl}</a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WHATSAPP <MessageCircle size={16}/></a>{site.telegram && <a href={site.telegram} target="_blank" rel="noopener noreferrer">TELEGRAM <Send size={16}/></a>}<a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB <ExternalLink size={16}/></a>{lang === "fa" && <a href={site.karlancer} target="_blank" rel="noopener noreferrer">KARLANCER <ExternalLink size={16}/></a>}</div></div></section></Suspense>
     <MobileCtaBar label={n.start} href={orderHref} whatsapp={site.whatsapp}/>
     <Suspense><footer className="v2-footer"><div className="v2-wrap"><Link href={localePath(lang, "/")} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span className="v2-logo-text" aria-hidden="true">limestack<b>.dev</b></span><span className="sr-only">{t.common.homeAria}</span></Link><span>© {new Date().getFullYear()} {t.footer.rights}</span><Link prefetch={false} href={legal("/privacy/")}>{t.footer.privacy}</Link><Link prefetch={false} href={legal("/terms/")}>{t.footer.terms}</Link><a href="#top">{t.footer.top}</a></div></footer></Suspense>

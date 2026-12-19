@@ -10,7 +10,7 @@ const names = {
   services: { fa: "چه چیزی می‌سازم", en: "WHAT I CAN BUILD", fr: "CE QUE JE CONSTRUIS", ar: "ما الذي أبنيه" },
   pricing: { fa: "بسته‌های شروع", en: "STARTER PACKAGES", fr: "FORFAITS DE DÉPART", ar: "باقات البداية" },
   brief: { fa: "شروع پروژه", en: "START A PROJECT", fr: "LANCER UN PROJET", ar: "ابدأ مشروعًا" },
-  faq: { fa: "پیش از شروع", en: "BEFORE WE BEGIN", fr: "AVANT DE COMMENCER", ar: "قبل أن نبدأ" },
+  faq: { fa: "اطلاعات بیشتر", en: "MORE INFO", fr: "EN SAVOIR PLUS", ar: "معلومات أكثر" },
   intro: { fa: "هدف همهٔ این‌ها", en: "THE POINT OF IT ALL", fr: "L’ESSENTIEL", ar: "جوهر الفكرة" },
   approach: { fa: "فرایند کار", en: "THE PROCESS", fr: "LA MÉTHODE", ar: "طريقة العمل" },
   about: { fa: "آدمِ پشت کار", en: "THE PERSON BEHIND IT", fr: "QUI EST DERRIÈRE", ar: "من وراء العمل" },
@@ -43,7 +43,7 @@ export const sectionName = (key: SectionKey, lang: Locale) => names[key][lang];
 /** Decorative English strings on the home page, localized. */
 export const homeUi = {
   pricingNav: { fa: "خدمات و قیمت", en: "Services & pricing", fr: "Services et tarifs", ar: "الخدمات والأسعار" },
-  faqNav: { fa: "سؤالات", en: "FAQ", fr: "FAQ", ar: "الأسئلة" },
+  faqNav: { fa: "اطلاعات بیشتر", en: "More info", fr: "En savoir plus", ar: "معلومات أكثر" },
   heroKicker: { fa: "توسعه‌دهندهٔ فول‌استک / وب + هوش مصنوعی", en: "FULL-STACK DEVELOPER / WEB + AI", fr: "DÉVELOPPEUSE FULL-STACK / WEB + IA", ar: "مطوّرة ويب متكاملة / ويب + ذكاء اصطناعي" },
   scroll: { fa: "برای دیدن، پایین بیا", en: "SCROLL TO EXPLORE", fr: "DÉFILEZ POUR EXPLORER", ar: "مرّر للاستكشاف" },
   available: { fa: "آمادهٔ پروژه‌های جدید", en: "AVAILABLE FOR NEW PROJECTS", fr: "DISPONIBLE POUR DE NOUVEAUX PROJETS", ar: "متاحة لمشاريع جديدة" },

@@ -271,9 +271,9 @@ const en: Dictionary = {
     },
   },
   faq: {
-    label: "— Common questions",
-    titleA: "Before we start,",
-    titleB: "a few clear answers.",
+    label: "— More info",
+    titleA: "Questions people",
+    titleB: "often ask.",
     body: "These questions usually come up before an order. If yours isn’t here, message me directly.",
     items: [
       { q: "What do you need from me to start?", a: "Your type of business, the site’s goal, your audience, the must-have features and, if you have them, a few visual examples you like. The project form is built to collect exactly that." },
