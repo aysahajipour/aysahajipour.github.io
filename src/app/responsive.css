@@ -122,3 +122,11 @@ html .studio-home .project-brief.brief-simple{padding-bottom:clamp(48px,6vw,72px
 html[data-theme=light] :is(.order-more>summary,.p-more>summary small){color:#57606a!important}
 html[data-theme=light] .order-more>summary{color:#1f2328!important}
 .p-page .p-logo-mark{background:#0d1117!important;color:#a3e635!important;border:1px solid #a3e635}
+
+/* Type weight: lighter headings and buttons across fa, en, fr and ar, so titles read crisp rather than heavy. */
+html body h1{font-weight:760!important}
+html body h1 em{font-weight:inherit!important}
+html body h2{font-weight:620!important}
+html body :is(h3,h4){font-weight:600!important}
+html body :is(.v2-primary,.v2-ghost,.p-btn,.order-send,.order-primary,.v2-faq summary,.v2-header .v2-primary){font-weight:600!important}
+html:is([lang=fa],[lang=ar]) body h1{font-weight:720!important}
