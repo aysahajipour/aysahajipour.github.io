@@ -13,6 +13,7 @@ import HeroCodeWindow from "./HeroCodeWindow";
 import RealProjects from "./RealProjects";
 import ResumeSection from "./ResumeSection";
 import StarterPackages from "./StarterPackages";
+import Capabilities from "./Capabilities";
 import Testimonials from "./Testimonials";
 import { packagesFor, usdOf } from "@/lib/packages";
 import { allSkills, num, pick } from "@/lib/skills";
@@ -54,8 +55,8 @@ export default function HomePage({ lang }: { lang: Locale }) {
   ] };
   const n = t.nav;
   const order: SectionKey[] = lang === "fa"
-    ? ["concepts", "projects", ...(pk ? ["pricing" as const] : []), ...(testimonials.length ? ["testimonials" as const] : []), "brief", "faq"]
-    : ["projects", ...(pk ? ["pricing" as const] : []), "resume", ...(testimonials.length ? ["testimonials" as const] : []), "brief", "faq"];
+    ? ["concepts", "projects", "capabilities", ...(pk ? ["pricing" as const] : []), ...(testimonials.length ? ["testimonials" as const] : []), "brief", "faq"]
+    : ["projects", "capabilities", ...(pk ? ["pricing" as const] : []), "resume", ...(testimonials.length ? ["testimonials" as const] : []), "brief", "faq"];
   const k = sectionKickers(order, lang);
   const conceptCount = num(t.showcase.items.length, lang);
   const legal = (path: string) => localePath(lang, path);
@@ -90,6 +91,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
     </div>
     {lang === "fa" && <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><LazyHomeShowcase t={t.showcase} lang={lang}><ShowcaseView t={t.showcase} lang={lang} index={2}/></LazyHomeShowcase></div></section></Suspense>}
     <Suspense><RealProjects lang={lang} kicker={k("projects")} after={<aside className="v2-mini-brief" aria-labelledby="mini-brief-title"><p><strong id="mini-brief-title">{homeUi.miniTitle[lang]}</strong><span>{homeUi.miniBody[lang]}</span></p><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18} aria-hidden="true"/></a></aside>}/></Suspense>
+    <Suspense><Capabilities lang={lang} t={t.capabilities} kicker={k("capabilities")}/></Suspense>
     <Suspense><StarterPackages lang={lang} kicker={k("pricing")}/></Suspense>
     {lang !== "fa" && <Suspense><ResumeSection lang={lang} kicker={k("resume")}/></Suspense>}
     <Suspense><Testimonials lang={lang} kicker={k("testimonials")}/></Suspense>
