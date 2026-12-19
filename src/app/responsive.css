@@ -134,3 +134,17 @@ html:is([lang=fa],[lang=ar]) body h1{font-weight:720!important}
 /* Capabilities sits in the page flow like the other sections: no separate band that starts flush under the project cards. */
 html .studio-home .capabilities{background:transparent!important}
 html body .studio-home #projects.real-projects{padding-bottom:clamp(48px,6vw,88px)!important}
+
+/* One type scale for every home section: same heading size, a readable lead beside it, proportionate card titles. */
+html body .studio-home :is(#work,#projects,#capabilities,#pricing,#project-brief,#faq) h2{font-size:clamp(32px,3.9vw,56px)!important;line-height:1.18!important}
+html body .studio-home :is(.v2-work-guide,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child)>p,
+html body .studio-home .v2-packages-heading>div>p{font-size:clamp(15px,1.15vw,17px)!important;line-height:1.95!important;max-width:46ch}
+html:not([data-theme=light]) body .studio-home :is(.v2-work-guide,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child)>p,
+html:not([data-theme=light]) body .studio-home .v2-packages-heading>div>p{color:#b9c4d2!important}
+html body .studio-home .real-project-card h3{font-size:clamp(30px,3vw,44px)!important}
+html body .studio-home .concept-copy h3{font-size:clamp(24px,2.2vw,32px)!important}
+html body .studio-home .v2-package h3{font-size:clamp(20px,1.6vw,23px)!important}
+html body .studio-home .cap-card-head h3{font-size:clamp(17px,1.35vw,20px)!important}
+html body .studio-home .v2-faq summary{font-size:clamp(15px,1.15vw,16.5px)!important;line-height:1.7}
+html body .studio-home .v2-faq details p{font-size:15px;line-height:1.95}
+html body .studio-home .v2-section-label span:last-child{font-size:13px}
