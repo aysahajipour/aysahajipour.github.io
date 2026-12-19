@@ -95,3 +95,4 @@
 /* Floating shortcut back to the preview (narrow screens, after a change made below it). */
 .studio-jump{position:fixed;z-index:120;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#99e421;color:#080a0d;font-size:15px;font-weight:800;box-shadow:0 12px 30px -8px #000000cc,0 0 0 4px #99e42133}
 @media (min-width:1001px){.studio-jump{display:none}}
+.studio-saved{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#a3e635;white-space:nowrap}

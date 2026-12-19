@@ -92,14 +92,19 @@ export default function ProtectedStage({ brand, device, children }: { brand: str
       const mod = event.ctrlKey || event.metaKey;
       if (key === "printscreen" || (event.metaKey && event.shiftKey && ["3", "4", "5", "s"].includes(key))) {
         shield("capture", 4000);
-        navigator.clipboard?.writeText("پیش‌نمایش دمو قابل ذخیره نیست. برای سفارش: aysahajipour.github.io/demo").catch(() => {});
+        navigator.clipboard?.writeText(`پیش‌نمایش دمو قابل ذخیره نیست. برای سفارش: ${window.location.host}/demo`).catch(() => {});
       } else if (mod && (key === "p" || key === "s")) {
         event.preventDefault();
         shield(key === "p" ? "print" : "capture", 3500);
       }
     };
     const onVisibility = () => { if (document.hidden) shield("away"); };
-    const onBlur = () => shield("away");
+    // Native colour pickers and file dialogs blur the window: don't hide the preview for those.
+    const onBlur = () => {
+      const active = document.activeElement;
+      if (active instanceof HTMLInputElement && (active.type === "color" || active.type === "file")) return;
+      shield("away");
+    };
     const onFocus = () => { if (reasonRef.current === "away") release(); };
     const onPrint = () => shield("print", 3000);
 

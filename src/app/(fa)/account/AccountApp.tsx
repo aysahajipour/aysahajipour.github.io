@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowRight, ArrowUpLeft, CheckCircle2, ClipboardList, KeyRound, LayoutDashboard, MessageCircle, PlusCircle, RefreshCw, Sparkles, UserRound } from "lucide-react";
+import { ArrowRight, ArrowUpLeft, CheckCircle2, ClipboardList, KeyRound, LayoutDashboard, MessageCircle, Palette, PlusCircle, RefreshCw, Sparkles, UserRound } from "lucide-react";
 import { readOrderDraft } from "@/lib/panel/backend";
 import { AFTER_LOGIN_KEY } from "@/lib/panel/keys";
 import { rememberDemoReturn, takeDemoReturn } from "@/lib/demoAccess";
 import { site } from "@/lib/site";
-import { isUnread, type Order } from "@/lib/panel/types";
+import { isUnread, type DemoDesign, type Order } from "@/lib/panel/types";
+import { DesignList } from "@/app/_panel/DesignList";
 import AuthForm from "@/app/_panel/AuthForm";
 import OrderForm from "@/app/_panel/OrderForm";
 import OrderThread from "@/app/_panel/OrderThread";
@@ -15,7 +16,7 @@ import ProfileForm from "./ProfileForm";
 import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 import type { Backend } from "@/lib/panel/types";
 
-type View = "home" | "new" | "orders" | "order" | "profile";
+type View = "home" | "new" | "orders" | "order" | "designs" | "profile";
 
 export default function AccountApp() {
   const { api, profile, loading, refresh } = usePanel();
@@ -66,6 +67,8 @@ export default function AccountApp() {
     } catch (e) { setError(errorMessage(e)); }
   }, [api, profile]);
   useEffect(() => { void loadOrders(); }, [loadOrders, view]);
+  const [designs, setDesigns] = useState<DemoDesign[] | null>(null);
+  useEffect(() => { if (api && profile && (view === "designs" || view === "home")) void api.myDesigns().then(setDesigns).catch(() => setDesigns([])); }, [api, profile, view]);
   // Pick up the admin's replies and status changes while the panel stays open.
   usePolling(useCallback(() => { void loadOrders(); }, [loadOrders]), 30000, Boolean(api && profile));
 
@@ -127,6 +130,7 @@ export default function AccountApp() {
       { id: "home", label: "پیشخوان", icon: <LayoutDashboard size={18} /> },
       { id: "new", label: "ثبت سفارش جدید", icon: <PlusCircle size={18} /> },
       { id: "orders", label: "سفارش‌های من", icon: <ClipboardList size={18} />, badge: attention },
+      { id: "designs", label: "طرح‌های دموساز", icon: <Palette size={18} /> },
       { id: "profile", label: "حساب کاربری", icon: <UserRound size={18} /> },
     ]}>
     <DemoBanner />
@@ -137,16 +141,20 @@ export default function AccountApp() {
         <div><small>خوش آمدی</small><h1>سلام {profile.full_name || "دوست من"} 👋</h1><p>از اینجا سفارش تازه ثبت کن، وضعیت سفارش‌هایت را ببین و دربارهٔ هر کدام پیام بده.</p></div>
         <button type="button" className="p-btn p-btn-primary p-btn-lg" onClick={() => go("new")}><PlusCircle size={19} /> ثبت سفارش جدید</button>
       </div>
-      <div className="p-stats">
+      {(orders?.length ?? 0) > 0 && <div className="p-stats">
         <div><small>همهٔ سفارش‌ها</small><strong>{(orders?.length ?? 0).toLocaleString("fa-IR")}</strong></div>
         <div><small>در جریان</small><strong>{open.length.toLocaleString("fa-IR")}</strong></div>
         <div><small>منتظر تأیید تو</small><strong>{(orders?.filter(o => o.status === "quoted").length ?? 0).toLocaleString("fa-IR")}</strong></div>
         <div><small>تحویل‌شده</small><strong>{(orders?.filter(o => o.status === "delivered").length ?? 0).toLocaleString("fa-IR")}</strong></div>
-      </div>
+      </div>}
       <section className="p-card">
         <div className="p-card-head"><h2>آخرین سفارش‌ها</h2>{(orders?.length ?? 0) > 0 && <button type="button" className="p-link" onClick={() => go("orders")}>همه <ArrowUpLeft size={15} /></button>}</div>
         <OrderList orders={orders?.slice(0, 4) ?? null} reads={reads} onOpen={id => go("order", id)} onNew={() => go("new")} />
       </section>
+      {(designs?.length ?? 0) > 0 && <section className="p-card">
+        <div className="p-card-head"><h2>طرح‌های دموساز</h2><button type="button" className="p-link" onClick={() => go("designs")}>همه <ArrowUpLeft size={15} /></button></div>
+        <DesignList designs={designs?.slice(0, 3) ?? null} />
+      </section>}
       <section className="p-card p-help-card">
         <div><h2>سؤالی داری؟</h2><p>قبل از ثبت سفارش هم می‌توانی مستقیم پیام بدهی.</p></div>
         <a className="p-btn p-btn-ghost" href={site.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> واتساپ</a>
@@ -154,7 +162,7 @@ export default function AccountApp() {
     </>}
 
     {view === "new" && <>
-      <div className="p-page-head"><h1>ثبت سفارش جدید</h1><p>سه قدم کوتاه؛ بعد از ثبت، وضعیت سفارش را همین‌جا می‌بینی و برآورد زمان و هزینه برایت فرستاده می‌شود.</p></div>
+      <div className="p-page-head"><h1>ثبت سفارش جدید</h1><p>یک فرم کوتاه؛ بعد از ثبت، وضعیت سفارش را همین‌جا می‌بینی و برآورد زمان و هزینه برایت فرستاده می‌شود.</p></div>
       <OrderForm api={api} onCreated={order => { setHasDraft(false); setJustCreated(order.id); void loadOrders().then(() => go("order", order.id)); }} />
     </>}
 
@@ -179,6 +187,11 @@ export default function AccountApp() {
         </div>
       </div>
     </>)}
+
+    {view === "designs" && <>
+      <div className="p-page-head"><h1>طرح‌های دموساز</h1><p>هر طرحی که در دموساز می‌سازی خودکار اینجا ذخیره می‌شود؛ هر وقت خواستی بازش کن یا سفارشش بده.</p></div>
+      <section className="p-card"><DesignList designs={designs} /></section>
+    </>}
 
     {view === "profile" && <ProfileForm api={api} profile={profile} onSaved={refresh} />}
   </Shell>;

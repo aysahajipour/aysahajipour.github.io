@@ -698,7 +698,7 @@ html.modal-open { overflow: hidden; }
 
 .badge--new { background: var(--water); color: #fff; }
 .badge--best { background: var(--bark); color: var(--peach); }
-.badge--gift { background: var(--rose); color: #fff; }
+.badge--gift { background: #a4523f; color: #fff; }
 
 .product__add {
   position: absolute;

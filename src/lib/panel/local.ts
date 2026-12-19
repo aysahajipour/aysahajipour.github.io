@@ -2,11 +2,11 @@
  * Demo backend kept in this browser's localStorage. It lets the panels work
  * before a real backend is connected; nothing leaves the visitor's device.
  */
-import { PanelError, type AdminOrderPatch, type Backend, type Message, type Order, type Profile } from "./types";
+import { looksLikePhone, PanelError, type AdminOrderPatch, type Backend, type DemoDesign, type Message, type Order, type Profile } from "./types";
 
 type Account = Profile & { password: string };
 /** reads: account id → order id → when that account last opened the order. */
-type Db = { accounts: Account[]; orders: Order[]; messages: Message[]; session: string | null; reads?: Record<string, Record<string, string>> };
+type Db = { accounts: Account[]; orders: Order[]; messages: Message[]; session: string | null; reads?: Record<string, Record<string, string>>; designs?: DemoDesign[] };
 
 const KEY = "aysa-panel-demo-v1";
 export const DEMO_ADMIN = { email: "admin@demo.local", password: "demo-admin" };
@@ -21,6 +21,11 @@ const now = () => new Date().toISOString();
 const STALE_QUOTE = "این سفارش در این فاصله تغییر کرده است (مثلاً برآورد عوض شده). صفحه را به‌روز کن، برآورد تازه را ببین و دوباره تأیید کن.";
 const STALE_ADMIN = "این سفارش در این فاصله تغییر کرده است (مثلاً مشتری پیام داده یا لغو کرده). صفحه را به‌روز کن و دوباره ذخیره کن.";
 const id = () => crypto.randomUUID();
+/** Same rule as normalize_phone() in supabase/phone-login-and-designs.sql. */
+const normPhone = (v: string) => {
+  const d = v.replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 0x06f0)).replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 0x0660)).replace(/\D/g, "");
+  return d.startsWith("0098") ? "0" + d.slice(4) : d.startsWith("98") && d.length === 12 ? "0" + d.slice(2) : d.startsWith("9") && d.length === 10 ? "0" + d : d;
+};
 
 async function load(): Promise<Db> {
   let db: Db | null = null;
@@ -70,10 +75,14 @@ export function createLocalBackend(): Backend {
       save(db); emit();
       return { needsConfirm: false };
     },
-    async signIn(email, password) {
+    async signIn(login, password) {
       const db = await load();
-      const account = db.accounts.find(a => a.email === email.trim().toLowerCase());
-      if (!account || account.password !== await hash(password)) throw new PanelError("ایمیل یا رمز عبور درست نیست.");
+      const phone = looksLikePhone(login) ? normPhone(login) : "";
+      const hashed = await hash(password);
+      const account = phone
+        ? db.accounts.find(a => normPhone(a.phone) === phone && a.password === hashed)
+        : db.accounts.find(a => a.email === login.trim().toLowerCase());
+      if (!account || account.password !== hashed) throw new PanelError(phone ? "شماره یا رمز عبور درست نیست." : "ایمیل یا رمز عبور درست نیست.");
       db.session = account.id;
       save(db); emit();
     },
@@ -136,6 +145,26 @@ export function createLocalBackend(): Backend {
     async reads() {
       const { db, account } = await me();
       return new Map(Object.entries(db.reads?.[account.id] ?? {}));
+    },
+
+    async saveDesign(design) {
+      const { db, account } = await me();
+      const list = (db.designs ??= []);
+      const at = now();
+      const found = list.find(d => d.user_id === account.id && d.business === design.business);
+      if (found) Object.assign(found, design, { updated_at: at });
+      else list.push({ ...design, user_id: account.id, created_at: at, updated_at: at });
+      save(db);
+    },
+    async myDesigns() {
+      const { db, account } = await me();
+      return (db.designs ?? []).filter(d => d.user_id === account.id).sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+    },
+    async adminDesigns() {
+      const { db } = await admin();
+      return (db.designs ?? [])
+        .map(d => { const c = db.accounts.find(a => a.id === d.user_id); return { ...d, customer: c ? { full_name: c.full_name, email: c.email, phone: c.phone } : null }; })
+        .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
     },
 
     async adminOrders() {

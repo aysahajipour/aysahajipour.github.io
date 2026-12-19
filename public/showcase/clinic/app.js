@@ -187,9 +187,10 @@
     const empty = $("#service-empty");
     const q = state.query.trim();
 
+    const norm = (t) => String(t).toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ");
     const items = SERVICES.filter((s) => {
       const inGroup = state.group === "all" || s.group === state.group;
-      const inQuery = !q || (s.name + " " + s.desc + " " + GROUP_LABEL[s.group]).includes(q);
+      const inQuery = !q || norm(s.name + " " + s.desc + " " + GROUP_LABEL[s.group]).includes(norm(q));
       return inGroup && inQuery;
     });
 

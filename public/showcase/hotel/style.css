@@ -2305,3 +2305,7 @@ body:has(dialog[open]) {
     transition: none;
   }
 }
+/* Date popup: centred under the field on phones. */
+@media (max-width: 600px) {
+  .date-pop { inset-inline: 0; margin-inline: auto; width: min(100%, 360px); }
+}

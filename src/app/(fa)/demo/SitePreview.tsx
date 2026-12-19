@@ -51,10 +51,13 @@ function Photo({ src, position, className = "", lazy = false }: { src: string; p
   return <div ref={ref} className={`sp-photo ${loaded ? "is-loaded" : ""} ${className}`} style={{ backgroundImage: visible ? `url("${src}")` : undefined, backgroundPosition: position || "center" }} role="presentation" />;
 }
 
+/** A date a few days from today in the Persian calendar, e.g. «۵ دی». */
+const stayDate = (days: number) => new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric", month: "long" }).format(new Date(Date.now() + days * 864e5));
+
 function BookingBar({ business, city, action }: { business: Business; city: string; action: string }) {
   const fields: [string, string, typeof Search][] =
     business === "realestate" ? [["نوع معامله", "خرید", ChevronDown], ["منطقه", city || "همهٔ مناطق", ChevronDown], ["نوع ملک", "آپارتمان", ChevronDown]]
-    : business === "hotel" ? [["ورود", "۲۵ آذر", CalendarDays], ["خروج", "۲۸ آذر", CalendarDays], ["مهمان", "۲ نفر", Users]]
+    : business === "hotel" ? [["ورود", stayDate(7), CalendarDays], ["خروج", stayDate(10), CalendarDays], ["مهمان", "۲ نفر", Users]]
     : business === "restaurant" ? [["تاریخ", "امشب", CalendarDays], ["ساعت", "۲۰:۳۰", ChevronDown], ["نفرات", "۴ نفر", Users]]
     : business === "clinic" ? [["تخصص", "پوست و مو", ChevronDown], ["پزشک", "همهٔ پزشکان", ChevronDown], ["زمان", "نزدیک‌ترین", CalendarDays]]
     : business === "shop" ? [["دسته", "مراقبت پوست", ChevronDown], ["نوع پوست", "همه", ChevronDown], ["مرتب‌سازی", "پرفروش", ChevronDown]]

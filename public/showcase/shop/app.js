@@ -156,9 +156,10 @@
 
   function visibleProducts() {
     const q = state.query.trim();
+    const norm = (t) => String(t).toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ");
     const items = PRODUCTS.filter((p) => {
       const inCat = state.cat === "all" || p.cat === state.cat;
-      const inQuery = !q || (p.name + " " + p.blurb + " " + p.inci + " " + CATEGORY_LABEL[p.cat]).includes(q);
+      const inQuery = !q || norm(p.name + " " + p.blurb + " " + p.inci + " " + CATEGORY_LABEL[p.cat]).includes(norm(q));
       return inCat && inQuery;
     });
     const sorters = {

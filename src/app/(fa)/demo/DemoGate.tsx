@@ -51,7 +51,7 @@ function DemoTeaser({ checking }: { checking: boolean }) {
   return <main className="studio builder-page demo-locked-page" aria-busy={checking}>
     <header className="studio-header"><div className="studio-header-inner">
       <Link prefetch={false} href="/" className="studio-back"><ArrowLeft size={17} /> بازگشت به سایت</Link>
-      <span className="studio-label">LIVE DEMO STUDIO</span>
+      <span className="studio-label">استودیوی دموی زنده</span>
       <a href={signup} className="studio-header-cta">ثبت‌نام رایگان</a>
     </div></header>
     <section className="studio-intro">
