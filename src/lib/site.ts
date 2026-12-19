@@ -14,7 +14,7 @@ export const site = {
   karlancer: "https://www.karlancer.com/profile/932869",
   telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL || "",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/989352505353",
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/aisa-hajipour-a955a6457/",
   areaServed: ["ایران", "Remote"],
   languages: ["fa", "en", "fr"],
 };
