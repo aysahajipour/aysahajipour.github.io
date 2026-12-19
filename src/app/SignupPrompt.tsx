@@ -5,10 +5,9 @@ import { LogIn, UserPlus, X } from "lucide-react";
 import "./signup-prompt.css";
 
 const KEY = "signup-prompt-closed";
-const QUIET_DAYS = 3;
 
-/** Persian home page: a few seconds after arrival, invite visitors who are not signed in to create the free
- *  account that unlocks the demos. Closing it keeps it away for a few days. Signed-in visitors never see it:
+/** Persian home page: right after arrival, invite visitors who are not signed in to create the free
+ *  account that unlocks the demos. Closing it keeps it away for the rest of the visit (browser session). Signed-in visitors never see it:
  *  Supabase keeps its session under an sb-…-auth-token key, read here without loading the Supabase client. */
 export default function SignupPrompt() {
   const [open, setOpen] = useState(false);
@@ -16,13 +15,9 @@ export default function SignupPrompt() {
   useEffect(() => {
     try {
       if (Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))) return;
-      const closed = Number(localStorage.getItem(KEY) || 0);
-      if (closed && Date.now() - closed < QUIET_DAYS * 864e5) return;
-      const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
-      const persian = langs.some(l => /^fa\b/i.test(l)) || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tehran";
-      if (!persian && !localStorage.getItem("site-lang")) return; // gets the English hint instead
+      if (sessionStorage.getItem(KEY)) return; // closed earlier in this visit
     } catch { return; }
-    const id = window.setTimeout(() => setOpen(true), 4000);
+    const id = window.setTimeout(() => setOpen(true), 600);
     return () => window.clearTimeout(id);
   }, []);
   useEffect(() => {
@@ -32,7 +27,7 @@ export default function SignupPrompt() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-  function close() { setOpen(false); try { localStorage.setItem(KEY, String(Date.now())); } catch {} }
+  function close() { setOpen(false); try { sessionStorage.setItem(KEY, "1"); } catch {} }
   if (!open) return null;
   return <div className="sp-backdrop" onClick={e => { if (e.target === e.currentTarget) close(); }}>
     <div className="sp-dialog" role="dialog" aria-modal="true" aria-labelledby="sp-title" aria-describedby="sp-body">

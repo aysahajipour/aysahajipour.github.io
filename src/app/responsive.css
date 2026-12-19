@@ -130,3 +130,7 @@ html body h2{font-weight:620!important}
 html body :is(h3,h4){font-weight:600!important}
 html body :is(.v2-primary,.v2-ghost,.p-btn,.order-send,.order-primary,.v2-faq summary,.v2-header .v2-primary){font-weight:600!important}
 html:is([lang=fa],[lang=ar]) body h1{font-weight:720!important}
+
+/* Capabilities sits in the page flow like the other sections: no separate band that starts flush under the project cards. */
+html .studio-home .capabilities{background:transparent!important}
+html body .studio-home #projects.real-projects{padding-bottom:clamp(48px,6vw,88px)!important}
