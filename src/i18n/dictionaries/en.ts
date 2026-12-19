@@ -281,7 +281,7 @@ const en: Dictionary = {
       { q: "Can I see the style before ordering?", a: "Yes. Before any code is written you approve the layout and visual direction, and you see work in progress on a live preview link at every milestone." },
       { q: "How are time and cost decided?", a: "Starting prices for each package are listed above. Once you describe what you need, you get a fixed price and timeline in writing before any work starts. Larger projects are split into milestones you approve one at a time." },
       { q: "Which technologies do you use?", a: "React, Next.js and TypeScript for interfaces; Node.js, ASP.NET Core and Python for back ends; and language-model integrations and APIs for AI. The final choice depends on the project." },
-      { q: "Do you work with international clients?", a: "Yes. Communication is in English, mostly async, with live calls in your working hours (I’m on UTC+3:30). Previews, feedback and delivery all happen online." },
+      { q: "Do you work with international clients?", a: "Yes. Communication is in English, mostly async, with live calls in your working hours (I’m on UTC+3:30). Previews, feedback and delivery all happen online. Payment is in USDT (crypto) or another method we agree on before work starts." },
     ],
   },
   contact: {
