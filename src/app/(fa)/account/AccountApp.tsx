@@ -44,19 +44,14 @@ export default function AccountApp() {
   }, []);
 
   // Signed in (or just confirmed the e-mail): go back to the demo that asked for an account.
+  // Otherwise an admin who signed in here (popup, phone or e-mail) lands in the admin panel.
   useEffect(() => {
     if (!profile || hasDraft) return;
+    try { sessionStorage.removeItem(AFTER_LOGIN_KEY); } catch { /* ignore */ }
     const back = takeDemoReturn();
     if (back) window.location.replace(back);
+    else if (profile.role === "admin") window.location.replace("/admin/");
   }, [profile, hasDraft]);
-
-  // Google sign-in always returns here; send an admin who started on /admin/ back there.
-  useEffect(() => {
-    if (!profile) return;
-    let next: string | null = null;
-    try { next = sessionStorage.getItem(AFTER_LOGIN_KEY); sessionStorage.removeItem(AFTER_LOGIN_KEY); } catch { /* ignore */ }
-    if (next === "/admin/" && profile.role === "admin") window.location.replace("/admin/");
-  }, [profile]);
 
   const loadOrders = useCallback(async () => {
     if (!api || !profile) return;
