@@ -20,7 +20,9 @@ export default function PixelCursor() {
     let targetY = -200;
     let x = -200;
     let y = -200;
-    let color = window.localStorage.getItem("yeksel-pixel-color") || "#A3E635";
+    // Always the brand accent: lime on the dark theme, a deeper green on the light one.
+    const themeColor = () => document.documentElement.dataset.theme === "light" ? "#4D7C0F" : "#A3E635";
+    let color = themeColor();
     let enabled = window.localStorage.getItem("yeksel-pixel-enabled") !== "off";
     const trail: { x: number; y: number; time: number }[] = [];
     const noise = (column: number, row: number) => {
@@ -41,13 +43,14 @@ export default function PixelCursor() {
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
+      color = themeColor();
       x += (targetX - x) * .32;
       y += (targetY - y) * .32;
       opacity += ((active ? 1 : 0) - opacity) * .19;
       const now = performance.now();
       while (trail.length && now - trail[0].time > 240) trail.shift();
       const pitch = 11;
-      const radius = 72;
+      const radius = 60;
       const startX = Math.floor((x - radius) / pitch) * pitch;
       const startY = Math.floor((y - radius) / pitch) * pitch;
       ctx.fillStyle = color;
@@ -61,7 +64,7 @@ export default function PixelCursor() {
           const closeness = Math.max(0, 1 - distance / (radius * variation));
           if (!closeness || noise(column + 17, row - 9) > .22 + closeness * .68) continue;
           const size = .8 + 5.5 * Math.pow(closeness, 1.5);
-          ctx.globalAlpha = opacity * (.05 + .45 * closeness);
+          ctx.globalAlpha = opacity * (.04 + .34 * closeness);
           ctx.shadowBlur = closeness > .75 ? 5 : 0;
           ctx.fillRect(Math.round(px - size / 2), Math.round(py - size / 2), size, size);
         }
@@ -99,11 +102,6 @@ export default function PixelCursor() {
       start();
     };
     const onLeave = () => { active = false; start(); };
-    const onColor = (event: Event) => {
-      const next = (event as CustomEvent<string>).detail;
-      if (/^#[0-9a-fA-F]{6}$/.test(next)) color = next;
-      start();
-    };
     const onEnabled = (event: Event) => {
       enabled = (event as CustomEvent<boolean>).detail;
       if (!enabled) {
@@ -121,7 +119,6 @@ export default function PixelCursor() {
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("blur", onLeave);
-    window.addEventListener("yeksel-pixel-color", onColor);
     window.addEventListener("yeksel-pixel-enabled", onEnabled);
     return () => {
       window.cancelAnimationFrame(frame);
@@ -129,7 +126,6 @@ export default function PixelCursor() {
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onLeave);
-      window.removeEventListener("yeksel-pixel-color", onColor);
       window.removeEventListener("yeksel-pixel-enabled", onEnabled);
     };
   }, []);

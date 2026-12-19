@@ -11,7 +11,6 @@ html .studio-home{--accent-action:var(--ct-lime);--accent-action-soft:var(--ct-l
 /* Surfaces: one dark ground, panels a step up, hairline borders. */
 html .studio-home :is(.v2-services,.v2-approach,.v2-faq,.v2-about,.v2-contact,.project-brief,.pixel-lab){background:var(--ct-bg)}
 html .studio-home :is(.v2-work){background:var(--ct-panel)}
-html .studio-home :is(.v2-work,.v2-services,.v2-approach,.v2-faq,.v2-about,.project-brief,.pixel-lab,.v2-contact){border-top:1px solid var(--ct-line)}
 html .studio-home .v2-footer{background:#010409;color:var(--ct-muted);border-top:1px solid var(--ct-line)}
 
 /* Hero: dot grid and a lime glow in the top corner, like the cards. */
@@ -74,3 +73,89 @@ html .studio-home .real-project-card:hover{border-color:#a3e63599!important}
 /* Navigation reads as plain text; sky is for links in copy. */
 html .studio-home .v2-nav a{color:#c9d1d9}
 html .studio-home .v2-nav a:hover{color:var(--ct-lime)}
+
+/* One rhythm for every section, one header pattern, one radius scale. */
+html .studio-home{--section-y:clamp(72px,8vw,112px);--r-sm:10px;--r-md:14px}
+html .studio-home :is(.v2-services,.real-projects,.v2-work,.v2-approach,.v2-packages,.v2-faq,.resume,.project-brief.brief-simple){padding-top:var(--section-y)!important;padding-bottom:0!important}
+html .studio-home .v2-about-grid{padding-top:var(--section-y)!important;padding-bottom:0!important}
+html .studio-home .project-brief.brief-simple{padding-bottom:var(--section-y)!important}
+html .studio-home .v2-work{padding-bottom:var(--section-y)!important}
+html .studio-home .v2-work+.v2-approach,html .studio-home .v2-work+section{padding-top:var(--section-y)!important}
+html .studio-home .v2-section-label>span:last-child{display:none}
+html .studio-home .v2-section-label{margin-bottom:8px}
+html .studio-home :is(h1,h2){text-wrap:balance}
+html .studio-home :is(.v2-package-cta,.v2-cur-toggle button,.concept-cta,.v2-showcase-tabs button,.brief-simple-send,.v2-all-demos){border-radius:var(--r-sm)}
+html .studio-home :is(.v2-package,.v2-showcase-panel,.v2-showcase-tabs,.v2-faq-list details){border-radius:var(--r-md)}
+html .studio-home :is(.language-switcher>button,.lang-switch,.v2-header-actions>*){border-radius:var(--r-sm)}
+/* Contact: a single quiet row under the order form. */
+html .studio-home .v2-contact.v2-contact-slim{padding:0 0 56px;background:var(--ct-bg)}
+html .studio-home .v2-contact-slim .v2-contact-info{margin-top:0;padding-top:24px;border-top:1px solid var(--ct-line);gap:28px;font-family:var(--font-mono);font-size:13px;color:var(--ct-muted)}
+html .studio-home .v2-contact-slim .v2-contact-info a:hover{color:var(--ct-lime)}
+
+/* Round 3 polish. */
+html .studio-home .v2-hero-copy{padding-bottom:56px}
+html .studio-home .v2-hero-proof{display:flex;align-items:center;gap:10px;color:var(--ct-muted)}
+html .studio-home .hero-dev-corner{display:none}
+html .studio-home .services-options>*{border-radius:var(--r-md)}
+html .studio-home .service-feature{border-radius:var(--r-md)}
+html .studio-home .v2-faq-list details{border-radius:0}
+html .studio-home .v2-package-badge{border-radius:6px}
+html .studio-home .v2-package-price small{font-size:.55em;vertical-align:baseline}
+/* Demo colours stay inside the preview frame; the labels around it use the site palette. */
+html .studio-home .concept-eyebrow{color:var(--ct-amber)}
+html .studio-home .concept-header i{background:var(--ct-amber);box-shadow:none}
+/* Header controls share one shape; the wordmark stays visible on phones. */
+html .studio-home :is(.mm-trigger,.lang-switch>summary,.theme-toggle,.v2-header-account){border-radius:var(--r-sm)!important;height:40px;min-height:40px}
+html .studio-home .v2-logo .v2-logo-mark{border-radius:var(--r-sm)}
+@media(max-width:520px){html .studio-home .v2-logo>.v2-logo-text{display:inline!important;font-size:13px!important}html .studio-home .v2-logo .v2-logo-mark{width:40px;height:40px}}
+/* Demos keep the page background: no band that starts flush under the services. */
+html .studio-home .v2-work{background:var(--ct-bg)}
+
+/* Round 4. */
+html .studio-home .concept-browser{border-color:var(--ct-line)!important}
+html .studio-home .concept-browser-bar i{background:#484f58!important}
+html .studio-home .concept-browser-bar b{color:var(--ct-muted)!important}
+html .studio-home .concept-cta-secondary{background:transparent!important;border:1px solid var(--ct-line)!important;color:var(--ct-text)!important;box-shadow:none!important}
+html .studio-home .concept-cta-secondary:hover{border-color:var(--ct-lime)!important;color:var(--ct-lime)!important}
+html .studio-home :is(.concept-tags span,.service-deliverables span,.service-deliverables li,.real-project-card ul li,.v2-tech-tags span,.brief-chips button){border-radius:6px!important}
+html .studio-home .hero-code-editor{transform:rotate(-1deg)!important}
+html .studio-home .v2-section-label span:first-child{font-size:13px}
+html .studio-home .v2-contact-slim .v2-contact-info{color:#c9d1d9;font-size:14px}
+html .studio-home .brief-option-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:640px){html .studio-home .brief-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html .studio-home .v2-hero-proof{text-wrap:balance}
+html .studio-home .hero-pixel-logo{display:none}
+/* About: one calm text block; the hero already carries the code motif. */
+html .studio-home .v2-about-graphic{display:none!important}
+html .studio-home .v2-about-grid{grid-template-columns:1fr!important}
+html .studio-home .v2-about-copy>:is(p,h2,div:not(.v2-section-label)){max-width:760px}
+/* Round 5: tighter hero, matching header controls, readable small text. */
+html .studio-home .v2-hero{min-height:auto!important}
+html .studio-home .v2-dark-top{padding-bottom:0}
+html .studio-home .v2-header-actions :is(.mm-trigger,.lang-switch>summary,.theme-toggle,.v2-header-account){border:1px solid var(--ct-line)!important;background:transparent}
+@media(max-width:800px){html .studio-home .v2-hero-copy{padding-bottom:16px}html .studio-home .v2-hero-art{height:400px!important;margin-top:0!important}}
+
+/* ---- round 6: hero balance, about facts, pricing note, resume tokens ---- */
+.v2-hero{align-items:center;padding-bottom:40px!important}
+html .studio-home .v2-dark-top+:is(#work,#projects){padding-top:48px!important}
+.v2-hero-copy{padding-bottom:0!important}
+@media (max-width:760px){
+  .v2-hero h1{font-size:clamp(30px,8.5vw,38px)!important}
+  .v2-hero-copy>p:not(.v2-hero-proof){font-size:15px;line-height:1.85}
+  .v2-hero-art{height:auto!important;max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+}
+.v2-about-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px;margin:28px 0 8px;border:1px solid var(--ct-line);border-radius:var(--r-md);background:var(--ct-panel);overflow:hidden}
+.v2-about-facts>div{padding:14px 16px;border-inline-start:1px solid var(--ct-line)}
+.v2-about-facts>div:first-child{border-inline-start:0}
+.v2-about-facts dt{color:var(--ct-muted);font-size:12.5px;font-family:"JetBrains Mono",Vazirmatn,monospace;margin-bottom:4px}
+.v2-about-facts dd{margin:0;color:var(--ct-text);font-size:14px;font-weight:600}
+@media (max-width:760px){.v2-about-facts{grid-template-columns:1fr 1fr}.v2-about-facts>div:nth-child(3){border-inline-start:0}.v2-about-facts>div:nth-child(n+3){border-top:1px solid var(--ct-line)}}
+.v2-packages-note{display:block;max-width:none!important;margin-top:24px!important;padding:14px 18px;border:1px solid var(--ct-line);border-radius:var(--r-md);background:var(--ct-panel);text-align:start!important;color:var(--ct-muted)}
+.v2-package-price small{color:var(--ct-muted)!important;opacity:1!important}
+.resume-card,.resume-projects article,.resume-timeline>li{border-radius:var(--r-md)!important}
+.resume-timeline>li{border-inline-start-width:1px!important}
+.resume-summary,.resume-timeline li{font-size:15px;line-height:1.75}
+html .studio-home .v2-dark-top{min-height:0!important}
+@media (max-width:760px){html .studio-home .v2-hero-copy{padding-top:28px!important}}
+@media (max-width:480px){html .studio-home .v2-hero-art{display:none!important}html .studio-home .v2-hero-proof{font-size:13px;line-height:1.7}html .studio-home .v2-hero{padding-bottom:8px!important}}
+html .studio-home .v2-package-time{color:var(--ct-muted)!important}

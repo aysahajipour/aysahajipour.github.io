@@ -46,7 +46,6 @@ export default function HeroCodeWindow({ t }: { t: Dictionary["hero"] }) {
         <div className="hero-editor-terminal"><span className="hero-terminal-label">⌁ &nbsp; TERMINAL</span><div><span>❯</span> python idea.py</div><div><span>✓</span> Experience is ready to launch<span className="hero-terminal-blink">_</span></div></div>
         <div className="hero-editor-status"><span>◈ &nbsp; main.py</span><span>Python 3.12 &nbsp; · &nbsp; UTF-8 &nbsp; · &nbsp; 100%</span></div>
       </div>
-      <div className="hero-dev-note" aria-hidden="true"><span>// pixel</span><strong>{t.noteA}<br/>{t.noteB}</strong><i>01 — DESIGN × CODE</i></div>
       <span className="hero-dev-corner hero-dev-corner-one" aria-hidden="true" /><span className="hero-dev-corner hero-dev-corner-two" aria-hidden="true" />
     </div>
   );

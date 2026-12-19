@@ -1,8 +1,7 @@
-import { ArrowUpLeft, Briefcase, FileText, Github, Languages, MapPin } from "lucide-react";
+import { Briefcase, FileText, Languages, MapPin } from "lucide-react";
 import { pick, type Locale } from "@/lib/skills";
 import { resume, resumeUi as ui } from "@/lib/resume";
 
-import { pad2 } from "@/lib/sections";
 import "./resume.css";
 
 export default function ResumeSection({ lang, kicker }: { lang: Locale; kicker: string }) {
@@ -24,9 +23,6 @@ export default function ResumeSection({ lang, kicker }: { lang: Locale; kicker: 
             <div className="resume-job-head"><div><strong>{pick(e.role, lang)}</strong><span>{e.org} · {pick(e.place, lang)}</span></div><time>{pick(e.period, lang)}</time></div>
             <ul>{e.points.map(p => <li key={p.en}>{pick(p, lang)}</li>)}</ul>
           </li>)}</ol>
-          <h3 className="resume-heading">{pick(ui.projects, lang)}</h3>
-          <div className="resume-projects">{resume.projects.map((p, i) => <article key={p.name}><span className="resume-project-n" aria-hidden="true">{pad2(i + 1, lang)}</span><strong>{p.name}</strong><small>{p.stack}</small><p>{pick(p.body, lang)}</p>{"url" in p && p.url && <a className="resume-project-link" href={p.url} target="_blank" rel="noopener noreferrer">{pick(ui.code, lang)} <Github size={15} aria-hidden="true"/></a>}</article>)}</div>
-          <a className="v2-inline-link resume-skills-link" href="#capabilities">{pick(ui.skillsLink, lang)} <ArrowUpLeft size={17}/></a>
         </div>
       </div>
     </div>

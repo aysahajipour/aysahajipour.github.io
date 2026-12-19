@@ -42,11 +42,20 @@ export const sectionName = (key: SectionKey, lang: Locale) => names[key][lang];
 
 /** Decorative English strings on the home page, localized. */
 export const homeUi = {
+  pricingNav: { fa: "خدمات و قیمت", en: "Services & pricing", fr: "Services et tarifs", ar: "الخدمات والأسعار" },
+  faqNav: { fa: "سؤالات", en: "FAQ", fr: "FAQ", ar: "الأسئلة" },
   heroKicker: { fa: "توسعه‌دهندهٔ فول‌استک / وب + هوش مصنوعی", en: "FULL-STACK DEVELOPER / WEB + AI", fr: "DÉVELOPPEUSE FULL-STACK / WEB + IA", ar: "مطوّرة ويب متكاملة / ويب + ذكاء اصطناعي" },
   scroll: { fa: "برای دیدن، پایین بیا", en: "SCROLL TO EXPLORE", fr: "DÉFILEZ POUR EXPLORER", ar: "مرّر للاستكشاف" },
   available: { fa: "آمادهٔ پروژه‌های جدید", en: "AVAILABLE FOR NEW PROJECTS", fr: "DISPONIBLE POUR DE NOUVEAUX PROJETS", ar: "متاحة لمشاريع جديدة" },
   caseStudy: { fa: "مطالعهٔ موردی", en: "CASE STUDY", fr: "ÉTUDE DE CAS", ar: "دراسة حالة" },
   live: { fa: "آنلاین", en: "LIVE", fr: "EN LIGNE", ar: "مباشر" },
   miniTitle: { fa: "پروژه‌ای شبیه این‌ها در ذهن داری؟", en: "Have a project like these in mind?", fr: "Un projet de ce genre en tête ?", ar: "هل لديك مشروع مثل هذه في ذهنك؟" },
-  miniBody: { fa: "فرم کوتاه را پر کن؛ کمتر از یک دقیقه طول می‌کشد.", en: "Fill in the short brief — it takes under a minute.", fr: "Remplissez le court formulaire : moins d’une minute.", ar: "املأ النموذج القصير؛ يستغرق أقل من دقيقة." },
+  miniBody: { fa: "فرم کوتاه را پر کن؛ حدود دو دقیقه طول می‌کشد.", en: "Fill in the short brief — it takes about two minutes.", fr: "Remplissez le court formulaire : moins d’une minute.", ar: "املأ النموذج القصير؛ يستغرق أقل من دقيقة." },
 } satisfies Record<string, Record<Locale, string>>;
+
+export const aboutFacts: Record<Locale, [string, string][]> = {
+    fa: [["پاسخ", "زیر ۲۴ ساعت"], ["قیمت", "کتبی و قطعی، پیش از شروع"], ["تحویل", "از ۷ روز"], ["زبان‌ها", "فارسی، انگلیسی، فرانسوی"]],
+    en: [["Reply", "Within 24 hours"], ["Quote", "Fixed, in writing, before work"], ["Launch", "From 7 days"], ["Languages", "English · Persian · French"]],
+    fr: [["Réponse", "Sous 24 h"], ["Devis", "Fixe et écrit, avant le début"], ["Lancement", "Dès 7 jours"], ["Langues", "Français · English · persan"]],
+    ar: [["الرد", "خلال 24 ساعة"], ["السعر", "ثابت ومكتوب قبل البدء"], ["الإطلاق", "من 7 أيام"], ["اللغات", "الفارسية، الإنجليزية، الفرنسية"]],
+  };
