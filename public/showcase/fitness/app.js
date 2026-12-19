@@ -547,8 +547,15 @@
     form.elements.goal.value = "0";
     showCalcResult(calcNumbers(SAMPLE.sex, SAMPLE.age, SAMPLE.height, SAMPLE.weight, SAMPLE.activity, SAMPLE.adjust), true);
 
+    let calculated = false;
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      const result = computeCalc(form);
+      if (result) { showCalcResult(result); calculated = true; }
+    });
+    // Once a result is shown, changing activity, goal or sex updates it right away.
+    form.addEventListener("change", (e) => {
+      if (!calculated || !e.target.matches("select, input[type=radio]")) return;
       const result = computeCalc(form);
       if (result) showCalcResult(result);
     });

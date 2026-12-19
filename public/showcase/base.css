@@ -95,3 +95,5 @@ html{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.45) transparent}
 ::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:99px}
 ::-webkit-scrollbar-thumb:hover{background:rgba(128,128,128,.7)}
 ::-webkit-scrollbar-button{display:none;width:0;height:0}
+/* The hidden attribute always wins over a component's display rule. */
+[hidden]{display:none!important}

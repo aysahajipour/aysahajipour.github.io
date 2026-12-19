@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowUpLeft, Check, CheckCircle2, ClipboardCopy, LayoutDashboard, Mail, MessageCircle, Pencil, Send } from "lucide-react";
-import { panelEnabled, saveOrderDraft } from "@/lib/panel/backend";
-import type { OrderDraft } from "@/lib/panel/orderOptions";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Check, CheckCircle2, LayoutDashboard, Mail, MessageCircle, Pencil, Send } from "lucide-react";
+import { getBackend } from "@/lib/panel/backend";
+import type { Profile } from "@/lib/panel/types";
 import { site } from "@/lib/site";
 import { businesses, cornerLabels, layoutLabels, surfaceLabels, type Business } from "./demoContent";
 import type { PreviewConfig } from "./SitePreview";
@@ -12,29 +13,23 @@ import "./demo-order.css";
 /* All visible strings live here so the section can be translated in one place. */
 const t = {
   label: "سفارش طرح",
-  title: "دموت را به پروژه تبدیل کن",
-  lead: "سه قدم کوتاه: اندازهٔ پروژه، امکانات لازم و راه تماس. پیام آماده با همهٔ تنظیمات دمو برایت باز می‌شود؛ فقط ارسالش کن.",
+  title: "همین طرح را برایم بساز",
+  lead: "اندازهٔ پروژه را انتخاب کن و ثبت بزن؛ بقیهٔ جزئیات را بعد از تماس با هم مشخص می‌کنیم.",
   yourDesign: "طرح تو",
   edit: "ویرایش طرح",
-  steps: ["اندازهٔ پروژه", "امکانات", "ارسال"],
-  next: "مرحلهٔ بعد",
-  back: "قبلی",
-  featuresHint: "هر چه لازم داری را علامت بزن؛ بعداً هم قابل تغییر است.",
-  notes: "توضیح یا نمونهٔ دلخواه",
+  size: "اندازهٔ پروژه",
+  featuresHint: "امکانات لازم (اختیاری)",
+  notes: "توضیح کوتاه",
   notesPlaceholder: "مثلاً سایت نمونه‌ای که دوست داری، یا امکاناتی که در لیست نبود.",
-  budget: "بودجهٔ تقریبی",
-  name: "نام شما",
-  contact: "شماره موبایل یا ایمیل",
-  method: "از کدام راه پیام بدهم؟",
-  sendPanel: "ثبت در پنل و پیگیری سفارش",
-  sendWhatsapp: "ارسال در واتساپ",
+  submit: "ثبت سفارش",
+  submitting: "در حال ثبت…",
+  sendWhatsapp: "یا ارسال در واتساپ",
   sendEmail: "ارسال با ایمیل",
-  copy: "کپی متن",
-  copied: "کپی شد",
-  doneTitle: "پیام آماده شد",
-  doneText: "اگر پنجرهٔ واتساپ یا ایمیل باز شد، دکمهٔ ارسال را آنجا بزن تا درخواستت برسد. بعد از دریافت، برای هماهنگی جزئیات و برآورد زمان و هزینه با تو تماس می‌گیرم.",
-  privacy: "با «ثبت در پنل» سفارش در حساب کاربری‌ات ذخیره می‌شود و وضعیتش را همان‌جا می‌بینی؛ با واتساپ یا ایمیل فقط در پیام تو ارسال می‌شود.",
-  required: "این مورد لازم است",
+  doneTitle: "سفارشت ثبت شد",
+  doneText: "طرح و تنظیماتت در حسابت ذخیره شد. ظرف ۲۴ ساعت برای قیمت و زمان تماس می‌گیرم؛ وضعیت را در پنل ببین.",
+  doneLink: "رفتن به پنل سفارش‌ها",
+  sentTitle: "پیام آماده شد",
+  sentText: "اگر پنجرهٔ واتساپ یا ایمیل باز شد، دکمهٔ ارسال را آنجا بزن تا درخواستت برسد.",
 };
 
 const packages = [
@@ -56,40 +51,37 @@ const featureSets: Record<Business, string[]> = {
   education: ["کاتالوگ دوره‌ها", "تعیین سطح آنلاین", "ثبت‌نام و پرداخت قسطی", "برنامهٔ کلاس", "پنل زبان‌آموز", "کلاس آنلاین"],
 };
 const commonFeatures = ["چندزبانه", "سئو و سرعت", "چت‌بات هوش مصنوعی"];
-const budgets = ["هنوز نمی‌دانم", "کمتر از ۴۰ میلیون", "۴۰ تا ۸۰ میلیون", "۸۰ تا ۱۲۰ میلیون", "بیش از ۱۲۰ میلیون"];
-const methods = [
-  { id: "whatsapp", label: "واتساپ" },
-  { id: "call", label: "تماس تلفنی" },
-  { id: "telegram", label: "تلگرام" },
-  { id: "email", label: "ایمیل" },
-] as const;
+/** The panel's project type for each business on the "website + online system" package. */
+const platformType: Partial<Record<Business, string>> = { shop: "فروشگاه آنلاین", realestate: "وب‌اپلیکیشن یا پنل اختصاصی", education: "وب‌اپلیکیشن یا پنل اختصاصی" };
 
-type Props = { config: PreviewConfig; tech: string[]; hasLogo: boolean; hasImage: boolean };
+type Props = { config: PreviewConfig; tech: string[]; hasLogo: boolean; hasImage: boolean; /** Shareable link to this design. */ settings?: string };
 
-export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
+export default function DemoOrder({ config, tech, hasLogo, hasImage, settings }: Props) {
   const content = businesses[config.business];
-  const [step, setStep] = useState(0);
   const [pkg, setPkg] = useState<(typeof packages)[number]["id"]>("business");
   const [features, setFeatures] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
-  const [budget, setBudget] = useState(budgets[0]);
-  const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
-  const [method, setMethod] = useState<(typeof methods)[number]["id"]>("whatsapp");
-  const [touched, setTouched] = useState(false);
-  const [done, setDone] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [done, setDone] = useState<"panel" | "message" | null>(null);
+
+  // Features belong to one business: start over when the business changes.
+  useEffect(() => { setFeatures([]); setDone(null); }, [config.business]);
+  useEffect(() => {
+    let alive = true;
+    void getBackend().then(api => api.getProfile()).then(p => { if (alive) setProfile(p); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   const allFeatures = [...featureSets[config.business], ...commonFeatures];
-  const valid = name.trim().length >= 2 && contact.trim().length >= 5;
+  const chosen = features.filter(f => allFeatures.includes(f));
+  const pkgTitle = packages.find(p => p.id === pkg)?.title ?? "";
 
-  const message = useMemo(() => [
-    "سلام، این طرح را در دموساز ساختم و می‌خواهم سفارش بدهم.",
-    "",
+  const designLines = useMemo(() => [
     `• کسب‌وکار: ${content.label} — ${config.brand}`,
-    `• پکیج: ${packages.find(p => p.id === pkg)?.title}`,
-    features.length ? `• امکانات: ${features.join("، ")}` : "",
-    `• بودجه: ${budget}`,
+    `• پکیج: ${pkgTitle}`,
+    chosen.length ? `• امکانات: ${chosen.join("، ")}` : "",
     notes.trim() ? `• توضیح: ${notes.trim()}` : "",
     "",
     "تنظیمات دمو:",
@@ -98,15 +90,34 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
     config.city ? `شهر: ${config.city}` : "",
     tech.length ? `فناوری ترجیحی: ${tech.join("، ")}` : "",
     hasLogo || hasImage ? `فایل‌های من: ${[hasLogo && "لوگو", hasImage && "عکس"].filter(Boolean).join(" و ")} (بعداً می‌فرستم)` : "",
-    "",
-    `نام: ${name.trim()}`,
-    `تماس: ${contact.trim()} (ترجیح: ${methods.find(m => m.id === method)?.label})`,
-  ].filter((line, i, all) => line !== "" || all[i - 1] !== "").join("\n"), [content, config, pkg, features, budget, notes, tech, hasLogo, hasImage, name, contact, method]);
+    settings ? `لینک طرح: ${settings}` : "",
+  ].filter((line, i, all) => line !== "" || all[i - 1] !== ""), [content, config, pkgTitle, chosen, notes, tech, hasLogo, hasImage, settings]);
 
   function toggle(item: string) { setFeatures(prev => prev.includes(item) ? prev.filter(x => x !== item) : [...prev, item]); }
+
+  /** Saves the order straight into the customer's panel: no extra form. */
+  async function submit() {
+    if (!profile) return send("whatsapp");
+    setBusy(true); setError("");
+    try {
+      const api = await getBackend();
+      await api.createOrder({
+        title: (config.brand ? `${content.label}: ${config.brand}` : content.label).slice(0, 120),
+        project_type: pkg === "platform" ? platformType[config.business] ?? "سایت رزرو یا نوبت‌دهی" : "سایت معرفی کسب‌وکار",
+        package: pkgTitle,
+        features: chosen,
+        budget: "پس از بررسی مشخص شود",
+        timeline: "با هم تعیین کنیم",
+        details: designLines.join("\n").slice(0, 4000),
+        contact_method: profile.phone ? "تماس تلفنی" : "پیام در همین پنل",
+      });
+      setDone("panel");
+    } catch (err) { setError(err instanceof Error ? err.message : "ثبت نشد؛ دوباره امتحان کن یا از واتساپ بفرست."); }
+    setBusy(false);
+  }
   function send(kind: "whatsapp" | "email") {
-    setTouched(true);
-    if (!valid) return;
+    const who = profile ? [profile.full_name, profile.phone || profile.email].filter(Boolean).join(" · ") : "";
+    const message = ["سلام، این طرح را در دموساز ساختم و می‌خواهم سفارش بدهم.", "", ...designLines, ...(who ? ["", `از طرف: ${who}`] : [])].join("\n");
     if (kind === "whatsapp") {
       const url = new URL(site.whatsapp);
       url.searchParams.set("text", message);
@@ -114,23 +125,7 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
     } else {
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`سفارش طرح ${content.label}: ${config.brand}`)}&body=${encodeURIComponent(message)}`;
     }
-    setDone(true);
-  }
-  /** Hands the design to the customer panel, where the order is saved and tracked. */
-  function sendToPanel() {
-    const draft: OrderDraft = {
-      title: config.brand ? `${content.label}: ${config.brand}` : content.label,
-      project_type: pkg === "platform" ? "سایت رزرو یا نوبت‌دهی" : "سایت معرفی کسب‌وکار",
-      package: packages.find(p => p.id === pkg)?.title,
-      features,
-      budget: budget === budgets[0] ? "پس از بررسی مشخص شود" : `${budget} تومان`,
-      details: message.split("\n").filter(line => !line.startsWith("نام:") && !line.startsWith("تماس:")).slice(2).join("\n").trim(),
-    };
-    saveOrderDraft(draft);
-    window.location.href = panelEnabled ? "/account/#new" : "/#project-brief";
-  }
-  async function copy() {
-    try { await navigator.clipboard.writeText(message); setCopied(true); window.setTimeout(() => setCopied(false), 2200); } catch { /* clipboard unavailable */ }
+    setDone("message");
   }
 
   return <section className="order" id="request" aria-labelledby="order-title">
@@ -160,10 +155,13 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
         </aside>
 
         <div className="order-form">
-          <ol className="order-steps">{t.steps.map((label, i) => <li key={label} className={i === step ? "active" : i < step ? "done" : ""}><button type="button" onClick={() => setStep(i)} aria-current={i === step ? "step" : undefined}><b>{i < step ? <Check size={13} /> : i + 1}</b>{label}</button></li>)}</ol>
-
-          {step === 0 && <div className="order-panel">
-            <div className="order-packages" role="radiogroup" aria-label={t.steps[0]}>
+          {done ? <div className="order-done" role="status"><Send size={18} /><div>
+            <strong>{done === "panel" ? t.doneTitle : t.sentTitle}</strong>
+            <p>{done === "panel" ? t.doneText : t.sentText}</p>
+            {done === "panel" && <Link prefetch={false} href="/account/" className="order-primary order-done-link"><LayoutDashboard size={17} /> {t.doneLink}</Link>}
+          </div></div> : <div className="order-panel">
+            <span className="order-field-label">{t.size}</span>
+            <div className="order-packages" role="radiogroup" aria-label={t.size}>
               {packages.map(p => <label key={p.id} className={pkg === p.id ? "selected" : ""}>
                 <input type="radio" name="package" checked={pkg === p.id} onChange={() => setPkg(p.id)} />
                 <span className="order-tag">{p.tag}</span>
@@ -172,37 +170,17 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage }: Props) {
                 <CheckCircle2 className="order-check" size={20} />
               </label>)}
             </div>
-            <div className="order-row"><span className="order-field-label">{t.budget}</span>
-              <div className="order-chips">{budgets.map(b => <button key={b} type="button" aria-pressed={budget === b} className={budget === b ? "on" : ""} onClick={() => setBudget(b)}>{b}</button>)}</div>
-            </div>
-            <div className="order-nav"><span /><button type="button" className="order-primary" onClick={() => setStep(1)}>{t.next} <ArrowUpLeft size={16} /></button></div>
-          </div>}
-
-          {step === 1 && <div className="order-panel">
-            <p className="order-hint">{t.featuresHint}</p>
-            <div className="order-chips order-features">{allFeatures.map(f => <button key={f} type="button" aria-pressed={features.includes(f)} className={features.includes(f) ? "on" : ""} onClick={() => toggle(f)}>{features.includes(f) && <Check size={14} />}{f}</button>)}</div>
-            <label className="order-field"><span className="order-field-label">{t.notes} <small>اختیاری</small></span><textarea rows={3} maxLength={600} value={notes} onChange={e => setNotes(e.target.value)} placeholder={t.notesPlaceholder} /></label>
-            <div className="order-nav"><button type="button" className="order-ghost" onClick={() => setStep(0)}>{t.back}</button><button type="button" className="order-primary" onClick={() => setStep(2)}>{t.next} <ArrowUpLeft size={16} /></button></div>
-          </div>}
-
-          {step === 2 && <div className="order-panel">
-            <div className="order-two">
-              <label className="order-field"><span className="order-field-label">{t.name} *</span><input value={name} maxLength={60} autoComplete="name" onChange={e => setName(e.target.value)} aria-invalid={touched && name.trim().length < 2} />{touched && name.trim().length < 2 && <em>{t.required}</em>}</label>
-              <label className="order-field"><span className="order-field-label">{t.contact} *</span><input value={contact} maxLength={80} dir="ltr" autoComplete="tel" onChange={e => setContact(e.target.value)} aria-invalid={touched && contact.trim().length < 5} />{touched && contact.trim().length < 5 && <em>{t.required}</em>}</label>
-            </div>
-            <div className="order-row"><span className="order-field-label">{t.method}</span>
-              <div className="order-chips">{methods.map(m => <button key={m.id} type="button" aria-pressed={method === m.id} className={method === m.id ? "on" : ""} onClick={() => setMethod(m.id)}>{m.label}</button>)}</div>
-            </div>
-            <details className="order-preview"><summary>متن پیامی که ارسال می‌شود</summary><pre>{message}</pre></details>
+            <details className="order-more">
+              <summary>{t.featuresHint} و {t.notes}</summary>
+              <div className="order-chips order-features">{allFeatures.map(f => <button key={f} type="button" aria-pressed={chosen.includes(f)} className={chosen.includes(f) ? "on" : ""} onClick={() => toggle(f)}>{chosen.includes(f) && <Check size={14} />}{f}</button>)}</div>
+              <label className="order-field"><span className="order-field-label">{t.notes} <small>اختیاری</small></span><textarea rows={3} maxLength={600} value={notes} onChange={e => setNotes(e.target.value)} placeholder={t.notesPlaceholder} /></label>
+            </details>
+            {error && <p className="order-error" role="alert">{error}</p>}
             <div className="order-actions">
-              <button type="button" className="order-primary order-send" onClick={sendToPanel}><LayoutDashboard size={18} /> {t.sendPanel}</button>
+              <button type="button" className="order-primary order-send" onClick={() => void submit()} disabled={busy}><CheckCircle2 size={18} /> {busy ? t.submitting : t.submit}</button>
               <button type="button" className="order-ghost" onClick={() => send("whatsapp")}><MessageCircle size={18} /> {t.sendWhatsapp}</button>
               <button type="button" className="order-ghost" onClick={() => send("email")}><Mail size={16} /> {t.sendEmail}</button>
-              <button type="button" className="order-ghost" onClick={copy}><ClipboardCopy size={16} /> {copied ? t.copied : t.copy}</button>
             </div>
-            {done && <div className="order-done" role="status"><Send size={18} /><div><strong>{t.doneTitle}</strong><p>{t.doneText}</p></div></div>}
-            <p className="order-privacy">{t.privacy}</p>
-            <div className="order-nav"><button type="button" className="order-ghost" onClick={() => setStep(1)}>{t.back}</button><span /></div>
           </div>}
         </div>
       </div>

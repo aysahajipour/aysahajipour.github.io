@@ -9,6 +9,7 @@ import ProtectedStage from "./ProtectedStage";
 import TechPreferencePicker from "./TechPreferencePicker";
 import DemoOrder from "./DemoOrder";
 import { requestedTechOptions } from "@/lib/tech";
+import { getBackend } from "@/lib/panel/backend";
 import { accentPresets, businesses, businessOrder, cornerLabels, layoutLabels, surfaceLabels, type Business, type Corners, type HeroLayout, type Surface } from "./demoContent";
 import "./studio.css";
 
@@ -80,7 +81,7 @@ export default function DemoBuilder() {
     logo: logo?.url || null,
   };
 
-  function changeBusiness(next: Business) { setBusiness(next); setImageIndex(0); setCustomImage(null); setAccent(null); setLayout(null); setSurface(null); }
+  function changeBusiness(next: Business) { setUploadError(""); setBusiness(next); setImageIndex(0); setCustomImage(null); setAccent(null); setLayout(null); setSurface(null); }
   function setText(key: keyof Texts, value: string) { setTexts(prev => ({ ...prev, [key]: value })); }
   function readUpload(event: React.ChangeEvent<HTMLInputElement>, kind: "image" | "logo") {
     const file = event.target.files?.[0];
@@ -104,7 +105,17 @@ export default function DemoBuilder() {
     return url;
   }
   async function copyLink() {
-    try { await navigator.clipboard.writeText(settingsUrl().toString()); setCopied(true); window.setTimeout(() => setCopied(false), 2500); } catch { /* clipboard unavailable */ }
+    const text = settingsUrl().toString();
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      // Clipboard API blocked (permissions or an insecure page): fall back to a hidden textarea.
+      const area = document.createElement("textarea");
+      area.value = text; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.append(area); area.select();
+      const ok = document.execCommand("copy"); area.remove();
+      if (!ok) { window.prompt("لینک طرح را کپی کن:", text); return; }
+    }
+    setCopied(true); window.setTimeout(() => setCopied(false), 2500);
   }
   // Keep the address bar in step with the settings, so a reload or a shared link shows the same design.
   const settingsKey = JSON.stringify([business, texts, accent, layout, surface, corners, imageIndex, selectedTech]);
@@ -115,6 +126,28 @@ export default function DemoBuilder() {
       if (url.toString() !== window.location.href) window.history.replaceState(window.history.state, "", url);
     }, 400);
     return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settingsKey]);
+  const [orderLink, setOrderLink] = useState("");
+  useEffect(() => { setOrderLink(settingsUrl().toString()); }, [settingsKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Signed-in users: keep this design in their account (one per business type), so it is never lost
+  // and shows up in their panel and in the admin panel.
+  const [savedAt, setSavedAt] = useState<"idle" | "saving" | "saved">("idle");
+  const firstSave = useRef(true);
+  useEffect(() => {
+    if (firstSave.current && !window.location.search) { firstSave.current = false; return; }
+    firstSave.current = false;
+    let cancelled = false;
+    const id = window.setTimeout(async () => {
+      try {
+        const api = await getBackend();
+        if (cancelled || !(await api.getProfile())) return;
+        setSavedAt("saving");
+        await api.saveDesign({ business, brand: texts.brand.trim().slice(0, 60), settings: Object.fromEntries(settingsUrl().searchParams) });
+        if (!cancelled) setSavedAt("saved");
+      } catch { if (!cancelled) setSavedAt("idle"); }
+    }, 1500);
+    return () => { cancelled = true; window.clearTimeout(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settingsKey]);
   // On narrow screens the preview sits above the controls: after a change made out of its view, offer a jump back to it.
@@ -153,7 +186,7 @@ export default function DemoBuilder() {
   return <main className="studio builder-page">
     <header className="studio-header"><div className="studio-header-inner">
       <Link prefetch={false} href="/" className="studio-back"><ArrowLeft size={17} /> بازگشت به سایت</Link>
-      <span className="studio-label">LIVE DEMO STUDIO</span>
+      <span className="studio-label">استودیوی دموی زنده</span>
       <a href="#request" className="studio-header-cta">سفارش طرح <ArrowUpLeft size={16} /></a>
     </div></header>
 
@@ -165,14 +198,14 @@ export default function DemoBuilder() {
 
     <div className="studio-grid">
       <aside className="studio-panel" aria-label="تنظیمات دمو">
-        <div className="studio-tabs" role="tablist">{tabs.map(item => { const Icon = item.icon; return <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} className={tab === item.id ? "active" : ""} onClick={() => setTab(item.id)}><Icon size={16} />{item.label}</button>; })}</div>
+        <div className="studio-tabs" role="tablist">{tabs.map(item => { const Icon = item.icon; return <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} className={tab === item.id ? "active" : ""} onClick={() => { setTab(item.id); setUploadError(""); }}><Icon size={16} />{item.label}</button>; })}</div>
 
         {tab === "template" && <div className="studio-group" role="tabpanel">
           <h2 id="studio-biz-title">نوع کسب‌وکار</h2>
           <div className="studio-biz" role="radiogroup" aria-labelledby="studio-biz-title">{businessOrder.map(key => { const b = businesses[key]; const Icon = b.icon; const on = business === key; return <button key={key} type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} className={on ? "active" : ""} onKeyDown={onBizKey} onClick={() => changeBusiness(key)}><Icon size={18} aria-hidden="true" /><span>{b.label}</span>{on && <Check size={14} aria-hidden="true" />}</button>; })}</div>
           <h2>عکس اصلی</h2>
           <div className="studio-images">
-            {content.images.map((img, i) => <button key={img.src} type="button" aria-pressed={!customImage && imageIndex === i} className={!customImage && imageIndex === i ? "active" : ""} onClick={() => { setCustomImage(null); setImageIndex(i); }} style={{ backgroundImage: `url("${img.src.replace(".webp", "-thumb.webp")}")` }}><span>{img.label}</span></button>)}
+            {content.images.map((img, i) => <button key={img.src} type="button" aria-pressed={!customImage && imageIndex === i} className={!customImage && imageIndex === i ? "active" : ""} onClick={() => { setCustomImage(null); setImageIndex(i); setUploadError(""); }} style={{ backgroundImage: `url("${img.src.replace(".webp", "-thumb.webp")}")` }}><span>{img.label}</span></button>)}
             <label className={customImage ? "studio-upload-tile active" : "studio-upload-tile"}><ImagePlus size={18} /><span>{customImage ? "عکس شما" : "عکس خودت"}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => readUpload(e, "image")} /></label>
           </div>
           <h2>چیدمان صفحهٔ اول</h2>
@@ -222,6 +255,7 @@ export default function DemoBuilder() {
             <button type="button" className={device === "desktop" ? "active" : ""} aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}><Monitor size={17} aria-hidden="true" /><span>دسکتاپ</span></button>
             <button type="button" className={device === "mobile" ? "active" : ""} aria-pressed={device === "mobile"} onClick={() => setDevice("mobile")}><Smartphone size={17} aria-hidden="true" /><span>موبایل</span></button>
             <button type="button" className="studio-copy" onClick={copyLink}>{copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}<span>{copied ? "کپی شد" : "کپی لینک"}</span></button>
+            {savedAt !== "idle" && <span className="studio-saved" role="status">{savedAt === "saving" ? "در حال ذخیره…" : <><Check size={14} aria-hidden="true" /> در حسابت ذخیره شد</>}</span>}
           </div>
         </div>
         <ProtectedStage brand={config.brand} device={device}><SitePreview config={config} /></ProtectedStage>
@@ -230,7 +264,7 @@ export default function DemoBuilder() {
     </div>
 
     {showJump && <button type="button" className="studio-jump" onClick={jumpToPreview}>نمایش پیش‌نمایش <ArrowUp size={16} aria-hidden="true" /></button>}
-    <DemoOrder config={config} tech={selectedTech} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} />
+    <DemoOrder config={config} tech={selectedTech} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} settings={orderLink} />
     <footer className="studio-footer"><Link prefetch={false} href="/" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>limestack.dev</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
   </main>;
 }

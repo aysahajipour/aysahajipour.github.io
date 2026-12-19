@@ -1,0 +1,104 @@
+-- Update 5: sign in with mobile number + saved demo-builder designs.
+-- Run once in Supabase: SQL Editor → New query → paste → Run. Safe to run again; it deletes no data.
+-- (schema.sql must have been run before.)
+
+create extension if not exists pgcrypto with schema extensions;
+
+-- ───────── Sign in with mobile number ─────────
+-- Accounts still have an email (Supabase Auth needs one); this lets people type their mobile
+-- number instead. The number is matched against profiles.phone, and the email is returned
+-- ONLY when the password is right, so numbers can't be used to look up emails.
+
+-- 0935..., 935..., +98935..., 0098935... and Persian/Arabic digits all become 0935...
+create or replace function public.normalize_phone(p text) returns text
+language sql immutable set search_path = '' as $$
+  select case
+    when d like '0098%' then '0' || substr(d, 5)
+    when d like '98%' and length(d) = 12 then '0' || substr(d, 3)
+    when d like '9%' and length(d) = 10 then '0' || d
+    else d end
+  from (select regexp_replace(translate(coalesce(p, ''), '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', '01234567890123456789'), '\D', '', 'g') as d) s;
+$$;
+
+create index if not exists profiles_phone_norm on public.profiles (public.normalize_phone(phone));
+
+-- Failed and successful look-ups per number, for a simple brute-force limit. No API access.
+create table if not exists public.phone_login_attempts (
+  phone text not null,
+  at timestamptz not null default now()
+);
+create index if not exists phone_login_attempts_phone_at on public.phone_login_attempts (phone, at);
+alter table public.phone_login_attempts enable row level security;
+revoke all on public.phone_login_attempts from anon, authenticated;
+
+create or replace function public.email_for_phone_login(p_phone text, p_password text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_phone text := public.normalize_phone(p_phone);
+  v_email text;
+  v_tries int;
+begin
+  if char_length(v_phone) < 10 or char_length(coalesce(p_password, '')) < 8 then return null; end if;
+  select count(*) into v_tries from public.phone_login_attempts
+   where phone = v_phone and at > now() - interval '15 minutes';
+  if v_tries >= 8 then raise exception 'rate_limited'; end if;
+  insert into public.phone_login_attempts (phone) values (v_phone);
+  delete from public.phone_login_attempts where at < now() - interval '1 day';
+  select u.email into v_email
+    from public.profiles p join auth.users u on u.id = p.id
+   where public.normalize_phone(p.phone) = v_phone
+     and coalesce(u.encrypted_password, '') <> ''
+     and u.encrypted_password = extensions.crypt(p_password, u.encrypted_password)
+   order by u.created_at
+   limit 1;
+  return v_email;
+end;
+$$;
+revoke all on function public.email_for_phone_login(text, text) from public;
+grant execute on function public.email_for_phone_login(text, text) to anon, authenticated;
+
+-- ───────── Demo-builder designs ─────────
+-- One saved design per user and business type; the builder saves it as the user edits.
+create table if not exists public.demo_designs (
+  user_id uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  business text not null check (char_length(business) between 2 and 30),
+  brand text not null default '' check (char_length(brand) <= 60),
+  settings jsonb not null default '{}'::jsonb check (pg_column_size(settings) <= 4000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, business)
+);
+alter table public.demo_designs enable row level security;
+grant select, insert, update, delete on public.demo_designs to authenticated;
+
+create or replace function public.demo_designs_stamp() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  new.user_id := coalesce(old.user_id, auth.uid(), new.user_id);
+  new.updated_at := now();
+  if tg_op = 'UPDATE' then new.created_at := old.created_at; end if;
+  return new;
+end;
+$$;
+drop trigger if exists demo_designs_stamp on public.demo_designs;
+create trigger demo_designs_stamp before insert or update on public.demo_designs
+  for each row execute function public.demo_designs_stamp();
+
+drop policy if exists "designs read" on public.demo_designs;
+drop policy if exists "designs insert" on public.demo_designs;
+drop policy if exists "designs update" on public.demo_designs;
+drop policy if exists "designs delete" on public.demo_designs;
+create policy "designs read" on public.demo_designs for select to authenticated
+  using (user_id = (select auth.uid()) or (select public.is_admin()));
+create policy "designs insert" on public.demo_designs for insert to authenticated
+  with check (user_id = (select auth.uid()));
+create policy "designs update" on public.demo_designs for update to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "designs delete" on public.demo_designs for delete to authenticated
+  using (user_id = (select auth.uid()) or (select public.is_admin()));
+
+-- ───────── Make the owner admin, with a mobile number for sign-in ─────────
+-- Sign up once on /account, then put YOUR email below and run this line on its own.
+-- (By email on purpose: anyone can type any number into their profile.)
+--
+--   update public.profiles set role = 'admin', phone = '09352505353' where email = 'YOUR-EMAIL@example.com';

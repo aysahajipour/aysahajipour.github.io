@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpLeft, Eye, EyeOff, KeyRound, LogIn, MailCheck, RefreshCw, ShieldCheck, UserPlus } from "lucide-react";
 import { panelMode, turnstileSiteKey } from "@/lib/panel/backend";
 import { DEMO_ADMIN } from "@/lib/panel/local";
-import { PanelError, type Backend } from "@/lib/panel/types";
+import { looksLikePhone, PanelError, type Backend } from "@/lib/panel/types";
 import { clearUrlAuthError, DemoBanner, errorMessage, normalizeDigits, phoneOk, urlAuthError } from "./ui";
 import Turnstile from "./Turnstile";
 
@@ -69,7 +69,9 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
     setError(""); setErrorField(null); setNotice("");
     if (mode === "register" && name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ نویسه).");
     if (mode === "register" && !phoneOk(normalizeDigits(phone.trim()))) return invalid("phone", "شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
-    if (!emailOk(email)) return invalid("email", "ایمیل معتبر وارد کن.");
+    const byPhone = mode === "login" && looksLikePhone(email);
+    if (byPhone && !phoneOk(normalizeDigits(email.trim()))) return invalid("email", "شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس.");
+    if (!byPhone && !emailOk(email)) return invalid("email", mode === "login" ? "ایمیل یا شمارهٔ موبایل معتبر وارد کن." : "ایمیل معتبر وارد کن.");
     if (mode !== "forgot" && password.length < 8) return invalid("password", "رمز عبور باید دست‌کم ۸ نویسه باشد.");
     if (mode === "register" && password.trim().toLowerCase() === email.trim().toLowerCase()) return invalid("password", "رمز عبور نباید با ایمیلت یکی باشد؛ رمز دیگری انتخاب کن.");
     if (needsCaptcha()) return;
@@ -150,13 +152,13 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
             {mode === "register" ? "ثبت‌نام با گوگل" : "ورود با گوگل"}
           </button>
-          <div className="p-or"><span>یا با ایمیل</span></div>
+          <div className="p-or"><span>{mode === "login" ? "یا با ایمیل یا شماره" : "یا با ایمیل"}</span></div>
         </>}
         {mode === "register" && <>
           <label className="p-field"><span>نام و نام خانوادگی *</span><input {...fieldProps("name")} value={name} onChange={edit(setName)} autoComplete="name" maxLength={80} required dir="auto" /></label>
-          <label className="p-field"><span>شماره موبایل <small>اختیاری</small></span><input {...fieldProps("phone")} value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="09xxxxxxxxx" /></label>
+          <label className="p-field"><span>شماره موبایل <small>برای ورود با شماره</small></span><input {...fieldProps("phone")} value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="09xxxxxxxxx" /></label>
         </>}
-        <label className="p-field"><span>ایمیل *</span><input {...fieldProps("email")} type="email" value={email} onChange={edit(setEmail)} autoComplete="email" dir="ltr" maxLength={120} required /></label>
+        <label className="p-field"><span>{mode === "login" ? "ایمیل یا شمارهٔ موبایل *" : "ایمیل *"}</span><input {...fieldProps("email")} type={mode === "login" ? "text" : "email"} inputMode={mode === "login" ? "email" : undefined} value={email} onChange={edit(setEmail)} autoComplete={mode === "login" ? "username" : "email"} dir="ltr" maxLength={120} required placeholder={mode === "login" ? "09121234567" : undefined} /></label>
         {mode !== "forgot" && <label className="p-field"><span>رمز عبور *</span>
           <span className="p-pass"><input {...fieldProps("password", mode === "register" ? "auth-pass-help" : undefined)} type={show ? "text" : "password"} value={password} onChange={edit(setPassword)} autoComplete={mode === "register" ? "new-password" : "current-password"} dir="ltr" minLength={8} maxLength={72} required />
             <button type="button" onClick={() => setShow(s => !s)} aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"}>{show ? <EyeOff size={17} /> : <Eye size={17} />}</button></span>

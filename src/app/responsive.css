@@ -80,7 +80,7 @@ html[data-theme=light] .mm-backdrop{background:rgba(13,17,23,.35)!important}
 html[data-theme=light] .p-btn-primary{background:#a3e635!important;color:#0d1117!important;border:1px solid #65a30d}
 html .studio-home .work-cta .v2-ghost{border:1px solid var(--ct-line)!important;border-radius:var(--r-sm);padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
 /* Persian/Arabic text set in the mono font falls back without shaping: use Vazirmatn first there. */
-html:is([lang=fa],[lang=ar]) :is(.v2-kicker,.v2-about-facts dt,.about-code-foot span,.brief-option-marker){font-family:"Vazirmatn Variable",Vazirmatn,"JetBrains Mono Variable","JetBrains Mono",monospace!important;word-spacing:normal!important}
+html:is([lang=fa],[lang=ar]) :is(.v2-kicker,.v2-about-facts dt,.about-code-foot span,.brief-option-marker,.studio-label,.studio-foot,.studio-head small){font-family:"Vazirmatn Variable",Vazirmatn,"JetBrains Mono Variable","JetBrains Mono",monospace!important;word-spacing:normal!important}
 
 /* Site-wide scrollbars in the theme: thin graphite track, lime on hover. */
 html{scrollbar-width:thin;scrollbar-color:#30363d #0d1117}
@@ -101,3 +101,24 @@ html .studio-home .concept-browser .concept-browser-live iframe{pointer-events:n
 html .studio-home .concept-browser:is(:hover,:focus-visible) .concept-edit-hint{opacity:1;transform:translateX(50%) translateY(0)}
 @media (hover:none){.concept-edit-hint{opacity:1;transform:translateX(50%)}}
 html .studio-home .project-brief.brief-simple{padding-bottom:clamp(48px,6vw,72px)!important}
+
+/* Panel primary buttons: solid brand lime, no lime→sky gradient. */
+.p-page .p-btn-primary{background:#a3e635!important;color:#0d1117!important;box-shadow:0 10px 24px -14px #a3e63580}
+.p-page .p-btn-primary:hover{background:#b5ef4f!important}
+
+/* Panels on phones: one scrolling row of tabs and filter chips instead of tall wrapped grids. */
+@media (max-width:860px){
+  .p-page .p-side{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px;scrollbar-width:none;padding:6px!important;position:static}
+  .p-page .p-side .p-side-head{display:none}
+  .p-page .p-side button{width:auto!important;padding:9px 12px}
+  .p-page .p-side::-webkit-scrollbar{display:none}
+  .p-page .p-side>*{flex:0 0 auto}
+  .p-page .p-side :is(button,a){white-space:nowrap}
+  .p-page .p-toolbar .p-chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;display:flex!important}
+  .p-page .p-toolbar .p-chips>button{flex:0 0 auto;white-space:nowrap;border-radius:999px!important}
+}
+.p-page .p-contact{text-align:start;unicode-bidi:plaintext}
+.p-page .p-contact a{color:inherit}
+html[data-theme=light] :is(.order-more>summary,.p-more>summary small){color:#57606a!important}
+html[data-theme=light] .order-more>summary{color:#1f2328!important}
+.p-page .p-logo-mark{background:#0d1117!important;color:#a3e635!important;border:1px solid #a3e635}

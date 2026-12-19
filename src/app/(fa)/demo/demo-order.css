@@ -60,7 +60,7 @@
 
 .order-nav{display:flex;justify-content:space-between;gap:10px}
 .order-primary,.order-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:800}
-.order-primary{border:0;background:linear-gradient(90deg,#99e421,#a9e2fd);color:#080a0d}
+.order-primary{border:0;background:#a3e635;color:#0d1117}
 .order-ghost{border:1px solid #1d242e;background:none;color:#b4e6fd}
 .order-ghost:hover{border-color:#495b73}
 .order-actions{display:flex;flex-wrap:wrap;gap:10px}
@@ -89,3 +89,13 @@
   .order-summary dl{grid-template-columns:1fr}
   .order-nav .order-primary{flex:1}
 }
+.order-more{margin:16px 0 4px;border:1px solid #232a33;border-radius:12px;padding:0 14px}
+.order-more>summary{cursor:pointer;padding:12px 0;color:#c9d1d9;font-weight:700;font-size:14px;list-style:none}
+.order-more>summary::-webkit-details-marker{display:none}
+.order-more>summary::before{content:"+";display:inline-block;width:18px;color:#a3e635}
+.order-more[open]>summary::before{content:"−"}
+.order-more[open]{padding-bottom:14px}
+.order-error{margin:12px 0 0;color:#f87171;font-size:14px}
+.order-done-link{display:inline-flex;margin-top:12px;text-decoration:none}
+.order-packages+.order-more{margin-top:18px}
+.order-panel>.order-field-label{display:block;margin-bottom:10px}

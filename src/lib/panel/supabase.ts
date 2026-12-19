@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { AFTER_LOGIN_KEY, RECOVERY_KEY } from "./keys";
-import { PanelError, type Backend, type Message, type Order, type Profile, type ProfileWithCount } from "./types";
+import { looksLikePhone, PanelError, type Backend, type DemoDesign, type Message, type Order, type Profile, type ProfileWithCount } from "./types";
 
 const errorText: Record<string, string> = {
   "Invalid login credentials": "ایمیل یا رمز عبور درست نیست.",
@@ -108,7 +108,17 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       if (data.user && data.user.identities?.length === 0) throw new PanelError(errorText["User already registered"], "user_exists");
       return { needsConfirm: !data.session };
     },
-    async signIn(email, password, captchaToken) { fail((await sb.auth.signInWithPassword({ email, password, options: captcha(captchaToken) })).error); },
+    async signIn(login, password, captchaToken) {
+      let email = login.trim();
+      if (looksLikePhone(email)) {
+        const res = await sb.rpc("email_for_phone_login", { p_phone: email, p_password: password });
+        if (isOldSchema(res.error)) throw new PanelError("ورود با شماره هنوز فعال نشده است؛ فعلاً با ایمیل وارد شو.");
+        fail(res.error);
+        if (!res.data) throw new PanelError("شماره یا رمز عبور درست نیست.");
+        email = res.data as string;
+      }
+      fail((await sb.auth.signInWithPassword({ email, password, options: captcha(captchaToken) })).error);
+    },
     async resendConfirmation(email, captchaToken) { fail((await sb.auth.resend({ type: "signup", email, options: { emailRedirectTo: accountUrl, ...captcha(captchaToken) } })).error); },
     isRecovery: () => recovery,
     endRecovery() { recovery = false; try { sessionStorage.removeItem(RECOVERY_KEY); } catch { /* ignore */ } },
@@ -173,6 +183,23 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       if (isOldSchema(res.error)) return new Map();
       fail(res.error);
       return new Map(((res.data ?? []) as { order_id: string; read_at: string }[]).map(r => [r.order_id, r.read_at]));
+    },
+
+    async saveDesign(design) {
+      const res = await sb.from("demo_designs").upsert({ ...design, user_id: await uid() }, { onConflict: "user_id,business" });
+      if (!isOldSchema(res.error)) fail(res.error);
+    },
+    async myDesigns() {
+      const res = await sb.from("demo_designs").select("*").eq("user_id", await uid()).order("updated_at", { ascending: false });
+      if (isOldSchema(res.error)) return [];
+      fail(res.error);
+      return (res.data ?? []) as DemoDesign[];
+    },
+    async adminDesigns() {
+      const res = await sb.from("demo_designs").select("*, customer:profiles(full_name,email,phone)").order("updated_at", { ascending: false }).limit(300);
+      if (isOldSchema(res.error)) return [];
+      fail(res.error);
+      return (res.data ?? []) as DemoDesign[];
     },
 
     async adminOrders() {

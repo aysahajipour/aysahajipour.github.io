@@ -69,6 +69,21 @@ export type Message = {
   created_at: string;
 };
 
+/** A design saved from the demo builder: one per user and business type. `settings` mirrors the builder's URL parameters. */
+export type DemoDesign = {
+  user_id: string;
+  business: string;
+  brand: string;
+  settings: Record<string, string>;
+  created_at: string;
+  updated_at: string;
+  /** Filled in for admin lists. */
+  customer?: Pick<Profile, "full_name" | "email" | "phone"> | null;
+};
+
+/** True for something typed into the sign-in field that looks like a mobile number rather than an email. */
+export const looksLikePhone = (v: string) => !v.includes("@") && /^[+\d۰-۹٠-٩\s-]{8,}$/.test(v.trim());
+
 export type AdminOrderPatch = Partial<Pick<Order, "status" | "quote" | "admin_note">>;
 
 export type ProfileWithCount = Profile & { order_count: number };
@@ -82,7 +97,8 @@ export interface Backend {
   endRecovery?(): void;
   /** `captchaToken`: a CAPTCHA answer, only when the site has one configured (see turnstileSiteKey). */
   signUp(input: { email: string; password: string; full_name: string; phone: string; captchaToken?: string }): Promise<{ needsConfirm: boolean }>;
-  signIn(email: string, password: string, captchaToken?: string): Promise<void>;
+  /** `login` is an email, or a mobile number saved in the profile (see supabase/phone-login-and-designs.sql). */
+  signIn(login: string, password: string, captchaToken?: string): Promise<void>;
   /** Sends the sign-up confirmation email again; only offered when the backend sends emails. */
   resendConfirmation?(email: string, captchaToken?: string): Promise<void>;
   /** Redirects to Google; only offered when the backend supports it. */
@@ -107,6 +123,11 @@ export interface Backend {
   markRead(orderId: string): Promise<void>;
   /** When the signed-in user last opened each order: order id → ISO time. */
   reads(): Promise<Map<string, string>>;
+
+  /** Saves (upserts) the signed-in user's design for one business type. */
+  saveDesign(design: Pick<DemoDesign, "business" | "brand" | "settings">): Promise<void>;
+  myDesigns(): Promise<DemoDesign[]>;
+  adminDesigns(): Promise<DemoDesign[]>;
 
   adminOrders(): Promise<Order[]>;
   /** Fails with a PanelError if the order changed since `expectedUpdatedAt` (someone else saved first). */

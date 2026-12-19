@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowUpLeft, ClipboardList, Download, LayoutDashboard, Mail, Phone, RefreshCw, Save, Search, ShieldCheck, ShieldOff, Users } from "lucide-react";
-import { isUnread, orderStatuses, PanelError, statusLabels, type AdminOrderPatch, type Order, type OrderStatus, type ProfileWithCount } from "@/lib/panel/types";
+import { ArrowRight, ArrowUpLeft, ClipboardList, Download, LayoutDashboard, Mail, Phone, RefreshCw, Save, Search, ShieldCheck, ShieldOff, Users, Palette } from "lucide-react";
+import { isUnread, orderStatuses, PanelError, statusLabels, type AdminOrderPatch, type Order, type OrderStatus, type ProfileWithCount, type DemoDesign } from "@/lib/panel/types";
+import { DesignList } from "@/app/_panel/DesignList";
 import AuthForm from "@/app/_panel/AuthForm";
 import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
 import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 
-type View = "dashboard" | "orders" | "order" | "users";
+type View = "dashboard" | "orders" | "order" | "users" | "designs";
 type Reads = Map<string, string> | null;
 
 const activity = (o: Order) => o.last_activity_at || o.updated_at;
@@ -18,6 +19,7 @@ export default function AdminApp() {
   const [view, arg, go] = useHashView<View>("dashboard");
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [users, setUsers] = useState<ProfileWithCount[] | null>(null);
+  const [designs, setDesigns] = useState<DemoDesign[] | null>(null);
   const [reads, setReads] = useState<Reads>(null);
   const [error, setError] = useState("");
   const isAdmin = profile?.role === "admin";
@@ -25,7 +27,8 @@ export default function AdminApp() {
   const load = useCallback(async () => {
     if (!api || !isAdmin) return;
     try {
-      const [o, u, seen] = await Promise.all([api.adminOrders(), api.adminUsers(), api.reads().catch(() => null)]);
+      const [o, u, seen, d] = await Promise.all([api.adminOrders(), api.adminUsers(), api.reads().catch(() => null), api.adminDesigns().catch(() => [])]);
+      setDesigns(d);
       // Most recent activity (message or status change) first.
       setOrders([...o].sort((a, b) => Date.parse(activity(b)) - Date.parse(activity(a)))); setUsers(u); if (seen) setReads(seen); setError("");
     } catch (e) { setError(errorMessage(e)); }
@@ -61,6 +64,7 @@ export default function AdminApp() {
     nav={[
       { id: "dashboard", label: "داشبورد", icon: <LayoutDashboard size={18} /> },
       { id: "orders", label: "سفارش‌ها", icon: <ClipboardList size={18} />, badge: unreadCount },
+      { id: "designs", label: "طرح‌های دموساز", icon: <Palette size={18} /> },
       { id: "users", label: "کاربران", icon: <Users size={18} /> },
     ]}>
     <DemoBanner admin />
@@ -111,6 +115,11 @@ export default function AdminApp() {
         </div>
       </div>
     </>)}
+
+    {view === "designs" && <>
+      <div className="p-page-head"><h1>طرح‌های دموساز</h1><p>طرح‌هایی که کاربرهای ثبت‌نام‌شده در دموساز ساخته‌اند؛ مشتری‌های بالقوه‌ای که هنوز سفارش نداده‌اند را از اینجا پیدا کن.</p></div>
+      <section className="p-card"><DesignList designs={designs} admin /></section>
+    </>}
 
     {view === "users" && <UsersView users={users} selfId={profile.id} onRole={async (id, role) => {
       try { await api.adminSetRole(id, role); await load(); } catch (e) { setError(errorMessage(e)); }
@@ -220,7 +229,7 @@ function AdminOrderTable({ orders, reads, onOpen }: { orders: Order[] | null; re
     <thead><tr><th>سفارش</th><th>مشتری</th><th>بودجه</th><th>آخرین فعالیت</th><th>وضعیت</th></tr></thead>
     <tbody>{orders.map(o => { const unread = isUnread(o, reads, true); return <tr key={o.id} onClick={() => onOpen(o.id)}>
       <td><button type="button" className="p-row-btn" onClick={e => { e.stopPropagation(); onOpen(o.id); }}><strong>{unread && <UnreadDot />}<bdi dir="auto">{o.title}</bdi></strong><small><bdi dir="ltr">#{shortId(o.id)}</bdi>{o.project_type && <> · {o.project_type}</>}</small></button></td>
-      <td data-label="مشتری">{o.user_id ? <><bdi dir="auto">{o.customer?.full_name || "—"}</bdi><small dir="ltr">{o.customer?.email}</small></> : <span className="p-muted">حساب حذف شده</span>}</td>
+      <td data-label="مشتری">{o.user_id ? <><bdi dir="auto">{o.customer?.full_name || "—"}</bdi><small dir="ltr" className="p-contact">{o.customer?.phone ? <a href={`tel:${o.customer.phone}`}>{o.customer.phone}</a> : o.customer?.email}</small></> : <span className="p-muted">حساب حذف شده</span>}</td>
       <td data-label="بودجه">{o.budget}</td>
       <td data-label="آخرین فعالیت">{fmtDay(activity(o))}</td>
       <td><StatusBadge status={o.status} /></td>

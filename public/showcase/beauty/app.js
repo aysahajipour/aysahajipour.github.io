@@ -474,7 +474,10 @@
       wrap.append(b);
     }
     if (!any) {
-      wrap.replaceChildren(el("p", "slots-empty", "در این روز زمان آزادی به این اندازه نمانده؛ روز دیگری را امتحان کنید."));
+      const longest = Math.max(...days.filter((x) => !x.closed).map((x) => x.close - OPEN));
+      wrap.replaceChildren(el("p", "slots-empty", need > longest
+        ? "این مجموعه خدمات (" + duration(need) + ") در یک روز کاری جا نمی‌شود؛ چند خدمت را بردارید یا دو نوبت جدا بگیرید."
+        : "در این روز زمان آزادی به این اندازه نمانده؛ روز دیگری را امتحان کنید."));
     }
     const enabled = $$(".slot:not(:disabled)", wrap);
     const current = enabled.find((b) => b.getAttribute("aria-checked") === "true") || enabled[0];

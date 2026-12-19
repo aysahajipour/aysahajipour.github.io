@@ -1241,3 +1241,6 @@ a { text-underline-offset: 0.25em; }
   .hero-img { object-position: 0% 50%; }
 }
 .live-pill { top: auto; bottom: 18px; }
+/* Contrast: dark text on coral (white was ~3:1). */
+.sticker-coral { color: var(--ink); }
+.course[data-subject="ielts"] .course-top { color: var(--ink); }
