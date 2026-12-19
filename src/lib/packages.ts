@@ -88,8 +88,8 @@ export const packages: Record<PackageLocale, PackagesCopy> = {
     from: "از",
     cta: "شروع با این بسته",
     popular: "پیشنهادی",
-    note: "قیمت‌ها پایه‌اند و قیمت قطعی پیش از شروع، کتبی اعلام می‌شود. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
-    noteIrt: "قیمت‌ها پایه‌اند و قیمت قطعی پیش از شروع، کتبی اعلام می‌شود. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
+    note: "قیمت‌ها پایه‌اند و قیمت قطعی پیش از شروع، کتبی اعلام می‌شود. پرداخت کارت‌به‌کارت است. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
+    noteIrt: "قیمت‌ها پایه‌اند و قیمت قطعی پیش از شروع، کتبی اعلام می‌شود. پرداخت کارت‌به‌کارت است. مطمئن نیستی کدام مناسب است؟ پروژه‌ات را پایین بنویس تا ظرف ۲۴ ساعت قیمت قطعی بدهم.",
     currency: { label: "نمایش قیمت به", usd: "دلار", irt: "تومان" },
     items: [
       { id: "landing", name: "صفحه‌ی معرفی", time: "حدود ۷ روز", summary: "یک صفحه‌ی سریع و شیک که کارت را معرفی می‌کند و بازدیدکننده را به تماس می‌رساند.", includes: ["سایت یک‌صفحه‌ای، سریع و مناسب موبایل", "معرفی خدمات، گالری کوچک و نقشه", "فرم تماس و دکمه‌ی واتس‌اپ و تلگرام", "سئوی پایه و ثبت در گوگل"] },
@@ -107,7 +107,7 @@ export const packages: Record<PackageLocale, PackagesCopy> = {
     cta: "Start with this package",
     popular: "Recommended",
     note: "Prices in US dollars, converted at 1 USD = {rate} Toman. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
-    noteUsd: "Prices in US dollars. Fixed scope, price and timeline in writing before work starts. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
+    noteUsd: "Prices in US dollars. Fixed scope, price and timeline in writing before work starts. Payment in USDT (crypto) or another method we agree on. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
     noteIrt: "Prices in Toman. Not sure which one fits? Describe your project below and I’ll reply with a fixed quote within 24 hours.",
     currency: { label: "Show prices in", usd: "USD", irt: "Toman" },
     items: [
