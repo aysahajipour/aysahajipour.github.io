@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { getProject, projects, type Project } from "@/lib/projects";
 import { getDictionary, languageAlternates, localeMeta, localePath, type Locale } from "@/i18n";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeToggle from "./ThemeToggle";
 import { resume } from "@/lib/resume";
 import { pick } from "@/lib/skills";
 import { pad2 } from "@/lib/sections";
@@ -14,6 +15,7 @@ import "./home-v2.css";
 import "./brand-theme.css";
 import "./work.css";
 import "./i18n-layout.css";
+import "./code-theme.css";
 
 export const workStaticParams = () => projects.map(p => ({ slug: p.slug }));
 
@@ -90,9 +92,9 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <a className="skip-link" href="#main-content">{t.common.skip}</a>
     <header className="work-top"><div className="v2-wrap work-top-inner">
-      <Link href={home} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span className="v2-logo-text" aria-hidden="true">AISA<br/>HAJIPOUR</span><span className="sr-only">{t.common.homeAria}</span></Link>
+      <Link href={home} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span className="v2-logo-text" aria-hidden="true">limestack<b>.dev</b></span><span className="sr-only">{t.common.homeAria}</span></Link>
       <nav aria-label={w.crumbsAria} className="work-crumbs"><Link href={home}>{w.home}</Link><span aria-hidden="true">/</span><Link href={`${home}#projects`}>{t.nav.projects}</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>
-      <LanguageSwitcher lang={lang} path={`/work/${project.slug}/`} label={t.common.chooseLanguage}/>
+      <ThemeToggle lang={lang}/><LanguageSwitcher lang={lang} path={`/work/${project.slug}/`} label={t.common.chooseLanguage}/>
     </div></header>
     <main id="main-content">
       <section className="work-hero"><div className="v2-wrap">

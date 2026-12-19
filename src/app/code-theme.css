@@ -1,0 +1,76 @@
+/* Code-editor theme, shared with the Instagram cards:
+   graphite surfaces, lime for actions and highlighted words, amber for code-like labels, sky for links.
+   Loaded last so it settles the older layers. The business concepts keep their own palettes. */
+:root{--ct-bg:#0d1117;--ct-panel:#161b22;--ct-raised:#1c2128;--ct-line:#30363d;--ct-text:#e6edf3;--ct-muted:#8b949e;--ct-lime:#a3e635;--ct-lime-soft:#bef264;--ct-amber:#f59e0b;--ct-sky:#7dd3fc;
+  --brand-night:#0d1117;--brand-paper:#0d1117;--brand-ink:#e6edf3;--brand-muted:#8b949e;--brand-line:#30363d;--brand-purple:#a3e635;--brand-cyan:#a3e635;--brand-green:#a3e635;--brand-blue:#7dd3fc;--brand-pink:#f59e0b}
+::selection{background:var(--ct-lime);color:var(--ct-bg)}
+:focus-visible{outline-color:var(--ct-lime)}
+.skip-link{background:var(--ct-lime);color:var(--ct-bg)}
+html .studio-home{--accent-action:var(--ct-lime);--accent-action-soft:var(--ct-lime-soft);--accent-emphasis:var(--ct-amber);--accent-status:var(--ct-lime);background:var(--ct-bg);color:var(--ct-text)}
+
+/* Surfaces: one dark ground, panels a step up, hairline borders. */
+html .studio-home :is(.v2-services,.v2-approach,.v2-faq,.v2-about,.v2-contact,.project-brief,.pixel-lab){background:var(--ct-bg)}
+html .studio-home :is(.v2-work){background:var(--ct-panel)}
+html .studio-home :is(.v2-work,.v2-services,.v2-approach,.v2-faq,.v2-about,.project-brief,.pixel-lab,.v2-contact){border-top:1px solid var(--ct-line)}
+html .studio-home .v2-footer{background:#010409;color:var(--ct-muted);border-top:1px solid var(--ct-line)}
+
+/* Hero: dot grid and a lime glow in the top corner, like the cards. */
+html .studio-home .v2-dark-top{background:var(--ct-bg)}
+html .studio-home .v2-dark-top:before{background:radial-gradient(circle at 92% 0%,#a3e63524,transparent 42%),radial-gradient(#8b949e2e 1.2px,transparent 1.3px);background-size:auto,28px 28px}
+html .studio-home .v2-header{border-color:var(--ct-line)}
+html .studio-home .v2-hero h1{font-weight:900;letter-spacing:-.01em}
+html .studio-home .v2-hero h1 em{color:var(--ct-lime);text-shadow:none}
+.v2-cursor{display:inline-block;width:.38em;height:.86em;margin-inline-start:.14em;vertical-align:-.06em;background:var(--ct-lime);animation:ct-blink 1.1s steps(1) infinite}
+@keyframes ct-blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.v2-cursor{animation:none}}
+
+/* Highlighted heading words: lime, flat (no neon glow). */
+html .studio-home :is(h2 em,.v2-services-heading h2 span,.v2-accent-dot,.v2-contact h2 em,.pixel-lab-copy h2 em){color:var(--ct-lime)!important;text-shadow:none!important}
+
+/* Code-like labels: amber monospace. */
+html .studio-home :is(.v2-section-label span:first-child,.v2-steps article>span,.capabilities-kicker,.pixel-lab-kicker){color:var(--ct-amber)}
+html .studio-home .v2-section-label{border-color:var(--ct-line);color:var(--ct-muted)}
+html .studio-home .v2-section-label span:first-child:before{color:var(--ct-amber)}
+html .studio-home .v2-kicker{color:var(--ct-muted);font-family:var(--font-mono)}
+
+/* Links: sky. */
+html .studio-home :is(.v2-inline-link,.v2-contact-info a:hover,.v2-contact-whatsapp:hover,.v2-nav a:hover,.v2-footer a:hover){color:var(--ct-sky)}
+html .studio-home .v2-inline-link:hover{color:#fff}
+
+/* Actions: solid lime with dark text, clean corners, no offset purple/blue shadows. */
+html .studio-home .v2-primary,html .studio-home .v2-header-contact:hover{background:var(--ct-lime);color:var(--ct-bg);border-radius:10px;box-shadow:0 0 0 1px #a3e63566,0 10px 30px -12px #a3e63599}
+html .studio-home .v2-primary:hover{background:var(--ct-lime-soft);box-shadow:0 0 0 1px var(--ct-lime),0 14px 34px -10px #a3e635aa}
+html .studio-home :is(.v2-ghost,.v2-header-contact,.v2-all-demos){border-radius:10px;border-color:var(--ct-line);box-shadow:none}
+html .studio-home :is(.v2-ghost,.v2-all-demos):hover{border-color:var(--ct-lime);color:var(--ct-lime);background:transparent}
+html .studio-home .v2-logo-mark{border-radius:8px;border-color:var(--ct-lime);box-shadow:none}
+
+/* Editor windows: GitHub-dark chrome with traffic-light dots. */
+html .studio-home .hero-code-editor{border-color:var(--ct-line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -20px #000c,0 0 0 1px #ffffff08}
+html .studio-home .hero-editor-chrome{background:var(--ct-panel);border-color:var(--ct-line)}
+html .studio-home .hero-active-line{border-color:var(--ct-lime);background:#a3e63512}
+html .studio-home .hero-editor-status{background:var(--ct-panel);color:var(--ct-muted);border-top:1px solid var(--ct-line)}
+html .studio-home .hero-dev-note{background:var(--ct-lime);color:var(--ct-bg);border-radius:10px}
+html .studio-home .hero-editor-mark{background:var(--ct-lime);color:var(--ct-bg)}
+
+/* Non-Persian visitors on the Persian home page: a quiet pointer to the English site. */
+.ct-lang-hint{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:10px 10px 10px 16px;border:1px solid var(--ct-line);border-radius:12px;background:#161b22f2;color:var(--ct-text);font:500 13px/1.4 var(--font-mono);box-shadow:0 18px 40px -12px #000c;backdrop-filter:blur(8px)}
+.ct-lang-hint b{color:var(--ct-muted);font-weight:500}
+.ct-lang-hint a{color:var(--ct-bg);background:var(--ct-lime);padding:6px 10px;border-radius:8px;font-weight:700;white-space:nowrap}
+.ct-lang-hint button{border:0;background:none;color:var(--ct-muted);font-size:18px;line-height:1;padding:4px 6px}
+.ct-lang-hint button:hover{color:var(--ct-text)}
+@media(max-width:520px){.ct-lang-hint{right:16px;font-size:12px}.ct-lang-hint>span{display:none}}
+
+/* Panels: drop the leftover coloured glow under cards; keep a neutral depth shadow. */
+:root .studio-home{--halo-border:#30363d;--halo-shadow:0 30px 60px -34px #000c;--halo-shadow-strong:0 30px 70px -30px #a3e63540}
+html .studio-home .real-project-card:hover{border-color:#a3e63599!important}
+
+/* Brand mark, shared with Instagram: a lime </> and the limestack.dev wordmark in mono. */
+.v2-logo .v2-logo-mark{font-family:var(--font-mono)!important;font-size:13px!important;font-weight:700;letter-spacing:-.04em;color:var(--ct-lime)!important;direction:ltr}
+.v2-logo .v2-logo-text{font-family:var(--font-mono)!important;font-size:15px!important;font-weight:700;letter-spacing:-.01em!important;text-transform:none!important;line-height:1!important;direction:ltr;color:var(--ct-text)}
+.v2-logo .v2-logo-text b,.mm-logo b,.p-logo b{color:var(--ct-lime);font-weight:700}
+.mm-logo>span:last-child,.p-logo>span:not(.p-logo-mark):not(.p-sr){font-family:var(--font-mono);text-transform:none;direction:ltr}
+.p-logo-mark{font-family:var(--font-mono);font-size:12px;color:#a3e635}
+
+/* Navigation reads as plain text; sky is for links in copy. */
+html .studio-home .v2-nav a{color:#c9d1d9}
+html .studio-home .v2-nav a:hover{color:var(--ct-lime)}

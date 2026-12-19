@@ -20,7 +20,7 @@ export default function PixelCursor() {
     let targetY = -200;
     let x = -200;
     let y = -200;
-    let color = window.localStorage.getItem("yeksel-pixel-color") || "#AD5CFF";
+    let color = window.localStorage.getItem("yeksel-pixel-color") || "#A3E635";
     let enabled = window.localStorage.getItem("yeksel-pixel-enabled") !== "off";
     const trail: { x: number; y: number; time: number }[] = [];
     const noise = (column: number, row: number) => {

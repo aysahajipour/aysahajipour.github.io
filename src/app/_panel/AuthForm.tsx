@@ -126,7 +126,7 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
   };
 
   return <main id="main-content" className="p-page p-auth-page">
-    <header className="p-auth-head"><Link prefetch={false} href="/" className="p-logo p-auth-logo" ><span className="p-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA <br />HAJIPOUR</span><span className="p-sr"> · صفحهٔ اصلی</span></Link></header>
+    <header className="p-auth-head"><Link prefetch={false} href="/" className="p-logo p-auth-logo" ><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحهٔ اصلی</span></Link></header>
     <div className="p-auth">
       <aside className="p-auth-side">
         {intro ?? <>

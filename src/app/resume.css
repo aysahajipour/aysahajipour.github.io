@@ -1,44 +1,44 @@
-.resume{background:#172741;color:#eef5ff;padding:100px 0 105px;border-top:1px solid #2d4569}
+.resume{background:#101419;color:#f3f4f7;padding:100px 0 105px;border-top:1px solid #1b222b}
 .resume-grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:28px;margin-top:40px;align-items:start}
-.resume-card{position:sticky;top:24px;background:linear-gradient(160deg,#22395f,#1a2c4c);border:1px solid #536f99;padding:26px;box-shadow:10px 10px 0 #0e1a30}
-.resume-card-top{display:flex;justify-content:space-between;align-items:center;color:#7cecf1}
-.resume-card-top span{font:700 12px Arial,sans-serif;letter-spacing:.1em;color:#92b8e7;direction:ltr}
+.resume-card{position:sticky;top:24px;background:linear-gradient(160deg,#171d25,#13171d);border:1px solid #45556c;padding:26px;box-shadow:10px 10px 0 #0b0e12}
+.resume-card-top{display:flex;justify-content:space-between;align-items:center;color:#b7ec62}
+.resume-card-top span{font:700 12px Arial,sans-serif;letter-spacing:.1em;color:#a7e2fd;direction:ltr}
 .resume .resume-card h2{font-size:clamp(28px,2.6vw,36px);line-height:1.4;margin:18px 0 6px;letter-spacing:0}
-.resume .resume-headline{font-size:13.5px;line-height:1.9;color:#c9dbf0;margin:0 0 12px}
-.resume .resume-meta{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.8;color:#9fb6d4;margin:0 0 20px}
-.resume-meta svg{flex:none;margin-top:4px;color:#7cecf1}
-.resume-block{margin-top:22px;border-top:1px solid #3a5580;padding-top:16px}
-.resume .resume-block h3{display:flex;align-items:center;gap:7px;font-size:13px;margin:0 0 10px;color:#d9f7fa}
+.resume .resume-headline{font-size:13.5px;line-height:1.9;color:#b4e6fd;margin:0 0 12px}
+.resume .resume-meta{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.8;color:#99a9be;margin:0 0 20px}
+.resume-meta svg{flex:none;margin-top:4px;color:#b7ec62}
+.resume-block{margin-top:22px;border-top:1px solid #2c3745;padding-top:16px}
+.resume .resume-block h3{display:flex;align-items:center;gap:7px;font-size:13px;margin:0 0 10px;color:#dcf6b4}
 .resume-block ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.resume-block li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#d7e5f5}
-.resume-block li b{font-weight:500;color:#9fb6d4}
-.resume .resume-block p{margin:0;font-size:12.5px;line-height:1.9;color:#d7e5f5}
-.resume-summary{font-size:clamp(15px,1.35vw,17px);line-height:2.15;color:#dbe8f7;margin:0;padding-inline-start:18px;border-inline-start:3px solid #7cecf1}
+.resume-block li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#b4e6fd}
+.resume-block li b{font-weight:500;color:#99a9be}
+.resume .resume-block p{margin:0;font-size:12.5px;line-height:1.9;color:#b4e6fd}
+.resume-summary{font-size:clamp(15px,1.35vw,17px);line-height:2.15;color:#b4e6fd;margin:0;padding-inline-start:18px;border-inline-start:3px solid #b7ec62}
 .resume-main>.resume-summary{margin-bottom:38px}
 
 .resume .resume-timeline+.resume-heading{margin-top:8px}
-.resume .resume-heading{display:flex;align-items:center;gap:8px;font-size:18px;margin:0 0 16px;color:#fff}
-.resume-heading svg{color:#b6a1ff}
+.resume .resume-heading{display:flex;align-items:center;gap:8px;font-size:18px;margin:0 0 16px;color:#ffffff}
+.resume-heading svg{color:#beee72}
 .resume-timeline{list-style:none;margin:0 0 36px;padding:0}
-.resume-timeline>li{position:relative;padding:0;padding-inline-start:26px;border-inline-start:2px solid #3b5884}
-.resume-timeline>li::before{content:"";position:absolute;inset-inline-start:-8px;top:6px;width:14px;height:14px;background:#75f0b4;box-shadow:0 0 0 4px #172741,0 0 16px #75f0b480}
+.resume-timeline>li{position:relative;padding:0;padding-inline-start:26px;border-inline-start:2px solid #2f3a49}
+.resume-timeline>li::before{content:"";position:absolute;inset-inline-start:-8px;top:6px;width:14px;height:14px;background:#b4eb5c;box-shadow:0 0 0 4px #101419,0 0 16px #b4eb5c10}
 .resume-job-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .resume-job-head strong{display:block;font-size:16px;line-height:1.6}
-.resume-job-head span{font-size:12.5px;color:#9fb6d4}
-.resume-job-head time{font-size:12px;color:#75f0b4;border:1px solid #3f7d68;padding:3px 9px;white-space:nowrap}
+.resume-job-head span{font-size:12.5px;color:#99a9be}
+.resume-job-head time{font-size:12px;color:#b4eb5c;border:1px solid #2d3847;padding:3px 9px;white-space:nowrap}
 .resume-timeline ul{margin:14px 0 0;padding:0;padding-inline-start:18px;display:grid;gap:8px}
-.resume-timeline ul li{font-size:13.5px;line-height:2;color:#cddcee}
-.resume-timeline ul li::marker{color:#7cecf1}
+.resume-timeline ul li{font-size:13.5px;line-height:2;color:#ced5e0}
+.resume-timeline ul li::marker{color:#b7ec62}
 .resume-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.resume-projects article{background:#1d3254;border:1px solid #3f5b86;border-top:3px solid #b6a1ff;padding:16px}
-.resume-projects article:nth-child(2){border-top-color:#b6a1ff}.resume-projects article:nth-child(3){border-top-color:#7cecf1}
+.resume-projects article{background:#151920;border:1px solid #323d4e;border-top:3px solid #beee72;padding:16px}
+.resume-projects article:nth-child(2){border-top-color:#beee72}.resume-projects article:nth-child(3){border-top-color:#b7ec62}
 .resume-projects strong{display:block;font:700 14px Arial,sans-serif;text-align:start}
-.resume-projects small{display:block;font:12px/1.6 Consolas,monospace;color:#92b8e7;text-align:start;margin:4px 0 10px}
-.resume .resume-projects p{margin:0;font-size:12.5px;line-height:1.95;color:#cddcee}
+.resume-projects small{display:block;font:12px/1.6 Consolas,monospace;color:#a7e2fd;text-align:start;margin:4px 0 10px}
+.resume .resume-projects p{margin:0;font-size:12.5px;line-height:1.95;color:#ced5e0}
 .resume-skills-link{margin-top:26px}
 @media(max-width:1000px){.resume-grid{grid-template-columns:1fr}.resume-card{position:static}.resume-projects{grid-template-columns:1fr}}
-@media(max-width:650px){.resume{padding:72px 0 80px}.resume-card{padding:20px;box-shadow:6px 6px 0 #0e1a30}.resume-timeline>li{padding-inline-start:20px}.resume-summary{font-size:14.5px}}
+@media(max-width:650px){.resume{padding:72px 0 80px}.resume-card{padding:20px;box-shadow:6px 6px 0 #0b0e12}.resume-timeline>li{padding-inline-start:20px}.resume-summary{font-size:14.5px}}
 .resume-projects article{display:flex;flex-direction:column}
-.resume-project-n{display:block;font:700 12px/1 "JetBrains Mono Variable",Consolas,monospace;color:#9fb6d6;margin-bottom:8px;letter-spacing:.08em}
-.resume-project-link{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;font-size:13px;font-weight:700;color:#7cecf1;text-decoration:underline;text-underline-offset:3px}
-.resume-project-link:hover{color:#fff}
+.resume-project-n{display:block;font:700 12px/1 "JetBrains Mono Variable",Consolas,monospace;color:#9baabf;margin-bottom:8px;letter-spacing:.08em}
+.resume-project-link{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;font-size:13px;font-weight:700;color:#b7ec62;text-decoration:underline;text-underline-offset:3px}
+.resume-project-link:hover{color:#ffffff}

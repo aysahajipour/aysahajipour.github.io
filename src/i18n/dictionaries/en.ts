@@ -2,7 +2,7 @@ import type { Dictionary } from "./fa";
 
 const en: Dictionary = {
   meta: {
-    name: "Aisa Hajipour",
+    name: "limestack.dev",
     titleSuffix: "Full-Stack & AI Engineer for Hire",
     description: "Freelance full-stack and AI engineer: custom websites, web apps, APIs, LLM chatbots and self-hosted AI, built and run end to end. Remote, fixed quotes.",
     jobTitle: "Backend & AI Infrastructure Engineer, Full-Stack Developer",
@@ -12,7 +12,7 @@ const en: Dictionary = {
   },
   common: {
     skip: "Skip to content",
-    homeAria: "AISA HAJIPOUR – home page",
+    homeAria: "limestack.dev – home page",
     mainNav: "Main navigation",
     mobileNav: "Mobile navigation",
     openMenu: "Open menu",
@@ -28,14 +28,14 @@ const en: Dictionary = {
   pixelToggle: { label: "Pixel effect", on: "On", off: "Off", turnOff: "Turn off the pixel cursor effect", turnOn: "Turn on the pixel cursor effect" },
   hero: {
     seeWork: "See my work",
-    titleA: "Websites and AI tools that bring you customers,",
-    titleB: "built and run by one engineer.",
-    introAfterName: "— a full-stack developer. I design, build and run web products end to end: interface, API, database, AI and deployment, so your site works smoothly and does its job for the business.",
+    titleA: "Websites, apps and AI,",
+    titleB: "engineered to grow your business.",
+    introAfterName: "End-to-end product engineering: interface, API, database, AI integration and deployment, delivered by a full-stack engineer who ships to production. Clean code, fast pages, measurable results. Remote, in English, with fixed quotes.",
     primary: "Build a demo of your business",
     secondary: "See examples",
     availability: "Available for new projects",
     proof: "2 products live · AsllMarket & VitMeet · Reply within 24 hours",
-    sceneAria: "Aisa Studio concept: a Python code editor and monitor pixels",
+    sceneAria: "Studio concept: a Python code editor and monitor pixels",
     codeAria: "Sample Python code for building a web experience",
     noteA: "From one pixel",
     noteB: "to a complete experience.",
@@ -54,7 +54,7 @@ const en: Dictionary = {
     ],
   },
   pixelLab: {
-    stageTop: "AISA.PIXEL / PLAYGROUND",
+    stageTop: "PIXEL.LAB / PLAYGROUND",
     stageBottom: "HOVER / DRAW / EXPLORE",
     label: "— Pixels, up close",
     kicker: "A small interactive experience",
@@ -62,7 +62,7 @@ const en: Dictionary = {
     titleB: "one pixel.",
     body: "Drag across the squares and draw your own pattern. That is the idea behind my work: small choices that add up to a complete experience.",
     choosePattern: "Pick a pattern",
-    patterns: { yeksel: "Aisa", spark: "Spark", heart: "Heart" },
+    patterns: { yeksel: "Letter L", spark: "Spark", heart: "Heart" },
     colorHint: "Pixel colour — picking one also recolours the current pattern",
     colors: ["Electric purple", "Pixel blue", "Glowing turquoise", "Pixel pink", "Neon green"],
     cta: "Now build a demo of your business",
@@ -138,7 +138,7 @@ const en: Dictionary = {
       { title: "Data, deployment and upkeep", detail: "I take a product to real use with a database, deployment and monitoring." },
       { title: "Speed, accessibility and SEO", detail: "I build the technical base for visibility: sound structure, speed, accessibility and analytics." },
     ],
-    visual: { user: "User", data: "Data", question: "Answer from my files ✦", searchLabel: "Aisa / search result", searchTitle: "A page that gets found", score: "98", responsive: "RESPONSIVE / READY", aiFlow: "DATA → CONTEXT → ANSWER", live: "● LIVE", ops: "DB / CACHE / DEPLOY", perf: "PERFORMANCE", botFlow: "TRIGGER → TASK → DONE" },
+    visual: { user: "User", data: "Data", question: "Answer from my files ✦", searchLabel: "google / search result", searchTitle: "A page that gets found", score: "98", responsive: "RESPONSIVE / READY", aiFlow: "DATA → CONTEXT → ANSWER", live: "● LIVE", ops: "DB / CACHE / DEPLOY", perf: "PERFORMANCE", botFlow: "TRIGGER → TASK → DONE" },
   },
   tech: {
     React: "Interactive interfaces that respond without reloading the page.",

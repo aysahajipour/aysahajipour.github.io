@@ -1,16 +1,32 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { isLocale, localePath, type Locale } from "@/i18n/config";
 import { LOCALE_STORAGE_KEY } from "./LanguageSwitcher";
 
-/** On the Persian home page, return visitors who picked another language to it. Crawlers have no saved choice. */
+const HINT_KEY = "aysa:en-hint-closed";
+
+/** On the Persian home page, return visitors who picked another language to it. Crawlers have no saved choice.
+ *  First-time visitors whose browser is not set to Persian get a small, dismissible link to the English site
+ *  (a hint, never a redirect, so search engines still see the Persian page). */
 export default function LocalePreference({ lang, path }: { lang: Locale; path: string }) {
+  const [hint, setHint] = useState(false);
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-      if (saved && isLocale(saved) && saved !== lang) window.location.replace(localePath(saved, path) + window.location.hash);
+      if (saved && isLocale(saved) && saved !== lang) { window.location.replace(localePath(saved, path) + window.location.hash); return; }
+      if (lang !== "fa" || saved || window.localStorage.getItem(HINT_KEY)) return;
+      const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
+      // Many visitors in Iran run an English browser, so the time zone counts as a Persian signal too.
+      if (langs.some(l => /^fa\b/i.test(l)) || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tehran") return;
+      setHint(true);
     } catch {}
   }, [lang, path]);
-  return null;
+  if (!hint) return null;
+  const close = () => { setHint(false); try { window.localStorage.setItem(HINT_KEY, "1"); } catch {} };
+  return <div className="ct-lang-hint" dir="ltr" lang="en" role="region" aria-label="Language">
+    <span><b>{"// "}</b>This site is also in English.</span>
+    <a href={localePath("en", path)} onClick={() => { try { window.localStorage.setItem(LOCALE_STORAGE_KEY, "en"); } catch {} }}>View in English →</a>
+    <button type="button" onClick={close} aria-label="Close">×</button>
+  </div>;
 }

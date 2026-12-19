@@ -3,6 +3,8 @@ import "./vazirmatn.css";
 import "./manrope.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import "./light-theme.css";
+import "./light-tweaks.css";
 import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, languageAlternates, localeMeta, localePath, locales, type Locale } from "@/i18n";
 import { preload } from "react-dom";
@@ -45,7 +47,7 @@ export function rootMetadata(lang: Locale): Metadata {
   };
 }
 
-export const rootViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#14213b", colorScheme: "dark" };
+export const rootViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0d1117", colorScheme: "dark" };
 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   // Persian and Arabic pages need the Vazirmatn Arabic-script file for their first paint; React emits one <link rel=preload>.
@@ -53,8 +55,10 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
   // English and French text is set in Manrope; preloading its Latin file avoids a late swap that reflows the text.
   else preload("/fonts/manrope-latin-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
-    <html lang={lang} dir={localeMeta[lang].dir}>
+    <html lang={lang} dir={localeMeta[lang].dir} suppressHydrationWarning>
       <head>
+        {/* Day theme, applied before first paint so the page does not flash dark first. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('site-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}" }} />
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
