@@ -1,0 +1,10 @@
+/* Hand-made fixes on top of the generated day theme (light-theme.css). */
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light] body{background:#ffffff}
+/* Actions keep the bright brand lime with dark text in both themes. */
+html[data-theme=light] .studio-home :is(.v2-primary,.v2-header-contact:hover,.hero-dev-note,.hero-editor-mark,.concept-cta,.brief-simple-send,.v2-cur-toggle button[aria-pressed=true]),
+html[data-theme=light] .ct-lang-hint a{background:#a3e635!important;color:#0d1117!important}
+html[data-theme=light] .studio-home .v2-primary:hover{background:#bef264!important}
+html[data-theme=light] .v2-cursor{background:#65a30d}
+html[data-theme=light] .theme-toggle{border-color:#d0d7de;color:#1f2328}
+html[data-theme=light] .theme-toggle:hover{border-color:#4d7c0f;color:#4d7c0f}

@@ -1,62 +1,62 @@
 /* Project request form: three required answers up front, everything else folded away. */
-.studio-home .project-brief.brief-simple{background:#14233f;color:var(--brand-ink);padding:96px 0 104px}
-.brief-simple .v2-section-label{border-color:#4a6390;color:#a9bbd8}
+.studio-home .project-brief.brief-simple{background:#0f1318;color:var(--brand-ink);padding:96px 0 104px}
+.brief-simple .v2-section-label{border-color:#3c4a5e;color:#a4b1c4}
 .brief-simple-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start;padding-top:44px}
 .brief-simple-copy{position:sticky;top:32px}
 .brief-simple-copy h2{margin:0 0 18px}
-.brief-simple-copy h2 em{color:var(--accent-em,#c9a6ff)}
-.brief-simple-copy>p{color:#c3d1e6;font-size:16px;line-height:1.9;max-width:440px}
+.brief-simple-copy h2 em{color:var(--accent-em,#c0ee76)}
+.brief-simple-copy>p{color:#c1cad7;font-size:16px;line-height:1.9;max-width:440px}
 .brief-simple-how{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;max-width:440px}
-.brief-simple-how li{display:flex;align-items:center;gap:14px;font-size:15px;color:#e3ecfa}
-.brief-simple-how b{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#27e6f51f;border:1px solid #27e6f5;color:#7ff3fb;font:700 14px/1 var(--font-label)}
-.brief-simple-privacy{display:flex;align-items:center;gap:8px;margin-top:26px!important;font-size:13px!important;color:#9fb3d1!important}
-.brief-simple-form{background:#0f1c34;border:1px solid #3d5682;border-radius:16px;padding:28px;display:grid;gap:22px;box-shadow:0 24px 60px #0006}
+.brief-simple-how li{display:flex;align-items:center;gap:14px;font-size:15px;color:#e7eaf0}
+.brief-simple-how b{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#99e4211f;border:1px solid #99e421;color:#bced6c;font:700 14px/1 var(--font-label)}
+.brief-simple-privacy{display:flex;align-items:center;gap:8px;margin-top:26px!important;font-size:13px!important;color:#97a7bd!important}
+.brief-simple-form{background:#0c0f13;border:1px solid #2f3a49;border-radius:16px;padding:28px;display:grid;gap:22px;box-shadow:0 24px 60px #00000066}
 .brief-simple-field{display:grid;gap:8px;min-width:0}
 .brief-simple-field label,.brief-simple-label,.brief-simple-form .brief-option-heading>span{font-size:15px;font-weight:700;color:#f1f6ff}
-.brief-simple-form input,.brief-simple-form textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #4a6390;border-radius:10px;background:#162845;color:#f3f7ff;font:16px/1.6 var(--font-body);outline:none;transition:border-color .15s,box-shadow .15s}
+.brief-simple-form input,.brief-simple-form textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #3c4a5e;border-radius:10px;background:#11141a;color:#f3f7ff;font:16px/1.6 var(--font-body);outline:none;transition:border-color .15s,box-shadow .15s}
 .brief-simple-form textarea{resize:vertical;min-height:96px}
-.brief-simple-form input::placeholder,.brief-simple-form textarea::placeholder{color:#8ea3c4}
-.brief-simple-form :is(input,textarea):focus{border-color:#27e6f5;box-shadow:0 0 0 3px #27e6f533}
+.brief-simple-form input::placeholder,.brief-simple-form textarea::placeholder{color:#8194af}
+.brief-simple-form :is(input,textarea):focus{border-color:#99e421;box-shadow:0 0 0 3px #99e42133}
 .brief-simple-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 /* Single-choice cards (BriefOptionPicker). */
 .brief-simple-form .brief-option-group{display:grid;gap:10px;min-width:0}
 .brief-simple-form .brief-option-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.brief-simple-form .brief-option-card{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid #3d5682;border-radius:10px;background:#162845;cursor:pointer;transition:border-color .15s,background .15s}
-.brief-simple-form .brief-option-card:hover{border-color:#7f9cc9}
-.brief-simple-form .brief-option-card.selected{border-color:#27e6f5;background:#173a52}
-.brief-simple-form .brief-option-card:has(input:focus-visible){outline:3px solid #27e6f5;outline-offset:2px}
+.brief-simple-form .brief-option-card{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid #2f3a49;border-radius:10px;background:#11141a;cursor:pointer;transition:border-color .15s,background .15s}
+.brief-simple-form .brief-option-card:hover{border-color:#7a8eaa}
+.brief-simple-form .brief-option-card.selected{border-color:#99e421;background:#13181e}
+.brief-simple-form .brief-option-card:has(input:focus-visible){outline:3px solid #99e421;outline-offset:2px}
 .brief-simple-form .brief-option-card input{position:absolute;opacity:0;pointer-events:none}
-.brief-simple-form .brief-option-marker{flex:none;min-width:34px;height:28px;padding:0 4px;display:grid;place-items:center;border-radius:6px;background:#22375a;color:#b9cbe6;font:700 12px/1 var(--font-mono)}
-.brief-simple-form .brief-option-card.selected .brief-option-marker{background:#27e6f5;color:#06202a}
+.brief-simple-form .brief-option-marker{flex:none;min-width:34px;height:28px;padding:0 4px;display:grid;place-items:center;border-radius:6px;background:#171c23;color:#b9c4d3;font:700 12px/1 var(--font-mono)}
+.brief-simple-form .brief-option-card.selected .brief-option-marker{background:#99e421;color:#090b0e}
 .brief-simple-form .brief-option-text{display:grid;min-width:0}
-.brief-simple-form .brief-option-text strong{font-size:14px;font-weight:650;color:#eef4ff;line-height:1.35}
-.brief-simple-form .brief-option-text small{font-size:12px;color:#a7b8d3;line-height:1.4}
-.brief-simple-form .brief-option-check{margin-inline-start:auto;flex:none;color:#27e6f5;opacity:0}
+.brief-simple-form .brief-option-text strong{font-size:14px;font-weight:650;color:#f3f4f7;line-height:1.35}
+.brief-simple-form .brief-option-text small{font-size:12px;color:#9eadc1;line-height:1.4}
+.brief-simple-form .brief-option-check{margin-inline-start:auto;flex:none;color:#99e421;opacity:0}
 .brief-simple-form .brief-option-card.selected .brief-option-check{opacity:1}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Optional details. */
-.brief-simple-more{border:1px dashed #4a6390;border-radius:12px}
-.brief-simple-more summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:10px 16px;font-size:15px;font-weight:700;color:#e8f0ff}
+.brief-simple-more{border:1px dashed #3c4a5e;border-radius:12px}
+.brief-simple-more summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:10px 16px;font-size:15px;font-weight:700;color:#eef1f4}
 .brief-simple-more summary::-webkit-details-marker{display:none}
-.brief-simple-more summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #7f9cc9;color:#7ff3fb;font:700 16px/1 var(--font-label)}
+.brief-simple-more summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #7a8eaa;color:#bced6c;font:700 16px/1 var(--font-label)}
 .brief-simple-more[open] summary:before{content:"−"}
-.brief-simple-more summary small{font-size:13px;font-weight:400;color:#a7b8d3}
+.brief-simple-more summary small{font-size:13px;font-weight:400;color:#9eadc1}
 .brief-simple-more-body{display:grid;gap:22px;padding:6px 16px 20px}
 .brief-chips{display:flex;flex-wrap:wrap;gap:8px}
-.brief-chips button{min-height:42px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid #3d5682;border-radius:40px;background:#162845;color:#dbe6f7;font-size:14px}
-.brief-chips button:hover{border-color:#7f9cc9}
-.brief-chips button[aria-pressed=true]{border-color:#27e6f5;background:#173a52;color:#fff}
+.brief-chips button{min-height:42px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid #2f3a49;border-radius:40px;background:#11141a;color:#b4e6fd;font-size:14px}
+.brief-chips button:hover{border-color:#7a8eaa}
+.brief-chips button[aria-pressed=true]{border-color:#99e421;background:#13181e;color:#ffffff}
 /* Actions. */
 .brief-simple-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .brief-simple-send,.brief-simple-email{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:40px;font-size:16px;font-weight:700}
-.brief-simple-send{flex:1 1 260px;border:0;background:#27e6f5;color:#06202a;box-shadow:0 10px 26px #27e6f533}
-.brief-simple-send:hover{background:#7ff3fb}
-.brief-simple-email{border:1px solid #7f9cc9;background:transparent;color:#e8f0ff}
-.brief-simple-email:hover{border-color:#27e6f5;color:#7ff3fb}
-.brief-simple-hint,.brief-simple-notice{margin:0!important;font-size:13px!important;color:#9fb3d1!important;line-height:1.7}
-.brief-simple-notice{color:#7ff3d0!important}
+.brief-simple-send{flex:1 1 260px;border:0;background:#99e421;color:#090b0e;box-shadow:0 10px 26px #99e42106}
+.brief-simple-send:hover{background:#bced6c}
+.brief-simple-email{border:1px solid #7a8eaa;background:transparent;color:#eef1f4}
+.brief-simple-email:hover{border-color:#99e421;color:#bced6c}
+.brief-simple-hint,.brief-simple-notice{margin:0!important;font-size:13px!important;color:#97a7bd!important;line-height:1.7}
+.brief-simple-notice{color:#b9ec66!important}
 @media(max-width:950px){.brief-simple-grid{grid-template-columns:1fr;gap:32px}.brief-simple-copy{position:static}}
 @media(max-width:600px){.studio-home .project-brief.brief-simple{padding:64px 0 72px}.brief-simple-form{padding:18px;border-radius:12px}.brief-simple-two{grid-template-columns:1fr}.brief-simple-form .brief-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brief-simple-email{flex:1 1 100%}.brief-simple-form .brief-option-text small{display:none}.brief-simple-form .brief-option-card{min-height:48px;padding:6px 10px}}
-.brief-simple-error{margin:6px 0 0;font-size:13px;line-height:1.7;font-weight:600;color:#ffb4c8}
+.brief-simple-error{margin:6px 0 0;font-size:13px;line-height:1.7;font-weight:600;color:#f9c264}
 .brief-simple-error-summary{margin-top:12px}
-.brief-simple-field :is(input,textarea)[aria-invalid=true]{border-color:#ff7aa2!important;box-shadow:0 0 0 1px #ff7aa2}
+.brief-simple-field :is(input,textarea)[aria-invalid=true]{border-color:#f6ae32!important;box-shadow:0 0 0 1px #f6ae32}

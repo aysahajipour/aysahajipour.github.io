@@ -136,7 +136,7 @@ export default function SitePreview({ config }: { config: PreviewConfig }) {
       <div className="sp-foot-brand"><strong className="sp-logo">{logo}<span>{brand}</span></strong><p>{c.eyebrow}</p></div>
       <div><b>دسترسی سریع</b>{c.nav.map(item => <span key={item}>{item}</span>)}</div>
       <div><b>تماس</b><span>{config.city || "تهران"}</span><span>{config.phone || "۰۲۱-۸۸۰۰۰۰۰۰"}</span></div>
-      <div className="sp-foot-bottom"><span>© ۱۴۰۵ {brand}</span><span>طراحی سایت: AISA STUDIO</span></div>
+      <div className="sp-foot-bottom"><span>© ۱۴۰۵ {brand}</span><span>طراحی سایت: LIMESTACK.DEV</span></div>
     </footer>
   </div>;
 }

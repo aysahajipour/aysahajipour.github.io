@@ -13,7 +13,7 @@ const patterns = {
   heart: ["000000000000", "001100011000", "011110111100", "111111111110", "111111111110", "111111111110", "011111111100", "001111111000", "000111110000", "000011100000", "000001000000", "000000000000"],
 } as const;
 type Pattern = keyof typeof patterns;
-const colors = ["#AD5CFF", "#4587FF", "#27E6F5", "#FF66AC", "#62F5A5"].map(value => ({ value }));
+const colors = ["#A3E635", "#F59E0B", "#7DD3FC", "#FB7185", "#E6EDF3"].map(value => ({ value }));
 function pixels(pattern: Pattern, color: string) {
   const source = patterns[pattern];
   return Array.from({ length: size * size }, (_, index) => {

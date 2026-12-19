@@ -150,7 +150,7 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
   }, []);
   return <div className="p-page">
     <header className="p-top">
-      <Link prefetch={false} href="/" className="p-logo" ><span className="p-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA <br />HAJIPOUR</span><span className="p-sr"> · صفحهٔ اصلی</span></Link>
+      <Link prefetch={false} href="/" className="p-logo" ><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحهٔ اصلی</span></Link>
       <div className="p-top-user"><span className="p-avatar" aria-hidden="true">{(profile.full_name || profile.email).slice(0, 1)}</span><span><strong>{profile.full_name || "کاربر"}</strong><small dir="ltr">{profile.email}</small></span>
         <button type="button" className="p-top-signout" onClick={onSignOut} aria-label="خروج از حساب" title="خروج"><LogOut size={18} /></button></div>
     </header>

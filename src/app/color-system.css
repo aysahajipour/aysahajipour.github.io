@@ -3,7 +3,7 @@
    purple = emphasis (highlighted words in headings, pixel art)
    green  = live status only (online dots, "available", success)
    The business concepts in the showcase keep their own palettes. */
-html .studio-home{--accent-action:#27e6f5;--accent-action-soft:#7cecf1;--accent-emphasis:#b6a1ff;--accent-status:#62f5a5}
+html .studio-home{--accent-action:#99e421;--accent-action-soft:#b7ec62;--accent-emphasis:#beee72;--accent-status:#afe950}
 
 /* Capabilities used six different accents (cyan, lilac, pink, green, blue, yellow). Two-tone now. */
 html .studio-home :is(.capability-card-01,.capability-card-03,.capability-card-05,.cap-g-01,.cap-g-03,.cap-g-05){--cap-accent:var(--accent-action-soft)}
@@ -14,16 +14,16 @@ html .studio-home .capabilities-kicker{color:var(--accent-action-soft)}
 
 /* Links are actions: cyan, not green. */
 html .studio-home .v2-inline-link{color:var(--accent-action-soft)}
-html .studio-home .v2-inline-link:hover{color:#fff}
+html .studio-home .v2-inline-link:hover{color:#ffffff}
 
 /* Highlighted heading words are always purple. */
-html .studio-home :is(.v2-tech h2 em,.pixel-lab-copy h2 em){color:var(--brand-purple,#ad5cff);text-shadow:0 0 22px #ad5cff4d}
+html .studio-home :is(.v2-tech h2 em,.pixel-lab-copy h2 em){color:var(--brand-purple,#a5e73b);text-shadow:none}
 html .studio-home .pixel-lab-kicker{color:var(--accent-action-soft);text-shadow:none}
 
 /* Resume timeline markers follow the action color; green stays for live status. */
-html .studio-home .resume-timeline>li::before{background:var(--accent-action-soft);box-shadow:0 0 0 4px #172741,0 0 14px #7cecf166}
-html .studio-home .resume-job-head time{color:var(--accent-action-soft);border-color:#3b6f86}
+html .studio-home .resume-timeline>li::before{background:var(--accent-action-soft);box-shadow:0 0 0 4px #101419,0 0 14px #b7ec620d}
+html .studio-home .resume-job-head time{color:var(--accent-action-soft);border-color:#303b4a}
 html .studio-home .resume-timeline ul li::marker{color:var(--accent-emphasis)}
-html .studio-home :is(.capabilities h2 em,.resume h2 em){color:var(--brand-purple,#ad5cff);text-shadow:0 0 22px #ad5cff4d}
-html .studio-home :is(.v2-about h2 em,.v2-services-heading h2 span,.v2-accent-dot){color:var(--brand-purple,#ad5cff);text-shadow:0 0 20px #ad5cff4d}
-html .studio-home .v2-tech-tags span:nth-child(3n){border-color:#7cecf199;color:#d9f7fa}
+html .studio-home :is(.capabilities h2 em,.resume h2 em){color:var(--brand-purple,#a5e73b);text-shadow:none}
+html .studio-home :is(.v2-about h2 em,.v2-services-heading h2 span,.v2-accent-dot){color:var(--brand-purple,#a5e73b);text-shadow:none}
+html .studio-home .v2-tech-tags span:nth-child(3n){border-color:#b7ec6299;color:#dcf6b4}

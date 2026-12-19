@@ -1,0 +1,2 @@
+.theme-toggle{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #30363d;border-radius:10px;background:transparent;color:#e6edf3;transition:border-color .2s,color .2s}
+.theme-toggle:hover{border-color:#a3e635;color:#a3e635}

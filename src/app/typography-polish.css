@@ -5,8 +5,8 @@
 .studio-home :is(.v2-work-heading h2,.v2-services-heading h2,.v2-tech h2,.v2-approach h2,.v2-about h2,.v2-contact h2){font-size:clamp(35px,3.7vw,52px);line-height:1.45}
 .studio-home .v2-faq h2,.studio-home .project-brief h2{font-size:clamp(35px,3.7vw,50px);line-height:1.48}
 .studio-home .v2-work-heading p,.studio-home .v2-services-heading p,.studio-home .v2-about-copy>p,.studio-home .v2-contact p{font-size:14px;line-height:2.05}
-.studio-home .v2-steps h3{font-size:20px}.studio-home .v2-services-heading h2 span{color:var(--brand-pink);text-shadow:0 0 18px #ff66ac77}
-.studio-home .v2-about h2 em{color:var(--brand-pink);text-shadow:0 0 18px #ff66ac65}
+.studio-home .v2-steps h3{font-size:20px}.studio-home .v2-services-heading h2 span{color:var(--brand-pink);text-shadow:0 0 18px #f6a72077}
+.studio-home .v2-about h2 em{color:var(--brand-pink);text-shadow:0 0 18px #f6a72065}
 .studio-home .v2-logo-mark span{color:var(--brand-pink)}
 .studio-home .v2-showcase-tabs button.active{box-shadow:inset 4px 0 0 var(--brand-pink)}
 @media(max-width:800px){.studio-home .v2-hero h1{font-size:clamp(44px,7vw,58px)}.studio-home .v2-showcase-tabs button.active{box-shadow:inset 0 -4px 0 var(--brand-pink)}}

@@ -23,14 +23,14 @@ export default function HeroCodeWindow({ t }: { t: Dictionary["hero"] }) {
       </div>
       <div className="hero-code-editor" dir="ltr" aria-hidden="true">
         <div className="hero-editor-chrome">
-          <div className="hero-editor-brand"><span className="hero-editor-mark">A<span>_</span></span> AISA <i>/</i> STUDIO</div>
+          <div className="hero-editor-brand"><span className="hero-editor-mark">L<span>_</span></span> ~ <i>/</i> studio</div>
           <div className="hero-editor-controls" aria-hidden="true"><span /><span /><span /></div>
         </div>
         <div className="hero-editor-tabs"><span className="active">◈ &nbsp; idea.py</span><span>◈ &nbsp; design.tsx</span><span className="hero-editor-plus">+</span></div>
         <div className="hero-editor-body">
           <div className="hero-editor-rail" aria-hidden="true">A<br/>I<br/>S<br/>A</div>
           <div className="hero-editor-code">
-            <div><small>01</small><code><b className="syntax-purple">from</b> <b className="syntax-white">aisa</b> <b className="syntax-purple">import</b> <b className="syntax-yellow">Website</b></code></div>
+            <div><small>01</small><code><b className="syntax-purple">from</b> <b className="syntax-white">limestack</b> <b className="syntax-purple">import</b> <b className="syntax-yellow">Website</b></code></div>
             <div><small>02</small><code>&nbsp;</code></div>
             <div><small>03</small><code><b className="syntax-purple">class</b> <b className="syntax-yellow">YourIdea</b><b className="syntax-white">(Website):</b></code></div>
             <div><small>04</small><code>&nbsp;&nbsp;&nbsp;&nbsp;<b className="syntax-purple">def</b> <b className="syntax-blue">__init__</b><b className="syntax-white">(self, brand):</b></code></div>
@@ -46,7 +46,7 @@ export default function HeroCodeWindow({ t }: { t: Dictionary["hero"] }) {
         <div className="hero-editor-terminal"><span className="hero-terminal-label">⌁ &nbsp; TERMINAL</span><div><span>❯</span> python idea.py</div><div><span>✓</span> Experience is ready to launch<span className="hero-terminal-blink">_</span></div></div>
         <div className="hero-editor-status"><span>◈ &nbsp; main.py</span><span>Python 3.12 &nbsp; · &nbsp; UTF-8 &nbsp; · &nbsp; 100%</span></div>
       </div>
-      <div className="hero-dev-note" aria-hidden="true"><span>AISA / PIXEL</span><strong>{t.noteA}<br/>{t.noteB}</strong><i>01 — DESIGN × CODE</i></div>
+      <div className="hero-dev-note" aria-hidden="true"><span>// pixel</span><strong>{t.noteA}<br/>{t.noteB}</strong><i>01 — DESIGN × CODE</i></div>
       <span className="hero-dev-corner hero-dev-corner-one" aria-hidden="true" /><span className="hero-dev-corner hero-dev-corner-two" aria-hidden="true" />
     </div>
   );

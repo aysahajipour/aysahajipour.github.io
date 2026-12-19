@@ -58,7 +58,7 @@ export default function MobileMenu({ lang, groups, labels, orderHref, accountHre
     <div className="mm-backdrop" onClick={() => close()} />
     <div ref={panel} className="mm-panel" role="dialog" aria-modal="true" aria-label={labels.nav} id="mobile-menu-panel">
       <div className="mm-head">
-        <Link href={lang === "fa" ? "/" : `/${lang}/`} className="v2-logo mm-logo" onClick={onLink}><span className="v2-logo-mark" aria-hidden="true">A<span>✳</span></span><span>AISA<br />HAJIPOUR</span></Link>
+        <Link href={lang === "fa" ? "/" : `/${lang}/`} className="v2-logo mm-logo" onClick={onLink}><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span></Link>
         <button ref={closeBtn} type="button" className="mm-close" onClick={() => close()} aria-label={labels.close}><X size={22} aria-hidden="true" /></button>
       </div>
       <nav className="mm-body" aria-label={labels.nav}>

@@ -154,7 +154,7 @@ export default function DemoBuilder() {
   return <main className="studio builder-page">
     <header className="studio-header"><div className="studio-header-inner">
       <Link prefetch={false} href="/" className="studio-back"><ArrowLeft size={17} /> بازگشت به سایت</Link>
-      <span className="studio-label">AISA / LIVE DEMO STUDIO</span>
+      <span className="studio-label">LIVE DEMO STUDIO</span>
       <PixelEffectToggle />
       <a href="#request" className="studio-header-cta">سفارش طرح <ArrowUpLeft size={16} /></a>
     </div></header>
@@ -233,6 +233,6 @@ export default function DemoBuilder() {
 
     {showJump && <button type="button" className="studio-jump" onClick={jumpToPreview}>نمایش پیش‌نمایش <ArrowUp size={16} aria-hidden="true" /></button>}
     <DemoOrder config={config} tech={selectedTech} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} />
-    <footer className="studio-footer"><Link prefetch={false} href="/" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>AISA / DEV</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
+    <footer className="studio-footer"><Link prefetch={false} href="/" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>limestack.dev</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
   </main>;
 }

@@ -1,0 +1,28 @@
+.sp-backdrop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:#010409b3;backdrop-filter:blur(4px);animation:sp-fade .25s ease-out}
+.sp-dialog{width:min(460px,100%);border:1px solid #30363d;border-radius:16px;background:#0d1117;color:#e6edf3;overflow:hidden;box-shadow:0 40px 90px -30px #000,0 0 0 1px #ffffff08;animation:sp-rise .3s cubic-bezier(.2,.8,.2,1)}
+.sp-bar{display:flex;align-items:center;gap:8px;height:42px;padding:0 10px 0 16px;border-bottom:1px solid #30363d;background:#161b22;font:500 13px/1 var(--font-mono);color:#8b949e}
+.sp-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.sp-bar i:nth-child(2){background:#febc2e}.sp-bar i:nth-child(3){background:#28c840}
+.sp-bar span{margin-inline-start:10px;color:#e6edf3}.sp-bar b{color:#a3e635;font-weight:500}
+.sp-bar button{margin-inline-start:auto;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:none;color:#8b949e}
+.sp-bar button:hover{background:#30363d;color:#e6edf3}
+.sp-content{padding:26px 28px 22px}
+.sp-comment{margin:0;font:500 13px/1.4 var(--font-mono);color:#8b949e;text-align:end}
+.sp-content h2{margin:10px 0 10px;font-size:27px;font-weight:900;line-height:1.35}
+.sp-content h2 em{font-style:normal;color:#a3e635}
+.sp-content>p:not(.sp-comment){margin:0;color:#8b949e;font-size:15px;line-height:1.85}
+.sp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sp-actions a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:800;font-size:15px}
+.sp-primary{flex:1;background:#a3e635;color:#0d1117}
+.sp-primary:hover{background:#bef264}
+.sp-ghost{border:1px solid #30363d;color:#e6edf3}
+.sp-ghost:hover{border-color:#a3e635;color:#a3e635}
+.sp-later{display:block;margin:14px auto 0;border:0;background:none;color:#8b949e;font-size:13px;padding:6px 10px}
+.sp-later:hover{color:#e6edf3}
+html[data-theme=light] .sp-backdrop{background:#1f232866}
+html[data-theme=light] .sp-dialog{background:#fff;color:#1f2328;border-color:#d0d7de}
+html[data-theme=light] :is(.sp-bar){background:#f6f8fa;border-color:#d0d7de;color:#59636e}
+html[data-theme=light] .sp-bar span{color:#1f2328}html[data-theme=light] .sp-bar b,html[data-theme=light] .sp-content h2 em{color:#4d7c0f}
+html[data-theme=light] :is(.sp-comment,.sp-content>p,.sp-later){color:#59636e}
+html[data-theme=light] .sp-ghost{border-color:#d0d7de;color:#1f2328}
+@keyframes sp-fade{from{opacity:0}}@keyframes sp-rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.sp-backdrop,.sp-dialog{animation:none}}

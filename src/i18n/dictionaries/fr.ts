@@ -2,7 +2,7 @@ import type { Dictionary } from "./fa";
 
 const fr: Dictionary = {
   meta: {
-    name: "Aisa Hajipour",
+    name: "limestack.dev",
     titleSuffix: "Développeuse full-stack & IA freelance",
     description: "Développeuse full-stack et IA freelance : sites sur mesure, applications web, API, chatbots LLM et IA auto-hébergée, de l’idée à la production. Devis fixe.",
     jobTitle: "Développeuse web full-stack et IA",
@@ -12,7 +12,7 @@ const fr: Dictionary = {
   },
   common: {
     skip: "Aller au contenu",
-    homeAria: "AISA HAJIPOUR – page d’accueil",
+    homeAria: "limestack.dev – page d’accueil",
     mainNav: "Navigation principale",
     mobileNav: "Navigation mobile",
     openMenu: "Ouvrir le menu",
@@ -30,12 +30,12 @@ const fr: Dictionary = {
     seeWork: "Voir mes réalisations",
     titleA: "Des sites et des outils d’IA qui vous amènent des clients,",
     titleB: "conçus et gérés par une seule ingénieure.",
-    introAfterName: "— développeuse full-stack. Je conçois, développe et fais tourner des produits web de bout en bout : interface, API, base de données, IA et déploiement, pour que votre site fonctionne sans accroc et serve votre activité.",
+    introAfterName: "Développeuse full-stack. Je conçois, développe et fais tourner des produits web de bout en bout : interface, API, base de données, IA et déploiement, pour que votre site fonctionne sans accroc et serve votre activité.",
     primary: "Créer une démo de votre activité",
     secondary: "Voir des exemples",
     availability: "Disponible pour de nouveaux projets",
     proof: "2 produits en service · AsllMarket et VitMeet · Réponse en moins de 24 h",
-    sceneAria: "Concept Aisa Studio : un éditeur de code Python et des pixels d’écran",
+    sceneAria: "Concept du studio : un éditeur de code Python et des pixels d’écran",
     codeAria: "Exemple de code Python pour construire une expérience web",
     noteA: "D’un seul pixel",
     noteB: "à une expérience complète.",
@@ -54,7 +54,7 @@ const fr: Dictionary = {
     ],
   },
   pixelLab: {
-    stageTop: "AISA.PIXEL / TERRAIN DE JEU",
+    stageTop: "PIXEL.LAB / TERRAIN DE JEU",
     stageBottom: "SURVOLER / DESSINER / EXPLORER",
     label: "— Les pixels, de près",
     kicker: "Une petite expérience interactive",
@@ -62,7 +62,7 @@ const fr: Dictionary = {
     titleB: "un pixel.",
     body: "Glissez sur les cases et dessinez votre propre motif. C’est l’idée derrière mon travail : de petits choix qui forment une expérience complète.",
     choosePattern: "Choisir un motif",
-    patterns: { yeksel: "Aisa", spark: "Étincelle", heart: "Cœur" },
+    patterns: { yeksel: "Lettre L", spark: "Étincelle", heart: "Cœur" },
     colorHint: "Couleur du pixel — en choisir une recolore aussi le motif actuel",
     colors: ["Violet électrique", "Bleu pixel", "Turquoise lumineux", "Rose pixel", "Vert néon"],
     cta: "Créez maintenant une démo de votre activité",
@@ -138,7 +138,7 @@ const fr: Dictionary = {
       { title: "Données, déploiement et maintenance", detail: "J’amène un produit à l’usage réel avec une base de données, un déploiement et une supervision." },
       { title: "Vitesse, accessibilité et SEO", detail: "Je construis la base technique de la visibilité : structure saine, rapidité, accessibilité et analyse d’audience." },
     ],
-    visual: { user: "Utilisateur", data: "Données", question: "Réponse tirée de mes fichiers ✦", searchLabel: "Aisa / résultat de recherche", searchTitle: "Une page qui se fait trouver", score: "98", responsive: "RESPONSIVE / PRÊT", aiFlow: "DONNÉES → CONTEXTE → RÉPONSE", live: "● EN LIGNE", ops: "BDD / CACHE / DÉPLOIEMENT", perf: "PERFORMANCE", botFlow: "DÉCLENCHEUR → TÂCHE → FAIT" },
+    visual: { user: "Utilisateur", data: "Données", question: "Réponse tirée de mes fichiers ✦", searchLabel: "google / résultat de recherche", searchTitle: "Une page qui se fait trouver", score: "98", responsive: "RESPONSIVE / PRÊT", aiFlow: "DONNÉES → CONTEXTE → RÉPONSE", live: "● EN LIGNE", ops: "BDD / CACHE / DÉPLOIEMENT", perf: "PERFORMANCE", botFlow: "DÉCLENCHEUR → TÂCHE → FAIT" },
   },
   tech: {
     React: "Des interfaces interactives qui réagissent sans recharger la page.",
