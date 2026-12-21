@@ -88,6 +88,30 @@ export type AdminOrderPatch = Partial<Pick<Order, "status" | "quote" | "admin_no
 
 export type ProfileWithCount = Profile & { order_count: number };
 
+/** Site visit totals for the admin panel (supabase/visit-stats.sql → admin_visit_stats()). */
+export interface VisitStats {
+  days: number;
+  /** Different browsers that visited in the period, and how many of them came for the first time. */
+  visitors: number;
+  new_visitors: number;
+  /** Visits: a new one starts after 30 minutes without activity. */
+  sessions: number;
+  views: number;
+  avg_session_seconds: number;
+  total_seconds: number;
+  pages_per_session: number;
+  /** Percent of visits that saw only one page. */
+  bounce_rate: number;
+  online_now: number;
+  today_visitors: number;
+  daily: { day: string; visitors: number; views: number }[];
+  pages: { path: string; views: number; visitors: number; avg_seconds: number }[];
+  /** host "" means typed in, a bookmark or an app that hides where the visitor came from. */
+  referrers: { host: string; visitors: number }[];
+  devices: { device: "mobile" | "tablet" | "desktop"; visitors: number }[];
+  languages: { lang: string; visitors: number }[];
+}
+
 export interface Backend {
   mode: "supabase" | "local";
   getProfile(): Promise<Profile | null>;
@@ -134,6 +158,8 @@ export interface Backend {
   adminUpdateOrder(id: string, patch: AdminOrderPatch, expectedUpdatedAt?: string): Promise<void>;
   adminUsers(): Promise<ProfileWithCount[]>;
   adminSetRole(userId: string, role: Role): Promise<void>;
+  /** Visit statistics for the last `days` days; null until supabase/visit-stats.sql has been run. */
+  adminVisitStats?(days: number): Promise<VisitStats | null>;
 }
 
 export class PanelError extends Error {
