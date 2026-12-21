@@ -11,6 +11,7 @@ import { getDictionary, languageAlternates, localeMeta, localePath, locales, typ
 import { preload } from "react-dom";
 import { LazyPixelCursor } from "./LazyClient";
 import DetailsAutoClose from "./DetailsAutoClose";
+import VisitTracker from "./VisitTracker";
 
 /** Site-wide metadata for one language; pages add their own title and canonical URL. */
 export function rootMetadata(lang: Locale): Metadata {
@@ -63,7 +64,7 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
-      <body>{children}<LazyPixelCursor/><DetailsAutoClose/></body>
+      <body>{children}<LazyPixelCursor/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
     </html>
   );
 }

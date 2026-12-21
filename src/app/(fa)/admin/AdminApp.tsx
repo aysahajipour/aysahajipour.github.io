@@ -1,15 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowUpLeft, ClipboardList, Download, LayoutDashboard, Mail, Phone, RefreshCw, Save, Search, ShieldCheck, ShieldOff, Users, Palette } from "lucide-react";
-import { isUnread, orderStatuses, PanelError, statusLabels, type AdminOrderPatch, type Order, type OrderStatus, type ProfileWithCount, type DemoDesign } from "@/lib/panel/types";
+import { ArrowRight, ArrowUpLeft, ClipboardList, Download, LayoutDashboard, Mail, Phone, RefreshCw, Save, Search, ShieldCheck, ShieldOff, Users, Palette, BarChart3 } from "lucide-react";
+import { isUnread, orderStatuses, PanelError, statusLabels, type AdminOrderPatch, type Order, type OrderStatus, type ProfileWithCount, type DemoDesign, type VisitStats } from "@/lib/panel/types";
 import { DesignList } from "@/app/_panel/DesignList";
 import AuthForm from "@/app/_panel/AuthForm";
 import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
+import VisitStatsView, { fmtDuration } from "./VisitStatsView";
+import { NO_TRACK_KEY } from "@/app/VisitTracker";
 import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 
-type View = "dashboard" | "orders" | "order" | "users" | "designs";
+type View = "dashboard" | "orders" | "order" | "users" | "designs" | "stats";
 type Reads = Map<string, string> | null;
 
 const activity = (o: Order) => o.last_activity_at || o.updated_at;
@@ -21,18 +23,22 @@ export default function AdminApp() {
   const [users, setUsers] = useState<ProfileWithCount[] | null>(null);
   const [designs, setDesigns] = useState<DemoDesign[] | null>(null);
   const [reads, setReads] = useState<Reads>(null);
+  const [visits, setVisits] = useState<VisitStats | null>(null);
   const [error, setError] = useState("");
   const isAdmin = profile?.role === "admin";
+  // The owner's own browsing is not a visit: stop counting this browser once an admin has signed in here.
+  useEffect(() => { if (isAdmin) try { localStorage.setItem(NO_TRACK_KEY, "1"); } catch { /* storage blocked */ } }, [isAdmin]);
 
   const load = useCallback(async () => {
     if (!api || !isAdmin) return;
     try {
       const [o, u, seen, d] = await Promise.all([api.adminOrders(), api.adminUsers(), api.reads().catch(() => null), api.adminDesigns().catch(() => [])]);
       setDesigns(d);
+      if (view === "dashboard" && api.adminVisitStats) void api.adminVisitStats(7).then(setVisits).catch(() => { /* the stats page shows the error */ });
       // Most recent activity (message or status change) first.
       setOrders([...o].sort((a, b) => Date.parse(activity(b)) - Date.parse(activity(a)))); setUsers(u); if (seen) setReads(seen); setError("");
     } catch (e) { setError(errorMessage(e)); }
-  }, [api, isAdmin]);
+  }, [api, isAdmin, view]);
   // Reload when the admin opens a list, not on every click into an order.
   useEffect(() => { if (view !== "order") void load(); }, [load, view]);
   useEffect(() => { if (view === "order" && orders === null) void load(); }, [load, view, orders]);
@@ -64,6 +70,7 @@ export default function AdminApp() {
     nav={[
       { id: "dashboard", label: "داشبورد", icon: <LayoutDashboard size={18} /> },
       { id: "orders", label: "سفارش‌ها", icon: <ClipboardList size={18} />, badge: unreadCount },
+      { id: "stats", label: "آمار بازدید", icon: <BarChart3 size={18} /> },
       { id: "designs", label: "طرح‌های دموساز", icon: <Palette size={18} /> },
       { id: "users", label: "کاربران", icon: <Users size={18} /> },
     ]}>
@@ -78,6 +85,15 @@ export default function AdminApp() {
         <div><small>در حال انجام</small><strong>{counts.in_progress.toLocaleString("fa-IR")}</strong></div>
         <div><small>کاربران</small><strong>{(users?.length ?? 0).toLocaleString("fa-IR")}</strong></div>
       </div>
+      {visits && <section className="p-card">
+        <div className="p-card-head"><h2>بازدید سایت</h2><button type="button" className="p-link" onClick={() => go("stats")}>آمار کامل <ArrowUpLeft size={15} /></button></div>
+        <div className="p-visit-mini">
+          <div><small>امروز</small><strong>{visits.today_visitors.toLocaleString("fa-IR")}</strong><span>بازدیدکننده</span></div>
+          <div><small>۷ روز گذشته</small><strong>{visits.visitors.toLocaleString("fa-IR")}</strong><span>بازدیدکننده</span></div>
+          <div><small>میانگین ماندن</small><strong>{fmtDuration(visits.avg_session_seconds)}</strong><span>در هر بازدید</span></div>
+          <div><small>الان در سایت</small><strong>{visits.online_now.toLocaleString("fa-IR")}</strong><span>نفر</span></div>
+        </div>
+      </section>}
       <section className="p-card">
         <div className="p-card-head"><h2>وضعیت سفارش‌ها</h2></div>
         <div className="p-bars">{orderStatuses.map(s => {
@@ -115,6 +131,8 @@ export default function AdminApp() {
         </div>
       </div>
     </>)}
+
+    {view === "stats" && <VisitStatsView api={api} />}
 
     {view === "designs" && <>
       <div className="p-page-head"><h1>طرح‌های دموساز</h1><p>طرح‌هایی که کاربرهای ثبت‌نام‌شده در دموساز ساخته‌اند؛ مشتری‌های بالقوه‌ای که هنوز سفارش نداده‌اند را از اینجا پیدا کن.</p></div>
