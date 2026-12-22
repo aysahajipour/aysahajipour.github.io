@@ -5,7 +5,7 @@ import { cheatSheets } from "@/lib/cheatsheets";
 import "./free.css";
 
 const title = "چیت‌شیت‌های رایگان برنامه‌نویسی";
-const description = "۱۲ چیت‌شیت رایگان فارسی: ترمینال، Git، HTTP، SQL و JOIN، API، شبکه، ساختار داده، OOP، الگوریتم و نقشهٔ راه فرانت‌اند. ببین، ذخیره کن و دانلود کن.";
+const description = "۱۸ چیت‌شیت رایگان فارسی: ترمینال، Git، پایتون، Regex، Docker، Flexbox، HTTP، SQL و JOIN، API، شبکه، ساختار داده، OOP، سؤال‌های مصاحبه و نقشهٔ راه فرانت‌اند. ببین، ذخیره کن و دانلود کن.";
 
 export const metadata: Metadata = {
   title,

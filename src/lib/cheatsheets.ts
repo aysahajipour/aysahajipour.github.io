@@ -18,4 +18,10 @@ export const cheatSheets: CheatSheet[] = [
   { id: "loop", keyword: "LOOP", title: "۴ الگوی ستاره با یک حلقه", summary: "مثلث، مربع توخالی، لوزی و ضربدر؛ فقط شرط داخل حلقه عوض می‌شود.", tags: "Python · حلقه" },
   { id: "git", keyword: "GIT", title: "۱۰ دستور Git روی گراف کامیت", summary: "commit، branch، merge، rebase، cherry-pick، revert، reset و بقیه، روی گراف.", tags: "Git · GitHub" },
   { id: "ds", keyword: "DS", title: "۸ ساختار داده با یک رستوران", summary: "Array، Stack، Queue، Hash Map، Set، Linked List، Tree و Graph در آشپزخانه.", tags: "ساختار داده" },
+  { id: "py", keyword: "PY", title: "رشته‌ها در پایتون", summary: "len، upper، strip، split، join، replace، find، f-string و برعکس کردن رشته، هرکدام با یک مثال.", tags: "Python" },
+  { id: "vscode", keyword: "VSCODE", title: "VS Code سریع‌تر", summary: "۷ اکستنشن که وقت می‌خرد (Prettier، ESLint، GitLens و…) و ۳ میان‌بر کاربردی.", tags: "ابزار · ادیتور" },
+  { id: "job", keyword: "JOB", title: "۱۰ سؤال مصاحبهٔ جونیور فرانت", summary: "let و const، == و ===، Box Model، Closure، Promise و بقیه، با جواب کوتاه.", tags: "مصاحبه · JavaScript" },
+  { id: "regex", keyword: "REGEX", title: "چیت‌شیت Regex", summary: "ده علامت پرکاربرد، به‌همراه الگوی چک کردن شمارهٔ موبایل ایران.", tags: "Regex · اعتبارسنجی" },
+  { id: "docker", keyword: "DOCKER", title: "Docker مثل ظرف غذا", summary: "Dockerfile، Image و Container، و ده دستوری که هر روز لازم می‌شود.", tags: "Docker · DevOps" },
+  { id: "flex", keyword: "FLEX", title: "چیت‌شیت Flexbox", summary: "وسط‌چین کردن و چیدمان با justify-content، align-items، gap و flex: 1.", tags: "CSS" },
 ];
