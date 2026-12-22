@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState, type ComponentType, type Reac
 import type { Dictionary, Locale } from "@/i18n";
 
 const PixelCursor = dynamic(() => import("./PixelCursor"), { ssr: false });
+const HeroVoxelLogo = dynamic(() => import("./HeroVoxelLogo"), { ssr: false });
+const StudioEffects = dynamic(() => import("./StudioEffects"), { ssr: false });
 type ShowcaseProps = { t: Dictionary["showcase"]; lang: Locale; initialIndex?: number };
 type ServicesProps = { t: Dictionary["services"]; kicker: string; lang: Locale; initialIndex?: number };
 
@@ -123,4 +125,27 @@ export function LazyPixelCursor() {
     if (idle) idle(start); else window.setTimeout(start, 1500);
   }, []);
   return ok ? <PixelCursor/> : null;
+}
+
+/** Turns true once the browser is idle and the media query matches, so decoration never delays the first paint. */
+function useIdleMatch(query: string) {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia(query).matches) return;
+    const start = () => setOk(true);
+    if ("requestIdleCallback" in window) { const id = window.requestIdleCallback(start, { timeout: 3000 }); return () => window.cancelIdleCallback(id); }
+    const id = setTimeout(start, 1500);
+    return () => clearTimeout(id);
+  }, [query]);
+  return ok;
+}
+
+/** The 3D brand mark in the hero; its script is not downloaded on small screens, where it is hidden. */
+export function LazyVoxelLogo() {
+  return useIdleMatch("(min-width: 1024px)") ? <HeroVoxelLogo/> : null;
+}
+
+/** Card light, tilt and click sounds: mouse only. */
+export function LazyStudioEffects() {
+  return useIdleMatch("(hover: hover) and (pointer: fine)") ? <StudioEffects/> : null;
 }
