@@ -39,8 +39,9 @@ function localized(project: Project, lang: Locale) {
 function metaDescription(text: string, max = 158) {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
-  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("؛"), cut.lastIndexOf(": "), cut.lastIndexOf("، "));
-  if (sentence > 90) return cut.slice(0, sentence + 1).trim();
+  // Only end on a full stop or a semicolon; a description ending in ":" or "،" reads as cut off.
+  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("؛"));
+  if (sentence > 90) return cut.slice(0, sentence + 1).trim().replace(/؛$/, ".");
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
