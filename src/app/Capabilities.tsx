@@ -1,4 +1,5 @@
 import { ArrowUpLeft, Blocks, Bot, Gauge, Layers3, ServerCog, Workflow } from "lucide-react";
+import CodeReveal from "./CodeReveal";
 import CapabilitiesBody from "./CapabilitiesClient";
 import type { Dictionary } from "@/i18n";
 import { allSkills, num, pick, skillGroups, skillName, skillsUi as ui, type Locale } from "@/lib/skills";
@@ -24,6 +25,7 @@ export default function Capabilities({ lang, t, kicker }: { lang: Locale; t: Dic
     <div className="v2-wrap">
       <div className="v2-section-label"><span aria-hidden="true">{kicker}</span><span>{t.label}</span></div>
       <div className="capabilities-heading"><div><span className="capabilities-kicker">{t.kicker}</span><h2 id="capabilities-title">{t.titleA} <em>{t.titleB}</em></h2></div><p>{pick(ui.intro, lang)}</p></div>
+      <CodeReveal lang={lang}/>
       <div className="cap-stats" aria-label={pick(ui.statsLabel, lang)}>
         <div><b>{num(total, lang)}</b><span>{pick(ui.statSkills, lang)}</span></div>
         <div><b>{num(skillGroups.length, lang)}</b><span>{pick(ui.statAreas, lang)}</span></div>
