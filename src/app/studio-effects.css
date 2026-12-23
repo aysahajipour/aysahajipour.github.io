@@ -1,0 +1,62 @@
+/* Studio effects of the home page. Everything moving is off for visitors who prefer reduced motion. */
+
+/* Clip instead of hidden: the same look, but the page is not a scroll container, so scroll-driven animations follow the window. */
+@supports (overflow:clip){html .studio-home{overflow:clip}}
+
+/* 3D brand mark over the empty corner of the hero editor. */
+.fx-voxel{position:absolute;right:-18%;bottom:-9%;width:80%;aspect-ratio:16/11;z-index:3;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 22px 26px #0009)}
+.fx-voxel:active{cursor:grabbing}
+html[data-theme=light] .fx-voxel{filter:drop-shadow(0 18px 20px #0003)}
+@media(max-width:1023px){.fx-voxel{display:none}}
+
+/* Moving strip of tools. */
+.fx-marquee{position:relative;overflow:hidden;margin-top:8px;border-block:1px solid var(--ct-line);font-family:var(--font-mono);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.fx-marquee-track{display:flex;width:max-content}
+.fx-marquee-set{display:flex;flex:none}
+.fx-marquee span{display:flex;align-items:center;white-space:nowrap;padding:20px 0;color:var(--ct-text);font-size:clamp(17px,1.6vw,22px);font-weight:600}
+.fx-marquee i{margin:0 28px;color:var(--ct-lime);font-size:.7em;font-style:normal}
+html .studio-home .v2-dark-top+section .v2-section-label{border-color:transparent!important}
+
+/* A light that follows the pointer over cards. */
+.studio-home :is(.real-project-card,.capability-card,.v2-package){position:relative}
+.studio-home :is(.real-project-card,.capability-card,.v2-package):after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--fx-x,50%) var(--fx-y,50%),#a3e63524,transparent 70%)}
+@media(hover:hover) and (pointer:fine){.studio-home :is(.real-project-card,.capability-card,.v2-package):hover:after{opacity:1}}
+
+/* The click sounds only exist with a mouse, so their switch does too. */
+html .studio-home .sound-toggle{display:none}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){html .studio-home .sound-toggle{display:grid}}
+
+@media(prefers-reduced-motion:no-preference){
+  .fx-marquee-track{animation:fx-slide 48s linear infinite}
+  .fx-marquee:hover .fx-marquee-track{animation-play-state:paused}
+  @keyframes fx-slide{to{transform:translateX(-50%)}}
+
+  /* The code writes itself, then the terminal answers. */
+  .hero-editor-code>div>code,.hero-editor-terminal>div{animation:fx-type .5s steps(22) both}
+  .hero-editor-code>div:nth-child(3)>code{animation-delay:.3s}
+  .hero-editor-code>div:nth-child(4)>code{animation-delay:.6s}
+  .hero-editor-code>div:nth-child(5)>code{animation-delay:.9s}
+  .hero-editor-code>div:nth-child(6)>code{animation-delay:1.2s}
+  .hero-editor-code>div:nth-child(7)>code{animation-delay:1.5s}
+  .hero-editor-code>div:nth-child(9)>code{animation-delay:1.8s}
+  .hero-editor-code>div:nth-child(10)>code{animation-delay:2.1s}
+  .hero-editor-code>div:nth-child(11)>code{animation-delay:2.4s}
+  .hero-editor-terminal>div:nth-of-type(1){animation-delay:2.9s}
+  .hero-editor-terminal>div:nth-of-type(2){animation-delay:3.4s}
+  @keyframes fx-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+  @media(hover:hover) and (pointer:fine){
+    html .studio-home .hero-code-editor{transform:perspective(1200px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg)) rotate(-1deg)!important;transition:transform .35s ease-out}
+    html .studio-home :is(.real-project-card,.capability-card,.v2-package):hover{transform:perspective(1100px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg)) translateY(-4px)}
+    html .studio-home :is(.real-project-card,.capability-card,.v2-package){transition:transform .25s ease-out,border-color .25s,box-shadow .25s}
+    .studio-home .v2-primary{transition:transform .25s,translate .25s ease-out,background .2s,box-shadow .2s}
+  }
+
+  /* Headings and cards rise as they enter the screen. "translate" is used so hover transforms keep working. */
+  @supports (animation-timeline:view()){
+    .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2{animation:fx-wipe linear both;animation-timeline:view();animation-range:entry 0% entry 160%}
+    .studio-home :is(.real-project-card,.capability-card,.v2-package,.cap-stats>div){animation:fx-rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    @keyframes fx-wipe{from{opacity:.1;translate:0 44px}to{opacity:1;translate:0 0}}
+    @keyframes fx-rise{from{opacity:0;translate:0 56px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+  }
+}
