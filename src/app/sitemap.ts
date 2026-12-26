@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/demo/`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/free/`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/price/`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${site.url}/challenges/`, changeFrequency: "weekly", priority: 0.6 },
     ...localized("/privacy/", 0.2).map(e => ({ ...e, changeFrequency: "yearly" as const })),
     ...localized("/terms/", 0.2).map(e => ({ ...e, changeFrequency: "yearly" as const })),
   ];
