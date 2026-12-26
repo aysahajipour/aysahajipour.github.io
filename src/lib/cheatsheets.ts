@@ -5,7 +5,7 @@
  */
 /** One row of a sheet: [term, explanation, example]. Shown as text under the image so search engines can read it. */
 export type CheatSheetItem = readonly [term: string, text: string, example: string];
-export type CheatSheet = { id: string; keyword: string; title: string; summary: string; tags: string; items?: readonly CheatSheetItem[] };
+export type CheatSheet = { id: string; keyword: string; title: string; summary: string; tags: string; /** The rows are steps to follow in order. */ ordered?: boolean; items: readonly CheatSheetItem[] };
 
 const cheatSheetList: Omit<CheatSheet, "items">[] = [
   { id: "terminal", keyword: "TERMINAL", title: "۱۰ دستور ترمینال که هر روز لازمت می‌شه", summary: "pwd، ls، cd، mkdir، grep و بقیه، با یک مثال کوتاه برای هرکدام.", tags: "Linux · Mac · Git Bash" },
@@ -15,20 +15,20 @@ const cheatSheetList: Omit<CheatSheet, "items">[] = [
   { id: "api", keyword: "API", title: "API مثل گارسون", summary: "Request، Endpoint، Method، Header و Response؛ همه در یک رستوران.", tags: "REST · JSON" },
   { id: "db", keyword: "DB", title: "SQL یا NoSQL؟", summary: "کی جدول و کی سند؛ رابطه، تراکنش، مقیاس و قانون طلایی انتخاب.", tags: "دیتابیس" },
   { id: "sql", keyword: "SQL", title: "چیت‌شیت JOIN", summary: "INNER، LEFT، RIGHT، FULL، CROSS و SELF JOIN با مثال کوئری.", tags: "SQL" },
-  { id: "roadmap", keyword: "ROADMAP", title: "نقشهٔ راه فرانت‌اند", summary: "ده قدم از HTML تا اولین کار: CSS، JavaScript، Git، React، TypeScript و دیپلوی.", tags: "مسیر یادگیری" },
+  { id: "roadmap", keyword: "ROADMAP", title: "رودمپ فرانت‌اند، از صفر تا اولین کار", summary: "۱۰ مرحله، جمعاً حدود ۷ ماه با روزی ۲ ساعت. از مرحله‌ی ۱ شروع کن و آخر هر مرحله یک پروژه‌ی کوچک بساز.", ordered: true, tags: "مسیر یادگیری" },
   { id: "oop", keyword: "OOP", title: "۱۰ مفهوم OOP با یک ماشین", summary: "کلاس، شیء، وراثت، کپسوله‌سازی، چندریختی و بقیه، با یک ماشین.", tags: "برنامه‌نویسی شیءگرا" },
   { id: "loop", keyword: "LOOP", title: "۴ الگوی ستاره با یک حلقه", summary: "مثلث، مربع توخالی، لوزی و ضربدر؛ فقط شرط داخل حلقه عوض می‌شود.", tags: "Python · حلقه" },
   { id: "git", keyword: "GIT", title: "۱۰ دستور Git روی گراف کامیت", summary: "commit، branch، merge، rebase، cherry-pick، revert، reset و بقیه، روی گراف.", tags: "Git · GitHub" },
   { id: "ds", keyword: "DS", title: "۸ ساختار داده با یک رستوران", summary: "Array، Stack، Queue، Hash Map، Set، Linked List، Tree و Graph در آشپزخانه.", tags: "ساختار داده" },
   { id: "py", keyword: "PY", title: "رشته‌ها در پایتون", summary: "len، upper، strip، split، join، replace، find، f-string و برعکس کردن رشته، هرکدام با یک مثال.", tags: "Python" },
   { id: "vscode", keyword: "VSCODE", title: "VS Code سریع‌تر", summary: "۷ اکستنشن که وقت می‌خرد (Prettier، ESLint، GitLens و…) و ۳ میان‌بر کاربردی.", tags: "ابزار · ادیتور" },
-  { id: "job", keyword: "JOB", title: "۱۰ سؤال مصاحبهٔ جونیور فرانت", summary: "let و const، == و ===، Box Model، Closure، Promise و بقیه، با جواب کوتاه.", tags: "مصاحبه · JavaScript" },
-  { id: "regex", keyword: "REGEX", title: "چیت‌شیت Regex", summary: "ده علامت پرکاربرد، به‌همراه الگوی چک کردن شمارهٔ موبایل ایران.", tags: "Regex · اعتبارسنجی" },
+  { id: "job", keyword: "JOB", title: "۱۰ سؤال مصاحبه‌ی جونیور فرانت", summary: "let و const، == و ===، Box Model، Closure، Promise و بقیه، با جواب کوتاه.", tags: "مصاحبه · JavaScript" },
+  { id: "regex", keyword: "REGEX", title: "چیت‌شیت Regex", summary: "ده علامت پرکاربرد، به‌همراه الگوی چک کردن شماره‌ی موبایل ایران.", tags: "Regex · اعتبارسنجی" },
   { id: "docker", keyword: "DOCKER", title: "Docker مثل ظرف غذا", summary: "Dockerfile، Image و Container، و ده دستوری که هر روز لازم می‌شود.", tags: "Docker · DevOps" },
   { id: "flex", keyword: "FLEX", title: "چیت‌شیت Flexbox", summary: "وسط‌چین کردن و چیدمان با justify-content، align-items، gap و flex: 1.", tags: "CSS" },
 ];
 
-/** The text of each sheet, as drawn in public/free/<id>.jpg (sheets made from reel frames have none). */
+/** The text of each sheet, as drawn in public/free/<id>.jpg. */
 const sheetItems: Record<string, readonly CheatSheetItem[]> = {
  "terminal": [
   [
@@ -396,54 +396,222 @@ const sheetItems: Record<string, readonly CheatSheetItem[]> = {
  ],
  "roadmap": [
   [
-   "۱",
-   "HTML معنایی",
-   "<header> <main>"
+   "HTML & CSS",
+   "اسکلت و ظاهر صفحه",
+   "۳ هفته"
   ],
   [
-   "۲",
-   "CSS + Flex/Grid",
-   "display: grid"
+   "JavaScript",
+   "منطق و تعامل",
+   "۶ هفته"
   ],
   [
-   "۳",
-   "ریسپانسیو",
-   "@media"
+   "Git & GitHub",
+   "نسخه‌بندی کد",
+   "۱ هفته"
   ],
   [
-   "۴",
-   "JavaScript پایه",
-   "let · fetch · DOM"
+   "Responsive + Tailwind",
+   "موبایل‌فرست",
+   "۲ هفته"
   ],
   [
-   "۵",
-   "Git و GitHub",
+   "React",
+   "کامپوننت و state",
+   "۶ هفته"
+  ],
+  [
+   "TypeScript",
+   "تایپ = باگ کمتر",
+   "۲ هفته"
+  ],
+  [
+   "APIs & fetch",
+   "دیتا از سرور",
+   "۲ هفته"
+  ],
+  [
+   "Next.js",
+   "SSR، روتینگ و SEO",
+   "۴ هفته"
+  ],
+  [
+   "Testing",
+   "Vitest + Playwright",
+   "۲ هفته"
+  ],
+  [
+   "Deploy + Portfolio",
+   "۳ پروژه‌ی واقعی",
+   "۲ هفته"
+  ]
+ ],
+ "oop": [
+  [
+   "کلاس و شیء",
+   "یه نقشه، کلی ماشین",
+   "new Car()"
+  ],
+  [
+   "Constructor",
+   "هر ماشین موقع ساخت رنگ می‌گیره",
+   "new Car(\"blue\")"
+  ],
+  [
+   "کپسوله‌سازی",
+   "سرعت رو با پدال عوض می‌کنی، نه مستقیم",
+   "private speed"
+  ],
+  [
+   "انتزاع",
+   "استارت می‌زنی؛ لازم نیست موتور بلد باشی",
+   "start()"
+  ],
+  [
+   "وراثت",
+   "ماشین پلیس = همه‌ی ماشین + آژیر",
+   "extends Car"
+  ],
+  [
+   "چندریختی",
+   "یه دستور، رفتارهای مختلف",
+   "horn()"
+  ],
+  [
+   "Overriding",
+   "بچه رفتار پدر رو بازنویسی می‌کنه",
+   "police.horn()"
+  ],
+  [
+   "Overloading",
+   "یه اسم، ورودی‌های مختلف",
+   "drive(90, \"eco\")"
+  ],
+  [
+   "Interface",
+   "یه قول: هر کی Drivable باشه می‌رونه",
+   "Drivable"
+  ],
+  [
+   "Composition",
+   "ماشین از قطعه‌ها ساخته شده",
+   "engine + wheels"
+  ]
+ ],
+ "loop": [
+  [
+   "مثلث",
+   "Right Triangle",
+   "if j <= i:"
+  ],
+  [
+   "مربع توخالی",
+   "Hollow Square",
+   "if i in (0,6) or j in (0,6):"
+  ],
+  [
+   "لوزی",
+   "Diamond",
+   "if abs(i-3) + abs(j-3) <= 3:"
+  ],
+  [
+   "ضربدر",
+   "X Pattern",
+   "if i == j or i + j == 6:"
+  ]
+ ],
+ "git": [
+  [
+   "commit",
+   "یه عکس از کد فعلی؛ main یه قدم جلو میره",
+   "git commit -m \"msg\""
+  ],
+  [
+   "branch",
+   "یه شاخه‌ی جدید؛ هیچ کامیتی ساخته نمیشه",
+   "git branch feature"
+  ],
+  [
+   "checkout",
+   "HEAD رو می‌بره روی یه شاخه‌ی دیگه",
+   "git checkout feature"
+  ],
+  [
+   "merge",
+   "دو شاخه رو با یه کامیت merge یکی می‌کنه",
+   "git merge feature"
+  ],
+  [
+   "rebase",
+   "کامیت‌هات رو میذاره بالای main",
+   "git rebase main"
+  ],
+  [
+   "cherry-pick",
+   "فقط یه کامیت خاص رو کپی می‌کنه",
+   "git cherry-pick a1b2c3"
+  ],
+  [
+   "revert",
+   "با یه کامیت جدید خنثی می‌کنه؛ تاریخچه می‌مونه",
+   "git revert HEAD"
+  ],
+  [
+   "reset",
+   "شاخه رو عقب می‌بره؛ بعدی‌ها از شاخه می‌افتن",
+   "git reset HEAD~2"
+  ],
+  [
+   "push",
+   "کامیت‌هات رو می‌فرسته روی GitHub",
    "git push"
   ],
   [
-   "۶",
-   "یه فریمورک: React",
-   "useState"
+   "pull",
+   "کامیت‌های جدید رو از GitHub می‌گیره",
+   "git pull"
+  ]
+ ],
+ "ds": [
+  [
+   "Array",
+   "خونه‌های شماره‌دار؛ مستقیم برو خونه‌ی ۳",
+   "arr[3]"
   ],
   [
-   "۷",
-   "TypeScript",
-   "type User = {}"
+   "Stack",
+   "بشقاب آخر، اول برمی‌داری",
+   "LIFO"
   ],
   [
-   "۸",
-   "کار با API",
-   "fetch / axios"
+   "Queue",
+   "صف سفارش: اولی، اول",
+   "FIFO"
   ],
   [
-   "۹",
-   "دیپلوی",
-   "Vercel · Netlify"
+   "Hash Map",
+   "ادویه رو با برچسبش فوری پیدا می‌کنی",
+   "map[\"salt\"]"
   ],
   [
-   "۱۰",
-   "۳ پروژه‌ی واقعی",
-   "portfolio ✅"
+   "Set",
+   "جعبه‌ی ادویه؛ تکراری نداره",
+   "{1, 2, 3}"
+  ],
+  [
+   "Linked List",
+   "هر تیکه آدرس تیکه‌ی بعدی رو داره",
+   "node.next"
+  ],
+  [
+   "Tree",
+   "منو: دسته، زیردسته، غذا",
+   "node.children"
+  ],
+  [
+   "Graph",
+   "مسیرهای پیک بین خونه‌ها",
+   "nodes + edges"
   ]
  ],
  "py": [
