@@ -48,6 +48,7 @@ export default function FreePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="free-nav" aria-label="ناوبری">
         <Link prefetch={false} href="/">limestack.dev</Link>
+        <Link prefetch={false} href="/challenges/">چالش‌ها با جواب</Link>
         {site.instagram && <a href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
       </nav>
       <header className="free-head">
