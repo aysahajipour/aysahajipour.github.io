@@ -49,6 +49,18 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
   const [errors, setErrors] = useState<Partial<Record<FieldId, string>>>({});
   const [showSummary, setShowSummary] = useState(false);
   const isDemo = Boolean(demoSummary);
+  // The form is in the HTML before its script runs. On a slow connection a visitor can fill it in and press send
+  // in that gap; the browser would then reload the page and lose the order. So the buttons stay disabled until the
+  // script is ready, and whatever was typed before that is picked up here.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const typed = (id: FieldId) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
+    const early: [FieldId, (v: string) => void][] = [["brief-goal", setGoal], ["brief-name", setName], ["brief-contact", setContact]];
+    for (const [id, set] of early) { const v = typed(id); if (v) set(v); }
+    const type = formRef.current?.querySelector<HTMLInputElement>('input[name="project-type"]:checked')?.value;
+    if (type) setProjectType(type);
+    setReady(true);
+  }, []);
   const doneRef = useRef<HTMLDivElement>(null);
   // The form is much taller than the confirmation, so bring the confirmation back into view.
   useEffect(() => {
@@ -204,9 +216,9 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
           </div>
         </details>
         <div className="brief-simple-actions">
-          <button type="submit" className="brief-simple-send" disabled={direct === "busy"}>{direct === "busy" ? t.sending : t.sendDirect} <Send size={18} aria-hidden="true"/></button>
-          <button type="button" className="brief-simple-email" onClick={sendWhatsapp}>{t.sendWhatsapp} <MessageCircle size={16} aria-hidden="true"/></button>
-          <button type="button" className="brief-simple-email" onClick={sendEmail}>{t.sendEmail} <Mail size={16} aria-hidden="true"/></button>
+          <button type="submit" className="brief-simple-send" disabled={!ready || direct === "busy"}>{direct === "busy" ? t.sending : t.sendDirect} <Send size={18} aria-hidden="true"/></button>
+          <button type="button" className="brief-simple-email" disabled={!ready} onClick={sendWhatsapp}>{t.sendWhatsapp} <MessageCircle size={16} aria-hidden="true"/></button>
+          <button type="button" className="brief-simple-email" disabled={!ready} onClick={sendEmail}>{t.sendEmail} <Mail size={16} aria-hidden="true"/></button>
         </div>
         {showSummary && Object.keys(errors).length > 0 && <p className="brief-simple-error brief-simple-error-summary" role="alert">{t.errors.summary}</p>}
         {direct === "failed" && <p className="brief-simple-error" role="alert">{t.failed} <a href={`tel:${site.phoneIntl}`} dir="ltr"><Phone size={14} aria-hidden="true"/> {site.phoneIntl}</a></p>}
