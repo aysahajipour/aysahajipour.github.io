@@ -43,6 +43,9 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 
 /* Header on small screens: the menu holds "start a project", so the bar keeps only logo, language and menu. */
 @media(max-width:640px){.studio-home .v2-header-contact{display:none}.studio-home .v2-header-actions{gap:8px}}
+/* The account link is in the menu too. Keeping it here as well pushed the menu button off the edge of phones up to 400px wide. */
+@media(max-width:480px){html .studio-home .v2-header .v2-header-account{display:none}}
+@media(max-width:350px){html .studio-home .v2-header .v2-logo>.v2-logo-text{display:none!important}}
 @media(max-width:420px){.studio-home .pixel-effect-toggle{display:none}.studio-home .v2-header{gap:12px}}
 @media(hover:none){.pixel-effect-toggle{display:none}}
 .fa-badge{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:20px;font:700 12px/1 var(--font-label);letter-spacing:.04em;opacity:.75}

@@ -60,3 +60,13 @@
 .brief-simple-error{margin:6px 0 0;font-size:13px;line-height:1.7;font-weight:600;color:#f9c264}
 .brief-simple-error-summary{margin-top:12px}
 .brief-simple-field :is(input,textarea)[aria-invalid=true]{border-color:#f6ae32!important;box-shadow:0 0 0 1px #f6ae32}
+/* Selected package, and the confirmation once the request has arrived. */
+.brief-simple-package{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0!important;padding:6px 14px;border:1px solid #99e421;border-radius:10px;color:inherit;font-size:15px}
+.brief-simple-package button{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer}
+.brief-simple-send:disabled{opacity:.65;cursor:progress}
+.brief-simple-actions .brief-simple-send{flex-basis:100%}
+.brief-simple-actions .brief-simple-email{flex:1 1 120px}
+.brief-simple-error a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;color:inherit}
+.brief-simple-done{justify-items:center;text-align:center;gap:14px;padding-block:56px;outline:none}
+.brief-simple-done>svg{color:#99e421}
+.brief-simple-done-contact{font-weight:700;font-size:18px;overflow-wrap:anywhere}

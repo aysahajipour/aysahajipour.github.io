@@ -1,4 +1,5 @@
-import { ArrowDownLeft, Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownLeft, ArrowUpLeft, Check } from "lucide-react";
 import type { Locale } from "@/i18n";
 import { defaultCurrency, formatToman, formatUsd, packagesFor, usdOf, withRate } from "@/lib/packages";
 import CurrencyToggle from "./CurrencyToggle";
@@ -20,7 +21,7 @@ export default function StarterPackages({ lang, kicker }: { lang: Locale; kicker
       <p className="v2-package-summary">{item.summary}</p>
       {item.base && <p className="v2-package-base">{item.base}</p>}
       <ul>{item.includes.map(x => <li key={x}><Check size={15} aria-hidden="true"/>{x}</li>)}</ul>
-      <a href="#project-brief" className="v2-package-cta">{p.cta} <ArrowDownLeft size={16} aria-hidden="true"/></a>
+      <a href="#project-brief" data-package={item.name} className="v2-package-cta">{p.cta} <ArrowDownLeft size={16} aria-hidden="true"/></a>
     </article>)}
       <article className="v2-package v2-package-custom">
         <span className="v2-package-n" aria-hidden="true">0{p.items.length + 1}</span>
@@ -29,9 +30,10 @@ export default function StarterPackages({ lang, kicker }: { lang: Locale; kicker
         <p className="v2-package-time">{p.custom.time}</p>
         <p className="v2-package-summary">{p.custom.summary}</p>
         <ul>{p.custom.includes.map(x => <li key={x}><Check size={15} aria-hidden="true"/>{x}</li>)}</ul>
-        <a href="#project-brief" className="v2-package-cta">{p.custom.cta} <ArrowDownLeft size={16} aria-hidden="true"/></a>
+        <a href="#project-brief" data-package={p.custom.name} className="v2-package-cta">{p.custom.cta} <ArrowDownLeft size={16} aria-hidden="true"/></a>
       </article>
     </div>
     <p className="v2-packages-note cur-usd">{lang === "fa" ? withRate(p.note, lang) : p.noteUsd}</p>{lang === "fa" && <p className="v2-packages-note cur-irt">{p.noteIrt}</p>}
+    {lang === "fa" && <p className="v2-packages-calc"><span>نمی‌دانی کدام بسته به کارت می‌آید؟</span> <Link prefetch={false} href="/price/">با ۴ سؤال حساب کن <ArrowUpLeft size={15} aria-hidden="true"/></Link></p>}
   </div></section>;
 }
