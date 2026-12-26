@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
+import { businessPages } from "@/lib/businessPages";
 import { languageAlternates, localePath, locales } from "@/i18n";
 
 export const dynamic = "force-static";
@@ -21,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...localized("/", 1),
     ...projects.flatMap(p => localized(`/work/${p.slug}/`, 0.8)),
+    { url: `${site.url}/website/`, changeFrequency: "monthly", priority: 0.8 },
+    ...businessPages.map(b => ({ url: `${site.url}/website/${b.slug}/`, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${site.url}/demo/`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/free/`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${site.url}/price/`, changeFrequency: "monthly", priority: 0.7 },
