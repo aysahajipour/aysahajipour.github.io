@@ -112,6 +112,14 @@ export interface VisitStats {
   languages: { lang: string; visitors: number }[];
 }
 
+/** A request sent from the public order form, without an account (supabase/leads.sql). */
+export const leadStatusLabels = { new: "تازه", contacted: "پیگیری شد", closed: "بسته شد" } as const;
+export type LeadStatus = keyof typeof leadStatusLabels;
+export type Lead = {
+  id: string; name: string; contact: string; project_type: string; package: string;
+  goal: string; message: string; lang: string; status: LeadStatus; created_at: string;
+};
+
 export interface Backend {
   mode: "supabase" | "local";
   getProfile(): Promise<Profile | null>;
@@ -160,6 +168,9 @@ export interface Backend {
   adminSetRole(userId: string, role: Role): Promise<void>;
   /** Visit statistics for the last `days` days; null until supabase/visit-stats.sql has been run. */
   adminVisitStats?(days: number): Promise<VisitStats | null>;
+  /** Requests from the public order form; null until supabase/leads.sql has been run. */
+  adminLeads?(): Promise<Lead[] | null>;
+  adminSetLeadStatus?(id: string, status: LeadStatus): Promise<void>;
 }
 
 export class PanelError extends Error {

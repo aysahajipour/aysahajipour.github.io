@@ -44,3 +44,5 @@
 @media(max-width:1240px){.v2-packages-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.v2-packages-grid{grid-template-columns:1fr}.v2-packages-heading{flex-direction:column;align-items:start;gap:18px}}
 @media(max-width:800px){.studio-home .v2-packages{padding:85px 0 95px}.v2-package{padding:24px 20px}.v2-testimonials{padding:85px 0}}
+.v2-packages-calc{margin-top:18px!important;font-size:15px;line-height:1.9;color:var(--brand-muted)}
+.v2-packages-calc a{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-weight:700;color:var(--ct-lime);text-decoration:underline;text-underline-offset:5px}

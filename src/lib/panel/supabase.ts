@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { AFTER_LOGIN_KEY, RECOVERY_KEY } from "./keys";
-import { looksLikePhone, PanelError, type Backend, type DemoDesign, type VisitStats, type Message, type Order, type Profile, type ProfileWithCount } from "./types";
+import { looksLikePhone, PanelError, type Backend, type DemoDesign, type VisitStats, type Lead, type Message, type Order, type Profile, type ProfileWithCount } from "./types";
 
 const errorText: Record<string, string> = {
   "Invalid login credentials": "ایمیل یا رمز عبور درست نیست.",
@@ -234,6 +234,13 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       return ((res.data ?? []) as Profile[]).map(profile => ({ ...profile, order_count: counts.get(profile.id) ?? 0 }) as ProfileWithCount);
     },
     async adminSetRole(userId, role) { fail((await sb.from("profiles").update({ role }).eq("id", userId)).error); },
+    async adminLeads() {
+      const res = await sb.from("leads").select("*").order("created_at", { ascending: false }).limit(300);
+      if (isOldSchema(res.error)) return null;
+      fail(res.error);
+      return (res.data ?? []) as Lead[];
+    },
+    async adminSetLeadStatus(id, status) { fail((await sb.from("leads").update({ status }).eq("id", id)).error); },
     async adminVisitStats(days) {
       const { data, error } = await sb.rpc("admin_visit_stats", { p_days: days });
       if (isOldSchema(error)) return null;

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { saveBriefDraft } from "@/lib/leads";
 import { packages, formatToman, type PackageId } from "@/lib/packages";
 
 type Opt<T extends string> = { id: T; label: string; icon: string };
@@ -114,8 +115,9 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
             <ul>{pkg.base && <li><b>{pkg.base}</b></li>}{pkg.includes.map(i => <li key={i}>{i}</li>)}</ul>
             <p className="calc-note">این قیمت شروع بسته است. قیمت قطعی پیش از شروع کار، کتبی اعلام می‌شود. {pkg.id === "platform" && "اگر کارت از این بزرگ‌تر است، رایگان بررسی‌اش می‌کنم."}</p>
             <div className="free-cta-row">
-              <Link prefetch={false} className="free-btn" href="/demo/">اول دموی رایگان سایتت را ببین</Link>
+              <a className="free-btn" href="/#project-brief" onClick={() => saveBriefDraft({ pkg: pkg.name, notes: summary.split("\n").slice(1, -1).join("\n") })}>ثبت سفارش با همین انتخاب‌ها</a>
               {waHref && <a className="free-btn free-btn-ghost" href={waHref} target="_blank" rel="noopener noreferrer">ارسال همین خلاصه در واتساپ</a>}
+              <Link prefetch={false} className="free-btn free-btn-ghost" href="/demo/">اول دموی رایگان سایتت را ببین</Link>
               <a className="free-btn free-btn-ghost" href={instagram} target="_blank" rel="noopener noreferrer">دایرکت اینستاگرام</a>
             </div>
           </>

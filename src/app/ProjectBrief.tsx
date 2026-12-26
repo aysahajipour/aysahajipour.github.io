@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Mail, MessageCircle, Sparkles } from "lucide-react";
+import { Check, CheckCircle2, Mail, MessageCircle, Phone, Send, Sparkles, X } from "lucide-react";
 import { site } from "@/lib/site";
+import { submitLead, takeBriefDraft } from "@/lib/leads";
 import { requestedTechOptions } from "@/lib/tech";
 import BriefOptionPicker, { type BriefOption } from "./BriefOptionPicker";
 import type { Dictionary, Locale } from "@/i18n";
@@ -43,11 +44,32 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
   const [contactMethod, setContactMethod] = useState(t.contactMethods[0]);
   const [notes, setNotes] = useState("");
   const [opened, setOpened] = useState(false);
+  const [pkg, setPkg] = useState("");
+  const [direct, setDirect] = useState<"idle" | "busy" | "sent" | "failed">("idle");
   const [errors, setErrors] = useState<Partial<Record<FieldId, string>>>({});
   const [showSummary, setShowSummary] = useState(false);
   const isDemo = Boolean(demoSummary);
+  const doneRef = useRef<HTMLDivElement>(null);
+  // The form is much taller than the confirmation, so bring the confirmation back into view.
+  useEffect(() => {
+    if (direct !== "sent") return;
+    doneRef.current?.focus({ preventScroll: true });
+    doneRef.current?.scrollIntoView({ block: "center" });
+  }, [direct]);
 
   useEffect(() => { if (isDemo) setSelectedTech(initialSelectedTech); }, [isDemo, initialSelectedTech]);
+
+  // A package button further up the page ("start with this package") or the price calculator chose a package.
+  useEffect(() => {
+    const draft = takeBriefDraft();
+    if (draft) { setPkg(draft.pkg); setNotes(draft.notes); }
+    const onClick = (e: MouseEvent) => {
+      const name = (e.target as Element | null)?.closest?.<HTMLElement>("[data-package]")?.dataset.package;
+      if (name) setPkg(name);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   const sep = t.listSeparator;
   const colon = lang === "fr" ? "\u00a0: " : ": ";
@@ -56,6 +78,7 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
     m.greeting,
     `\n— ${m.business} —`,
     line(m.projectType, projectType),
+    ...(pkg ? [line(t.packageLabel, pkg)] : []),
     ...(business.trim() ? [line(m.businessName, business.trim())] : []),
     ...(industry.trim() ? [line(m.industry, industry.trim())] : []),
     ...(existingUrl.trim() ? [line(m.existingUrl, existingUrl.trim())] : []),
@@ -112,8 +135,15 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
   const fieldProps = (id: FieldId) => ({ id, "aria-invalid": errors[id] ? true : undefined, "aria-describedby": errors[id] ? `${id}-error` : undefined });
   const fieldError = (id: FieldId) => errors[id] ? <p className="brief-simple-error" id={`${id}-error`}>{errors[id]}</p> : null;
 
-  function send(event: React.FormEvent<HTMLFormElement>) {
+  /** Main action: the request goes straight to the admin panel. "Sent" is shown only once the server confirmed it. */
+  async function send(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (direct === "busy" || !validate()) return;
+    setDirect("busy");
+    const ok = await submitLead({ name: name.trim(), contact: contact.trim(), goal: goal.trim(), projectType, pkg, message, lang });
+    setDirect(ok ? "sent" : "failed");
+  }
+  function sendWhatsapp() {
     if (!validate()) return;
     // encodeURIComponent keeps spaces as %20: WhatsApp shows a literal "+" for form-style encoding.
     const sepChar = site.whatsapp.includes("?") ? "&" : "?";
@@ -139,7 +169,14 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
         <ol className="brief-simple-how">{t.stepNames.map((step, i) => <li key={step}><b aria-hidden="true">{i + 1}</b><span>{step}</span></li>)}</ol>
         <p className="brief-simple-privacy"><Sparkles size={15} aria-hidden="true"/> {demoSummary ? t.demoSideNote : t.privacy}</p>
       </div>
-      <form ref={formRef} className="brief-simple-form" onSubmit={send} noValidate>
+      {direct === "sent" ? <div className="brief-simple-form brief-simple-done" role="status" tabIndex={-1} ref={doneRef}>
+        <CheckCircle2 size={44} aria-hidden="true"/>
+        <h3>{t.sentTitle}</h3>
+        <p>{t.sentBody}</p>
+        <p className="brief-simple-done-contact" dir="auto">{contact.trim()}</p>
+        <button type="button" className="brief-simple-email" onClick={sendWhatsapp}>{t.sentWhatsapp} <MessageCircle size={16} aria-hidden="true"/></button>
+      </div> : <form ref={formRef} className="brief-simple-form" onSubmit={send} noValidate>
+        {pkg && <p className="brief-simple-package"><span>{t.packageLabel}{colon}<strong>{pkg}</strong></span><button type="button" onClick={() => setPkg("")} aria-label={t.packageClear}><X size={16} aria-hidden="true"/></button></p>}
         <BriefOptionPicker name="project-type" title={t.projectTypeTitle} value={projectType} options={projectOptions} onChange={setProjectType} variant="project" pickOne={t.pickOne}/>
         <div className="brief-simple-field">
           <label htmlFor="brief-goal">{t.goal}</label>
@@ -167,19 +204,15 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
           </div>
         </details>
         <div className="brief-simple-actions">
-          {lang === "fa" ? <>
-            <button type="submit" className="brief-simple-send">{t.sendWhatsapp} <MessageCircle size={18} aria-hidden="true"/></button>
-            <button type="button" className="brief-simple-email" onClick={sendEmail}>{t.sendEmail} <Mail size={16} aria-hidden="true"/></button>
-          </> : <>
-            {/* Outside Iran e-mail comes first; WhatsApp stays as the second option. */}
-            <button type="button" className="brief-simple-send" onClick={sendEmail}>{t.sendEmail} <Mail size={18} aria-hidden="true"/></button>
-            <button type="submit" className="brief-simple-email">{t.sendWhatsapp} <MessageCircle size={16} aria-hidden="true"/></button>
-          </>}
+          <button type="submit" className="brief-simple-send" disabled={direct === "busy"}>{direct === "busy" ? t.sending : t.sendDirect} <Send size={18} aria-hidden="true"/></button>
+          <button type="button" className="brief-simple-email" onClick={sendWhatsapp}>{t.sendWhatsapp} <MessageCircle size={16} aria-hidden="true"/></button>
+          <button type="button" className="brief-simple-email" onClick={sendEmail}>{t.sendEmail} <Mail size={16} aria-hidden="true"/></button>
         </div>
         {showSummary && Object.keys(errors).length > 0 && <p className="brief-simple-error brief-simple-error-summary" role="alert">{t.errors.summary}</p>}
+        {direct === "failed" && <p className="brief-simple-error" role="alert">{t.failed} <a href={`tel:${site.phoneIntl}`} dir="ltr"><Phone size={14} aria-hidden="true"/> {site.phoneIntl}</a></p>}
         <p className="brief-simple-hint">{t.sideNote}</p>
         {opened && <p className="brief-simple-notice" role="status">{t.opened}</p>}
-      </form>
+      </form>}
     </div>
   </div></section>;
 }

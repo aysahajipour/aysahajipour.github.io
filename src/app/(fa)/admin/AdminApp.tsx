@@ -1,17 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowUpLeft, ClipboardList, Download, LayoutDashboard, Mail, Phone, RefreshCw, Save, Search, ShieldCheck, ShieldOff, Users, Palette, BarChart3 } from "lucide-react";
-import { isUnread, orderStatuses, PanelError, statusLabels, type AdminOrderPatch, type Order, type OrderStatus, type ProfileWithCount, type DemoDesign, type VisitStats } from "@/lib/panel/types";
+import { ArrowRight, ArrowUpLeft, ClipboardList, Download, LayoutDashboard, Mail, Phone, RefreshCw, Save, Search, ShieldCheck, ShieldOff, Users, Palette, BarChart3, Inbox } from "lucide-react";
+import { isUnread, orderStatuses, PanelError, statusLabels, type AdminOrderPatch, type Order, type OrderStatus, type ProfileWithCount, type DemoDesign, type Lead, type VisitStats } from "@/lib/panel/types";
 import { DesignList } from "@/app/_panel/DesignList";
 import AuthForm from "@/app/_panel/AuthForm";
 import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
+import LeadsView from "./LeadsView";
 import VisitStatsView, { fmtDuration } from "./VisitStatsView";
 import { NO_TRACK_KEY } from "@/app/VisitTracker";
 import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 
-type View = "dashboard" | "orders" | "order" | "users" | "designs" | "stats";
+type View = "dashboard" | "orders" | "order" | "users" | "designs" | "stats" | "leads";
 type Reads = Map<string, string> | null;
 
 const activity = (o: Order) => o.last_activity_at || o.updated_at;
@@ -23,6 +24,9 @@ export default function AdminApp() {
   const [users, setUsers] = useState<ProfileWithCount[] | null>(null);
   const [designs, setDesigns] = useState<DemoDesign[] | null>(null);
   const [reads, setReads] = useState<Reads>(null);
+  /** null: not loaded yet, or leads.sql has not been run (leadsMissing). */
+  const [leads, setLeads] = useState<Lead[] | null>(null);
+  const [leadsMissing, setLeadsMissing] = useState(false);
   const [visits, setVisits] = useState<VisitStats | null>(null);
   const [error, setError] = useState("");
   const isAdmin = profile?.role === "admin";
@@ -34,6 +38,8 @@ export default function AdminApp() {
     try {
       const [o, u, seen, d] = await Promise.all([api.adminOrders(), api.adminUsers(), api.reads().catch(() => null), api.adminDesigns().catch(() => [])]);
       setDesigns(d);
+      if (api.adminLeads) void api.adminLeads().then(l => { setLeads(l); setLeadsMissing(l === null); }).catch(e => setError(errorMessage(e)));
+      else setLeadsMissing(true);
       if (view === "dashboard" && api.adminVisitStats) void api.adminVisitStats(7).then(setVisits).catch(() => { /* the stats page shows the error */ });
       // Most recent activity (message or status change) first.
       setOrders([...o].sort((a, b) => Date.parse(activity(b)) - Date.parse(activity(a)))); setUsers(u); if (seen) setReads(seen); setError("");
@@ -63,6 +69,7 @@ export default function AdminApp() {
 
   const counts = Object.fromEntries(orderStatuses.map(s => [s, orders?.filter(o => o.status === s).length ?? 0])) as Record<OrderStatus, number>;
   const current = openOrder;
+  const newLeads = leads?.filter(l => l.status === "new").length ?? 0;
   const unreadCount = orders?.filter(o => isUnread(o, reads, true)).length ?? 0;
 
   return <Shell title="پنل مدیریت" kicker="مدیریت" profile={profile} active={view === "order" ? "orders" : view} onNav={v => go(v)}
@@ -70,6 +77,7 @@ export default function AdminApp() {
     nav={[
       { id: "dashboard", label: "داشبورد", icon: <LayoutDashboard size={18} /> },
       { id: "orders", label: "سفارش‌ها", icon: <ClipboardList size={18} />, badge: unreadCount },
+      { id: "leads", label: "درخواست‌های سایت", icon: <Inbox size={18} />, badge: newLeads },
       { id: "stats", label: "آمار بازدید", icon: <BarChart3 size={18} /> },
       { id: "designs", label: "طرح‌های دموساز", icon: <Palette size={18} /> },
       { id: "users", label: "کاربران", icon: <Users size={18} /> },
@@ -79,6 +87,7 @@ export default function AdminApp() {
 
     {view === "dashboard" && <>
       <div className="p-page-head p-page-head-row"><div><h1>داشبورد</h1><p>نمای کلی سفارش‌ها و مشتری‌ها</p></div><button type="button" className="p-btn p-btn-ghost" onClick={() => void load()}><RefreshCw size={16} /> به‌روزرسانی</button></div>
+      {newLeads > 0 && <p className="p-notice"><Inbox size={17} /> {newLeads.toLocaleString("fa-IR")} درخواست تازه از فرم سایت منتظر جواب است. <button type="button" className="p-link" onClick={() => go("leads")}>دیدن درخواست‌ها <ArrowUpLeft size={15} /></button></p>}
       <div className="p-stats">
         <div className="accent"><small>سفارش تازه</small><strong>{counts.new.toLocaleString("fa-IR")}</strong></div>
         <div><small>در حال بررسی / پیش‌فاکتور</small><strong>{(counts.reviewing + counts.quoted).toLocaleString("fa-IR")}</strong></div>
@@ -131,6 +140,10 @@ export default function AdminApp() {
         </div>
       </div>
     </>)}
+
+    {view === "leads" && <LeadsView leads={leads} missing={leadsMissing} onStatus={async (id, status) => {
+      try { await api.adminSetLeadStatus?.(id, status); await load(); } catch (e) { setError(errorMessage(e)); }
+    }} />}
 
     {view === "stats" && <VisitStatsView api={api} />}
 
