@@ -63,7 +63,7 @@
 /* Selected package, and the confirmation once the request has arrived. */
 .brief-simple-package{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0!important;padding:6px 14px;border:1px solid #99e421;border-radius:10px;color:inherit;font-size:15px}
 .brief-simple-package button{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer}
-.brief-simple-send:disabled{opacity:.65;cursor:progress}
+.brief-simple-actions button:disabled{opacity:.65;cursor:progress}
 .brief-simple-actions .brief-simple-send{flex-basis:100%}
 .brief-simple-actions .brief-simple-email{flex:1 1 120px}
 .brief-simple-error a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;color:inherit}
