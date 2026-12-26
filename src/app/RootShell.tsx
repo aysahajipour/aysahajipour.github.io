@@ -16,7 +16,8 @@ import VisitTracker from "./VisitTracker";
 /** Site-wide metadata for one language; pages add their own title and canonical URL. */
 export function rootMetadata(lang: Locale): Metadata {
   const t = getDictionary(lang);
-  const title = `${t.meta.name} | ${t.meta.titleSuffix}`;
+  // What the page offers first, the brand after it, the same order as the title template below.
+  const title = `${t.meta.titleSuffix} | ${t.meta.name}`;
   return {
     metadataBase: new URL(site.url),
     title: { default: title, template: `%s | ${t.meta.name}` },

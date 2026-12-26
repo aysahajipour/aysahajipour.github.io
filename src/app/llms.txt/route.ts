@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import { cheatSheets } from "@/lib/cheatsheets";
+import { businessPages } from "@/lib/businessPages";
 import { formatUsd, packages, usdOf, type PackageId } from "@/lib/packages";
 
 export const dynamic = "force-static";
@@ -57,8 +58,12 @@ C#, ASP.NET Core 8, Python, FastAPI, Go, Node.js, TypeScript, React, Next.js, Po
 ## Pages
 
 - [English home](${u("/en/")}) · [Français](${u("/fr/")}) · [العربية](${u("/ar/")}) · [فارسی](${u("/")})
+- [Website cost and price calculator (Persian)](${u("/price/")}): starting prices in Toman, what changes the price, FAQ.
+- [Website guides by business type (Persian)](${u("/website/")}): needed features, fitting package, starting price and preparation list:
+${businessPages.map(b => `  - [${b.title}](${u(`/website/${b.slug}/`)})`).join("\n")}
 - [Live demo studio (Persian)](${u("/demo/")}): build a live preview of a restaurant, clinic, online shop, real-estate, hotel, fitness, beauty salon, law firm, interior design or education website (10 templates).
 - [Free programming cheat sheets (Persian)](${u("/free/")}): ${cheatSheets.length} downloadable sheets (terminal, Git, Python strings, Regex, Docker, Flexbox, HTTP, SQL JOINs, APIs, networking, data structures, OOP, frontend interview questions, frontend roadmap), each with a text version.
+- [Programming challenges with answers (Persian)](${u("/challenges/")})
 
 ## Optional
 

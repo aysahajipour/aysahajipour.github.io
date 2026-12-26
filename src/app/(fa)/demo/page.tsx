@@ -3,10 +3,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import DemoBuilder from "./DemoBuilder";
 import DemoGate from "./DemoGate";
+import { breadcrumb, graph, personRef } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { businesses, businessOrder } from "./demoContent";
 
 const title = "ساخت دموی سایت";
-const description = "پیش‌نمایش سایت رستوران، کلینیک، فروشگاه آنلاین، املاک، هتل، مربیگری ورزشی، سالن زیبایی، دفتر وکالت، طراحی داخلی یا آموزشگاه را بسازید و عکس، رنگ و متن دلخواهتان را همان لحظه ببینید.";
+const description = "دموی سایت رستوران، کلینیک، فروشگاه، املاک، هتل یا آموزشگاهت را بساز؛ رنگ، عکس، لوگو و متن را عوض کن و نتیجه را همان لحظه ببین.";
 
 export const metadata: Metadata = {
   title,
@@ -16,6 +18,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
   robots: { index: true, follow: true },
 };
+
+const jsonLd = graph(
+  { "@type": "WebApplication", "@id": `${site.url}/demo/#app`, name: title, description, url: `${site.url}/demo/`, inLanguage: "fa-IR", applicationCategory: "DesignApplication", operatingSystem: "Web", isAccessibleForFree: true, author: personRef },
+  breadcrumb([title, "/demo/"]),
+);
 
 /**
  * The builder reads its settings from the URL, so it renders only in the browser.
@@ -38,5 +45,5 @@ function DemoIntro() {
 }
 
 export default function DemoPage() {
-  return <Suspense fallback={<DemoIntro />}><DemoGate><DemoBuilder /></DemoGate></Suspense>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /><Suspense fallback={<DemoIntro />}><DemoGate><DemoBuilder /></DemoGate></Suspense></>;
 }
