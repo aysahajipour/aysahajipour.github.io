@@ -24,3 +24,5 @@ html[data-theme=light] .studio-home .v2-header-actions :is(.mm-trigger,.lang-swi
 html[data-theme=light] .v2-about-facts,html[data-theme=light] .v2-packages-note{background:#fff;border-color:#d0d7de}
 html[data-theme=light] :is(.v2-package,.real-project-card,.resume-card,.v2-faq-list details){border-color:#d4d8de!important;box-shadow:0 1px 2px rgb(0 0 0/.04)}
 html[data-theme=light] .studio-home .real-project-card{background:#fff!important}
+/* The order summary sits on the brand colour of the design, so its text stays white in the day theme too. */
+html[data-theme=light] .order-swatch{color:#fff}

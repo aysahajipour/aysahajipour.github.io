@@ -1,5 +1,4 @@
 globals.css
-showcase-redesign.css
 services-showcase.css
 home-v2.css
 hero-code.css
@@ -24,8 +23,5 @@ starter-packages.css
 work.css
 _legal/legal.css
 _panel/panel.css
-(fa)/demo/demo-gate.css
 (fa)/demo/demo-order.css
-(fa)/demo/studio.css
-(fa)/demo/tech-preferences.css
 code-theme.css

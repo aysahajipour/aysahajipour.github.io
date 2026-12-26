@@ -1,14 +1,12 @@
-/* Signed-out view of the demo studio: blurred preview + sign-up card (see DemoGate.tsx). */
-.demo-lock-stage{position:relative;width:min(100% - 40px,1560px);min-height:440px;margin:0 auto;border:1px solid #171c23;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:#080a0d}
-.demo-lock-shot{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(18px) saturate(1.1) brightness(.55);transform:scale(1.04);pointer-events:none;user-select:none}
-.demo-lock-card{position:relative;z-index:1;width:min(100% - 32px,520px);padding:30px 28px;border-radius:20px;background:#0a0c0fee;border:1px solid #202833;box-shadow:0 30px 80px #00000088;text-align:center;animation:demo-lock-in .35s ease-out}
-.demo-lock-icon{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#99e4211f;color:#99e421}
-.demo-lock-card h2{margin:14px 0 8px;font-size:clamp(20px,2.4vw,26px);line-height:1.5}
-.demo-lock-card p{margin:0 0 20px;color:#c4cdda;line-height:2;font-size:15px}
-.demo-lock-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.demo-lock-actions a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:800;font-size:15px}
-.demo-lock-main{background:#99e421;color:#080a0d}
-.demo-lock-alt{border:1px solid #202833;color:#f3f4f7}
-.demo-lock-alt:hover{border-color:#99e421}
-@keyframes demo-lock-in{from{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){.demo-lock-card{animation:none}}
+/* Signed-out view of a chosen sample: its picture, then the sign-up card (see DemoGate.tsx). */
+.demo-lock{max-width:640px;text-align:start}
+.demo-lock-shot{display:block;width:100%;height:auto;border:1px solid var(--ct-line);border-radius:16px;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.demo-lock-card{margin-top:18px;padding:20px;border:1px solid var(--ct-line);border-radius:16px;background:var(--ct-panel)}
+.demo-lock-card h2{font-size:20px;line-height:1.6}
+.demo-lock-card p{margin-top:4px;color:var(--ct-muted);font-size:15px;line-height:1.9}
+.demo-lock-card ul{display:grid;gap:8px;margin:14px 0 18px;padding:0;list-style:none;font-size:15px;line-height:1.7}
+.demo-lock-card li{display:flex;align-items:flex-start;gap:9px}
+.demo-lock-card li svg{flex:none;margin-top:4px;color:var(--ct-lime)}
+.demo-lock-card>a{display:flex!important;width:100%}
+.demo-lock-card>a+a{margin-top:10px}
+.demo-lock .studio-textlink{margin-top:12px}

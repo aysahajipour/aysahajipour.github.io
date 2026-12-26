@@ -36,7 +36,7 @@
     const shield = document.createElement("div");
     shield.className = "demo-shield";
     shield.setAttribute("role", "alert");
-    shield.innerHTML = '<strong>پیش‌نمایش موقتاً پنهان شد</strong><p>این صفحه پیش‌نمایش طراحی LIMESTACK.DEV است و برای ذخیره یا ثبت تصویر در نظر گرفته نشده.</p><a href="../../demo/#request">سفارش سایت مشابه</a>';
+    shield.innerHTML = '<strong>پیش‌نمایش موقتاً پنهان شد</strong><p>این صفحه پیش‌نمایش طراحی LIMESTACK.DEV است و برای ذخیره یا ثبت تصویر در نظر گرفته نشده.</p><a href="../../demo/">سفارش سایت مشابه</a>';
     document.body.append(mark, badge, shield);
 
     const paint = () => {
@@ -100,7 +100,7 @@
      left as is (local preview, no Supabase configured) the demos stay open. */
   const AUTH_KEY = "__AISA_AUTH_KEY__";
   const GATE_TEXT = {
-    fa: ["این دمو مخصوص کاربران ثبت‌نام‌شده است", "با یک ثبت‌نام رایگان (کمتر از یک دقیقه) همهٔ دموها برایت باز می‌شود و بعد از ثبت‌نام مستقیم به همین صفحه برمی‌گردی.", "ثبت‌نام و دیدن دمو", "حساب دارم، ورود", "بازگشت به سایت", "rtl"],
+    fa: ["برای باز کردنش رایگان ثبت‌نام کن", "کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.", "ثبت‌نام رایگان", "حساب دارم", "بازگشت به سایت", "rtl"],
     en: ["This demo is for registered users", "Create a free account (takes under a minute) to open every demo. You will come straight back to this page afterwards. The sign-up form is in Persian.", "Sign up & view demo", "I have an account", "Back to the site", "ltr"],
     fr: ["Cette démo est réservée aux membres", "Créez un compte gratuit (moins d’une minute) pour ouvrir toutes les démos ; vous reviendrez ensuite directement ici. Le formulaire est en persan.", "S’inscrire et voir la démo", "J’ai déjà un compte", "Retour au site", "ltr"],
     ar: ["هذا العرض متاح للمستخدمين المسجّلين فقط", "أنشئ حسابًا مجانيًا (أقل من دقيقة) لفتح جميع العروض، وستعود بعدها مباشرة إلى هذه الصفحة. نموذج التسجيل بالفارسية.", "سجّل وشاهد العرض", "لدي حساب", "العودة إلى الموقع", "rtl"],
@@ -180,7 +180,7 @@
     protect();
     if (open) nudge();
     if (!document.querySelector(".demo-bar")) {
-      const html = '<aside class="demo-bar" aria-label="نوار دمو"><span>نمونه‌کار طراحی LIMESTACK.DEV؛ محتوا و اطلاعات تماس نمونه‌اند.</span><a href="../../#project-brief">همین سبک را برای من بساز</a></aside>';
+      const html = '<aside class="demo-bar" aria-label="نوار دمو"><a class="demo-bar-back" href="../../#work">همه‌ی نمونه‌ها</a><span>این یک سایت نمونه است؛ محتوا و اطلاعات تماس واقعی نیستند.</span><a class="demo-bar-order" href="../../#project-brief">مثل این را می‌خواهم</a></aside>';
       const skip = document.querySelector("body > .skip");
       if (skip) skip.insertAdjacentHTML("afterend", html);
       else document.body.insertAdjacentHTML("afterbegin", html);

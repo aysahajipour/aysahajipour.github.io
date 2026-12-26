@@ -1,9 +1,8 @@
-/* "Turn your demo into a project" — compact three-step order form under the studio. */
-.order{padding:60px 0 70px;border-top:1px solid #171c23;background:linear-gradient(180deg,#0b0e12,#0a0c0f)}
+/* Step 3 of the studio: the order. */
+.order{padding:32px 0 70px}
 .order-wrap{width:min(100% - 40px,1240px);margin:auto}
 .order-head{max-width:720px;margin-bottom:30px}
-.order-label{display:inline-block;padding:4px 12px;border-radius:999px;background:#99e4211a;color:#99e421;font-size:13px;font-weight:800}
-.order-head h2{margin:12px 0 8px;font-size:clamp(28px,3.4vw,42px);line-height:1.35;font-weight:850;color:#f4f8ff}
+.order-head h1{margin:12px 0 8px;font-size:clamp(28px,3.4vw,42px);line-height:1.35;font-weight:850;color:#f4f8ff}
 .order-head p{margin:0;color:#b5c0d0;font-size:16px;line-height:1.9}
 
 .order-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
@@ -12,21 +11,10 @@
 .order-swatch span{font-size:12px;opacity:.85}
 .order-swatch strong{font-size:24px;line-height:1.3}
 .order-swatch small{font-size:13px;opacity:.9;line-height:1.7}
-.order-summary dl{margin:14px 4px 6px;display:grid;gap:2px}
-.order-summary dl div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #1a2028;font-size:14px}
-.order-summary dt{color:#8597b1}
-.order-summary dd{margin:0;display:flex;align-items:center;gap:6px;color:#f3f4f7;font-weight:700}
-.order-summary dd i{width:14px;height:14px;border-radius:50%;border:1px solid #ffffff55}
-.order-edit{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #1d242e;color:#b4e6fd;font-size:14px;font-weight:700}
+.order-edit{width:100%;min-height:46px;background:none;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #1d242e;color:#b4e6fd;font-size:14px;font-weight:700}
 .order-edit:hover{border-color:#99e421}
 
 .order-form{padding:22px;border-radius:20px;background:#0e1115;border:1px solid #191f27}
-.order-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.order-steps button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #1a2028;border-radius:12px;background:#0b0e12;color:#8597b1;font-size:15px;font-weight:700;text-align:right}
-.order-steps b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#151a21;color:#b4e6fd;font-size:13px}
-.order-steps .active button{border-color:#99e421;color:#ffffff;background:#11151a}
-.order-steps .active b{background:#99e421;color:#080a0d}
-.order-steps .done b{background:#afe950;color:#080a0d}
 
 .order-panel{display:flex;flex-direction:column;gap:20px}
 .order-packages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -58,16 +46,12 @@
 .order-field textarea::placeholder{color:#4f617b}
 .order-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
-.order-nav{display:flex;justify-content:space-between;gap:10px}
 .order-primary,.order-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:800}
 .order-primary{border:0;background:#a3e635;color:#0d1117}
 .order-ghost{border:1px solid #1d242e;background:none;color:#b4e6fd}
 .order-ghost:hover{border-color:#495b73}
 .order-actions{display:flex;flex-wrap:wrap;gap:10px}
 .order-send{flex:1 1 220px}
-.order-preview{border:1px solid #171c23;border-radius:12px;background:#090c0f}
-.order-preview summary{padding:12px 14px;cursor:pointer;color:#a6b4c6;font-size:14px}
-.order-preview pre{margin:0;padding:0 16px 16px;white-space:pre-wrap;font:14px/1.9 var(--font-body);color:#e8ebf0}
 .order-done{display:flex;gap:12px;padding:16px;border-radius:14px;background:#afe9501a;border:1px solid #afe95055;color:#def6b6}
 .order-done svg{flex:none;color:#afe950;margin-top:3px}
 .order-done strong{display:block;font-size:16px}
@@ -76,19 +60,20 @@
 
 @media (max-width:1000px){
   .order-grid{grid-template-columns:minmax(0,1fr)}
-  .order-summary{position:static;order:2}
-  .order-summary dl{grid-template-columns:1fr 1fr;column-gap:16px}
-}
+  .order-summary{position:static}
+  }
 @media (max-width:700px){
-  .order{padding:40px 0 50px}
-  .order-wrap{width:calc(100% - 24px)}
+  .order{padding:24px 0 50px}
+  .order-wrap{width:calc(100% - 32px)}
+  .order-swatch{min-height:110px}
+  .order-actions>*{flex:1 1 100%}
+  .order-head h1{font-size:25px}
+  .order-packages p{line-height:1.8}
+  .order-packages label{padding:14px 16px}
   .order-form{padding:16px}
   .order-packages{grid-template-columns:1fr}
-  .order-steps button{flex-direction:column;gap:4px;padding:8px 4px;font-size:13px;text-align:center}
-  .order-two{grid-template-columns:1fr}
-  .order-summary dl{grid-template-columns:1fr}
-  .order-nav .order-primary{flex:1}
-}
+    .order-two{grid-template-columns:1fr}
+  }
 .order-more{margin:16px 0 4px;border:1px solid #232a33;border-radius:12px;padding:0 14px}
 .order-more>summary{cursor:pointer;padding:12px 0;color:#c9d1d9;font-weight:700;font-size:14px;list-style:none}
 .order-more>summary::-webkit-details-marker{display:none}

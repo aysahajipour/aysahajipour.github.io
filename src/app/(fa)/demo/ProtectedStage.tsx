@@ -146,12 +146,11 @@ export default function ProtectedStage({ brand, device, children }: { brand: str
         </div>
         <div ref={markRef} className="ps-mark" aria-hidden="true" style={tile ? { backgroundImage: `url("${tile}")` } : undefined} />
       </div>
-      <div className="ps-ribbon"><span>پیش‌نمایش اختصاصی طرح شما در <b>LIMESTACK.DEV</b></span><a href="#request">سفارش همین طرح <ArrowUpLeft size={15} /></a></div>
       {msg && <div className="ps-shield" role="alert">
         <EyeOff size={30} />
         <strong>{msg.title}</strong>
         <p>{msg.text}</p>
-        <a href="#request" className="ps-order">سفارش همین طرح <ArrowUpLeft size={16} /></a>
+        <a href="#order" className="ps-order">سفارش همین طرح <ArrowUpLeft size={16} /></a>
       </div>}
     </div>
   </div>;

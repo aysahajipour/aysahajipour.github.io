@@ -1,25 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowUp, ArrowUpLeft, Check, Copy, ImagePlus, LayoutTemplate, Monitor, Palette, RotateCcw, Smartphone, Sparkles, Type, Upload, Wrench, X } from "lucide-react";
+import { ArrowLeft, Check, Copy, ExternalLink, ImagePlus, Maximize2, Monitor, RotateCcw, Smartphone, Upload, X } from "lucide-react";
 import SitePreview, { type PreviewConfig } from "./SitePreview";
 import ProtectedStage from "./ProtectedStage";
-import TechPreferencePicker from "./TechPreferencePicker";
 import DemoOrder from "./DemoOrder";
-import { requestedTechOptions } from "@/lib/tech";
+import { PickIntro, StudioFrame, TemplateGrid, type Step } from "./StudioChrome";
+import { demoBySlug, demoSite } from "@/lib/demos";
 import { getBackend } from "@/lib/panel/backend";
 import { accentPresets, businesses, businessOrder, cornerLabels, layoutLabels, surfaceLabels, type Business, type Corners, type HeroLayout, type Surface } from "./demoContent";
 import "./studio.css";
 
-type Tab = "template" | "brand" | "text" | "tech";
-const tabs: { id: Tab; label: string; icon: typeof Palette }[] = [
-  { id: "template", label: "قالب", icon: LayoutTemplate },
-  { id: "brand", label: "برند و رنگ", icon: Palette },
-  { id: "text", label: "متن‌ها", icon: Type },
-  { id: "tech", label: "فناوری", icon: Wrench },
-];
+/**
+ * Where the visitor is, kept in the URL hash so the phone's back button goes one step back:
+ * #pick → #edit (→ #view, the preview on the whole screen) → #order.
+ */
+type Place = Step | "view";
+function readPlace(): Place {
+  const hash = window.location.hash.slice(1);
+  if (hash === "pick" || hash === "edit" || hash === "view" || hash === "order") return hash;
+  if (hash === "request") return "order"; // links from before the steps
+  return new URLSearchParams(window.location.search).has("business") ? "edit" : "pick";
+}
 
 const hex = /^#[0-9a-f]{6}$/i;
 const pick = <T extends string>(value: string | null, options: readonly T[], fallback: T): T => options.includes(value as T) ? value as T : fallback;
@@ -28,8 +31,8 @@ const MAX_UPLOAD = 6 * 1024 * 1024;
 
 type Texts = { brand: string; headline: string; subline: string; cta: string; city: string; phone: string };
 const emptyTexts: Texts = { brand: "", headline: "", subline: "", cta: "", city: "", phone: "" };
-const textFields: { key: keyof Texts; label: string; max: number; multiline?: boolean }[] = [
-  { key: "brand", label: "نام کسب‌وکار", max: 30 },
+/** Optional texts, under "more settings"; the name has its own field at the top. */
+const textFields: { key: Exclude<keyof Texts, "brand">; label: string; max: number; multiline?: boolean }[] = [
   { key: "headline", label: "تیتر اصلی", max: 60 },
   { key: "subline", label: "توضیح زیر تیتر", max: 160, multiline: true },
   { key: "cta", label: "متن دکمهٔ اصلی", max: 24 },
@@ -49,17 +52,42 @@ export default function DemoBuilder() {
   const [imageIndex, setImageIndex] = useState(() => Math.min(2, Math.max(0, Number(params.get("img")) || 0)));
   const [customImage, setCustomImage] = useState<{ url: string; name: string } | null>(null);
   const [logo, setLogo] = useState<{ url: string; name: string } | null>(null);
-  const [selectedTech, setSelectedTech] = useState<string[]>(() => (params.get("tech") || "").split(",").filter(item => requestedTechOptions.some(option => option === item)));
   const [uploadError, setUploadError] = useState("");
-  const [tab, setTab] = useState<Tab>("template");
+  // The builder renders only in the browser (it reads the URL), so the first render already knows the place.
+  const [place, setPlace] = useState<Place>(readPlace);
   // The builder renders only in the browser (it reads the URL), so the first render can already pick the
   // phone frame on small screens instead of switching after mount (that switch was a layout shift).
   const [device, setDevice] = useState<"desktop" | "mobile">(() => typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches ? "mobile" : "desktop");
   const [copied, setCopied] = useState(false);
-  const [showJump, setShowJump] = useState(false);
-  const previewRef = useRef<HTMLElement>(null);
-  const previewVisible = useRef(true);
-  const mounted = useRef(false);
+  const step: Step = place === "view" ? "edit" : place;
+
+  useEffect(() => {
+    if (window.location.hash !== `#${place}`) window.history.replaceState(window.history.state, "", `#${place}`);
+    const sync = () => setPlace(readPlace());
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => { window.removeEventListener("popstate", sync); window.removeEventListener("hashchange", sync); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const shown = useRef(step);
+  useEffect(() => {
+    if (shown.current === step) return;
+    shown.current = step;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [step]);
+  // The page behind the full-screen preview stays put; Escape closes it like the back button does.
+  useEffect(() => {
+    if (place !== "view") return;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") go("edit"); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.documentElement.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+  }, [place]);
+  function go(next: Place) {
+    if (next === place) return;
+    window.history.pushState(window.history.state, "", `#${next}`);
+    setPlace(next);
+  }
 
   useEffect(() => () => { if (customImage) URL.revokeObjectURL(customImage.url); }, [customImage]);
   useEffect(() => () => { if (logo) URL.revokeObjectURL(logo.url); }, [logo]);
@@ -94,13 +122,13 @@ export default function DemoBuilder() {
     const item = { url: URL.createObjectURL(file), name: file.name };
     if (kind === "logo") setLogo(item); else setCustomImage(item);
   }
-  function reset() { setTexts(emptyTexts); setAccent(null); setLayout(null); setSurface(null); setCorners("soft"); setImageIndex(0); setCustomImage(null); setLogo(null); setSelectedTech([]); setUploadError(""); }
+  function reset() { setTexts(emptyTexts); setAccent(null); setLayout(null); setSurface(null); setCorners("soft"); setImageIndex(0); setCustomImage(null); setLogo(null); setUploadError(""); }
   /** The current settings as a shareable URL (uploads stay in the browser and are never part of it). */
   function settingsUrl() {
     const url = new URL(window.location.href);
     url.search = "";
     url.hash = "";
-    const entries: [string, string][] = [["business", business], ["name", texts.brand], ["headline", texts.headline], ["subline", texts.subline], ["cta", texts.cta], ["city", texts.city], ["phone", texts.phone], ["accent", accent || ""], ["layout", layout || ""], ["surface", surface || ""], ["corners", corners === "soft" ? "" : corners], ["img", imageIndex ? String(imageIndex) : ""], ["tech", selectedTech.join(",")]];
+    const entries: [string, string][] = [["business", business], ["name", texts.brand], ["headline", texts.headline], ["subline", texts.subline], ["cta", texts.cta], ["city", texts.city], ["phone", texts.phone], ["accent", accent || ""], ["layout", layout || ""], ["surface", surface || ""], ["corners", corners === "soft" ? "" : corners], ["img", imageIndex ? String(imageIndex) : ""]];
     for (const [key, value] of entries) if (value.trim()) url.searchParams.set(key, value.trim());
     return url;
   }
@@ -118,7 +146,7 @@ export default function DemoBuilder() {
     setCopied(true); window.setTimeout(() => setCopied(false), 2500);
   }
   // Keep the address bar in step with the settings, so a reload or a shared link shows the same design.
-  const settingsKey = JSON.stringify([business, texts, accent, layout, surface, corners, imageIndex, selectedTech]);
+  const settingsKey = JSON.stringify([business, texts, accent, layout, surface, corners, imageIndex]);
   useEffect(() => {
     const id = window.setTimeout(() => {
       const url = settingsUrl();
@@ -150,121 +178,94 @@ export default function DemoBuilder() {
     return () => { cancelled = true; window.clearTimeout(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settingsKey]);
-  // On narrow screens the preview sits above the controls: after a change made out of its view, offer a jump back to it.
-  useEffect(() => {
-    const el = previewRef.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => { previewVisible.current = e.isIntersecting; if (e.isIntersecting) setShowJump(false); }, { threshold: 0.15 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!mounted.current) { mounted.current = true; return; }
-    if (window.matchMedia("(max-width: 1000px)").matches && !previewVisible.current) setShowJump(true);
-  }, [settingsKey, customImage, logo]);
-  function jumpToPreview() {
-    setShowJump(false);
-    previewRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    (previewRef.current?.querySelector(".ps-scroll") as HTMLElement | null)?.focus({ preventScroll: true });
-  }
-  /** Business types behave as one radio group: arrows move the choice, Tab leaves the group. */
-  function onBizKey(event: React.KeyboardEvent<HTMLButtonElement>) {
-    const i = businessOrder.indexOf(business);
-    const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
-    const forward = ["ArrowDown", rtl ? "ArrowLeft" : "ArrowRight"], back = ["ArrowUp", rtl ? "ArrowRight" : "ArrowLeft"];
-    let next = i;
-    if (forward.includes(event.key)) next = (i + 1) % businessOrder.length;
-    else if (back.includes(event.key)) next = (i - 1 + businessOrder.length) % businessOrder.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = businessOrder.length - 1;
-    else return;
-    event.preventDefault();
-    changeBusiness(businessOrder[next]);
-    (event.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();
-  }
+  const sample = demoBySlug(business);
 
-  return <main className="studio builder-page">
-    <header className="studio-header"><div className="studio-header-inner">
-      <Link prefetch={false} href="/" className="studio-back"><ArrowLeft size={17} /> بازگشت به سایت</Link>
-      <span className="studio-label">استودیوی دموی زنده</span>
-      <a href="#request" className="studio-header-cta">سفارش طرح <ArrowUpLeft size={16} /></a>
-    </div></header>
+  return <StudioFrame step={step} onStep={go}>
+    {step === "pick" && <section className="studio-page">
+      <PickIntro />
+      <TemplateGrid current={params.get("business") ? business : undefined} onPick={next => { if (next !== business) changeBusiness(next); go("edit"); }} />
+    </section>}
 
-    <section className="studio-intro">
-      <span className="studio-kicker"><Sparkles size={15} /> قبل از سفارش، سایتت را ببین</span>
-      <h1>سایت کسب‌وکارت را <em>زنده طراحی کن.</em></h1>
-      <p>قالب را انتخاب کن، اسم، لوگو، رنگ، عکس و متن‌ها را عوض کن و نتیجه را همان لحظه روی یک سایت کامل ببین. وقتی پسندیدی، همین تنظیمات را برای ساخت نسخهٔ واقعی بفرست.</p>
-    </section>
+    {step === "edit" && <section className="studio-page studio-edit">
+      <header className="studio-title">
+        <h1>اسم و رنگت را بگذار</h1>
+        <p>سایت {sample?.name}. هر چیزی را عوض کنی، همان لحظه در پیش‌نمایش می‌بینی.</p>
+      </header>
 
-    <div className="studio-grid">
-      <aside className="studio-panel" aria-label="تنظیمات دمو">
-        <div className="studio-tabs" role="tablist">{tabs.map(item => { const Icon = item.icon; return <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} className={tab === item.id ? "active" : ""} onClick={() => { setTab(item.id); setUploadError(""); }}><Icon size={16} />{item.label}</button>; })}</div>
-
-        {tab === "template" && <div className="studio-group" role="tabpanel">
-          <h2 id="studio-biz-title">نوع کسب‌وکار</h2>
-          <div className="studio-biz" role="radiogroup" aria-labelledby="studio-biz-title">{businessOrder.map(key => { const b = businesses[key]; const Icon = b.icon; const on = business === key; return <button key={key} type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} className={on ? "active" : ""} onKeyDown={onBizKey} onClick={() => changeBusiness(key)}><Icon size={18} aria-hidden="true" /><span>{b.label}</span>{on && <Check size={14} aria-hidden="true" />}</button>; })}</div>
-          <h2>عکس اصلی</h2>
-          <div className="studio-images">
-            {content.images.map((img, i) => <button key={img.src} type="button" aria-pressed={!customImage && imageIndex === i} className={!customImage && imageIndex === i ? "active" : ""} onClick={() => { setCustomImage(null); setImageIndex(i); setUploadError(""); }} style={{ backgroundImage: `url("${img.src.replace(".webp", "-thumb.webp")}")` }}><span>{img.label}</span></button>)}
-            <label className={customImage ? "studio-upload-tile active" : "studio-upload-tile"}><ImagePlus size={18} /><span>{customImage ? "عکس شما" : "عکس خودت"}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => readUpload(e, "image")} /></label>
+      <div className="studio-basics">
+        <label className="studio-field"><span>اسم کسب‌وکارت</span>
+          <input value={texts.brand} maxLength={30} placeholder={`مثلاً ${content.name}`} autoComplete="organization" enterKeyHint="done" onChange={e => setText("brand", e.target.value)} />
+        </label>
+        <div className="studio-field"><span id="studio-color">رنگ اصلی</span>
+          <div className="studio-colors" role="group" aria-labelledby="studio-color">
+            {accentPresets.map(color => <button key={color} type="button" aria-label={`رنگ ${color}`} aria-pressed={config.accent === color} style={{ background: color }} onClick={() => setAccent(color)} />)}
+            <label className="studio-color-input"><input type="color" value={config.accent} onChange={e => setAccent(e.target.value)} /><span>رنگ دیگر</span></label>
           </div>
-          <h2>چیدمان صفحهٔ اول</h2>
-          <div className="studio-seg">{(Object.keys(layoutLabels) as HeroLayout[]).map(key => <button key={key} type="button" aria-pressed={config.layout === key} className={config.layout === key ? "active" : ""} onClick={() => setLayout(key)}>{layoutLabels[key]}</button>)}</div>
-        </div>}
-
-        {tab === "brand" && <div className="studio-group" role="tabpanel">
-          <h2>لوگو</h2>
-          <div className="studio-logo-row">
-            <label className="studio-upload"><Upload size={18} /><span>{logo ? logo.name : "آپلود لوگو (PNG یا SVG)"}</span><input type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg" onChange={e => readUpload(e, "logo")} /></label>
-            {logo && <button type="button" className="studio-icon-btn" onClick={() => setLogo(null)} aria-label="حذف لوگو"><X size={16} /></button>}
-          </div>
-          <p className="studio-hint">بدون لوگو، یک نشانهٔ ساده با رنگ برند نمایش داده می‌شود.</p>
-          <h2>رنگ برند</h2>
-          <div className="studio-colors">
-            {accentPresets.map(color => <button key={color} type="button" aria-label={`رنگ ${color}`} aria-pressed={config.accent === color} className={config.accent === color ? "active" : ""} style={{ background: color }} onClick={() => setAccent(color)} />)}
-            <label className="studio-color-input" title="رنگ دلخواه"><input type="color" value={config.accent} onChange={e => setAccent(e.target.value)} /><span>دلخواه</span></label>
-          </div>
-          <h2>زمینهٔ سایت</h2>
-          <div className="studio-seg">{(Object.keys(surfaceLabels) as Surface[]).map(key => <button key={key} type="button" aria-pressed={config.surface === key} className={config.surface === key ? `active surf-${key}` : `surf-${key}`} onClick={() => setSurface(key)}><i />{surfaceLabels[key]}</button>)}</div>
-          <h2>گوشه‌ها</h2>
-          <div className="studio-seg">{(Object.keys(cornerLabels) as Corners[]).map(key => <button key={key} type="button" aria-pressed={corners === key} className={corners === key ? `active corner-${key}` : `corner-${key}`} onClick={() => setCorners(key)}><i />{cornerLabels[key]}</button>)}</div>
-        </div>}
-
-        {tab === "text" && <div className="studio-group studio-fields" role="tabpanel">
-          {textFields.map(field => {
-            const placeholder = field.key === "brand" ? content.name : field.key === "headline" ? content.headline : field.key === "subline" ? content.subline : field.key === "cta" ? content.cta : field.key === "city" ? "مثلاً تهران" : "مثلاً ۰۲۱-۱۲۳۴۵۶۷۸";
-            return <label key={field.key}><span>{field.label}<small>{texts[field.key].length}/{field.max}</small></span>
-              {field.multiline ? <textarea rows={3} value={texts[field.key]} maxLength={field.max} placeholder={placeholder} onChange={e => setText(field.key, e.target.value)} /> : <input value={texts[field.key]} maxLength={field.max} placeholder={placeholder} onChange={e => setText(field.key, e.target.value)} />}
-            </label>;
-          })}
-        </div>}
-
-        {tab === "tech" && <div className="studio-group" role="tabpanel"><TechPreferencePicker selected={selectedTech} onChange={setSelectedTech} /></div>}
-
-        {uploadError && <p className="studio-error" role="alert">{uploadError}</p>}
-        <div className="studio-panel-foot">
-          <button type="button" className="studio-reset" onClick={reset}><RotateCcw size={14} /> بازنشانی</button>
-          <a href="#request" className="studio-order">این طرح را برایم بساز <ArrowUpLeft size={16} /></a>
         </div>
-      </aside>
+        <div className="studio-field"><span id="studio-photo">عکس</span>
+          <div className="studio-images" role="group" aria-labelledby="studio-photo">
+            {content.images.map((img, i) => <button key={img.src} type="button" aria-label={img.label} aria-pressed={!customImage && imageIndex === i} onClick={() => { setCustomImage(null); setImageIndex(i); setUploadError(""); }} style={{ backgroundImage: `url("${img.src.replace(".webp", "-thumb.webp")}")` }} />)}
+            <label className={customImage ? "studio-upload-tile active" : "studio-upload-tile"}><ImagePlus size={18} aria-hidden="true" /><span>{customImage ? "عکس تو" : "عکس خودم"}</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => readUpload(e, "image")} /></label>
+          </div>
+        </div>
+        {uploadError && <p className="studio-error" role="alert">{uploadError}</p>}
+      </div>
 
-      <section ref={previewRef} className="studio-preview" id="preview" aria-label="پیش‌نمایش">
+      <section className={place === "view" ? "studio-preview is-full" : "studio-preview"} aria-label="پیش‌نمایش سایت">
         <div className="studio-toolbar">
-          <span className="studio-live"><i /> پیش‌نمایش زنده • {content.label}</span>
-          <div className="studio-tools">
-            <button type="button" className={device === "desktop" ? "active" : ""} aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}><Monitor size={17} aria-hidden="true" /><span>دسکتاپ</span></button>
-            <button type="button" className={device === "mobile" ? "active" : ""} aria-pressed={device === "mobile"} onClick={() => setDevice("mobile")}><Smartphone size={17} aria-hidden="true" /><span>موبایل</span></button>
-            <button type="button" className="studio-copy" onClick={copyLink}>{copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}<span>{copied ? "کپی شد" : "کپی لینک"}</span></button>
-            {savedAt !== "idle" && <span className="studio-saved" role="status">{savedAt === "saving" ? "در حال ذخیره…" : <><Check size={14} aria-hidden="true" /> در حسابت ذخیره شد</>}</span>}
+          <strong>پیش‌نمایش</strong>
+          <div className="studio-tools studio-devices">
+            <button type="button" aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}><Monitor size={17} aria-hidden="true" />کامپیوتر</button>
+            <button type="button" aria-pressed={device === "mobile"} onClick={() => setDevice("mobile")}><Smartphone size={17} aria-hidden="true" />موبایل</button>
+          </div>
+          <div className="studio-tools studio-full-toggle">
+            {place === "view"
+              ? <button type="button" onClick={() => go("edit")}><X size={17} aria-hidden="true" />بستن</button>
+              : <button type="button" onClick={() => go("view")}><Maximize2 size={16} aria-hidden="true" />تمام‌صفحه</button>}
           </div>
         </div>
         <ProtectedStage brand={config.brand} device={device}><SitePreview config={config} /></ProtectedStage>
-        <p className="studio-note">نسخهٔ نمایشی است و ذخیره یا چاپ نمی‌شود. عکس و لوگوی شما فقط در همین مرورگر می‌ماند.</p>
       </section>
-    </div>
 
-    {showJump && <button type="button" className="studio-jump" onClick={jumpToPreview}>نمایش پیش‌نمایش <ArrowUp size={16} aria-hidden="true" /></button>}
-    <DemoOrder config={config} tech={selectedTech} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} settings={orderLink} />
-    <footer className="studio-footer"><Link prefetch={false} href="/" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>limestack.dev</Link><span>استودیوی دموی زندهٔ طراحی سایت</span></footer>
-  </main>;
+      <details className="studio-more">
+        <summary>تنظیمات بیشتر <small>لوگو، متن‌ها و چیدمان؛ اختیاری</small></summary>
+        <div className="studio-field"><span>لوگو</span>
+          <div className="studio-logo-row">
+            <label className="studio-upload"><Upload size={18} aria-hidden="true" /><span>{logo ? logo.name : "انتخاب فایل لوگو"}</span><input type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg" onChange={e => readUpload(e, "logo")} /></label>
+            {logo && <button type="button" className="studio-icon-btn" onClick={() => setLogo(null)} aria-label="حذف لوگو"><X size={16} /></button>}
+          </div>
+        </div>
+        {uploadError && <p className="studio-error" role="alert">{uploadError}</p>}
+        {textFields.map(field => {
+          const placeholder = field.key === "city" ? "مثلاً تهران" : field.key === "phone" ? "مثلاً ۰۲۱-۱۲۳۴۵۶۷۸" : content[field.key];
+          return <label className="studio-field" key={field.key}><span>{field.label}</span>
+            {field.multiline ? <textarea rows={3} value={texts[field.key]} maxLength={field.max} placeholder={placeholder} onChange={e => setText(field.key, e.target.value)} /> : <input value={texts[field.key]} maxLength={field.max} placeholder={placeholder} onChange={e => setText(field.key, e.target.value)} />}
+          </label>;
+        })}
+        <Choice label="چیدمان بالای صفحه" options={layoutLabels} value={config.layout} onChange={setLayout} />
+        <Choice label="زمینه" options={surfaceLabels} value={config.surface} onChange={setSurface} />
+        <Choice label="گوشه‌ها" options={cornerLabels} value={corners} onChange={setCorners} />
+        <div className="studio-more-foot">
+          <button type="button" onClick={copyLink}>{copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}{copied ? "کپی شد" : "کپی لینک طرح"}</button>
+          <button type="button" onClick={reset}><RotateCcw size={15} aria-hidden="true" />از اول</button>
+        </div>
+      </details>
+
+      <div className="studio-next">
+        <button type="button" className="studio-main" onClick={() => go("order")}>پسندیدم، ادامه <ArrowLeft size={18} aria-hidden="true" /></button>
+        <a href={demoSite(business)} target="_blank" className="studio-alt">نمونه‌ی کامل <ExternalLink size={16} aria-hidden="true" /></a>
+        {savedAt !== "idle" && <span className="studio-saved" role="status">{savedAt === "saving" ? "در حال ذخیره…" : <><Check size={14} aria-hidden="true" /> در حسابت ذخیره شد</>}</span>}
+      </div>
+    </section>}
+
+    {/* Stays mounted, so notes and choices survive going back to change the look. */}
+    <div hidden={step !== "order"}><DemoOrder config={config} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} settings={orderLink} onEdit={() => go("edit")} /></div>
+  </StudioFrame>;
+}
+
+/** One choice out of a few named options. */
+function Choice<T extends string>({ label, options, value, onChange }: { label: string; options: Record<T, string>; value: T; onChange: (value: T) => void }) {
+  return <div className="studio-field"><span>{label}</span>
+    <div className="studio-seg" role="group" aria-label={label}>{(Object.keys(options) as T[]).map(key => <button key={key} type="button" aria-pressed={value === key} onClick={() => onChange(key)}>{options[key]}</button>)}</div>
+  </div>;
 }

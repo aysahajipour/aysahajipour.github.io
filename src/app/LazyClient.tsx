@@ -7,14 +7,12 @@ import type { Dictionary, Locale } from "@/i18n";
 const PixelCursor = dynamic(() => import("./PixelCursor"), { ssr: false });
 const HeroVoxelLogo = dynamic(() => import("./HeroVoxelLogo"), { ssr: false });
 const StudioEffects = dynamic(() => import("./StudioEffects"), { ssr: false });
-type ShowcaseProps = { t: Dictionary["showcase"]; lang: Locale; initialIndex?: number };
 type ServicesProps = { t: Dictionary["services"]; kicker: string; lang: Locale; initialIndex?: number };
 
 /**
  * Keeps the server-rendered HTML (children) until the block is near the viewport or the visitor
  * touches it, then swaps in the interactive version once its script has loaded, so nothing flashes.
- * The text stays in the HTML for search engines, and the scripts (motion for the concept stage)
- * load off the critical path. A tab clicked before the swap is remembered through its data-index,
+ * The text stays in the HTML for search engines, and the scripts load off the critical path. A tab clicked before the swap is remembered through its data-index,
  * and keyboard focus is put back on the same element afterwards.
  */
 function useDeferred<P>(load: () => Promise<{ default: ComponentType<P> }>) {
@@ -49,13 +47,7 @@ function useDeferred<P>(load: () => Promise<{ default: ComponentType<P> }>) {
   return { ref, Comp, picked, handlers };
 }
 
-const loadShowcase = () => import("./HomeShowcase");
 const loadServices = () => import("./ServicesShowcase");
-
-export function LazyHomeShowcase({ t, lang, children }: { t: Dictionary["showcase"]; lang: Locale; children: ReactNode }) {
-  const { ref, Comp, picked, handlers } = useDeferred<ShowcaseProps>(loadShowcase);
-  return <div ref={ref} {...handlers}>{Comp ? <Comp t={t} lang={lang} initialIndex={picked ?? 2}/> : children}</div>;
-}
 
 export function LazyServicesShowcase({ t, kicker, lang, children }: { t: Dictionary["services"]; kicker: string; lang: Locale; children: ReactNode }) {
   const { ref, Comp, picked, handlers } = useDeferred<ServicesProps>(loadServices);
