@@ -89,7 +89,7 @@ export default function FreePage() {
         <p>طراحی سایت اختصاصی، فروشگاه آنلاین، نوبت‌دهی و چت‌بات هوش مصنوعی. قبل از سفارش، دموی سایتت را همین حالا ببین.</p>
         <div className="free-cta-row">
           <Link prefetch={false} className="free-btn" href="/demo/">ساخت دموی رایگان</Link>
-          <a className="free-btn free-btn-ghost" href="/#project-brief">شروع پروژه</a>
+          <Link prefetch={false} className="free-btn free-btn-ghost" href="/price/">هزینه‌ی سایتت را حساب کن</Link>
           <a className="free-btn free-btn-ghost" href={site.whatsapp} target="_blank" rel="noopener noreferrer">واتساپ</a>
         </div>
       </section>
