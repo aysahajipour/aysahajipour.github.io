@@ -42,49 +42,70 @@ const jsonLd = {
   ],
 };
 
+const dirOf = (text: string) => (/[\u0600-\u06FF]/.test(text) ? "rtl" : "ltr");
+
+/** Isolates each Latin run, so lists like "CSS، JavaScript، Git" keep their right-to-left order. */
+function Mixed({ text }: { text: string }) {
+  return text.split(/([A-Za-z](?:[\w.+#/:()-]| (?=[A-Za-z\d+]))*)/).map((part, i) => (i % 2 ? <bdi key={i}>{part}</bdi> : part));
+}
+
+/** DMs link straight to one sheet (/free/#roadmap): show that sheet's text without another tap. */
+const openLinkedSheet = `(function(){function o(){var c=location.hash.length>1&&document.getElementById(location.hash.slice(1));var d=c&&c.querySelector("details");if(d)d.open=true}o();addEventListener("hashchange",o)})()`;
+
 export default function FreePage() {
   return (
     <main className="free" dir="rtl" lang="fa">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="free-nav" aria-label="ناوبری">
         <Link prefetch={false} href="/">limestack.dev</Link>
-        <Link prefetch={false} href="/challenges/">چالش‌ها با جواب</Link>
+        <Link prefetch={false} href="/challenges/">چالش‌ها</Link>
         {site.instagram && <a href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
       </nav>
       <header className="free-head">
         <span className="free-kicker">رایگان · فارسی · قابل دانلود</span>
         <h1>چیت‌شیت‌های <em>برنامه‌نویسی</em></h1>
         <p>همان چیت‌شیت‌هایی که در ریلزهای اینستاگرام ساختیم، این‌جا یک‌جا. روی هرکدام بزن تا بزرگ شود، یا دانلودش کن و در گالری نگه دار.</p>
-        <ul className="free-index">{cheatSheets.map(c => <li key={c.id}><a href={`#${c.id}`}>{c.keyword}</a></li>)}</ul>
+        <ul className="free-index" id="all">{cheatSheets.map(c => <li key={c.id}><a href={`#${c.id}`}>{c.keyword}</a></li>)}</ul>
       </header>
       <section className="free-grid" aria-label="چیت‌شیت‌ها">
-        {cheatSheets.map(c => (
-          <article key={c.id} id={c.id} className="free-card">
-            <a href={`/free/${c.id}.jpg`} target="_blank" rel="noopener" className="free-img">
-              <img src={`/free/${c.id}.jpg`} alt={c.title} width={1080} height={1350} loading="lazy" decoding="async"/>
-            </a>
-            <div className="free-body">
-              <span className="free-tag" dir="ltr">{c.keyword}</span>
-              <h2>{c.title}</h2>
-              <p>{c.summary}</p>
-              {c.items && (
-                <details className="free-text">
-                  <summary>متن چیت‌شیت</summary>
-                  <ul>
-                    {c.items.map(([term, text, example]) => (
-                      <li key={term + example}><b dir={/[\u0600-\u06FF]/.test(term) ? "rtl" : "ltr"}>{term}</b> {text} <code dir="ltr">{example}</code></li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-              <div className="free-actions">
-                <a className="free-btn" href={`/free/${c.id}.jpg`} download={`limestack-${c.id}.jpg`}>دانلود</a>
-                <span className="free-meta">{c.tags}</span>
+        {cheatSheets.map(c => {
+          const List = c.ordered ? "ol" : "ul";
+          return (
+            <article key={c.id} id={c.id} className="free-card">
+              <div className="free-top">
+                <div className="free-row">
+                  <span className="free-tag" dir="ltr">{c.keyword}</span>
+                  <a className="free-all" href="#all">همه‌ی چیت‌شیت‌ها ↑</a>
+                </div>
+                <h2><Mixed text={c.title}/></h2>
+                <p><Mixed text={c.summary}/></p>
               </div>
-            </div>
-          </article>
-        ))}
+              <a href={`/free/${c.id}.jpg`} target="_blank" rel="noopener" className="free-img">
+                <img src={`/free/${c.id}.jpg`} alt={c.title} width={1080} height={1350} loading="lazy" decoding="async"/>
+              </a>
+              <div className="free-body">
+                <div className="free-actions">
+                  <a className="free-btn" href={`/free/${c.id}.jpg`} download={`limestack-${c.id}.jpg`}>دانلود عکس</a>
+                  <span className="free-meta">{c.tags}</span>
+                </div>
+                <details className="free-text" suppressHydrationWarning>
+                  <summary>{c.ordered ? "مرحله‌ها به‌صورت متن" : "متن چیت‌شیت"}</summary>
+                  <List>
+                    {c.items.map(([term, text, example]) => (
+                      <li key={term + example}>
+                        <b dir={dirOf(term)}>{term}</b>
+                        <code dir={dirOf(example)}>{example}</code>
+                        <span><Mixed text={text}/></span>
+                      </li>
+                    ))}
+                  </List>
+                </details>
+              </div>
+            </article>
+          );
+        })}
       </section>
+      <script dangerouslySetInnerHTML={{ __html: openLinkedSheet }} />
       <section className="free-cta">
         <h2>برای کسب‌وکارت سایت می‌خواهی؟</h2>
         <p>طراحی سایت اختصاصی، فروشگاه آنلاین، نوبت‌دهی و چت‌بات هوش مصنوعی. قبل از سفارش، دموی سایتت را همین حالا ببین.</p>
