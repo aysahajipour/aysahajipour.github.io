@@ -1,0 +1,128 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { packages, formatToman, type PackageId } from "@/lib/packages";
+
+type Opt<T extends string> = { id: T; label: string; icon: string };
+
+const kinds: Opt<string>[] = [
+  { id: "cafe", label: "کافه یا رستوران", icon: "☕" },
+  { id: "shop", label: "فروشگاه", icon: "🛍️" },
+  { id: "beauty", label: "سالن زیبایی یا کلینیک", icon: "💅" },
+  { id: "service", label: "شرکت یا خدمات", icon: "🏢" },
+  { id: "personal", label: "شخصی یا نمونه‌کار", icon: "👤" },
+  { id: "other", label: "چیز دیگر", icon: "✨" },
+];
+
+type Goal = "intro" | "content" | "online";
+const goals: (Opt<Goal> & { hint: string })[] = [
+  { id: "intro", label: "فقط معرفی کسب‌وکار", icon: "📍", hint: "آدرس، خدمات، چند عکس و دکمه‌ی تماس" },
+  { id: "content", label: "سایت کامل که خودم به‌روزش کنم", icon: "📝", hint: "چند صفحه، وبلاگ و پنل مدیریت" },
+  { id: "online", label: "فروش، سفارش یا رزرو آنلاین", icon: "💳", hint: "پرداخت آنلاین، حساب مشتری و مدیریت سفارش‌ها" },
+];
+
+type Extra = "lang" | "ai" | "seo" | "pay";
+const extras: Opt<Extra>[] = [
+  { id: "lang", label: "دو زبانه (مثلاً فارسی و انگلیسی)", icon: "🌐" },
+  { id: "seo", label: "دیده شدن در گوگل (سئوی کامل)", icon: "🔎" },
+  { id: "pay", label: "درگاه پرداخت", icon: "💳" },
+  { id: "ai", label: "چت‌بات هوش مصنوعی که جواب مشتری را بدهد", icon: "🤖" },
+];
+
+const speeds: Opt<"normal" | "rush">[] = [
+  { id: "normal", label: "عجله‌ای ندارم", icon: "🐢" },
+  { id: "rush", label: "هر چه زودتر", icon: "⚡" },
+];
+
+/** The smallest tier that covers what was picked: each tier includes everything in the one before. */
+function tierFor(goal: Goal, picked: Extra[]): PackageId {
+  if (goal === "online" || picked.includes("ai") || picked.includes("pay")) return "platform";
+  if (goal === "content" || picked.includes("lang") || picked.includes("seo")) return "business";
+  return "landing";
+}
+
+export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: string; instagram: string }) {
+  const [kind, setKind] = useState<string | null>(null);
+  const [goal, setGoal] = useState<Goal | null>(null);
+  const [picked, setPicked] = useState<Extra[]>([]);
+  const [speed, setSpeed] = useState<"normal" | "rush" | null>(null);
+
+  const done = kind && goal && speed;
+  const tier = goal ? tierFor(goal, picked) : null;
+  const pkg = tier ? packages.fa.items.find(i => i.id === tier)! : null;
+  const toggle = (e: Extra) => setPicked(p => (p.includes(e) ? p.filter(x => x !== e) : [...p, e]));
+
+  const summary = done && pkg
+    ? [
+        "سلام، از صفحه‌ی محاسبه‌ی هزینه می‌آیم.",
+        `کسب‌وکار: ${kinds.find(k => k.id === kind)!.label}`,
+        `نیاز: ${goals.find(g => g.id === goal)!.label}`,
+        picked.length ? `امکانات: ${picked.map(e => extras.find(x => x.id === e)!.label).join("، ")}` : "",
+        `زمان: ${speeds.find(s => s.id === speed)!.label}`,
+        `بسته‌ی پیشنهادی: ${pkg.name} (از ${formatToman(pkg.id, "fa")})`,
+      ].filter(Boolean).join("\n")
+    : "";
+  const waHref = whatsapp ? `${whatsapp}${whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent(summary)}` : "";
+
+  return (
+    <div className="calc">
+      <fieldset className="calc-step">
+        <legend><span>۱</span> چه کسب‌وکاری داری؟</legend>
+        <div className="calc-opts">
+          {kinds.map(o => (
+            <button type="button" key={o.id} aria-pressed={kind === o.id} onClick={() => setKind(o.id)}><i aria-hidden>{o.icon}</i>{o.label}</button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="calc-step">
+        <legend><span>۲</span> سایت قرار است چه کاری برایت بکند؟</legend>
+        <div className="calc-opts calc-opts-wide">
+          {goals.map(o => (
+            <button type="button" key={o.id} aria-pressed={goal === o.id} onClick={() => setGoal(o.id)}><i aria-hidden>{o.icon}</i><span>{o.label}<small>{o.hint}</small></span></button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="calc-step">
+        <legend><span>۳</span> این‌ها را هم می‌خواهی؟ <small>(اختیاری)</small></legend>
+        <div className="calc-opts">
+          {extras.map(o => (
+            <button type="button" key={o.id} aria-pressed={picked.includes(o.id)} onClick={() => toggle(o.id)}><i aria-hidden>{o.icon}</i>{o.label}</button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="calc-step">
+        <legend><span>۴</span> کی آماده باشد؟</legend>
+        <div className="calc-opts">
+          {speeds.map(o => (
+            <button type="button" key={o.id} aria-pressed={speed === o.id} onClick={() => setSpeed(o.id)}><i aria-hidden>{o.icon}</i>{o.label}</button>
+          ))}
+        </div>
+      </fieldset>
+
+      <section className={`calc-result${done ? " is-ready" : ""}`} aria-live="polite">
+        {done && pkg ? (
+          <>
+            <span className="free-kicker">بسته‌ی مناسب تو</span>
+            <h2>{pkg.name}</h2>
+            <p className="calc-price">از <strong>{formatToman(pkg.id, "fa")}</strong></p>
+            <p className="calc-time">⏱️ {pkg.time}{speed === "rush" ? " (برای تحویل زودتر، زمان‌بندی دقیق را با هم می‌چینیم)" : ""}</p>
+            <p>{pkg.summary}</p>
+            <ul>{pkg.base && <li><b>{pkg.base}</b></li>}{pkg.includes.map(i => <li key={i}>{i}</li>)}</ul>
+            <p className="calc-note">این قیمت شروع بسته است. قیمت قطعی پیش از شروع کار، کتبی اعلام می‌شود. {pkg.id === "platform" && "اگر کارت از این بزرگ‌تر است، رایگان بررسی‌اش می‌کنم."}</p>
+            <div className="free-cta-row">
+              <Link prefetch={false} className="free-btn" href="/demo/">اول دموی رایگان سایتت را ببین</Link>
+              {waHref && <a className="free-btn free-btn-ghost" href={waHref} target="_blank" rel="noopener noreferrer">ارسال همین خلاصه در واتساپ</a>}
+              <a className="free-btn free-btn-ghost" href={instagram} target="_blank" rel="noopener noreferrer">دایرکت اینستاگرام</a>
+            </div>
+          </>
+        ) : (
+          <p className="calc-wait">به سؤال‌ها جواب بده تا بسته‌ی مناسب و قیمتش این‌جا بیاید 👆</p>
+        )}
+      </section>
+    </div>
+  );
+}
