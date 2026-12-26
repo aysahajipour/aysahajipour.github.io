@@ -59,6 +59,7 @@ export default function FreePage() {
       <nav className="free-nav" aria-label="ناوبری">
         <Link prefetch={false} href="/">limestack.dev</Link>
         <Link prefetch={false} href="/challenges/">چالش‌ها</Link>
+        <Link prefetch={false} href="/code/">کدها</Link>
         {site.instagram && <a href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
       </nav>
       <header className="free-head">
