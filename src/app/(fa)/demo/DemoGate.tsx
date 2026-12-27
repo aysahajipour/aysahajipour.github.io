@@ -4,7 +4,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Check, LogIn, UserPlus } from "lucide-react";
 import { getBackend } from "@/lib/panel/backend";
 import { demoGateEnabled, demoSignupHref, hasDemoSession } from "@/lib/demoAccess";
-import { demoBySlug, demos, demoShot } from "@/lib/demos";
+import DemoCover from "../../DemoCover";
+import { demoBySlug, demos } from "@/lib/demos";
 import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
 import "./studio.css";
 import "./demo-gate.css";
@@ -54,8 +55,7 @@ function DemoTeaser({ checking }: { checking: boolean }) {
       <h1>سایت {chosen.name}</h1>
       <p>{chosen.does}</p>
     </header>
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className="demo-lock-shot" src={demoShot(chosen.slug)} alt={`تصویر سایت نمونه‌ی ${chosen.name}`} width={800} height={500} />
+    <div className="demo-lock-shot"><DemoCover slug={chosen.slug} /></div>
     {!checking && <div className="demo-lock-card">
       <h2>برای باز کردنش رایگان ثبت‌نام کن</h2>
       <p>کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.</p>

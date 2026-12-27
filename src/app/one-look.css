@@ -1,0 +1,58 @@
+/* What every page shares: the night tokens (day: neon-day.css), headline, main action, ground and header.
+   Loaded last by RootShell and by the 404 page, so a page only styles what is its own. */
+:root{--ct-bg:#0d0e1a;--ct-panel:#151728;--ct-raised:#1e2138;--ct-line:#30345a;--ct-text:#eef0ff;--ct-muted:#aeb4d6;--ct-lime:#5ad7ff;--ct-lime-soft:#a5eaff;--ct-amber:#b794ff;--ct-sky:#8ea2ff;
+  --sx-tag:#ff8ac6;--sx-attr:#b794ff;--sx-str:#6ff2c0;--sx-num:#8ea2ff;--sx-key:#ff7ac3;--sx-fn:#8ea2ff;
+  --look-headline:linear-gradient(100deg,#ff7ac3,#9b7bff 45%,#5ad7ff 85%);--look-ground:radial-gradient(70% 420px at 90% 0,#5ad7ff24,transparent),radial-gradient(70% 460px at 5% 140px,#ff7ac31f,transparent)}
+html:root[data-theme=light]{--look-headline:var(--day-headline);--look-ground:radial-gradient(70% 420px at 90% 0,#5ad7ff47,transparent),radial-gradient(70% 460px at 5% 140px,#ff7ac336,transparent)}
+
+/* Headlines */
+html:root :is(.p-auth-side h1 em,.studio-title h1 em,.not-found-title em,.sp-content h2 em,.legal h1 em){width:fit-content;font-style:normal;background:var(--look-headline);background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+
+/* Main actions */
+html:root body :is(.code-copy,.sp-primary,.not-found-page .v2-primary,.work-page .v2-primary,.studio-home .v2-primary,.concept-cta:not(.concept-cta-secondary)){border-color:transparent;background:linear-gradient(100deg,#d13a8e,#7c4dff 75%);color:#fff!important;box-shadow:0 12px 28px -14px #7c4dffcc}
+
+/* Grounds */
+html:root .studio{background:var(--look-ground),var(--ct-bg)}
+html:root .studio-header{background:color-mix(in srgb,var(--ct-bg) 84%,transparent);backdrop-filter:blur(12px)}
+html:root :is(html:has(.legal),body:has(.legal)){background:var(--ct-bg)}
+html:root:root main.legal{position:relative;background:none;color:var(--ct-text)}
+html:root body:has(.legal){background:var(--look-ground),var(--ct-bg)}
+html:root .legal a{color:var(--ct-lime)}
+
+/* Header of the text pages, as on the other simple pages */
+.legal .legal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--ct-line)}
+.legal .legal-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ct-text);font:600 16px var(--font-mono);text-decoration:none;direction:ltr}
+.legal-brand i{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--ct-lime);border-radius:10px;color:var(--ct-lime);font-size:13px;font-style:normal}.legal-brand b{color:var(--ct-lime)}
+.legal section{margin-top:16px;padding:4px 22px 16px;border:1px solid var(--ct-line);border-radius:16px;background:color-mix(in srgb,var(--ct-panel) 80%,transparent)}
+.legal section h2{margin-top:14px}
+html:root .theme-toggle{border-color:var(--ct-line);color:var(--ct-text)}html:root .theme-toggle:hover{border-color:var(--ct-lime);color:var(--ct-lime)}
+
+/* Panels: the brand mark and the headings match the site; each number takes one of the colours. */
+html:root .p-logo{direction:ltr;letter-spacing:0;font:600 15px var(--font-mono)}html:root .p-logo b{color:var(--p-cyan);font-weight:600}
+html:root .p-logo .p-logo-mark{border:1px solid var(--p-cyan);border-radius:10px;background:color-mix(in srgb,var(--p-cyan) 8%,transparent)!important;color:var(--p-cyan)!important;font-size:13px}
+html:root .p-side button.on{background:linear-gradient(90deg,color-mix(in srgb,var(--p-purple) 24%,transparent),color-mix(in srgb,var(--p-cyan) 16%,transparent));box-shadow:inset -3px 0 0 var(--p-purple)}
+html:root .p-stats>div{--c:var(--p-cyan);border-color:color-mix(in srgb,var(--c) 38%,var(--p-line));background:radial-gradient(100% 120% at 100% 0,color-mix(in srgb,var(--c) 14%,transparent),transparent),var(--p-card)}
+html:root .p-stats>div:nth-child(4n+1){--c:var(--p-pink)}html:root .p-stats>div:nth-child(4n+2){--c:var(--p-purple)}html:root .p-stats>div:nth-child(4n){--c:var(--p-green)}
+html:root .p-stats strong{color:var(--c)}
+html:root .p-hello{border-color:color-mix(in srgb,var(--p-purple) 45%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--p-pink) 14%,transparent),color-mix(in srgb,var(--p-cyan) 14%,transparent)),var(--p-card)}
+
+/* The sign-up window */
+html:root .sp-dialog{border-color:var(--ct-line);background:radial-gradient(90% 60% at 100% 0,#5ad7ff1f,transparent),radial-gradient(90% 60% at 0 20%,#ff7ac31a,transparent),var(--ct-bg);color:var(--ct-text)}
+html:root .sp-bar{border-color:var(--ct-line);background:var(--ct-panel);color:var(--ct-muted)}html:root .sp-bar i:nth-child(1){background:#ff7ac3}html:root .sp-bar i:nth-child(3){background:#5ad7ff}
+html:root .sp-bar span{color:var(--ct-text)}html:root .sp-bar b{color:var(--ct-lime)}
+html:root :is(.sp-comment,.sp-content>p,.sp-later){color:var(--ct-muted)}html:root .sp-ghost{border-color:var(--ct-line);color:var(--ct-text)}
+
+/* 404 */
+html:root .not-found-page{min-height:100vh;padding:56px 24px;background:var(--look-ground),var(--ct-bg);color:var(--ct-text)}
+html:root .not-found-grid section{border-color:var(--ct-line);border-radius:18px;background:var(--ct-panel)}
+html:root .not-found-page :is(p,small){color:var(--ct-muted)}html:root .not-found-page h1,html:root .not-found-page h2{color:var(--ct-text)}
+html:root .not-found-page :is(.v2-primary,.v2-ghost){display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:800;text-decoration:none}
+html:root .not-found-page .v2-ghost{gap:6px;border:1px solid var(--ct-line);background:none;color:var(--ct-text)}
+
+/* Project pages */
+html:root .work-page{background:var(--look-ground),var(--ct-bg)}
+html:root .work-page .work-arch-node{border-color:color-mix(in srgb,var(--ct-lime) 40%,var(--ct-line));border-radius:14px;background:var(--ct-panel);color:var(--ct-text)}html:root .work-page .work-arch-node:nth-child(even){border-color:color-mix(in srgb,var(--ct-amber) 50%,var(--ct-line))}
+html:root .p-logo .p-logo-mark span{all:unset}
+/* Bars in the colour of their status; on phones the open section is marked below, not at the side. */
+html:root .p-bars em.p-status-new{color:var(--p-pink)}html:root .p-bars em.p-status-reviewing{color:var(--p-yellow)}html:root .p-bars em.p-status-quoted{color:var(--p-purple)}html:root .p-bars em.p-status-delivered{color:var(--p-green)}html:root .p-bars em.p-status-cancelled{color:var(--p-muted)}
+@media(max-width:640px){html:root .p-side button.on{box-shadow:inset 0 -3px 0 var(--p-purple)}}

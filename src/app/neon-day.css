@@ -17,7 +17,7 @@ html[data-theme=light] .studio-home .v2-dark-top:before{background:radial-gradie
 html[data-theme=light] .studio-home :is(.v2-work,.v2-faq,.project-brief,.v2-contact,.capabilities,.v2-packages,.real-projects){background-color:transparent!important}
 
 html[data-theme=light] :is(.legal,body:has(.legal),html:has(.legal)){background:#fbfaff}
-html[data-theme=light] .p-page{--p-bg:#fbfaff;--p-card-2:#f6f4fe;--p-line:#dcd8f0;--p-ink:#17152b;--p-muted:#4f4d70;--p-cyan:#0071a8;--p-purple:#6a35d6;--p-green:#07775a;--p-pink:#bd1f78;background:radial-gradient(70% 420px at 90% 0,#5ad7ff47,transparent),radial-gradient(70% 460px at 5% 140px,#ff7ac336,transparent),var(--p-bg)}
+html[data-theme=light] .p-page{--p-bg:#fbfaff;--p-card:#fff;--p-card-2:#f1effc;--p-well:#fbfaff;--p-line:#dcd8f0;--p-ink:#17152b;--p-muted:#4f4d70;--p-cyan:#0071a8;--p-purple:#6a35d6;--p-green:#07775a;--p-pink:#bd1f78;--p-yellow:#3d49cf;background:radial-gradient(70% 420px at 90% 0,#5ad7ff47,transparent),radial-gradient(70% 460px at 5% 140px,#ff7ac336,transparent),var(--p-bg)}
 
 /* Opening scene */
 html[data-theme=light] .hb-editor{border-color:#c9bdf5;box-shadow:0 30px 70px -30px #5b36c966}

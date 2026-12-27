@@ -7,6 +7,7 @@ import "./light-theme.css";
 import "./light-tweaks.css";
 import "./neon-day.css";
 import "./responsive.css";
+import "./one-look.css";
 import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, languageAlternates, localeMeta, localePath, locales, type Locale } from "@/i18n";
 import { preload } from "react-dom";

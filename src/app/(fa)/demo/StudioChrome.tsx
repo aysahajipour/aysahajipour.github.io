@@ -1,7 +1,8 @@
 import type { MouseEvent, ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { demos, demoShot } from "@/lib/demos";
+import DemoCover from "../../DemoCover";
+import { demos } from "@/lib/demos";
 import type { Business } from "./demoContent";
 
 export type Step = "pick" | "edit" | "order";
@@ -33,8 +34,7 @@ export function TemplateGrid({ current, onPick }: { current?: Business; onPick?:
       e.preventDefault();
       onPick(d.slug);
     })}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={demoShot(d.slug)} alt="" width={800} height={500} loading="lazy" decoding="async" />
+      <span className="studio-cover"><DemoCover slug={d.slug} /></span>
       <strong>{d.name}</strong>
     </a>
   </li>)}</ul>;
@@ -42,7 +42,7 @@ export function TemplateGrid({ current, onPick }: { current?: Business; onPick?:
 
 export function PickIntro() {
   return <header className="studio-title">
-    <h1>کسب‌وکارت کدام است؟</h1>
+    <h1>کسب‌وکارت <em>کدام</em> است؟</h1>
     <p>یکی را انتخاب کن. در مرحله‌ی بعد اسم و رنگ خودت را می‌گذاری و سایتت را می‌بینی.</p>
   </header>;
 }

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowUpLeft, Check, ChevronLeft } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
 import { pad2 } from "@/lib/sections";
-import LivePreview from "./LivePreview";
+import DemoCover from "./DemoCover";
+import DemoLock from "./DemoLock";
 
 export const showcaseBase = [
   { slug: "restaurant", accent: "#ff9f8a" },
@@ -43,10 +44,10 @@ export default function ShowcaseView({ t, lang, index, onSelect, onTabKey }: Pro
         <a href={`/showcase/${active.slug}/index.html`} className="concept-cta" hrefLang="fa">{t.fullSite} {active.label} <ArrowUpLeft size={18} aria-hidden="true"/></a>
         <Link prefetch={false} href={`/demo?business=${active.slug}`} className="concept-cta concept-cta-secondary">{t.customize}</Link>
       </div>
-      {/* The real demo, live and scaled down; the whole frame opens the demo builder for this business. */}
+      {/* What the demo does, drawn in the colours of this site; the whole frame opens the demo builder for this business. */}
       <Link prefetch={false} href={`/demo?business=${active.slug}`} hrefLang="fa" className={`concept-browser concept-${active.slug}`} aria-label={`${t.customize}: ${active.label}`}>
         <div className="concept-browser-bar" aria-hidden="true"><span><i/><i/><i/></span><small>{active.brand}</small><b>↗</b></div>
-        <div className="concept-browser-body concept-browser-live"><LivePreview slug={active.slug} title={`${t.browserAria} ${active.label}`} lockedLabel={t.lockedPreview}/></div>
+        <div className="concept-browser-body concept-browser-live"><DemoCover slug={active.slug} lang={lang} tiles={active.tags}/>{t.lockedPreview && <DemoLock label={t.lockedPreview}/>}</div>
         <span className="concept-edit-hint" aria-hidden="true">{t.customize} ←</span>
       </Link>
     </div>

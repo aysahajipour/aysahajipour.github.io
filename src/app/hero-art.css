@@ -14,3 +14,29 @@
 .ha-tick{fill:none;stroke:var(--ct-bg);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .ha-grid{stroke:var(--ct-line);stroke-dasharray:3 5}
 .ha-line{fill:none;stroke:var(--a);stroke-width:3;stroke-linecap:round}
+/* Drawings of the other sample sites. */
+.ha-stroke{fill:none;stroke:color-mix(in srgb,var(--ct-muted) 55%,transparent);stroke-width:1.6;stroke-linecap:round}
+.ha-mark{fill:none;stroke:color-mix(in srgb,var(--ct-muted) 60%,transparent);stroke-width:2.4;stroke-linecap:round}.ha-mine .ha-mark{stroke:var(--ct-bg)}
+.ha-dim{fill:color-mix(in srgb,var(--ct-muted) 35%,transparent)}
+.ha-shine{stroke:var(--a);stroke-width:3;stroke-linecap:round;opacity:.45}
+.ha-road{fill:none;stroke:color-mix(in srgb,var(--ct-muted) 26%,transparent);stroke-width:7}
+.ha-plot{fill:var(--ct-raised);stroke:color-mix(in srgb,var(--ct-muted) 28%,transparent)}
+.ha-done{stroke:var(--ct-bg);stroke-width:2.8}
+.ha-path{fill:none;stroke:var(--a);stroke-width:2.4;stroke-dasharray:2 7;stroke-linecap:round;opacity:.8}
+.ha-moon{fill:color-mix(in srgb,var(--a) 60%,var(--ct-text))}.ha-star{fill:var(--ct-muted)}
+.ha-pane .ha-table{fill:var(--ct-bg);stroke-opacity:.6}.ha-door{fill:var(--ct-bg);stroke:color-mix(in srgb,var(--ct-muted) 55%,transparent)}
+.ha-track{fill:none;stroke:color-mix(in srgb,var(--ct-muted) 20%,transparent);stroke-width:10}
+.ha-arc{fill:none;stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 60%,transparent))}
+.ha-arc-a{color:var(--sx-key);stroke:currentColor}.ha-arc-b{color:var(--ct-lime);stroke:currentColor}.ha-arc-c{color:var(--ct-amber);stroke:currentColor}.ha-dot-a{fill:var(--ct-text)}
+.ha-pulse{fill:none;stroke:color-mix(in srgb,var(--a) 70%,transparent);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.ha-line2{fill:none;stroke:var(--ct-text);stroke-width:4;stroke-linecap:round}.ha-line3{fill:none;stroke:color-mix(in srgb,var(--ct-muted) 80%,transparent);stroke-width:1.6}
+.ha-pan{fill:color-mix(in srgb,var(--a) 75%,var(--ct-raised));filter:drop-shadow(0 0 7px color-mix(in srgb,var(--a) 60%,transparent))}
+.ha-cone{fill:color-mix(in srgb,var(--a) 22%,transparent)}.ha-leaf{fill:color-mix(in srgb,var(--sx-str) 65%,var(--ct-raised))}
+
+/* A sample site as a small window (DemoCover.tsx). */
+.dc{display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;background:radial-gradient(90% 110% at 60% 55%,color-mix(in srgb,var(--a) 24%,transparent),transparent 72%),var(--ct-bg);color:var(--ct-text)}
+.dc-bar{display:flex;flex:none;align-items:center;gap:5px;height:13%;min-height:18px;max-height:34px;padding:0 12px;background:var(--ct-raised);border-bottom:1px solid var(--ct-line);direction:ltr}
+.dc-bar i{width:7px;height:7px;border-radius:50%;background:var(--ct-muted);opacity:.5}.dc-bar b{width:34%;height:7px;margin:0 auto;border-radius:4px;background:var(--ct-muted);opacity:.28}
+.dc-art{flex:1;min-height:0;padding:3% 4%}
+.dc-tiles{display:grid;flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0 20px 20px;list-style:none}
+.dc-tiles li{overflow:hidden;padding:12px 14px;border:1px solid color-mix(in srgb,var(--a) 34%,var(--ct-line));border-radius:12px;background:color-mix(in srgb,var(--ct-panel) 86%,transparent);font-size:14px;font-weight:700;text-align:center;text-overflow:ellipsis;white-space:nowrap}
