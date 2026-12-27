@@ -1,3 +1,4 @@
+import DemoCover from "../../DemoCover";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { businessPages } from "@/lib/businessPages";
@@ -38,7 +39,7 @@ export default function WebsiteIndex() {
       </header>
       <ul className="site-cards">{businessPages.map(b => (
         <li key={b.slug}><Link prefetch={false} href={`${path}${b.slug}/`}>
-          <img src={`/demos/cartoon/${b.slug}-hero-800.webp`} alt="" width={800} height={450} loading="lazy" decoding="async"/>
+          <span className="site-cover"><DemoCover slug={b.slug}/></span>
           <h2>{b.h1.join(" ")}</h2><p>{b.description}</p>
         </Link></li>
       ))}</ul>

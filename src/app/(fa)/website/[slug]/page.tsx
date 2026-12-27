@@ -1,3 +1,4 @@
+import DemoCover from "../../../DemoCover";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -59,8 +60,8 @@ export default async function BusinessWebsitePage({ params }: Props) {
           </div>
         </section>
         <figure style={{ margin: 0 }}>
-          <img className="site-hero" src={`/demos/cartoon/${b.slug}-hero-1100.webp`} alt={`تصویر دموی سایت ${b.name}`} width={1100} height={619} decoding="async"/>
-          <figcaption className="site-caption">تصویر از دموی نمایشی است، نه سایت یک مشتری واقعی.</figcaption>
+          <div className="site-hero"><DemoCover slug={b.slug}/></div>
+          <figcaption className="site-caption">طرحی از کاری که این سایت می‌کند. نمونه‌ی کاملش در دموساز است.</figcaption>
         </figure>
         <section><h2>{b.needsTitle}</h2><div className="site-needs">{b.needs.map(([h, t]) => <div key={h}><h3>{h}</h3><p>{t}</p></div>)}</div></section>
         <section>

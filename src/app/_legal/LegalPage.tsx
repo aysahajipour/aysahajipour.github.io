@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { languageAlternates, localeMeta, localePath, type Locale } from "@/i18n";
 import { legal, legalUi, type LegalKind } from "./content";
+import ThemeToggle from "../ThemeToggle";
 import "./legal.css";
 
 export function legalMetadata(kind: LegalKind, lang: Locale): Metadata {
@@ -21,6 +22,7 @@ export default function LegalPage({ kind, lang = "fa" }: { kind: LegalKind; lang
   const ui = legalUi[lang];
   return (
     <main className="legal" dir={localeMeta[lang].dir} lang={localeMeta[lang].bcp47}>
+      <div className="legal-top"><Link prefetch={false} href={localePath(lang, "/")} className="legal-brand" aria-label="limestack.dev"><i aria-hidden="true">&lt;/&gt;</i><span>limestack<b>.dev</b></span></Link><ThemeToggle lang={lang}/></div>
       <nav aria-label={ui.home}>
         <Link href={localePath(lang, "/")}>{ui.home}</Link>
         <Link href={localePath(lang, "/privacy/")} aria-current={kind === "privacy" ? "page" : undefined}>{ui.privacy}</Link>

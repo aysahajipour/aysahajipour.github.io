@@ -1,6 +1,6 @@
 /* Demo studio: pick a sample → set the look → order. Phone first. Colours come from the --ct-* tokens; the light
    values are set on :root by the day theme, the dark ones here because this page does not load code-theme.css. */
-html:not([data-theme=light]) .studio{--ct-bg:#0d0e1a;--ct-panel:#151728;--ct-raised:#1e2138;--ct-line:#30345a;--ct-text:#eef0ff;--ct-muted:#aeb4d6;--ct-lime:#35bbe6}
+html:not([data-theme=light]) .studio{--ct-bg:#0d0e1a;--ct-panel:#151728;--ct-raised:#1e2138;--ct-line:#30345a;--ct-text:#eef0ff;--ct-muted:#aeb4d6;--ct-lime:#5ad7ff}
 .studio{min-height:100vh;min-height:100dvh;background:var(--ct-bg);color:var(--ct-text)}
 .studio :is(h1,h2,p){margin:0}
 .studio :is(button,a,input,textarea,summary):focus-visible{outline:3px solid var(--ct-lime);outline-offset:2px}
@@ -13,7 +13,7 @@ html:not([data-theme=light]) .studio{--ct-bg:#0d0e1a;--ct-panel:#151728;--ct-rai
 .studio-steps :is(button,span){display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ct-muted);font:inherit;font-size:14px;font-weight:700}
 .studio-steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ct-raised);font-size:13px;line-height:1}
 .studio-steps [aria-current] :is(button,span){color:var(--ct-text)}
-.studio-steps [aria-current] b{background:#5ad7ff;color:#0d0e1a}
+.studio-steps [aria-current] b{background:linear-gradient(100deg,#d13a8e,#7c4dff 75%);color:#fff}
 
 .studio-title{margin-bottom:22px}
 .studio-title h1{font-size:clamp(25px,3.2vw,36px);line-height:1.45;font-weight:850}
@@ -23,7 +23,7 @@ html:not([data-theme=light]) .studio{--ct-bg:#0d0e1a;--ct-panel:#151728;--ct-rai
 .studio-templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .studio-templates a{display:block;height:100%;overflow:hidden;border:1px solid var(--ct-line);border-radius:14px;background:var(--ct-panel)}
 .studio-templates a[aria-current]{border-color:var(--ct-lime);box-shadow:0 0 0 1px var(--ct-lime)}
-.studio-templates img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top}
+.studio-cover{display:block;aspect-ratio:8/5;border-bottom:1px solid var(--ct-line)}
 .studio-templates strong{display:block;padding:11px 12px 12px;font-size:15px;line-height:1.5}
 @media(hover:hover){.studio-templates a:hover{border-color:var(--ct-lime)}}
 

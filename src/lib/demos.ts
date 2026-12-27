@@ -13,5 +13,4 @@ export const demos = [
 ] as const;
 
 export const demoBySlug = (slug: string) => demos.find(d => d.slug === slug);
-export const demoShot = (slug: string) => `/showcase/previews/${slug}.webp`;
 export const demoSite = (slug: string) => `/showcase/${slug}/index.html`;

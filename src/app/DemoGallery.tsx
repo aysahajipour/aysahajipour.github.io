@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpLeft, ChevronDown, Lock, Palette } from "lucide-react";
-import { demos, demoShot, demoSite } from "@/lib/demos";
+import { demos, demoSite } from "@/lib/demos";
 import { hasDemoSession } from "@/lib/demoAccess";
+import DemoCover from "./DemoCover";
 import { num } from "@/lib/skills";
 
 /** How many cards show before "more" is pressed: phones see the first PHONE, wider screens the first WIDE (CSS hides the rest). */
@@ -33,8 +34,7 @@ export default function DemoGallery() {
     </label>
     <ul ref={grid} className={`dg-grid${all ? " is-all" : ""}`}>{demos.map((d, i) => <li key={d.slug} className={`dg-card${i >= WIDE ? " dg-extra" : i >= PHONE ? " dg-extra-phone" : ""}`}>
       <a href={demoSite(d.slug)} className="dg-shot" tabIndex={-1} aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={demoShot(d.slug)} alt="" width={800} height={500} loading="lazy" decoding="async"/>
+        <DemoCover slug={d.slug}/>
         {name && <span className="dg-sign" dir="auto">{name}</span>}
       </a>
       <div className="dg-text">
