@@ -1,6 +1,6 @@
 /* Demo studio: pick a sample → set the look → order. Phone first. Colours come from the --ct-* tokens; the light
    values are set on :root by the day theme, the dark ones here because this page does not load code-theme.css. */
-html:not([data-theme=light]) .studio{--ct-bg:#0d1117;--ct-panel:#161b22;--ct-raised:#1c2128;--ct-line:#30363d;--ct-text:#e6edf3;--ct-muted:#9aa4af;--ct-lime:#a3e635}
+html:not([data-theme=light]) .studio{--ct-bg:#13151d;--ct-panel:#1b1e29;--ct-raised:#242836;--ct-line:#363c50;--ct-text:#eceff8;--ct-muted:#adb5cb;--ct-lime:#2be4ff}
 .studio{min-height:100vh;min-height:100dvh;background:var(--ct-bg);color:var(--ct-text)}
 .studio :is(h1,h2,p){margin:0}
 .studio :is(button,a,input,textarea,summary):focus-visible{outline:3px solid var(--ct-lime);outline-offset:2px}
@@ -13,7 +13,7 @@ html:not([data-theme=light]) .studio{--ct-bg:#0d1117;--ct-panel:#161b22;--ct-rai
 .studio-steps :is(button,span){display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ct-muted);font:inherit;font-size:14px;font-weight:700}
 .studio-steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ct-raised);font-size:13px;line-height:1}
 .studio-steps [aria-current] :is(button,span){color:var(--ct-text)}
-.studio-steps [aria-current] b{background:#a3e635;color:#0d1117}
+.studio-steps [aria-current] b{background:#2be4ff;color:#13151d}
 
 .studio-title{margin-bottom:22px}
 .studio-title h1{font-size:clamp(25px,3.2vw,36px);line-height:1.45;font-weight:850}
@@ -47,7 +47,7 @@ html:not([data-theme=light]) .studio{--ct-bg:#0d1117;--ct-panel:#161b22;--ct-rai
 .studio-upload-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed var(--ct-muted);color:var(--ct-text);font-size:12.5px}
 .studio :is(.studio-upload-tile,.studio-upload) input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none}
 .studio :is(.studio-upload-tile,.studio-upload):focus-within{outline:3px solid var(--ct-lime);outline-offset:2px}
-.studio-error{margin-top:12px!important;color:#f59e0b;font-size:14px;line-height:1.8}
+.studio-error{margin-top:12px!important;color:#ff6ad5;font-size:14px;line-height:1.8}
 .studio-toolbar{display:flex;align-items:center;gap:12px;min-height:44px;margin-bottom:10px}
 .studio-toolbar strong{margin-inline-end:auto;font-size:16px}
 .studio-tools{display:flex;gap:6px}
@@ -72,9 +72,9 @@ html:not([data-theme=light]) .studio{--ct-bg:#0d1117;--ct-panel:#161b22;--ct-rai
 
 /* Buttons shared by the steps */
 .studio :is(.studio-main,.studio-alt){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:12px;font:inherit;font-size:16px;font-weight:800;white-space:nowrap;cursor:pointer}
-.studio .studio-main{border:0;background:#a3e635;color:#0d1117}
+.studio .studio-main{border:0;background:#2be4ff;color:#13151d}
 .studio .studio-alt{border:1px solid var(--ct-line);background:var(--ct-panel);color:var(--ct-text)}
-@media(hover:hover){.studio .studio-main:hover{background:#bef264}.studio .studio-alt:hover{border-color:var(--ct-lime)}}
+@media(hover:hover){.studio .studio-main:hover{background:#2be4ff}.studio .studio-alt:hover{border-color:var(--ct-lime)}}
 .studio-textlink{display:inline-flex;align-items:center;min-height:44px;color:var(--ct-muted);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:6px}
 .studio-next{position:fixed;inset:auto 0 0;z-index:20;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--ct-bg);border-top:1px solid var(--ct-line)}
 .studio-next .studio-main{flex:1}

@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 // Decoration only: when its script does not arrive (weak connection), show nothing instead of failing the page.
 const nothing = () => ({ default: () => null });
 const PixelCursor = dynamic(() => import("./PixelCursor").catch(nothing), { ssr: false });
-const HeroVoxelLogo = dynamic(() => import("./HeroVoxelLogo").catch(nothing), { ssr: false });
 const StudioEffects = dynamic(() => import("./StudioEffects").catch(nothing), { ssr: false });
 
 /**
@@ -51,11 +50,6 @@ function useIdleMatch(query: string) {
     return () => clearTimeout(id);
   }, [query]);
   return ok;
-}
-
-/** The 3D brand mark in the hero; its script is not downloaded on small screens, where it is hidden. */
-export function LazyVoxelLogo() {
-  return useIdleMatch("(min-width: 1024px)") ? <HeroVoxelLogo/> : null;
 }
 
 /** The mouse pixel trail: only for a fine pointer with hover, never on touch screens or with reduced motion. */

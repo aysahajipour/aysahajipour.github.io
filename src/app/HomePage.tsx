@@ -7,7 +7,7 @@ import { HashLanding, LazyStudioEffects } from "./LazyClient";
 import ProjectBrief from "./ProjectBrief";
 import DemoGallery from "./DemoGallery";
 import HomeShowcase from "./HomeShowcase";
-import HeroCodeWindow from "./HeroCodeWindow";
+import HeroBuild from "./HeroBuild";
 import RealProjects from "./RealProjects";
 import ResumeSection from "./ResumeSection";
 import StarterPackages from "./StarterPackages";
@@ -38,6 +38,7 @@ import "./homepage-polish.css";
 import "./i18n-layout.css";
 import "./color-system.css";
 import "./code-theme.css";
+import "./neon.css";
 import "./studio-effects.css";
 import "./demo-gallery.css";
 import "./phone.css";
@@ -92,7 +93,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
             ]}/>
         </div>
       </header>
-      <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> {homeUi.heroKicker[lang]}</div><h1>{t.hero.titleA} <em>{t.hero.titleB}<span className="v2-cursor" aria-hidden="true"/></em></h1><p>{t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a><a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a></div><p className="v2-hero-proof">{t.hero.proof}</p></div><div className="v2-hero-art"><HeroCodeWindow t={t.hero}/></div></section>
+      <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> {homeUi.heroKicker[lang]}</div><h1>{t.hero.titleA} <em>{t.hero.titleB}<span className="v2-cursor" aria-hidden="true"/></em></h1><p>{t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a><a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a></div><p className="v2-hero-proof">{t.hero.proof}</p></div><div className="v2-hero-art"><HeroBuild lang={lang}/></div></section>
       <TechMarquee/>
     </div>
     {lang === "fa" && <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><div className="work-wide"><HomeShowcase t={t.showcase} lang={lang}/></div><div className="work-phone"><DemoGallery/></div><nav className="v2-business-links" aria-label="راهنمای سایت هر کسب‌وکار"><span>امکانات و هزینه‌ی سایت برای:</span>{businessPages.map(b => <Link key={b.slug} prefetch={false} href={`/website/${b.slug}/`}>{b.name}</Link>)}</nav></div></section></Suspense>}

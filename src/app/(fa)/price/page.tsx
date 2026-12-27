@@ -5,6 +5,7 @@ import { breadcrumb, faqSchema, graph, packageOffer, personRef } from "@/lib/seo
 import { site } from "@/lib/site";
 import PackageTable from "../website/PackageTable";
 import PriceCalculator from "./PriceCalculator";
+import FreeNav from "../free/FreeNav";
 import "../free/free.css";
 import "../website/website.css";
 import "./price.css";
@@ -45,10 +46,9 @@ export default function PricePage() {
   return (
     <main className="free price" dir="rtl" lang="fa">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <nav className="free-nav" aria-label="ناوبری">
-        <Link prefetch={false} href="/">limestack.dev</Link>
+      <FreeNav>
         <Link prefetch={false} href="/free/">چیت‌شیت‌های رایگان</Link>
-      </nav>
+      </FreeNav>
       <header className="free-head">
         <span className="free-kicker">۴ سؤال · ۳۰ ثانیه · رایگان</span>
         <h1>هزینه‌ی <em>سایتت</em> را حساب کن</h1>

@@ -1,0 +1,69 @@
+/* Opening scene (HeroBuild.tsx): code on one side, the site it builds on the other. The rules describe the finished state. */
+.hb{--d:.75s;position:relative;width:100%;height:540px;direction:ltr}
+.hb p,.hb ul{margin:0;padding:0}
+.hb-editor{position:absolute;inset:18px auto auto 0;width:min(76%,470px);overflow:hidden;border:1px solid var(--ct-line);border-radius:14px;background:var(--ct-panel);box-shadow:0 40px 80px -34px #000c}
+.hb-tabs{display:flex;background:var(--ct-bg);border-bottom:1px solid var(--ct-line)}
+.hb-tabs button{position:relative;min-height:44px;padding:0 16px;border:0;border-inline-end:1px solid var(--ct-line);background:transparent;color:var(--ct-muted);font:500 13px var(--font-mono);cursor:pointer}
+.hb-tabs button[aria-pressed=true]{background:var(--ct-panel);color:var(--ct-text)}
+.hb-tabs button[aria-pressed=true]:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--ct-lime)}
+.hb-tabs button:hover{color:var(--ct-text)}
+.hb-tabs button:focus-visible{outline:2px solid var(--ct-lime);outline-offset:-3px}
+.hb-code{counter-reset:line;padding:16px 0 18px;font:500 15px/2.05 var(--font-mono);font-variant-ligatures:none;color:var(--ct-text)}
+html .studio-home .hb-code p{display:flex;align-items:center;width:max-content;max-width:100%;overflow:hidden;white-space:pre;color:inherit;font:inherit}
+.hb-code p:not(.hb-run,.hb-ok):before{counter-increment:line;content:counter(line);flex:none;width:44px;padding-right:18px;color:var(--ct-muted);text-align:right;opacity:.6}
+.hb-code i{font-style:normal}
+.hb .sx-tag{color:var(--sx-tag)}.hb .sx-attr{color:var(--sx-attr)}.hb .sx-str{color:var(--sx-str)}.hb .sx-num{color:var(--sx-num)}.hb .sx-key{color:var(--sx-key)}
+.hb-code .hb-run{margin-top:14px;padding-left:20px}.hb-code .hb-run b{margin-right:10px;color:var(--sx-key)}
+.hb-code .hb-ok{gap:9px;padding-left:20px;color:var(--sx-str)!important}
+
+.hb-site{position:absolute;inset:auto 0 0 auto;width:min(62%,350px);border:1px solid var(--ct-line);border-radius:16px;background:var(--s-bg);color:var(--s-ink);box-shadow:0 50px 90px -30px #000,0 0 0 6px color-mix(in srgb,var(--ct-bg) 70%,transparent)}
+.hb-bar{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;border-radius:15px 15px 0 0;background:var(--ct-raised);color:var(--ct-muted);font:500 12px var(--font-mono)}
+.hb-page{display:grid;gap:10px;padding:12px 14px 14px}
+[dir=rtl] .hb-page,[dir=rtl] .hb-toast{direction:rtl}
+.hb-head{display:flex;align-items:center;gap:10px}
+.hb-head b{display:flex;align-items:center;gap:7px;margin-inline-end:auto;font-size:15px}.hb-head svg{color:var(--s-accent)}
+.hb-head span{width:26px;height:5px;border-radius:3px;background:currentColor;opacity:.22}
+.hb-photo{position:relative;overflow:hidden;height:148px;border-radius:11px}
+.hb-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.hb-photo strong{position:absolute;inset:auto 0 0;padding:30px 12px 9px;background:linear-gradient(transparent,#000b);color:#fff;font-size:18px;line-height:1.5}
+.hb-page ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none}
+.hb-page li{display:grid;gap:1px;padding:8px 9px;border-radius:10px;background:color-mix(in srgb,var(--s-ink) 9%,transparent);line-height:1.6}
+.hb-page li svg{color:var(--s-accent)}.hb-page li b{overflow:hidden;font-size:13px;text-overflow:ellipsis;white-space:nowrap}.hb-page li small{font-size:12px;opacity:.75}
+.hb-action{display:grid;place-items:center;height:40px;border-radius:10px;background:var(--s-accent);color:var(--s-on);font-size:14px;font-weight:800}
+.hb-toast{position:absolute;inset:auto auto -14px -34px;display:flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--ct-line);border-radius:12px;background:var(--ct-raised);color:var(--ct-text);font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:0 18px 40px -14px #000d}
+.hb-toast svg{padding:2px;border-radius:50%;background:var(--sx-str);color:var(--ct-bg)}
+
+@media(max-width:1200px){.hb-code{font-size:13.5px}}
+@media(max-width:1023px){.hb{height:590px}.hb-editor{width:100%}.hb-site{width:min(86%,320px)}.hb-photo{height:112px}.hb-code{padding-bottom:230px;font-size:12.5px}}
+/* Phones: the code is a short strip and the site rises out of it. */
+@media(max-width:760px){
+  .hb{height:auto;padding:0 0 20px}
+  .hb-editor{position:static;width:100%}
+  .hb-tabs button{flex:1;padding:0 6px;font-size:12.5px}.hb-tabs button:last-child{border:0}
+  .hb-code{padding:10px 0 92px;font-size:13px;line-height:1.95}
+  .hb-code p:not(.hb-run,.hb-ok):before{width:34px;padding-right:12px}
+  .hb-code .hb-run,.hb-code .hb-ok{display:none!important}
+  .hb-site{position:relative;inset:auto;width:auto;margin:-80px 14px 0}
+  .hb-photo{height:128px}
+  .hb-toast{inset:auto auto -16px 12px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  /* Line n is typed, then part n lands. */
+  .hb-code p{animation:hb-type .62s steps(26) both}
+  .hb-code p:nth-child(1){animation-delay:.25s}.hb-code p:nth-child(2){animation-delay:calc(.25s + var(--d)*1.35)}.hb-code p:nth-child(3){animation-delay:calc(.25s + var(--d)*2.7)}
+  .hb-code p:nth-child(4){animation-delay:calc(.25s + var(--d)*4.05)}.hb-code p:nth-child(5){animation-delay:calc(.25s + var(--d)*5.2)}
+  .hb-code p:nth-child(6){animation-delay:calc(.25s + var(--d)*6)}.hb-code p:nth-child(7){animation-delay:calc(.25s + var(--d)*7.2)}
+  .hb-site{animation:hb-rise .8s cubic-bezier(.16,1,.3,1) .7s both}
+  .hb-photo{animation:hb-open .8s cubic-bezier(.16,1,.3,1) calc(.8s + var(--d)*1.35) both}
+  .hb-photo img{animation:hb-zoom 7s ease-out calc(.8s + var(--d)*1.35) both}
+  .hb-page li{animation:hb-land .55s cubic-bezier(.2,1.3,.4,1) calc(.8s + var(--d)*2.7) both}
+  .hb-page li:nth-child(2){animation-delay:calc(.9s + var(--d)*2.7)}.hb-page li:nth-child(3){animation-delay:calc(1s + var(--d)*2.7)}
+  .hb-action{animation:hb-land .55s cubic-bezier(.2,1.3,.4,1) calc(.8s + var(--d)*4.05) both}
+  .hb-toast{animation:hb-land .6s cubic-bezier(.2,1.4,.4,1) calc(.7s + var(--d)*7.4) both}
+  @keyframes hb-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes hb-rise{from{opacity:0;transform:translateY(46px) scale(.94)}}
+  @keyframes hb-open{from{clip-path:inset(0 0 100% 0 round 11px)}to{clip-path:inset(0 round 11px)}}
+  @keyframes hb-zoom{from{transform:scale(1.16)}}
+  @keyframes hb-land{from{opacity:0;transform:translateY(18px) scale(.9)}}
+}

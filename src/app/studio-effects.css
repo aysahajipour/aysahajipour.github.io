@@ -3,14 +3,9 @@
 /* Clip instead of hidden: the same look, but the page is not a scroll container, so scroll-driven animations follow the window. */
 @supports (overflow:clip){html .studio-home{overflow:clip}}
 
-/* 3D brand mark over the empty corner of the hero editor. */
-.fx-voxel{position:absolute;right:-18%;bottom:-9%;width:80%;aspect-ratio:16/11;z-index:3;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 22px 26px #0009)}
-.fx-voxel:active{cursor:grabbing}
-html[data-theme=light] .fx-voxel{filter:drop-shadow(0 18px 20px #0003)}
-@media(max-width:1023px){.fx-voxel{display:none}}
 
 /* Moving strip of tools. */
-.fx-marquee{position:relative;overflow:hidden;margin-top:8px;border-block:1px solid var(--ct-line);font-family:var(--font-mono);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.fx-marquee{position:relative;overflow:hidden;margin-top:8px;border-block:1px solid var(--ct-line);font-family:var(--font-mono);-webkit-mask-image:linear-gradient(90deg,transparent,#0d0e14 12%,#0d0e14 88%,transparent);mask-image:linear-gradient(90deg,transparent,#0d0e14 12%,#0d0e14 88%,transparent)}
 .fx-marquee-track{display:flex;width:max-content}
 .fx-marquee-set{display:flex;flex:none}
 .fx-marquee span{display:flex;align-items:center;white-space:nowrap;padding:20px 0;color:var(--ct-text);font-size:clamp(17px,1.6vw,22px);font-weight:600}
@@ -19,7 +14,7 @@ html .studio-home .v2-dark-top+section .v2-section-label{border-color:transparen
 
 /* A light that follows the pointer over cards. */
 .studio-home :is(.real-project-card,.capability-card,.v2-package){position:relative}
-.studio-home :is(.real-project-card,.capability-card,.v2-package):after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--fx-x,50%) var(--fx-y,50%),#a3e63524,transparent 70%)}
+.studio-home :is(.real-project-card,.capability-card,.v2-package):after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--fx-x,50%) var(--fx-y,50%),#2be4ff24,transparent 70%)}
 @media(hover:hover) and (pointer:fine){.studio-home :is(.real-project-card,.capability-card,.v2-package):hover:after{opacity:1}}
 
 /* The click sounds only exist with a mouse, so their switch does too. */

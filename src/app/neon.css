@@ -1,0 +1,49 @@
+/* Neon light on the dark editor ground: the headline, the opening scene, the main actions and the cards that sell.
+   Body text stays plain so it reads easily. Colours are the --sx-* code colours; the day theme keeps none of the glow. */
+@property --nx{syntax:"<angle>";inherits:false;initial-value:120deg}
+:root{--neon:var(--ct-lime),#8f9bff,var(--sx-key)}
+
+/* The headline is lit from cyan to pink. */
+html:not([data-theme=light]) .studio-home .v2-hero h1 em{width:fit-content;background:linear-gradient(100deg,var(--sx-key),#a98bff 45%,var(--ct-lime) 85%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px #a98bff66)}
+html:not([data-theme=light]) .studio-home .v2-hero h1 em .v2-cursor{background:var(--ct-lime);box-shadow:0 0 16px var(--ct-lime)}
+html:not([data-theme=light]) .studio-home h2 em{text-shadow:0 0 34px color-mix(in srgb,var(--sec,var(--ct-lime)) 55%,transparent)!important}
+
+/* Two lights behind the opening scene. */
+html:not([data-theme=light]) .studio-home .v2-dark-top:before{background:radial-gradient(38% 60% at 90% 4%,#2be4ff2e,transparent 72%),radial-gradient(42% 62% at 22% 62%,#ff3fc236,transparent 72%),radial-gradient(40% 50% at 48% 100%,#7a5cff3d,transparent 72%),radial-gradient(#8b949e2e 1.2px,transparent 1.3px);background-size:auto,auto,auto,28px 28px}
+
+/* Neon edges. */
+html:not([data-theme=light]) .hb-editor,html:not([data-theme=light]) .hb-site{border-color:transparent}
+html:not([data-theme=light]) :is(.hb-editor,.hb-site):after,html:not([data-theme=light]) .studio-home .v2-package-featured:before{content:"";position:absolute;inset:-1px;z-index:2;padding:1.5px;border-radius:inherit;background:conic-gradient(from var(--nx),var(--neon),#ffffff10 62%,var(--ct-lime));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+html:not([data-theme=light]) .hb-editor{box-shadow:0 0 50px -8px #2be4ff4d,0 40px 80px -34px #000}
+html:not([data-theme=light]) .hb-site{box-shadow:0 0 70px -6px #ff4fcb70,0 50px 90px -30px #000}
+html:not([data-theme=light]) .hb-toast{border-color:var(--sx-str);box-shadow:0 0 26px -4px #4dffa180,0 18px 40px -14px #000d}
+html:not([data-theme=light]) .hb-code i{text-shadow:0 0 14px color-mix(in srgb,currentColor 45%,transparent)}
+
+.hb-editor{isolation:isolate}.hb-site{z-index:1}.hb-toast{z-index:3}
+
+/* Main actions glow. */
+html:not([data-theme=light]) .studio-home :is(.v2-primary,.brief-simple-send,.concept-cta:not(.concept-cta-secondary)){border-color:transparent;background:linear-gradient(100deg,#b9a2ff,var(--ct-lime) 62%);color:#0b0d14;box-shadow:0 0 0 1px #2be4ff80,0 0 32px -4px #2be4ff99}
+html:not([data-theme=light]) .studio-home :is(.v2-primary,.brief-simple-send,.concept-cta:not(.concept-cta-secondary)):hover{background:linear-gradient(100deg,#cbbaff,#7deeff 62%);box-shadow:0 0 0 1px #8ff2ff,0 0 46px -2px #2be4ffcc}
+html:not([data-theme=light]) .pn .pn-main .pn-icon{background:linear-gradient(100deg,#b9a2ff,var(--ct-lime) 70%);box-shadow:0 0 22px -2px #2be4ffaa}
+
+/* Cards: each takes one neon colour. */
+html:not([data-theme=light]) .studio-home :is(.real-project-card,.v2-package,.capability-card){--c:var(--ct-lime)}
+html:not([data-theme=light]) .studio-home :is(.real-project-card:nth-child(2),.v2-package:nth-child(3)){--c:var(--sx-key)}
+html:not([data-theme=light]) .studio-home .v2-package:nth-child(1){--c:var(--sx-str)}
+html:not([data-theme=light]) .studio-home .v2-package:nth-child(4){--c:var(--sx-num)}
+html:not([data-theme=light]) .studio-home .real-project-card{border-color:color-mix(in srgb,var(--c) 50%,transparent)!important;background:radial-gradient(90% 90% at 100% 0,color-mix(in srgb,var(--c) 24%,transparent),transparent 65%),var(--ct-panel)!important;box-shadow:0 0 44px -14px color-mix(in srgb,var(--c) 60%,transparent)!important}
+html:not([data-theme=light]) .studio-home .v2-package{border-color:color-mix(in srgb,var(--c) 42%,transparent)!important;background:radial-gradient(100% 46% at 50% 0,color-mix(in srgb,var(--c) 17%,transparent),transparent),var(--ct-panel)!important}
+html:not([data-theme=light]) .studio-home .v2-package :is(.v2-package-n,.v2-package-price strong,li svg){color:var(--c)}
+html:not([data-theme=light]) .studio-home .v2-package-featured{box-shadow:0 0 60px -12px #2be4ff80!important}
+html:not([data-theme=light]) .studio-home :is(.real-project-card,.v2-package):hover{border-color:var(--c)!important;box-shadow:0 0 60px -10px color-mix(in srgb,var(--c) 70%,transparent)!important}
+html:not([data-theme=light]) .studio-home .capability-card:nth-child(4n+2){--c:var(--sx-key)}html:not([data-theme=light]) .studio-home .capability-card:nth-child(4n+3){--c:var(--sx-str)}html:not([data-theme=light]) .studio-home .capability-card:nth-child(4n+4){--c:var(--sx-num)}
+html:not([data-theme=light]) .studio-home .capability-card{border-color:color-mix(in srgb,var(--c) 34%,transparent)!important;background:radial-gradient(90% 60% at 100% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent),var(--ct-panel)!important}
+html:not([data-theme=light]) .studio-home .brief-simple-form{border-color:#8f9bff66;box-shadow:0 0 70px -22px #8f9bffb3}
+html:not([data-theme=light]) .studio-home .cap-stats>div:nth-child(1) strong{color:var(--ct-lime)}
+html:not([data-theme=light]) .fx-marquee-set span:nth-child(3n+2) i{color:var(--sx-key)}html:not([data-theme=light]) .fx-marquee-set span:nth-child(3n) i{color:var(--sx-str)}
+
+/* The light runs around the edges on computers only; on phones it stands still and saves battery. */
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+  html:not([data-theme=light]) :is(.hb-editor,.hb-site):after,html:not([data-theme=light]) .studio-home .v2-package-featured:before{animation:nx 7s linear infinite}
+  @keyframes nx{to{--nx:480deg}}
+}

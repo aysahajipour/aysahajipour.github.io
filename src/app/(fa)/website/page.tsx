@@ -3,6 +3,7 @@ import Link from "next/link";
 import { businessPages } from "@/lib/businessPages";
 import { breadcrumb, graph, personRef } from "@/lib/seo";
 import { site } from "@/lib/site";
+import FreeNav from "../free/FreeNav";
 import "../free/free.css";
 import "./website.css";
 
@@ -28,10 +29,9 @@ export default function WebsiteIndex() {
   return (
     <main className="free" dir="rtl" lang="fa">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <nav className="free-nav" aria-label="ناوبری">
-        <Link prefetch={false} href="/">limestack.dev</Link>
+      <FreeNav>
         <Link prefetch={false} href="/price/">محاسبه‌ی هزینه</Link>
-      </nav>
+      </FreeNav>
       <header className="free-head">
         <h1>کسب‌وکار تو چه <em>سایتی</em> لازم دارد؟</h1>
         <p>سایت رستوران با سایت مطب فرق دارد. کارت را انتخاب کن تا ببینی چه امکاناتی واقعاً لازم داری، از کدام بسته شروع کنی و چه چیزهایی آماده کنی.</p>

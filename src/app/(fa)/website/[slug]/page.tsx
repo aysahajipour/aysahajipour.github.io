@@ -7,6 +7,7 @@ import { breadcrumb, faqSchema, graph, packageOffer, personRef } from "@/lib/seo
 import { site } from "@/lib/site";
 import OrderLink from "../OrderLink";
 import PackageTable from "../PackageTable";
+import FreeNav from "../../free/FreeNav";
 import "../../free/free.css";
 import "../website.css";
 
@@ -45,10 +46,9 @@ export default async function BusinessWebsitePage({ params }: Props) {
   return (
     <main className="free" dir="rtl" lang="fa">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <nav className="free-nav" aria-label="ناوبری">
-        <Link prefetch={false} href="/">limestack.dev</Link>
+      <FreeNav>
         <Link prefetch={false} href="/website/">همه‌ی کسب‌وکارها</Link>
-      </nav>
+      </FreeNav>
       <header className="free-head"><h1 className="site-title">{b.h1[0]} <em>{b.h1[1]}</em></h1></header>
       <div className="site-body">
         <section>

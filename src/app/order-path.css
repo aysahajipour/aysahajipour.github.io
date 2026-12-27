@@ -7,8 +7,8 @@ html .studio-home .op h3{margin:0 0 14px;font-size:17px;line-height:1.6;color:va
 .op-line{position:absolute;inset-block:17px;inset-inline-start:16px;width:2px;overflow:hidden;border-radius:2px;background:var(--ct-line)}
 .op-line i{display:block;height:100%;background:var(--ct-lime);opacity:.55;transform-origin:top}
 .op-dot{display:grid;flex:none;place-items:center;width:34px;height:34px;border:2px solid var(--ct-lime);border-radius:50%;background:var(--ct-bg);color:var(--ct-lime);font-size:14px;font-weight:800;line-height:1}
-.op li.is-done .op-dot{background:#a3e635;color:#0d1117}
-.op li:last-child .op-dot{box-shadow:0 0 0 5px #a3e63526}
+.op li.is-done .op-dot{background:#2be4ff;color:#13151d}
+.op li:last-child .op-dot{box-shadow:0 0 0 5px #2be4ff26}
 html .studio-home .op>p{margin:16px 0 0;color:var(--ct-muted);font-size:14px;line-height:1.9}
 .brief-simple-done .op{width:100%;max-width:320px;margin-top:10px;padding-top:22px;border-top:1px solid var(--ct-line)}
 /* On small screens the form comes first and the path answers "and then?" below it. */
