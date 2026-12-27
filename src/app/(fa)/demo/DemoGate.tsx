@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Check, LogIn, UserPlus } from "lucide-react";
 import { getBackend } from "@/lib/panel/backend";
 import { demoGateEnabled, demoSignupHref, hasDemoSession } from "@/lib/demoAccess";
-import DemoCover from "../../DemoCover";
+import PlayStage from "../../PlayStage";
 import { demoBySlug, demos } from "@/lib/demos";
 import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
 import "./studio.css";
@@ -55,7 +55,7 @@ function DemoTeaser({ checking }: { checking: boolean }) {
       <h1>سایت {chosen.name}</h1>
       <p>{chosen.does}</p>
     </header>
-    <div className="demo-lock-shot"><DemoCover slug={chosen.slug} /></div>
+    <PlayStage only={chosen.slug} />
     {!checking && <div className="demo-lock-card">
       <h2>برای باز کردنش رایگان ثبت‌نام کن</h2>
       <p>کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.</p>

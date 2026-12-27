@@ -1,0 +1,124 @@
+/* The cartoon first look of the sample sites (PlayStage.tsx). --a and --b follow the thing in the middle.
+   Day and night differ only in --ground and --ink; the rest is mixed from them. */
+@property --a{syntax:"<color>";inherits:true;initial-value:#ff7ac3}
+@property --b{syntax:"<color>";inherits:true;initial-value:#7c4dff}
+.ps{--ground:#0d0e1a;--ink:#fff;--soft:#e3e6ff;--mix-a:46%;--mix-b:60%;--veil:#0d0e1a8c;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+html[data-theme=light] .ps{--ground:#fff;--ink:#171930;--soft:#33375f;--mix-a:44%;--mix-b:36%;--veil:#ffffffb8}
+
+.ps-tabs{display:flex;gap:4px;margin-inline:-16px;padding:4px 12px;overflow-x:auto;scrollbar-width:none}
+.ps-tabs::-webkit-scrollbar{display:none}
+.ps-tabs button{display:grid;flex:none;justify-items:center;gap:5px;width:78px;padding:6px 2px;border:0;border-radius:14px;background:none;color:var(--ct-muted);font:inherit;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;cursor:pointer}
+.ps-tabs .dc-face{width:54px;height:54px;transition:box-shadow .2s,scale .2s}
+.ps-tabs [aria-selected=true]{color:var(--ct-text)}
+.ps-tabs [aria-selected=true] .dc-face{box-shadow:0 0 0 3px var(--ct-panel),0 0 0 6px #b794ff;scale:1.04}
+.ps-tabs button:focus-visible,.ps-stage button:focus-visible,.ps-links a:focus-visible{outline:3px solid var(--ct-lime);outline-offset:2px}
+
+.ps-stage{position:relative;height:640px;overflow:hidden;border-radius:26px;background:radial-gradient(100% 26% at 50% 62%,var(--veil),transparent),radial-gradient(70% 40% at 50% 34%,color-mix(in srgb,var(--a) 50%,transparent),transparent),linear-gradient(165deg,color-mix(in srgb,var(--a) var(--mix-a),var(--ground)),color-mix(in srgb,var(--b) var(--mix-b),var(--ground)) 78%);color:var(--ink);transition:--a .5s,--b .5s;isolation:isolate}
+.ps-main{display:grid;grid-template:auto minmax(0,1fr) auto auto 132px auto/minmax(0,1fr);height:100%}
+html .studio-home .ps-sign,.ps-sign{margin:14px auto 0;padding:2px 20px;max-width:calc(100% - 40px);border-radius:12px;background:var(--ink);color:var(--ground);font-size:19px;font-weight:900;line-height:1.8;text-align:center;overflow-wrap:anywhere;rotate:-1.2deg}
+.ps-reel-box{position:relative;min-height:0;container-type:size}
+.ps-reel-box::before{content:"";position:absolute;left:50%;top:50%;width:min(76cqw,100cqh);aspect-ratio:1;border-radius:50%;background:#ffffff24;box-shadow:0 0 0 20px #ffffff12;translate:-50% -50%}
+.ps-reel{--w:min(68cqw,90cqh);position:relative;display:flex;align-items:center;height:100%;padding-inline:calc(50% - var(--w)/2);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.ps-reel::-webkit-scrollbar{display:none}
+.ps-thing{--p:1;flex:none;width:var(--w);aspect-ratio:1;padding:0;border:0;background:none;scroll-snap-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* max() gives the distance from the middle without its sign. */
+.ps-thing img{--d:max(var(--p),-1*var(--p));display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 14px #0a082066);transform:translateY(calc(var(--d)*12%)) scale(calc(1 - var(--d)*.42)) rotate(calc(var(--p)*14deg));opacity:calc(1.05 - var(--d)*.42)}
+.ps-nav{position:absolute;top:50%;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ground) 62%,transparent);color:var(--ink);translate:0 -50%;cursor:pointer;transition:opacity .2s}
+.ps-prev{right:10px}.ps-next{left:10px}.ps-nav:disabled{opacity:.3;cursor:default}
+.ps-say{padding:6px 18px 0;text-align:center}
+html .studio-home .ps-stage h3,.ps-stage h3{margin:0;color:var(--ink);font-size:clamp(25px,7vw,32px);font-weight:900;line-height:1.4}
+html .studio-home .ps-say p,.ps-say p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.8}
+.ps-buy{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 16px 12px}
+.ps-buy strong{font-size:17px;font-weight:800;white-space:nowrap}
+.ps-buy button{min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--ink);color:var(--ground);font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;transition:scale .15s}
+.ps-buy button:active,.ps-send:active{scale:.95}
+.ps-who{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;overflow:clip visible;padding-inline:14px}
+.ps-who img{position:absolute;left:6px;top:0;width:auto;height:232px;max-width:170px;object-fit:contain;object-position:50% 0;transform-origin:50% 90%}
+html .studio-home .ps-bubble,.ps-bubble{position:relative;width:calc(100% - 176px);margin:6px 0 0;padding:10px 14px;border-radius:18px;background:#fff;color:#171930;font-size:14.5px;font-weight:700;line-height:1.8;transform-origin:0 40%}
+.ps-bubble::after{content:"";position:absolute;left:-6px;top:26px;width:16px;height:16px;border-radius:3px;background:inherit;rotate:45deg}
+.ps-bar{position:relative;z-index:2;display:flex;align-items:center;gap:8px;min-height:72px;padding:10px 12px;background:var(--ground);color:var(--ink)}
+.ps-hint{flex:1;font-size:14.5px;font-weight:700;text-align:center}
+.ps-bar-pics{display:flex}.ps-bar-pics img{width:42px;height:42px;object-fit:contain}.ps-bar-pics img+img{margin-inline-start:-14px}
+.ps-bar-text{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.6}
+.ps-clear{display:grid;flex:none;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.ps-send{flex:none;min-height:50px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+.ps-ghost{position:absolute;z-index:3;pointer-events:none}
+
+/* What happens after choosing */
+.ps-scene{position:absolute;inset:0;z-index:4;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--ground)}
+.ps-show{position:relative;overflow:hidden;background:radial-gradient(60% 60% at 50% 46%,#ffffff47,transparent),linear-gradient(160deg,color-mix(in srgb,#ff7ac3 60%,var(--ground)),color-mix(in srgb,#7c4dff 72%,var(--ground)))}
+.ps-scene-1 .ps-show{background:radial-gradient(60% 60% at 50% 46%,#ffffff47,transparent),linear-gradient(160deg,color-mix(in srgb,#5ad7ff 58%,var(--ground)),color-mix(in srgb,#7c4dff 68%,var(--ground)))}
+.ps-scene-2 .ps-show{background:radial-gradient(60% 60% at 50% 46%,#ffffff57,transparent),linear-gradient(160deg,color-mix(in srgb,#6ff2c0 58%,var(--ground)),color-mix(in srgb,#4c63ff 66%,var(--ground)))}
+.ps-show>img{position:absolute;inset:6% 0 3%;width:100%;height:91%;object-fit:contain}
+.ps-show>.ps-ahead{visibility:hidden}
+.ps-close{position:absolute;top:12px;left:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ground) 55%,transparent);color:var(--ink);cursor:pointer}
+.ps-tell{display:grid;gap:12px;padding:16px 18px 18px}
+html .studio-home .ps-tell h3,.ps-tell h3{font-size:23px}
+html .studio-home .ps-tell div p,.ps-tell div p{margin:0;color:var(--soft);font-size:15px;line-height:1.7}
+.ps-tell ol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.ps-tell li{padding-top:8px;border-top:6px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--soft);font-size:13.5px;font-weight:700;transition:border-color .3s}
+.ps-tell .is-now{border-color:#7c8cff;color:var(--ink)}.ps-tell .is-past{border-color:#2fbf8f;color:var(--ink)}
+html .studio-home .ps-phone,.ps-phone{display:flex;align-items:center;gap:12px;margin:0;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--ink) 9%,var(--ground));color:var(--ink);line-height:1.6}
+.ps-phone svg{flex:none;box-sizing:content-box;padding:9px;border-radius:12px;background:#7c4dff;color:#fff}
+.ps-phone b,.ps-phone small{display:block}.ps-phone b{font-size:15px}.ps-phone small{color:var(--soft);font-size:13px}
+.ps-again{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1.5px solid color-mix(in srgb,var(--ink) 34%,transparent);border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:opacity .3s}
+.ps-again:disabled{opacity:.35;cursor:default}
+.ps-road i{position:absolute;bottom:5%;left:0;width:84px;height:6px;border-radius:9px;background:#ffffff8c}
+
+.ps-foot{display:grid;gap:14px}
+.ps-name{display:grid;gap:7px;color:var(--ct-text);font-size:15px;font-weight:700}
+.ps-name input{width:100%;min-height:50px;padding:0 16px;border:1px solid var(--ct-line);border-radius:14px;background:var(--ct-bg);color:var(--ct-text);font:inherit;font-size:16px;font-weight:500}
+.ps-name input::placeholder{color:var(--ct-muted)}
+.ps-name input:focus{border-color:var(--ct-lime);outline:3px solid #5ad7ff40}
+.ps-links{display:grid;gap:10px}
+.ps-links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 20px;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none}
+.ps-open{background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff!important}
+.ps-own{border:1px solid var(--ct-line);color:var(--ct-text)}
+html .studio-home .ps-lock,.ps-lock{display:flex;align-items:center;gap:8px;margin:0;color:var(--ct-muted);font-size:14px;line-height:1.8}
+.ps-lock svg{flex:none}
+
+@media(min-width:640px){
+  .ps-tabs{justify-content:center;flex-wrap:wrap;margin-inline:0;overflow:visible}
+  .ps-foot{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .ps-links{grid-auto-flow:column}.ps-lock{grid-column:1/-1}
+}
+/* Wide: words on the right, the thing in the middle, the character on the left. */
+@media(min-width:900px){
+  .ps-tabs{justify-content:space-between;flex-wrap:nowrap}.ps-tabs button{width:auto;min-width:84px;font-size:14px}.ps-tabs .dc-face{width:60px;height:60px}
+  .ps-stage{height:560px;background:radial-gradient(44% 70% at 88% 46%,var(--veil),transparent),radial-gradient(40% 60% at 50% 44%,color-mix(in srgb,var(--a) 50%,transparent),transparent),linear-gradient(165deg,color-mix(in srgb,var(--a) var(--mix-a),var(--ground)),color-mix(in srgb,var(--b) var(--mix-b),var(--ground)) 78%)}
+  .ps-main{grid-template:auto 1fr auto 1fr auto/minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
+  html .studio-home .ps-sign,.ps-sign{grid-area:1/1;justify-self:start;margin:26px 36px 0 0;font-size:22px}
+  .ps-reel-box{grid-area:1/2/5/3;margin:14px 0}
+  .ps-say{grid-area:2/1;align-self:end;padding:0 36px 0 0;text-align:start}
+  html .studio-home .ps-stage .ps-say h3{font-size:36px}html .studio-home .ps-say p{font-size:17px}
+  .ps-buy{grid-area:3/1;flex-direction:column;align-items:flex-start;gap:12px;padding:14px 36px 0 0}.ps-buy strong{font-size:21px}
+  .ps-who{grid-area:1/3/5/4;padding:0}
+  .ps-who img{inset:auto auto 0 50%;translate:-50% 0;height:350px;max-width:92%;object-position:50% 100%}
+  html .studio-home .ps-bubble,.ps-bubble{align-self:flex-start;width:auto;max-width:300px;margin:40px auto 0;font-size:15.5px;transform-origin:50% 100%}
+  .ps-bubble::after{left:calc(50% - 8px);top:auto;bottom:-6px}
+  .ps-bar{grid-area:5/1/6/4;min-height:76px;padding-inline:36px;gap:14px}.ps-bar-text{flex:none}.ps-send{margin-inline-start:auto;padding-inline:32px}.ps-clear{order:-1}.ps-bar-pics img{width:50px;height:50px}
+  .ps-scene{grid-template:1fr/minmax(0,1fr) minmax(0,1fr)}.ps-show{order:0}.ps-tell{align-content:center;gap:20px;padding:36px 48px}
+  html .studio-home .ps-tell h3{font-size:34px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ps-say{animation:ps-rise .4s cubic-bezier(.2,.9,.3,1.1)}
+  .ps-bubble{animation:ps-pop .4s cubic-bezier(.2,1.5,.4,1)}
+  .ps-who img{animation:ps-sway 4.4s ease-in-out infinite alternate}
+  .ps-who img.is-hop{animation:ps-hop .6s cubic-bezier(.3,.8,.4,1),ps-sway 4.4s .6s ease-in-out infinite alternate}
+  .ps-bar.is-on>*{animation:ps-rise .35s cubic-bezier(.2,1.2,.4,1)}
+  .ps-scene{animation:ps-open .4s cubic-bezier(.2,.9,.3,1)}
+  .ps-show .is-busy{animation:ps-pop .45s cubic-bezier(.2,1.5,.4,1),ps-work .55s .45s ease-in-out infinite alternate}
+  .ps-show .is-go{animation:ps-enter .7s cubic-bezier(.2,.9,.3,1),ps-ride .26s .7s ease-in-out infinite alternate}
+  .ps-show .is-done{animation:ps-pop .5s cubic-bezier(.2,1.6,.4,1),ps-sway 2.6s .5s ease-in-out infinite alternate}
+  .ps-road i{animation:ps-road 1s linear infinite}.ps-road i:nth-child(2){animation-delay:-.33s}.ps-road i:nth-child(3){animation-delay:-.66s}
+  .ps-phone{animation:ps-rise .5s .9s cubic-bezier(.2,1.3,.4,1) both}
+  @keyframes ps-rise{from{opacity:0;transform:translateY(16px)}}
+  @keyframes ps-pop{from{opacity:0;transform:scale(.7)}}
+  @keyframes ps-sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+  @keyframes ps-hop{35%{transform:translateY(-22px) rotate(-5deg) scale(1.04,1.08)}70%{transform:scale(1.05,.94)}}
+  @keyframes ps-open{from{clip-path:circle(0 at 20% 94%)}to{clip-path:circle(150% at 20% 94%)}}
+  @keyframes ps-work{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg) translateY(-1.2%)}}
+  @keyframes ps-enter{from{transform:translateX(110%)}}
+  @keyframes ps-ride{to{transform:translateY(-1.4%) rotate(-.7deg)}}
+  @keyframes ps-road{from{transform:translateX(-100px)}to{transform:translateX(1300px)}}
+}

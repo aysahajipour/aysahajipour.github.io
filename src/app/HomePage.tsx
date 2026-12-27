@@ -5,8 +5,7 @@ import { sameAs, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
 import { HashLanding, LazyStudioEffects } from "./LazyClient";
 import ProjectBrief from "./ProjectBrief";
-import DemoGallery from "./DemoGallery";
-import HomeShowcase from "./HomeShowcase";
+import PlayStage from "./PlayStage";
 import HeroBuild from "./HeroBuild";
 import RealProjects from "./RealProjects";
 import ResumeSection from "./ResumeSection";
@@ -27,7 +26,6 @@ import TechMarquee from "./TechMarquee";
 import LocalePreference from "./LocalePreference";
 import SignupPrompt from "./SignupPrompt";
 import MobileMenu from "./MobileMenu";
-import "./showcase-redesign.css";
 import "./order-callout.css";
 import "./home-v2.css";
 import "./hero-code.css";
@@ -42,7 +40,6 @@ import "./neon.css";
 import "./home-layout.css";
 import "./scroll-motion.css";
 import "./studio-effects.css";
-import "./demo-gallery.css";
 import "./phone.css";
 
 export default function HomePage({ lang }: { lang: Locale }) {
@@ -98,7 +95,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
       <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> {homeUi.heroKicker[lang]}</div><h1>{t.hero.titleA} <em>{t.hero.titleB}<span className="v2-cursor" aria-hidden="true"/></em></h1><p>{t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a><a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a></div><p className="v2-hero-proof">{t.hero.proof}</p></div><div className="v2-hero-art"><HeroBuild lang={lang}/></div></section>
       <TechMarquee/>
     </div>
-    {lang === "fa" && <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><div className="work-wide"><HomeShowcase t={t.showcase} lang={lang}/></div><div className="work-phone"><DemoGallery/></div><nav className="v2-business-links" aria-label="راهنمای سایت هر کسب‌وکار"><span>امکانات و هزینه‌ی سایت برای:</span>{businessPages.map(b => <Link key={b.slug} prefetch={false} href={`/website/${b.slug}/`}>{b.name}</Link>)}</nav></div></section></Suspense>}
+    {lang === "fa" && <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><div className="work-play"><PlayStage/></div><nav className="v2-business-links" aria-label="راهنمای سایت هر کسب‌وکار"><span>امکانات و هزینه‌ی سایت برای:</span>{businessPages.map(b => <Link key={b.slug} prefetch={false} href={`/website/${b.slug}/`}>{b.name}</Link>)}</nav></div></section></Suspense>}
     <Suspense><RealProjects lang={lang} kicker={k("projects")} after={<aside className="v2-mini-brief" aria-labelledby="mini-brief-title"><p><strong id="mini-brief-title">{homeUi.miniTitle[lang]}</strong><span>{homeUi.miniBody[lang]}</span></p><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18} aria-hidden="true"/></a></aside>}/></Suspense>
     <Suspense><Capabilities lang={lang} t={t.capabilities} kicker={k("capabilities")}/></Suspense>
     <Suspense><StarterPackages lang={lang} kicker={k("pricing")}/></Suspense>

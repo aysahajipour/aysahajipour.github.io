@@ -23,9 +23,9 @@
   .studio-home[dir=rtl] :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2{--sm-dir:270deg}
   @keyframes sm-light{from{--sm-sweep:-22%;translate:0 26px}to{--sm-sweep:100%;translate:0 0}}
 
-  /* Windows stand up from the page: the sample site, the projects and the needs builder. */
-  .studio-home :is(.rp-window,.work-wide,.nb-scene){transform-origin:50% 100%;animation:sm-stand linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
-  .studio-home .work-wide,.studio-home .nb-scene{animation-name:sm-stand-wide}
+  /* Windows stand up from the page: the projects and the needs builder. */
+  .studio-home :is(.rp-window,.nb-scene){transform-origin:50% 100%;animation:sm-stand linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+  .studio-home .nb-scene{animation-name:sm-stand-wide}
   @keyframes sm-stand{from{transform:perspective(900px) rotateX(38deg) translateY(56px) scale(.9)}}
   @keyframes sm-stand-wide{from{transform:perspective(1600px) rotateX(24deg) translateY(50px) scale(.93);opacity:.4}}
 
