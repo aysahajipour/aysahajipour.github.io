@@ -1,0 +1,47 @@
+/* Home page on phones: calmer, shorter, one rhythm. Loaded last. */
+
+/* The "rise as you scroll" effect needs height to finish. On a phone it left headings and whole cards half faded and
+   on top of each other while reading (Chrome on Android supports it, Safari mostly does not), so it is desktop only. */
+@media(max-width:1023px){
+  html .studio-home :is(h2,.real-project-card,.capability-card,.v2-package,.cap-stats>div){animation:none!important;translate:none!important;scale:none!important;opacity:1!important}
+}
+
+@media(max-width:640px){
+  html .studio-home{--section-y:56px}
+  html .studio-home .v2-wrap{width:calc(100% - 32px)}
+  /* Section heading: label, title, text, in one tight block with the same gaps everywhere. */
+  html .studio-home .v2-section-label{margin:0 0 10px!important;padding:0!important;border:0!important}
+  html .studio-home .v2-section-label span:first-child{margin:0!important;font-size:14px!important}
+  html .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.v2-faq-grid){margin-top:0!important;padding-top:0!important}
+  html .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading){display:block!important;margin-bottom:20px!important}
+  html .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2{margin:0!important;font-size:27px!important;line-height:1.45!important}
+  html .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2+p,
+  html .studio-home :is(.real-projects-head,.capabilities-heading,.v2-packages-heading) p{margin-top:8px!important;font-size:15px!important;line-height:1.9!important}
+  html .studio-home .capabilities-kicker{display:none}
+  html .studio-home :is(.brief-simple-grid,.brief-simple-copy){margin-top:0!important;padding-top:0!important}
+  html .studio-home :is(.capabilities,.brief-simple,.v2-packages,.real-projects,.v2-faq){padding-top:var(--section-y)!important}
+  html .studio-home :is(.capabilities,.real-projects,.v2-packages){padding-bottom:0!important}
+  html .studio-home .v2-section-label span:first-child:before{display:none}
+
+  /* Skills: a plain list of cards; the code slider and the little drawings are for bigger screens. */
+  html .studio-home :is(.code-reveal,.cap-visual){display:none!important}
+  html .studio-home :is(.capability-card,.cap-stats>div,.cap-glossary,.v2-mini-brief){border-color:var(--ct-line)!important;border-radius:var(--r-md)!important}
+  html .studio-home .capabilities-grid{gap:12px!important}
+  html .studio-home .capability-card{padding:18px!important}
+  html .studio-home .capability-card h3{margin:8px 0 4px!important;font-size:18px!important}
+  html .studio-home .capability-card p{font-size:15px!important;line-height:1.85!important}
+  html .studio-home .cap-card-more{min-height:44px;margin-top:6px;padding:0;border:0!important;color:var(--ct-lime)!important;font-size:14px}
+  html .studio-home .cap-card-more span{color:inherit}
+
+  /* Projects: the summary is a teaser here, the full text is on the project page. */
+  html .studio-home .real-project-card>p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3}
+  html .studio-home .real-projects-grid{gap:14px!important}
+
+  /* Contact: even buttons instead of a loose row of words. */
+  html .studio-home .v2-contact.v2-contact-slim{padding-bottom:32px}
+  html .studio-home .v2-contact-slim .v2-contact-info{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+  html .studio-home .v2-contact-slim .v2-contact-info a{justify-content:center;gap:8px;min-height:46px;border:1px solid var(--ct-line);border-radius:var(--r-sm);font-size:13.5px}
+  html .studio-home .v2-contact-slim .v2-contact-info a:first-child{grid-column:1/-1}
+  /* The sticky order bar must not cover the last lines. */
+  html .studio-home .v2-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+}

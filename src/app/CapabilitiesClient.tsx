@@ -19,10 +19,10 @@ function Explain({ s, usedIn, status }: { s: SkillText; usedIn: string; status?:
 
 /**
  * Card of one skill area. Skill chips form a single tab stop (arrow keys move between them).
- * On phones only the first card starts expanded; the others show their title and summary with a toggle.
+ * On phones the cards start closed: title, summary and a toggle for the skills.
  */
-function CapCard({ n, title, skills, labels, defaultOpen, children }: { n: string; title: string; skills: SkillText[]; labels: CapLabels; defaultOpen: boolean; children: React.ReactNode }) {
-  const [open, setOpen] = useState(defaultOpen);
+function CapCard({ n, title, skills, labels, children }: { n: string; title: string; skills: SkillText[]; labels: CapLabels; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
   const [focus, setFocus] = useState(0);
   const chips = useRef<(HTMLButtonElement | null)[]>([]);
@@ -63,7 +63,7 @@ export default function CapabilitiesBody({ groups, skills, heads, labels }: { gr
   }, [skills, query, filter]);
 
   return <>
-    <div className="capabilities-grid">{groups.map((g, i) => <CapCard key={g.n} n={g.n} title={g.title} skills={skills.filter(s => s.group === g.n)} labels={labels} defaultOpen={i === 0}>{heads[i]}</CapCard>)}</div>
+    <div className="capabilities-grid">{groups.map((g, i) => <CapCard key={g.n} n={g.n} title={g.title} skills={skills.filter(s => s.group === g.n)} labels={labels}>{heads[i]}</CapCard>)}</div>
     <details className="cap-glossary" onToggle={e => setGuideOpen(e.currentTarget.open)}>
       <summary><span><b>{labels.glossaryTitle}</b> {labels.glossaryAll}</span><i aria-hidden="true">+</i></summary>
       {guideOpen && <>

@@ -20,14 +20,17 @@ ul,ol{padding:0;list-style:none}
 .num{font-variant-numeric:tabular-nums}
 
 /* Demo bar: tells visitors this is a concept and gives a way back */
-.demo-bar{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 clamp(12px,3vw,28px);background:#14213b;color:#e8ecf6;font-size:.8125rem;line-height:1.4}
+.demo-bar{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 clamp(12px,3vw,28px);background:#0d1117;color:#e8ecf6;font-size:.8125rem;line-height:1.4}
 .demo-bar a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
 .demo-bar a:hover{text-decoration:underline}
-.demo-bar span{color:#d3d9e8}
-@media (max-width:520px){.demo-bar span{display:none}}
+.demo-bar span{color:#b6bfc9;text-align:center}
+.demo-bar .demo-bar-back::before{content:"→";margin-inline-end:7px}
+.demo-bar .demo-bar-order{min-height:32px;padding:0 14px;border-radius:8px;background:#a3e635;color:#0d1117;font-weight:800}
+.demo-bar .demo-bar-order:hover{background:#bef264;text-decoration:none}
+@media (max-width:640px){.demo-bar span{display:none}}
 
 /* Toast: one confirmation, announced to screen readers */
-.toast{position:fixed;inset-inline:0;bottom:20px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:12px;background:#14213b;color:#fff;font-size:.9375rem;box-shadow:0 12px 32px #0004;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:120}
+.toast{position:fixed;inset-inline:0;bottom:20px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:12px;background:#0d1117;color:#fff;font-size:.9375rem;box-shadow:0 12px 32px #0004;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:120}
 .toast.on{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
@@ -40,12 +43,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none;pointer-events:none}
 .demo-mark{position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat;background-size:360px 200px;opacity:.08}
-.demo-badge{position:fixed;bottom:12px;inset-inline-end:12px;z-index:85;pointer-events:none;padding:4px 10px;border-radius:999px;background:#14213bcc;color:#fff;font:600 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;direction:ltr;opacity:.85;box-shadow:0 2px 8px #0003}
+.demo-badge{position:fixed;bottom:12px;inset-inline-end:12px;z-index:85;pointer-events:none;padding:4px 10px;border-radius:999px;background:#0d1117cc;color:#fff;font:600 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;direction:ltr;opacity:.85;box-shadow:0 2px 8px #0003}
 @media (max-width:520px){.demo-badge{bottom:8px;inset-inline-end:8px;padding:2px 8px}.demo-badge span{display:none}}
 .demo-shield{position:fixed;inset:0;z-index:95;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#0b111fcc;color:#f1f7ff;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .demo-shield strong{font-size:1.35rem}
-.demo-shield p{max-width:420px;color:#c4d3ea}
-.demo-shield a{margin-top:6px;padding:10px 22px;border-radius:999px;background:#27e6f5;color:#081525;font-weight:800;text-decoration:none}
+.demo-shield p{max-width:420px;color:#b6bfc9}
+.demo-shield a{margin-top:6px;padding:10px 22px;border-radius:999px;background:#a3e635;color:#0d1117;font-weight:800;text-decoration:none}
 .demo-hidden .demo-shield,.demo-tampered .demo-shield{display:flex}
 .demo-tampered body>*:not(.demo-shield){visibility:hidden}
 @media print{body *{display:none!important}body:after{content:"این صفحه پیش‌نمایش است و قابل چاپ نیست.";display:block;padding:40px;font-size:18px}}
@@ -55,16 +58,18 @@ img{-webkit-user-drag:none;pointer-events:none}
 :where(header, nav, footer) a{padding-block:2px}
 
 /* Reserve the demo bar's height until base.js inserts it, so the page does not jump */
-body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;background:#14213b}
+body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;background:#0d1117}
 /* Order invitation card (base.js nudge). */
-.demo-nudge{position:fixed;z-index:90;bottom:44px;left:18px;width:min(360px,calc(100vw - 36px));padding:18px 18px 16px;border-radius:16px;background:#0f1b36f5;color:#eef4ff;box-shadow:0 18px 50px #0007;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:right;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.demo-nudge{position:fixed;z-index:90;bottom:44px;left:18px;width:min(360px,calc(100vw - 36px));padding:18px 18px 16px;border-radius:16px;background:#161b22f5;color:#eef4ff;box-shadow:0 18px 50px #0007;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:right;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
 .demo-nudge.on{opacity:1;transform:none}
 .demo-nudge strong{display:block;font-size:1.05rem;margin-left:24px}
-.demo-nudge p{margin:8px 0 14px;font-size:.88rem;line-height:1.9;color:#c4d3ea}
+.demo-nudge p{margin:8px 0 14px;font-size:.88rem;line-height:1.9;color:#b6bfc9}
 .demo-nudge div{display:flex;gap:8px;flex-wrap:wrap}
 .demo-nudge a{padding:9px 16px;border-radius:999px;border:1.5px solid #ffffff70;color:#fff;font-size:.85rem;font-weight:700;text-decoration:none}
-.demo-nudge a.demo-nudge-main{background:#27e6f5;border-color:#27e6f5;color:#081525}
+.demo-nudge a.demo-nudge-main{background:#a3e635;border-color:#a3e635;color:#0d1117}
 .demo-nudge-close{position:absolute;top:10px;left:10px;width:30px;height:30px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+/* Phones: a slim card, so the sample stays visible behind it. */
+@media(max-width:640px){.demo-nudge{bottom:12px;left:12px;width:calc(100vw - 24px);padding:14px 14px 12px}.demo-nudge p{display:none}.demo-nudge strong{margin-bottom:10px;font-size:.98rem}.demo-nudge a{flex:1;text-align:center;border-radius:10px;padding:10px 8px}}
 @media(prefers-reduced-motion:reduce){.demo-nudge{transition:none}}
 @media print{.demo-nudge{display:none}}
 
@@ -73,20 +78,25 @@ body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;backgrou
 html:not(.demo-open) body>*:not(.demo-gate):not(.demo-shield):not(.demo-spinner){filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
 body>*{transition:filter .25s ease}
 .demo-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0b111f80;font-family:Vazirmatn,Tahoma,sans-serif}
-.demo-gate-card{width:min(100%,480px);padding:28px 24px;border-radius:20px;background:#0f1b36f7;color:#eef4ff;text-align:center;box-shadow:0 30px 80px #0009;border:1px solid #33476f}
+.demo-gate-card{width:min(100%,480px);padding:28px 24px;border-radius:20px;background:#161b22f7;color:#eef4ff;text-align:center;box-shadow:0 30px 80px #0009;border:1px solid #30363d}
 .demo-gate-card strong{display:block;font-size:1.3rem;line-height:1.6;margin-bottom:8px}
-.demo-gate-card p{margin:0 0 18px;color:#c4d3ea;line-height:1.9;font-size:.95rem}
+.demo-gate-card p{margin:0 0 18px;color:#b6bfc9;line-height:1.9;font-size:.95rem}
 .demo-gate-card div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .demo-gate-card a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.95rem}
-.demo-gate-main{background:#27e6f5;color:#081525}
-.demo-gate-alt{border:1px solid #33476f;color:#eef4ff}
-.demo-gate-card .demo-gate-back{display:block;min-height:0;padding:0;margin-top:14px;color:#8fa6c9;font-weight:600;font-size:.85rem}
+.demo-gate-main{background:#a3e635;color:#0d1117}
+.demo-gate-alt{border:1px solid #30363d;color:#eef4ff}
+.demo-gate-card .demo-gate-back{display:block;min-height:0;padding:0;margin-top:14px;color:#b6bfc9;font-weight:600;font-size:.85rem}
 @media(prefers-reduced-motion:reduce){body>*{transition:none}}
 
 /* Sealed demos: the public page is only a loader (see loader.js) with a blurred screenshot behind it. */
-.demo-poster{position:fixed;inset:-30px;background:#0b111f center top/cover no-repeat}
+html .demo-poster.demo-poster{position:fixed;inset:-30px;background:#0b111f center top/cover no-repeat}
+/* Phones: the screenshot stays sharp at the top and the card sits under it. */
+@media(max-width:640px){
+  html:not(.demo-open) body>.demo-poster.demo-poster{inset:0;background-size:100% auto;filter:none!important}
+  .demo-poster~.demo-gate{align-items:end;padding:12px;background:linear-gradient(transparent 30%,#0b111f 62%)}
+}
 .demo-spinner{display:none}
-.demo-loading .demo-spinner{display:block;position:fixed;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid #ffffff40;border-top-color:#27e6f5;animation:demo-spin .8s linear infinite;z-index:101}
+.demo-loading .demo-spinner{display:block;position:fixed;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid #ffffff40;border-top-color:#a3e635;animation:demo-spin .8s linear infinite;z-index:101}
 @keyframes demo-spin{to{transform:rotate(360deg)}}
 /* Slim, quiet scrollbars inside the preview frame. */
 html{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.45) transparent}

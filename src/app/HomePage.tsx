@@ -3,12 +3,9 @@ import Link from "next/link";
 import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, MessageCircle, Send, UserRound } from "lucide-react";
 import { sameAs, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
-import { HashLanding, LazyHomeShowcase, LazyStudioEffects } from "./LazyClient";
+import { HashLanding, LazyStudioEffects } from "./LazyClient";
 import ProjectBrief from "./ProjectBrief";
-// The section CSS is imported here, not in the views: the lazy client chunks reuse the views, and a CSS import
-// there would re-insert the stylesheet at the end of <head> on swap, change the cascade and shift the layout.
-import "./showcase-redesign.css";
-import ShowcaseView from "./ShowcaseView";
+import DemoGallery from "./DemoGallery";
 import HeroCodeWindow from "./HeroCodeWindow";
 import RealProjects from "./RealProjects";
 import ResumeSection from "./ResumeSection";
@@ -17,7 +14,7 @@ import Capabilities from "./Capabilities";
 import Testimonials from "./Testimonials";
 import { businessPages } from "@/lib/businessPages";
 import { packagesFor, usdOf } from "@/lib/packages";
-import { allSkills, num, pick } from "@/lib/skills";
+import { allSkills, pick } from "@/lib/skills";
 import { homeUi, sectionKickers, type SectionKey } from "@/lib/sections";
 import { testimonials } from "@/lib/testimonials";
 import { resumeUi } from "@/lib/resume";
@@ -40,12 +37,13 @@ import "./i18n-layout.css";
 import "./color-system.css";
 import "./code-theme.css";
 import "./studio-effects.css";
+import "./demo-gallery.css";
+import "./phone.css";
 
 export default function HomePage({ lang }: { lang: Locale }) {
   const t = getDictionary(lang);
   const home = `${site.url}${localePath(lang, "/")}`;
   const inLanguage = localeMeta[lang].bcp47;
-  const demoHref = "/demo/";
   const person = `${site.url}/#person`;
   const pk = packagesFor(lang);
   const structuredData = { "@context": "https://schema.org", "@graph": [
@@ -62,7 +60,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
     ? ["concepts", "projects", "capabilities", ...(pk ? ["pricing" as const] : []), ...(testimonials.length ? ["testimonials" as const] : []), "brief", "faq"]
     : ["projects", "capabilities", ...(pk ? ["pricing" as const] : []), "resume", ...(testimonials.length ? ["testimonials" as const] : []), "brief", "faq"];
   const k = sectionKickers(order, lang);
-  const conceptCount = num(t.showcase.items.length, lang);
   const legal = (path: string) => localePath(lang, path);
   // Every "order a project" button leads to the brief form on this page; the Persian panel stays one tap away.
   const orderHref = "#project-brief";
@@ -94,7 +91,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
       <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> {homeUi.heroKicker[lang]}</div><h1>{t.hero.titleA} <em>{t.hero.titleB}<span className="v2-cursor" aria-hidden="true"/></em></h1><p>{t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a><a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a></div><p className="v2-hero-proof">{t.hero.proof}</p></div><div className="v2-hero-art"><HeroCodeWindow t={t.hero}/></div></section>
       <TechMarquee/>
     </div>
-    {lang === "fa" && <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><LazyHomeShowcase t={t.showcase} lang={lang}><ShowcaseView t={t.showcase} lang={lang} index={2}/></LazyHomeShowcase><nav className="v2-business-links" aria-label="راهنمای سایت هر کسب‌وکار"><span>امکانات و هزینه‌ی سایت برای:</span>{businessPages.map(b => <Link key={b.slug} prefetch={false} href={`/website/${b.slug}/`}>{b.name}</Link>)}</nav></div></section></Suspense>}
+    {lang === "fa" && <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span></div><div className="v2-work-heading dg-head"><h2>سایت تو <em>این شکلی می‌شود.</em></h2><p>کسب‌وکارت را پیدا کن و سایت نمونه‌اش را ببین. برای تو با اسم، رنگ، عکس و متن خودت ساخته می‌شود.</p></div><DemoGallery/><nav className="v2-business-links" aria-label="راهنمای سایت هر کسب‌وکار"><span>امکانات و قیمت سایت برای:</span>{businessPages.map(b => <Link key={b.slug} prefetch={false} href={`/website/${b.slug}/`}>{b.name}</Link>)}</nav></div></section></Suspense>}
     <Suspense><RealProjects lang={lang} kicker={k("projects")} after={<aside className="v2-mini-brief" aria-labelledby="mini-brief-title"><p><strong id="mini-brief-title">{homeUi.miniTitle[lang]}</strong><span>{homeUi.miniBody[lang]}</span></p><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18} aria-hidden="true"/></a></aside>}/></Suspense>
     <Suspense><Capabilities lang={lang} t={t.capabilities} kicker={k("capabilities")}/></Suspense>
     <Suspense><StarterPackages lang={lang} kicker={k("pricing")}/></Suspense>

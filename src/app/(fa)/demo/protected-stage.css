@@ -21,11 +21,6 @@
 /* The mark sits in the lower corner, away from the headline. */
 .ps-mark{position:absolute;inset:0;z-index:50;pointer-events:none;background:left 14px bottom 10px/min(46%,300px) auto no-repeat;opacity:.6}
 
-.ps-ribbon{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#080a0d;border-top:1px solid #171c23;color:#b4c0cf;font-size:13px;font-weight:500}
-.ps-ribbon b{font-weight:700;color:#f3f4f7;letter-spacing:.14em;font-size:12px;direction:ltr;display:inline-block}
-.ps-ribbon a{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 16px;border-radius:999px;background:linear-gradient(90deg,#99e421,#a9e2fd);color:#080a0d;font-weight:800}
-.ps-mobile .ps-ribbon{flex-direction:column;align-items:stretch;text-align:center}
-.ps-mobile .ps-ribbon a{justify-content:center}
 
 .ps-shielded .ps-content,.ps-shielded .ps-mark{filter:blur(22px) saturate(.6)}
 .ps-tampered .ps-content{visibility:hidden}
@@ -35,5 +30,11 @@
 .ps-shield p{max-width:420px;margin:0;color:#c4cdda;font-size:14px;line-height:1.9}
 .ps-order{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:11px 22px;border-radius:999px;background:#99e421;color:#080a0d;font-weight:800}
 
-@media (max-width:600px){.ps-scroll{height:70vh}.ps-ribbon{flex-direction:column;align-items:stretch;text-align:center}.ps-ribbon a{justify-content:center}}
+@media print{.ps{display:none!important}}
+/* Phones: the preview already sits on a phone, so no second phone frame; it may hand scrolling back to the page. */
+@media (max-width:1000px){.ps-mobile .ps-frame{width:100%;border:1px solid #28323f;border-radius:16px;box-shadow:none}.ps .ps-scroll{height:min(64vh,560px);overscroll-behavior:auto}}
+.is-full .ps{flex:1;min-height:0}
+.is-full .ps-frame{display:flex;flex-direction:column;height:100%}
+.is-full .ps-viewport{flex:1;min-height:0}
+.is-full .ps .ps-scroll{height:100%;overscroll-behavior:contain}
 @media print{.ps{display:none!important}}

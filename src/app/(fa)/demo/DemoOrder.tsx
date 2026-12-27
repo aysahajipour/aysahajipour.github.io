@@ -12,13 +12,12 @@ import "./demo-order.css";
 
 /* All visible strings live here so the section can be translated in one place. */
 const t = {
-  label: "سفارش طرح",
   title: "همین طرح را برایم بساز",
-  lead: "اندازهٔ پروژه را انتخاب کن و ثبت بزن؛ بقیهٔ جزئیات را بعد از تماس با هم مشخص می‌کنیم.",
+  lead: "نوع سایت را انتخاب کن و ثبت بزن. ظرف ۲۴ ساعت برای جزئیات و قیمت دقیق تماس می‌گیرم.",
   yourDesign: "طرح تو",
-  edit: "ویرایش طرح",
-  size: "اندازهٔ پروژه",
-  featuresHint: "امکانات لازم (اختیاری)",
+  edit: "تغییر ظاهر",
+  size: "کدام را می‌خواهی؟",
+  featuresHint: "امکانات و توضیح (اختیاری)",
   notes: "توضیح کوتاه",
   notesPlaceholder: "مثلاً سایت نمونه‌ای که دوست داری، یا امکاناتی که در لیست نبود.",
   submit: "ثبت سفارش",
@@ -54,9 +53,9 @@ const commonFeatures = ["چندزبانه", "سئو و سرعت", "چت‌بات
 /** The panel's project type for each business on the "website + online system" package. */
 const platformType: Partial<Record<Business, string>> = { shop: "فروشگاه آنلاین", realestate: "وب‌اپلیکیشن یا پنل اختصاصی", education: "وب‌اپلیکیشن یا پنل اختصاصی" };
 
-type Props = { config: PreviewConfig; tech: string[]; hasLogo: boolean; hasImage: boolean; /** Shareable link to this design. */ settings?: string };
+type Props = { config: PreviewConfig; hasLogo: boolean; hasImage: boolean; /** Shareable link to this design. */ settings?: string; onEdit: () => void };
 
-export default function DemoOrder({ config, tech, hasLogo, hasImage, settings }: Props) {
+export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit }: Props) {
   const content = businesses[config.business];
   const [pkg, setPkg] = useState<(typeof packages)[number]["id"]>("business");
   const [features, setFeatures] = useState<string[]>([]);
@@ -88,10 +87,9 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage, settings }:
     `تیتر: ${config.headline}`,
     `رنگ: ${config.accent} • چیدمان: ${layoutLabels[config.layout]} • زمینه: ${surfaceLabels[config.surface]} • گوشه‌ها: ${cornerLabels[config.corners]}`,
     config.city ? `شهر: ${config.city}` : "",
-    tech.length ? `فناوری ترجیحی: ${tech.join("، ")}` : "",
     hasLogo || hasImage ? `فایل‌های من: ${[hasLogo && "لوگو", hasImage && "عکس"].filter(Boolean).join(" و ")} (بعداً می‌فرستم)` : "",
     settings ? `لینک طرح: ${settings}` : "",
-  ].filter((line, i, all) => line !== "" || all[i - 1] !== ""), [content, config, pkgTitle, chosen, notes, tech, hasLogo, hasImage, settings]);
+  ].filter((line, i, all) => line !== "" || all[i - 1] !== ""), [content, config, pkgTitle, chosen, notes, hasLogo, hasImage, settings]);
 
   function toggle(item: string) { setFeatures(prev => prev.includes(item) ? prev.filter(x => x !== item) : [...prev, item]); }
 
@@ -131,8 +129,7 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage, settings }:
   return <section className="order" id="request" aria-labelledby="order-title">
     <div className="order-wrap">
       <header className="order-head">
-        <span className="order-label">{t.label}</span>
-        <h2 id="order-title">{t.title}</h2>
+        <h1 id="order-title">{t.title}</h1>
         <p>{t.lead}</p>
       </header>
 
@@ -143,15 +140,7 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage, settings }:
             <strong>{config.brand}</strong>
             <small>{config.headline}</small>
           </div>
-          <dl>
-            <div><dt>رنگ برند</dt><dd><i style={{ background: config.accent }} />{config.accent}</dd></div>
-            <div><dt>چیدمان</dt><dd>{layoutLabels[config.layout]}</dd></div>
-            <div><dt>زمینه</dt><dd>{surfaceLabels[config.surface]}</dd></div>
-            <div><dt>گوشه‌ها</dt><dd>{cornerLabels[config.corners]}</dd></div>
-            {config.city && <div><dt>شهر</dt><dd>{config.city}</dd></div>}
-            {(hasLogo || hasImage) && <div><dt>فایل‌های تو</dt><dd>{[hasLogo && "لوگو", hasImage && "عکس"].filter(Boolean).join(" و ")}</dd></div>}
-          </dl>
-          <a href="#preview" className="order-edit"><Pencil size={14} /> {t.edit}</a>
+          <button type="button" className="order-edit" onClick={onEdit}><Pencil size={14} aria-hidden="true" /> {t.edit}</button>
         </aside>
 
         <div className="order-form">
@@ -171,7 +160,7 @@ export default function DemoOrder({ config, tech, hasLogo, hasImage, settings }:
               </label>)}
             </div>
             <details className="order-more">
-              <summary>{t.featuresHint} و {t.notes}</summary>
+              <summary>{t.featuresHint}</summary>
               <div className="order-chips order-features">{allFeatures.map(f => <button key={f} type="button" aria-pressed={chosen.includes(f)} className={chosen.includes(f) ? "on" : ""} onClick={() => toggle(f)}>{chosen.includes(f) && <Check size={14} />}{f}</button>)}</div>
               <label className="order-field"><span className="order-field-label">{t.notes} <small>اختیاری</small></span><textarea rows={3} maxLength={600} value={notes} onChange={e => setNotes(e.target.value)} placeholder={t.notesPlaceholder} /></label>
             </details>

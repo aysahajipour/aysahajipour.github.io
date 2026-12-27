@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/config";
  */
 const names = {
   projects: { fa: "کارهای منتشرشده", en: "SHIPPED WORK", fr: "PROJETS LIVRÉS", ar: "أعمال منشورة" },
-  concepts: { fa: "کانسپت‌های تعاملی", en: "INTERACTIVE CONCEPTS", fr: "CONCEPTS INTERACTIFS", ar: "نماذج تفاعلية" },
+  concepts: { fa: "سایت‌های نمونه", en: "INTERACTIVE CONCEPTS", fr: "CONCEPTS INTERACTIFS", ar: "نماذج تفاعلية" },
   services: { fa: "چه چیزی می‌سازم", en: "WHAT I CAN BUILD", fr: "CE QUE JE CONSTRUIS", ar: "ما الذي أبنيه" },
   pricing: { fa: "بسته‌های شروع", en: "STARTER PACKAGES", fr: "FORFAITS DE DÉPART", ar: "باقات البداية" },
   brief: { fa: "شروع پروژه", en: "START A PROJECT", fr: "LANCER UN PROJET", ar: "ابدأ مشروعًا" },
