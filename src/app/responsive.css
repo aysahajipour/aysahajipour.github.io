@@ -1,7 +1,7 @@
 /* Responsive polish across widths (phones, tablets). Not part of the generated light theme. */
 
 /* Home hero: let the editor keep its full height on tablets. */
-@media (min-width:761px) and (max-width:1023px){html .studio-home .v2-hero-art{height:500px!important;min-height:0!important}}
+@media (min-width:761px) and (max-width:1023px){html .studio-home .v2-hero-art{height:600px!important;min-height:0!important}}
 
 /* Pricing: two columns on tablets instead of four stretched cards. */
 @media (min-width:640px) and (max-width:1023px){html .studio-home .v2-packages-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

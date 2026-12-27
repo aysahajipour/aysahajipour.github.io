@@ -1,7 +1,7 @@
 /* Code-editor theme, shared with the Instagram cards:
    graphite surfaces, lime for actions and highlighted words, amber for code-like labels, sky for links.
    Loaded last so it settles the older layers. The business concepts keep their own palettes. */
-:root{--ct-bg:#0d1117;--ct-panel:#161b22;--ct-raised:#1c2128;--ct-line:#30363d;--ct-text:#e6edf3;--ct-muted:#8b949e;--ct-lime:#a3e635;--ct-lime-soft:#bef264;--ct-amber:#f59e0b;--ct-sky:#7dd3fc;
+:root{--ct-bg:#0d1117;--ct-panel:#161b22;--ct-raised:#1c2128;--ct-line:#30363d;--ct-text:#e6edf3;--ct-muted:#8b949e;--ct-lime:#a3e635;--ct-lime-soft:#bef264;--ct-amber:#f59e0b;--ct-sky:#7dd3fc;--sx-tag:#7dcfff;--sx-attr:#bb9af7;--sx-str:#9ece6a;--sx-num:#ff9e64;--sx-key:#e0af68;
   --brand-night:#0d1117;--brand-paper:#0d1117;--brand-ink:#e6edf3;--brand-muted:#8b949e;--brand-line:#30363d;--brand-purple:#a3e635;--brand-cyan:#a3e635;--brand-green:#a3e635;--brand-blue:#7dd3fc;--brand-pink:#f59e0b}
 ::selection{background:var(--ct-lime);color:var(--ct-bg)}
 :focus-visible{outline-color:var(--ct-lime)}
@@ -133,7 +133,7 @@ html .studio-home .v2-about-copy>:is(p,h2,div:not(.v2-section-label)){max-width:
 html .studio-home .v2-hero{min-height:auto!important}
 html .studio-home .v2-dark-top{padding-bottom:0}
 html .studio-home .v2-header-actions :is(.mm-trigger,.lang-switch>summary,.theme-toggle,.v2-header-account){border:1px solid var(--ct-line)!important;background:transparent}
-@media(max-width:800px){html .studio-home .v2-hero-copy{padding-bottom:16px}html .studio-home .v2-hero-art{height:400px!important;margin-top:0!important}}
+@media(max-width:800px){html .studio-home .v2-hero-copy{padding-bottom:16px}html .studio-home .v2-hero-art{height:auto!important;margin-top:0!important}}
 
 /* ---- round 6: hero balance, about facts, pricing note, resume tokens ---- */
 .v2-hero{align-items:center;padding-bottom:40px!important}
@@ -142,7 +142,7 @@ html .studio-home .v2-dark-top+:is(#work,#projects){padding-top:48px!important}
 @media (max-width:760px){
   .v2-hero h1{font-size:clamp(30px,8.5vw,38px)!important}
   .v2-hero-copy>p:not(.v2-hero-proof){font-size:15px;line-height:1.85}
-  .v2-hero-art{height:auto!important;max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .v2-hero-art{height:auto!important}
 }
 .v2-about-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px;margin:28px 0 8px;border:1px solid var(--ct-line);border-radius:var(--r-md);background:var(--ct-panel);overflow:hidden}
 .v2-about-facts>div{padding:14px 16px;border-inline-start:1px solid var(--ct-line)}
@@ -157,5 +157,5 @@ html .studio-home .v2-dark-top+:is(#work,#projects){padding-top:48px!important}
 .resume-summary,.resume-timeline li{font-size:15px;line-height:1.75}
 html .studio-home .v2-dark-top{min-height:0!important}
 @media (max-width:760px){html .studio-home .v2-hero-copy{padding-top:28px!important}}
-@media (max-width:480px){html .studio-home .v2-hero-art{display:none!important}html .studio-home .v2-hero-proof{font-size:13px;line-height:1.7}html .studio-home .v2-hero{padding-bottom:8px!important}}
+@media (max-width:480px){html .studio-home .v2-hero-art{height:auto!important}html .studio-home .v2-hero-proof{font-size:13px;line-height:1.7}html .studio-home .v2-hero{padding-bottom:8px!important}}
 html .studio-home .v2-package-time{color:var(--ct-muted)!important}
