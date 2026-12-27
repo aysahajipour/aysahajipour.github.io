@@ -46,12 +46,4 @@ html .studio-home .sound-toggle{display:none}
     html .studio-home :is(.real-project-card,.capability-card,.v2-package){transition:transform .25s ease-out,border-color .25s,box-shadow .25s}
     .studio-home .v2-primary{transition:transform .25s,translate .25s ease-out,background .2s,box-shadow .2s}
   }
-
-  /* Headings and cards rise as they enter the screen. "translate" is used so hover transforms keep working. */
-  @supports (animation-timeline:view()){
-    .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2{animation:fx-wipe linear both;animation-timeline:view();animation-range:entry 0% entry 160%}
-    .studio-home :is(.real-project-card,.capability-card,.v2-package,.cap-stats>div){animation:fx-rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-    @keyframes fx-wipe{from{opacity:.1;translate:0 44px}to{opacity:1;translate:0 0}}
-    @keyframes fx-rise{from{opacity:0;translate:0 56px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
-  }
 }

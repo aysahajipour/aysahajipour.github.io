@@ -40,6 +40,7 @@ import "./color-system.css";
 import "./code-theme.css";
 import "./neon.css";
 import "./home-layout.css";
+import "./scroll-motion.css";
 import "./studio-effects.css";
 import "./demo-gallery.css";
 import "./phone.css";
