@@ -44,7 +44,9 @@ export default function HeroVoxelLogo() {
       }
     }));
 
-    let width = 0, height = 0, frame = 0, tick = 0, visible = false;
+    // The loop rests once the cubes have settled and nobody has touched them for a while.
+    const REST = 240;
+    let width = 0, height = 0, frame = 0, tick = 0, quiet = 0, visible = false;
     let yaw = still ? .5 : -1.6, pitch = -.22, aimYaw = .5, aimPitch = -.22;
     let drag: { x: number; y: number; moved: number } | null = null;
 
@@ -101,9 +103,9 @@ export default function HeroVoxelLogo() {
         }
       }
       render();
-      if (visible) frame = requestAnimationFrame(step);
+      if (visible && ++quiet < REST) frame = requestAnimationFrame(step);
     };
-    const play = () => { if (!still && !frame && visible) frame = requestAnimationFrame(step); };
+    const play = () => { quiet = 0; if (!still && !frame && visible) frame = requestAnimationFrame(step); };
 
     const onMove = (e: PointerEvent) => {
       if (drag) {
@@ -115,9 +117,10 @@ export default function HeroVoxelLogo() {
         const box = canvas.getBoundingClientRect();
         aimYaw = .1 + (e.clientX - box.left - box.width / 2) / window.innerWidth * 1.3;
         aimPitch = -.12 - (e.clientY - box.top - box.height / 2) / window.innerHeight * .7;
-      }
+      } else return;
+      play();
     };
-    const onDown = (e: PointerEvent) => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; canvas.setPointerCapture(e.pointerId); };
+    const onDown = (e: PointerEvent) => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; play(); canvas.setPointerCapture(e.pointerId); };
     const onUp = () => {
       if (drag && drag.moved < 6) for (const c of cubes) {
         c.vel = c.vel.map((_, i) => c.home[i] * .16 + (Math.random() - .5) * 2.6);

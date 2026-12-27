@@ -40,6 +40,9 @@ begin
   -- Spam guard: one browser can log at most 300 page views a day; beyond that they are ignored.
   if (select count(*) from public.page_views
       where visitor_id = p_visitor and created_at > now() - interval '1 day') >= 300 then return; end if;
+  -- The browser id is made up by the visitor, so there is also a limit for the whole site, and only real-looking paths count.
+  if (select count(*) from (select 1 from public.page_views where created_at > now() - interval '1 hour' limit 3000) q) >= 3000 then return; end if;
+  if v_path !~ '^/[A-Za-z0-9/_.-]*$' then return; end if;
   insert into public.page_views (id, visitor_id, session_id, path, referrer, lang, device)
   values (p_id, p_visitor, p_session, v_path, v_ref, left(p_lang, 8),
           case when p_device in ('mobile', 'tablet', 'desktop') then p_device end)

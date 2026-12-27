@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpLeft, Check, CheckCircle2, Sparkles } from "lucide-react";
 import { clearOrderDraft, readOrderDraft } from "@/lib/panel/backend";
 import { contactMethods, orderBudgets, orderFeatures, orderPackages, orderTimelines, projectTypes, type OrderDraft } from "@/lib/panel/orderOptions";
@@ -20,6 +20,8 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
   const [fromDemo, setFromDemo] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [titleMissing, setTitleMissing] = useState(false);
+  const titleRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const draft = readOrderDraft<OrderDraft>();
@@ -39,7 +41,7 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
   function toggle(f: string) { setFeatures(prev => prev.includes(f) ? prev.filter(x => x !== f) : [...prev, f]); }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!titleOk) { setError("نام کسب‌وکار یا پروژه را بنویس (دست‌کم ۲ نویسه)."); return; }
+    if (!titleOk) { setError("نام کسب‌وکار یا پروژه را بنویس (دست‌کم ۲ نویسه)."); setTitleMissing(true); titleRef.current?.focus(); return; }
     setBusy(true); setError("");
     try {
       const order = await api.createOrder({ title: title.trim(), project_type: projectType, package: pkg, features, budget, timeline, details: details.trim(), contact_method: contact });
@@ -51,7 +53,7 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
   return <form className="p-card p-order-form" onSubmit={submit} noValidate>
     {fromDemo && <p className="p-notice"><Sparkles size={17} /> طرحی که در دموساز ساختی در این فرم قرار گرفت؛ فقط ثبتش کن.</p>}
     <div className="p-form-step">
-      <label className="p-field"><span>نام کسب‌وکار یا پروژه *</span><input value={title} onChange={e => { setTitle(e.target.value); setError(""); }} maxLength={120} dir="auto" placeholder="مثلاً: سایت کافه نارنج" autoFocus /></label>
+      <label className="p-field"><span>نام کسب‌وکار یا پروژه *</span><input ref={titleRef} value={title} aria-invalid={titleMissing || undefined} aria-describedby={titleMissing ? "of-error" : undefined} onChange={e => { setTitle(e.target.value); setError(""); setTitleMissing(false); }} maxLength={120} dir="auto" placeholder="مثلاً: سایت کافه نارنج" autoFocus /></label>
       <div className="p-field"><span id="of-type-label">چه چیزی لازم داری؟</span><div className="p-chips" role="group" aria-labelledby="of-type-label">{projectTypes.map(t => <button key={t} type="button" aria-pressed={projectType === t} className={projectType === t ? "on" : ""} onClick={() => setProjectType(t)}>{t}</button>)}</div></div>
       <label className="p-field"><span>یک خط توضیح <small>اختیاری</small></span><textarea rows={3} dir="auto" value={details} onChange={e => setDetails(e.target.value)} maxLength={4000} placeholder="مثلاً: می‌خواهم مشتری‌ها آنلاین نوبت بگیرند." /></label>
       <details className="p-more">
@@ -68,7 +70,7 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
         <div className="p-field"><span id="of-contact-label">از چه راهی پیگیری کنم؟</span><div className="p-chips" role="group" aria-labelledby="of-contact-label">{contactMethods.map(c => <button key={c} type="button" aria-pressed={contact === c} className={contact === c ? "on" : ""} onClick={() => setContact(c)}>{c}</button>)}</div></div>
       </details>
     </div>
-    {error && <p className="p-error" role="alert">{error}</p>}
+    {error && <p className="p-error" id="of-error" role="alert">{error}</p>}
     <div className="p-form-nav">
       <span className="p-muted">بعد از ثبت، ظرف ۲۴ ساعت برای قیمت و زمان پیام می‌دهم.</span>
       <button key="submit" type="submit" className="p-btn p-btn-primary" disabled={busy}>{busy ? "در حال ثبت…" : "ثبت سفارش"} <ArrowUpLeft size={17} /></button>

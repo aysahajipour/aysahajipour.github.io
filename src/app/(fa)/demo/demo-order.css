@@ -29,11 +29,8 @@
 .order-check{position:absolute;top:16px;left:16px;color:#1d242e}
 .order-packages .selected .order-check{color:#99e421}
 .order-packages label:focus-within{outline:3px solid #99e421;outline-offset:2px}
-
-.order-row{display:flex;flex-direction:column;gap:10px}
 .order-field-label{font-size:15px;font-weight:800;color:#e8ebf0}
 .order-field-label small{font-weight:400;color:#6f84a3;font-size:12px;margin-inline-start:6px}
-.order-hint{margin:0;color:#a6b4c6;font-size:15px}
 .order-chips{display:flex;flex-wrap:wrap;gap:8px}
 .order-chips button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 15px;border:1px solid #1d242e;border-radius:999px;background:#0b0e12;color:#b4e6fd;font-size:14px;font-weight:600}
 .order-chips button:hover{border-color:#495b73}
@@ -44,7 +41,6 @@
 .order-field input[aria-invalid="true"]{border-color:#f6a720}
 .order-field em{font-style:normal;color:#f8bb51;font-size:13px}
 .order-field textarea::placeholder{color:#4f617b}
-.order-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
 .order-primary,.order-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:800}
 .order-primary{border:0;background:#a3e635;color:#0d1117}
@@ -56,7 +52,6 @@
 .order-done svg{flex:none;color:#afe950;margin-top:3px}
 .order-done strong{display:block;font-size:16px}
 .order-done p{margin:4px 0 0;font-size:14px;line-height:1.9;color:#c0cad7}
-.order-privacy{margin:0;font-size:13px;color:#6f84a3}
 
 @media (max-width:1000px){
   .order-grid{grid-template-columns:minmax(0,1fr)}
@@ -72,7 +67,6 @@
   .order-packages label{padding:14px 16px}
   .order-form{padding:16px}
   .order-packages{grid-template-columns:1fr}
-    .order-two{grid-template-columns:1fr}
   }
 .order-more{margin:16px 0 4px;border:1px solid #232a33;border-radius:12px;padding:0 14px}
 .order-more>summary{cursor:pointer;padding:12px 0;color:#c9d1d9;font-weight:700;font-size:14px;list-style:none}
@@ -84,3 +78,4 @@
 .order-done-link{display:inline-flex;margin-top:12px;text-decoration:none}
 .order-packages+.order-more{margin-top:18px}
 .order-panel>.order-field-label{display:block;margin-bottom:10px}
+.order-sent{margin:0;padding:12px 14px;border:1px solid var(--ct-lime);border-radius:10px;color:var(--ct-text);font-size:14px;line-height:1.9}

@@ -98,3 +98,13 @@ html:not([data-theme=light]) .studio{--ct-bg:#0d1117;--ct-panel:#161b22;--ct-rai
 @media(max-width:460px){.studio-back span{display:none}.studio-steps :is(button,span){padding:0 8px}}
 @media print{.studio-preview{display:none}}
 @media(max-width:350px){.studio-steps :is(button,span){padding:0 5px}}
+.studio-tip-phone{display:none}
+@media(max-width:899px){.studio-tip-wide{display:none}.studio-tip-phone{display:inline}}
+@media(prefers-reduced-motion:no-preference){
+  .studio-page{animation:studio-in .34s cubic-bezier(.2,.9,.25,1) backwards}
+  .studio-preview.is-full{animation:studio-full .3s cubic-bezier(.2,.9,.25,1)}
+  .studio :is(.studio-main,.studio-alt,.studio-templates a){transition:transform .18s cubic-bezier(.2,.9,.25,1),border-color .2s}
+  .studio :is(.studio-main,.studio-alt,.studio-templates a):active{transform:scale(.97)}
+  @keyframes studio-in{from{transform:translateX(18px)}}
+  @keyframes studio-full{from{transform:translateY(24px) scale(.97)}}
+}

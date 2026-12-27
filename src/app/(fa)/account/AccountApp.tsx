@@ -13,14 +13,15 @@ import OrderForm from "@/app/_panel/OrderForm";
 import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
 import ProfileForm from "./ProfileForm";
-import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
+import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDay, Loading, Offline, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 import type { Backend } from "@/lib/panel/types";
 
-type View = "home" | "new" | "orders" | "order" | "designs" | "profile";
+const views = ["home", "new", "orders", "order", "designs", "profile"] as const;
+type View = (typeof views)[number];
 
 export default function AccountApp() {
-  const { api, profile, loading, refresh } = usePanel();
-  const [view, arg, go] = useHashView<View>("home");
+  const { api, profile, loading, offline, refresh } = usePanel();
+  const [view, arg, go] = useHashView<View>("home", views);
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [reads, setReads] = useState<Map<string, string> | null>(null);
   const [error, setError] = useState("");
@@ -83,6 +84,7 @@ export default function AccountApp() {
   useEffect(() => { if (profile && hasDraft && view === "home") go("new"); }, [profile, hasDraft, view, go]);
 
   if (loading || !api) return <Loading />;
+  if (!profile && offline) return <Offline onRetry={() => void refresh()} />;
   if (!profile) return <AuthForm api={api} key={wantsSignup ? "register" : "login"} initialMode={wantsSignup ? "register" : "login"} intro={fromDemo && !hasDraft ? <>
     <small>دسترسی به دموها</small>
     <h1>دموها مخصوص اعضاست؛ <em>رایگان ثبت‌نام کن.</em></h1>
@@ -136,16 +138,24 @@ export default function AccountApp() {
         <div><small>خوش آمدی</small><h1>سلام {profile.full_name || "دوست من"} 👋</h1><p>از اینجا سفارش تازه ثبت کن، وضعیت سفارش‌هایت را ببین و دربارهٔ هر کدام پیام بده.</p></div>
         <button type="button" className="p-btn p-btn-primary p-btn-lg" onClick={() => go("new")}><PlusCircle size={19} /> ثبت سفارش جدید</button>
       </div>
+      {orders?.length === 0 && designs?.length === 0 && <section className="p-card p-start" aria-labelledby="start-title">
+        <h2 id="start-title">حسابت آماده است 🎉 حالا سه قدم داری:</h2>
+        <ol>
+          <li><b>۱</b><div><strong>یک سایت نمونه ببین</strong><p>سایت کسب‌وکاری شبیه خودت را باز کن و در آن بگرد.</p></div><a className="p-btn p-btn-primary" href="/#work">دیدن نمونه‌ها</a></li>
+          <li><b>۲</b><div><strong>اسم و رنگ خودت را رویش بگذار</strong><p>همان لحظه می‌بینی سایت تو چه شکلی می‌شود. خودکار ذخیره می‌شود.</p></div><a className="p-btn p-btn-ghost" href="/demo/">ساختن سایت خودم</a></li>
+          <li><b>۳</b><div><strong>اگر پسندیدی، همان را سفارش بده</strong><p>ظرف ۲۴ ساعت قیمت و زمان را همین‌جا می‌بینی.</p></div><button type="button" className="p-btn p-btn-ghost" onClick={() => go("new")}>ثبت سفارش</button></li>
+        </ol>
+      </section>}
       {(orders?.length ?? 0) > 0 && <div className="p-stats">
         <div><small>همهٔ سفارش‌ها</small><strong>{(orders?.length ?? 0).toLocaleString("fa-IR")}</strong></div>
         <div><small>در جریان</small><strong>{open.length.toLocaleString("fa-IR")}</strong></div>
         <div><small>منتظر تأیید تو</small><strong>{(orders?.filter(o => o.status === "quoted").length ?? 0).toLocaleString("fa-IR")}</strong></div>
         <div><small>تحویل‌شده</small><strong>{(orders?.filter(o => o.status === "delivered").length ?? 0).toLocaleString("fa-IR")}</strong></div>
       </div>}
-      <section className="p-card">
+      {!(orders?.length === 0 && designs?.length === 0) && <section className="p-card">
         <div className="p-card-head"><h2>آخرین سفارش‌ها</h2>{(orders?.length ?? 0) > 0 && <button type="button" className="p-link" onClick={() => go("orders")}>همه <ArrowUpLeft size={15} /></button>}</div>
         <OrderList orders={orders?.slice(0, 4) ?? null} reads={reads} onOpen={id => go("order", id)} onNew={() => go("new")} />
-      </section>
+      </section>}
       {(designs?.length ?? 0) > 0 && <section className="p-card">
         <div className="p-card-head"><h2>طرح‌های دموساز</h2><button type="button" className="p-link" onClick={() => go("designs")}>همه <ArrowUpLeft size={15} /></button></div>
         <DesignList designs={designs?.slice(0, 3) ?? null} />
@@ -158,7 +168,8 @@ export default function AccountApp() {
 
     {view === "new" && <>
       <div className="p-page-head"><h1>ثبت سفارش جدید</h1><p>یک فرم کوتاه؛ بعد از ثبت، وضعیت سفارش را همین‌جا می‌بینی و برآورد زمان و هزینه برایت فرستاده می‌شود.</p></div>
-      <OrderForm api={api} onCreated={order => { setHasDraft(false); setJustCreated(order.id); void loadOrders().then(() => go("order", order.id)); }} />
+      <OrderForm api={api} onCreated={order => { setHasDraft(false); setJustCreated(order.id); // "Back" from the new order leads to the list, not to the form that was just sent.
+        void loadOrders().then(() => { window.history.replaceState(window.history.state, "", "#orders"); go("order", order.id); }); }} />
     </>}
 
     {view === "orders" && <>
@@ -170,7 +181,7 @@ export default function AccountApp() {
       <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> سفارش‌های من</button>
       {justCreated === current.id && <p className="p-notice p-success" role="status">سفارشت ثبت شد! به‌زودی بررسی می‌شود و نتیجه را همین‌جا می‌بینی.</p>}
       <div className="p-detail-grid">
-        <OrderFacts order={current} />
+        <OrderFacts order={current} guide />
         <div className="p-detail-side">
           <OrderThread api={api} orderId={current.id} asAdmin={false} onSent={() => void loadOrders()}
             closed={current.status === "cancelled" ? "گفت‌وگوی این سفارش بسته شده است."

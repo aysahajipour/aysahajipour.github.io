@@ -43,7 +43,8 @@ export const faqs = [
 /**
  * Content-Security-Policy for a static export (GitHub Pages cannot send headers,
  * so it is delivered with <meta http-equiv>). Next.js static pages need inline
- * bootstrap scripts, hence 'unsafe-inline'; everything else is locked to this origin.
+ * bootstrap scripts, hence 'unsafe-inline' here; scripts/hash-csp.mjs swaps it for the hashes of each
+ * page's own scripts after the build. Everything else is locked to this origin.
  */
 /** Supabase origin for the customer/admin panels, when configured (see supabase/schema.sql). */
 const panelBackendOrigin = (() => {

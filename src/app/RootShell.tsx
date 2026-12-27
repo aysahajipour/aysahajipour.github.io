@@ -9,7 +9,6 @@ import "./responsive.css";
 import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, languageAlternates, localeMeta, localePath, locales, type Locale } from "@/i18n";
 import { preload } from "react-dom";
-import { LazyPixelCursor } from "./LazyClient";
 import DetailsAutoClose from "./DetailsAutoClose";
 import VisitTracker from "./VisitTracker";
 import PhoneNav from "./PhoneNav";
@@ -67,7 +66,7 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
-      <body>{children}<PhoneNav lang={lang}/><HistoryFix/><LazyPixelCursor/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
+      <body>{children}<PhoneNav lang={lang}/><HistoryFix/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
     </html>
   );
 }

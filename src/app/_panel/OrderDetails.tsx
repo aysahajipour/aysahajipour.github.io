@@ -14,11 +14,19 @@ export function StatusTrack({ status }: { status: OrderStatus }) {
   </ol>;
 }
 
-export function OrderFacts({ order }: { order: Order }) {
+/** What the customer does next, for the stages where the answer is not obvious. */
+const nextStep: Partial<Record<OrderStatus, string>> = {
+  new: "فعلاً لازم نیست کاری بکنی. وقتی قیمت و زمان آماده شد، همین‌جا می‌بینی و دکمه‌ی «تأیید برآورد» ظاهر می‌شود. سؤالی داری؟ پایین همین صفحه پیام بده.",
+  quoted: "قیمت و زمان را پایین بخوان. اگر موافقی «تأیید برآورد» را بزن تا کار شروع شود؛ اگر سؤال یا تغییری داری، اول پیام بده.",
+  in_progress: "پیش‌نمایش و سؤال‌ها در پیام‌های همین صفحه می‌آید. هر وقت عکس یا متنی آماده داشتی، همین‌جا بنویس.",
+};
+
+/** `guide`: the customer's own page, where the next step is explained. */
+export function OrderFacts({ order, guide = false }: { order: Order; guide?: boolean }) {
   return <section className="p-card p-facts">
     <header><div><small>سفارش <bdi dir="ltr">#{shortId(order.id)}</bdi>{order.project_type && <> · {order.project_type}</>}</small><h1 dir="auto">{order.title}</h1></div><StatusBadge status={order.status} /></header>
     <StatusTrack status={order.status} />
-    {order.status !== "cancelled" && <p className="p-hint">{statusHints[order.status]}</p>}
+    {order.status !== "cancelled" && <p className="p-hint">{(guide && nextStep[order.status]) || statusHints[order.status]}</p>}
     {order.accepted_at && <div className="p-quote p-quote-accepted"><small>برآورد تأییدشده · {fmtDate(order.accepted_at)}</small><p dir="auto">{order.accepted_quote || order.quote}</p></div>}
     {order.quote && (!order.accepted_at || order.quote !== order.accepted_quote) && <div className="p-quote"><small>{order.accepted_at ? "برآورد فعلی (بعد از تأیید تغییر کرده)" : "برآورد زمان و هزینه"}</small><p dir="auto">{order.quote}</p></div>}
     <dl>

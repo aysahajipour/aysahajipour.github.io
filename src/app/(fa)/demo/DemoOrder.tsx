@@ -27,6 +27,7 @@ const t = {
   doneTitle: "سفارشت ثبت شد",
   doneText: "طرح و تنظیماتت در حسابت ذخیره شد. ظرف ۲۴ ساعت برای قیمت و زمان تماس می‌گیرم؛ وضعیت را در پنل ببین.",
   doneLink: "رفتن به پنل سفارش‌ها",
+  another: "سفارش یک طرح دیگر",
   sentTitle: "پیام آماده شد",
   sentText: "اگر پنجرهٔ واتساپ یا ایمیل باز شد، دکمهٔ ارسال را آنجا بزن تا درخواستت برسد.",
 };
@@ -53,9 +54,9 @@ const commonFeatures = ["چندزبانه", "سئو و سرعت", "چت‌بات
 /** The panel's project type for each business on the "website + online system" package. */
 const platformType: Partial<Record<Business, string>> = { shop: "فروشگاه آنلاین", realestate: "وب‌اپلیکیشن یا پنل اختصاصی", education: "وب‌اپلیکیشن یا پنل اختصاصی" };
 
-type Props = { config: PreviewConfig; hasLogo: boolean; hasImage: boolean; /** Shareable link to this design. */ settings?: string; onEdit: () => void };
+type Props = { config: PreviewConfig; hasLogo: boolean; hasImage: boolean; /** Shareable link to this design. */ settings?: string; onEdit: () => void; onAnother: () => void };
 
-export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit }: Props) {
+export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit, onAnother }: Props) {
   const content = businesses[config.business];
   const [pkg, setPkg] = useState<(typeof packages)[number]["id"]>("business");
   const [features, setFeatures] = useState<string[]>([]);
@@ -66,7 +67,9 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit 
   const [done, setDone] = useState<"panel" | "message" | null>(null);
 
   // Features belong to one business: start over when the business changes.
-  useEffect(() => { setFeatures([]); setDone(null); }, [config.business]);
+  useEffect(() => { setFeatures([]); }, [config.business]);
+  // A changed design is a new order, so the "sent" state belongs to the previous one.
+  useEffect(() => { setDone(null); }, [settings]);
   useEffect(() => {
     let alive = true;
     void getBackend().then(api => api.getProfile()).then(p => { if (alive) setProfile(p); }).catch(() => {});
@@ -144,10 +147,11 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit 
         </aside>
 
         <div className="order-form">
-          {done ? <div className="order-done" role="status"><Send size={18} /><div>
-            <strong>{done === "panel" ? t.doneTitle : t.sentTitle}</strong>
-            <p>{done === "panel" ? t.doneText : t.sentText}</p>
-            {done === "panel" && <Link prefetch={false} href="/account/" className="order-primary order-done-link"><LayoutDashboard size={17} /> {t.doneLink}</Link>}
+          {done === "panel" ? <div className="order-done" role="status"><Send size={18} /><div>
+            <strong>{t.doneTitle}</strong>
+            <p>{t.doneText}</p>
+            <Link prefetch={false} href="/account/" className="order-primary order-done-link"><LayoutDashboard size={17} /> {t.doneLink}</Link>
+            <button type="button" className="order-edit" onClick={() => { setDone(null); onAnother(); }}>{t.another}</button>
           </div></div> : <div className="order-panel">
             <span className="order-field-label">{t.size}</span>
             <div className="order-packages" role="radiogroup" aria-label={t.size}>
@@ -170,6 +174,7 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit 
               <button type="button" className="order-ghost" onClick={() => send("whatsapp")}><MessageCircle size={18} /> {t.sendWhatsapp}</button>
               <button type="button" className="order-ghost" onClick={() => send("email")}><Mail size={16} /> {t.sendEmail}</button>
             </div>
+            {done === "message" && <p className="order-sent" role="status"><strong>{t.sentTitle}.</strong> {t.sentText}</p>}
           </div>}
         </div>
       </div>

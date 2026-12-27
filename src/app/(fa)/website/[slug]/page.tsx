@@ -54,7 +54,7 @@ export default async function BusinessWebsitePage({ params }: Props) {
         <section>
           <p className="site-answer">{b.answer}</p>
           <div className="free-cta-row">
-            <OrderLink className="free-btn" pkg="" notes={`کسب‌وکار: ${b.name}`}>گرفتن قیمت قطعی</OrderLink>
+            <OrderLink className="free-btn" pkg="" notes={`کسب‌وکار: ${b.name}`} goal={`یک سایت برای ${b.name} می‌خواهم.`}>گرفتن قیمت قطعی</OrderLink>
             <a className="free-btn free-btn-ghost" href={`/demo/?business=${b.slug}`}>ساخت دموی همین سایت</a>
           </div>
         </section>
@@ -78,8 +78,8 @@ export default async function BusinessWebsitePage({ params }: Props) {
         <h2>بگو سایتت باید چه کاری بکند</h2>
         <p>فرم کوتاه است و ثبت‌نام نمی‌خواهد. ظرف ۲۴ ساعت قیمت قطعی و زمان تحویل را می‌گیری.</p>
         <div className="free-cta-row">
-          <OrderLink className="free-btn" pkg="" notes={`کسب‌وکار: ${b.name}`}>ثبت درخواست</OrderLink>
-          <OrderLink className="free-btn free-btn-ghost" pkg={online} notes={`کسب‌وکار: ${b.name}`}>درخواست سایت با سیستم آنلاین</OrderLink>
+          <OrderLink className="free-btn" pkg="" notes={`کسب‌وکار: ${b.name}`} goal={`یک سایت برای ${b.name} می‌خواهم.`}>ثبت درخواست</OrderLink>
+          <OrderLink className="free-btn free-btn-ghost" pkg={online} notes={`کسب‌وکار: ${b.name}`} goal={`یک سایت برای ${b.name} می‌خواهم.`}>درخواست سایت با سیستم آنلاین</OrderLink>
         </div>
       </section>
     </main>

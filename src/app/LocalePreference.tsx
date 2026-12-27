@@ -5,8 +5,16 @@ import { isLocale, localePath, type Locale } from "@/i18n/config";
 import { LOCALE_STORAGE_KEY } from "./LanguageSwitcher";
 
 const HINT_KEY = "aysa:en-hint-closed";
+const SENT_KEY = "aysa:lang-sent";
 
-/** On the Persian home page, return visitors who picked another language to it. Crawlers have no saved choice.
+/** Only a fresh arrival is sent on: "back", links from inside the site and links to a section mean this page. */
+function freshArrival() {
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  if (nav?.type === "back_forward" || window.location.hash || window.sessionStorage.getItem(SENT_KEY)) return false;
+  return !document.referrer.startsWith(window.location.origin + "/");
+}
+
+/** On the Persian home page, return visitors who picked another language to it, once per visit. Crawlers have no saved choice.
  *  First-time visitors whose browser is not set to Persian get a small, dismissible link to the English site
  *  (a hint, never a redirect, so search engines still see the Persian page). */
 export default function LocalePreference({ lang, path }: { lang: Locale; path: string }) {
@@ -14,7 +22,10 @@ export default function LocalePreference({ lang, path }: { lang: Locale; path: s
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-      if (saved && isLocale(saved) && saved !== lang) { window.location.replace(localePath(saved, path) + window.location.hash); return; }
+      if (saved && isLocale(saved) && saved !== lang) {
+        if (freshArrival()) { window.sessionStorage.setItem(SENT_KEY, "1"); window.location.replace(localePath(saved, path)); }
+        return;
+      }
       if (lang !== "fa" || saved || window.localStorage.getItem(HINT_KEY)) return;
       const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
       // Many visitors in Iran run an English browser, so the time zone counts as a Persian signal too.

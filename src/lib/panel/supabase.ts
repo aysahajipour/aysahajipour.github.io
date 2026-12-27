@@ -79,6 +79,17 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
     if (event === "SIGNED_OUT") { recovery = false; try { sessionStorage.removeItem(RECOVERY_KEY); } catch { /* ignore */ } }
   });
 
+  /** Supabase answers at most 1000 rows at a time; read on until a page comes back short. */
+  async function allRows(page: (from: number, to: number) => PromiseLike<{ data: unknown[] | null; error: ApiError }>) {
+    const rows: unknown[] = [];
+    for (let from = 0; ; from += 1000) {
+      const res = await page(from, from + 999);
+      if (res.error) return { data: null, error: res.error };
+      rows.push(...(res.data ?? []));
+      if ((res.data?.length ?? 0) < 1000) return { data: rows, error: null };
+    }
+  }
+
   async function uid() {
     const { data } = await sb.auth.getSession();
     const id = data.session?.user.id;
@@ -89,7 +100,9 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
   return {
     mode: "supabase",
     async getProfile() {
-      const { data } = await sb.auth.getSession();
+      const { data, error } = await sb.auth.getSession();
+      // A session that could not be refreshed because the network is down is not a sign-out.
+      if (error && !data.session && error.name === "AuthRetryableFetchError") throw new PanelError("اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.");
       const user = data.session?.user;
       if (!user) return null;
       const res = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
@@ -113,8 +126,9 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       if (looksLikePhone(email)) {
         const res = await sb.rpc("email_for_phone_login", { p_phone: email, p_password: password });
         if (isOldSchema(res.error)) throw new PanelError("ورود با شماره هنوز فعال نشده است؛ فعلاً با ایمیل وارد شو.");
+        if (res.error?.message.includes("rate_limited")) throw new PanelError("با این شماره زیاد تلاش شده است؛ یک ربع دیگر دوباره امتحان کن یا با ایمیل وارد شو.");
         fail(res.error);
-        if (!res.data) throw new PanelError("شماره یا رمز عبور درست نیست.");
+        if (!res.data) throw new PanelError("شماره یا رمز عبور درست نیست. اگر مطمئنی درست است، با ایمیل وارد شو.");
         email = res.data as string;
       }
       fail((await sb.auth.signInWithPassword({ email, password, options: captcha(captchaToken) })).error);
@@ -205,7 +219,7 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
     async adminOrders() {
       // Name the foreign key: order_reads is a second path from orders to profiles, and an
       // unnamed embed would fail as ambiguous (PGRST201).
-      const list = (columns: string) => sb.from("orders").select(`${columns}, customer:profiles!orders_user_id_fkey(full_name,email,phone)`).order("created_at", { ascending: false });
+      const list = (columns: string) => allRows((from, to) => sb.from("orders").select(`${columns}, customer:profiles!orders_user_id_fkey(full_name,email,phone)`).order("created_at", { ascending: false }).order("id").range(from, to));
       const [first, notes] = await Promise.all([list(ORDER_COLUMNS), sb.rpc("admin_order_notes")]);
       const res = isOldSchema(first.error) ? await list(LEGACY_COLUMNS) : first;
       fail(res.error);
@@ -225,8 +239,8 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       // orders(count) needs table-wide SELECT, which schema.sql withholds (admin_note is column-protected),
       // so count from the user_id column instead.
       const [res, owners] = await Promise.all([
-        sb.from("profiles").select("*").order("created_at", { ascending: false }),
-        sb.from("orders").select("user_id"),
+        allRows((from, to) => sb.from("profiles").select("*").order("created_at", { ascending: false }).order("id").range(from, to)),
+        allRows((from, to) => sb.from("orders").select("user_id").order("id").range(from, to)),
       ]);
       fail(res.error); fail(owners.error);
       const counts = new Map<string, number>();
@@ -235,12 +249,13 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
     },
     async adminSetRole(userId, role) { fail((await sb.from("profiles").update({ role }).eq("id", userId)).error); },
     async adminLeads() {
-      const res = await sb.from("leads").select("*").order("created_at", { ascending: false }).limit(300);
+      const res = await allRows((from, to) => sb.from("leads").select("*").order("created_at", { ascending: false }).order("id").range(from, to));
       if (isOldSchema(res.error)) return null;
       fail(res.error);
       return (res.data ?? []) as Lead[];
     },
     async adminSetLeadStatus(id, status) { fail((await sb.from("leads").update({ status }).eq("id", id)).error); },
+    async adminDeleteLead(id) { fail((await sb.from("leads").delete().eq("id", id)).error); },
     async adminVisitStats(days) {
       const { data, error } = await sb.rpc("admin_visit_stats", { p_days: days });
       if (isOldSchema(error)) return null;

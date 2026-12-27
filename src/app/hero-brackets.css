@@ -1,0 +1,34 @@
+/* Opening scene of the home page (HeroBrackets.tsx). These rules are the finished, open state. */
+.hb{container-type:inline-size;width:100%}
+.hb-row{--hb-b:clamp(38px,11cqi,64px);--hb-gap:clamp(2px,1.4cqi,10px);--hb-shut:calc((100cqi - 2*var(--hb-b) - 2*var(--hb-gap))/2 + 6px);display:grid;grid-template-columns:var(--hb-b) minmax(0,1fr) var(--hb-b);align-items:center;gap:var(--hb-gap)}
+.hb-bracket{display:grid;place-items:center;width:var(--hb-b);height:clamp(96px,34cqi,180px);padding:0;border:0;background:none;color:var(--ct-lime);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hb-bracket svg{width:78%;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s cubic-bezier(.2,.9,.25,1)}
+.hb-bracket:active svg{transform:scale(.88)}
+.hb-bracket:focus-visible{outline:3px solid var(--ct-lime);outline-offset:-2px;border-radius:12px}
+.hb-site{display:block;min-width:0;overflow:hidden;border:1px solid var(--ct-line);border-radius:12px;background:var(--ct-panel);color:var(--ct-text);box-shadow:0 24px 60px -28px #000c}
+.hb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--ct-line);font-size:clamp(13px,3cqi,16px)}
+.hb-bar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-bar small{display:inline-flex;flex:none;align-items:center;gap:4px;color:var(--ct-lime);font-size:.82em;font-weight:700}
+.hb-site img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top}
+.hb-site:focus-visible{outline:3px solid var(--ct-lime);outline-offset:3px}
+html .studio-home .hb-hint{max-width:none;margin:12px 0 0;color:var(--ct-muted);font-size:14px;line-height:1.7;text-align:center;unicode-bidi:plaintext}
+.hb-left,.hb-right{position:relative;z-index:1}
+@media(hover:hover){.hb-left:hover svg{transform:translateX(-5px)}.hb-right:hover svg{transform:translateX(5px)}.hb-site:hover{border-color:var(--ct-lime)}}
+@media(prefers-reduced-motion:no-preference){
+  .hb-left{animation:hb-left .76s .25s cubic-bezier(.2,.9,.25,1) backwards}
+  .hb-right{animation:hb-right .76s .25s cubic-bezier(.2,.9,.25,1) backwards}
+  .hb-site{animation:hb-open .76s .25s cubic-bezier(.2,.9,.25,1) backwards}
+  @keyframes hb-left{from{transform:translateX(var(--hb-shut))}}
+  @keyframes hb-right{from{transform:translateX(calc(-1*var(--hb-shut)))}}
+  @keyframes hb-open{from{clip-path:inset(0 50% round 12px)}to{clip-path:inset(0 0% round 12px)}}
+}
+@media print{.hb-bracket,.hb-hint{display:none}}
+html .studio-home .v2-hero-art{height:auto!important;min-height:0!important}
+/* On phones the scene sits between the buttons and the line of proof, inside the first screen. */
+@media(max-width:800px){
+  html .studio-home .v2-hero{align-items:stretch;gap:0!important;padding-top:26px!important}
+  html .studio-home .v2-hero-copy{display:contents}
+  html .studio-home .v2-hero-art{order:1;width:100%;margin-top:0!important;padding-top:26px!important}
+  html .studio-home .v2-hero-proof{order:2;justify-content:center;margin-top:16px;text-align:center}
+  html .studio-home .hb-hint{margin-top:8px;font-size:13px}
+}

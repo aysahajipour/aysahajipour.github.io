@@ -17,11 +17,11 @@ import "./studio.css";
  * #pick → #edit (→ #view, the preview on the whole screen) → #order.
  */
 type Place = Step | "view";
-function readPlace(): Place {
+function readPlace(chosen = new URLSearchParams(window.location.search).has("business")): Place {
   const hash = window.location.hash.slice(1);
   if (hash === "pick" || hash === "edit" || hash === "view" || hash === "order") return hash;
   if (hash === "request") return "order"; // links from before the steps
-  return new URLSearchParams(window.location.search).has("business") ? "edit" : "pick";
+  return chosen ? "edit" : "pick";
 }
 
 const hex = /^#[0-9a-f]{6}$/i;
@@ -53,8 +53,9 @@ export default function DemoBuilder() {
   const [customImage, setCustomImage] = useState<{ url: string; name: string } | null>(null);
   const [logo, setLogo] = useState<{ url: string; name: string } | null>(null);
   const [uploadError, setUploadError] = useState("");
-  // The builder renders only in the browser (it reads the URL), so the first render already knows the place.
-  const [place, setPlace] = useState<Place>(readPlace);
+  // The first render already knows the place. The address bar still shows the previous page while a link inside
+  // the site is opening, so the router's own parameters decide.
+  const [place, setPlace] = useState<Place>(() => readPlace(params.has("business")));
   // The builder renders only in the browser (it reads the URL), so the first render can already pick the
   // phone frame on small screens instead of switching after mount (that switch was a layout shift).
   const [device, setDevice] = useState<"desktop" | "mobile">(() => typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches ? "mobile" : "desktop");
@@ -189,7 +190,7 @@ export default function DemoBuilder() {
     {step === "edit" && <section className="studio-page studio-edit">
       <header className="studio-title">
         <h1>اسم و رنگت را بگذار</h1>
-        <p>سایت {sample?.name}. هر چیزی را عوض کنی، همان لحظه در پیش‌نمایش می‌بینی.</p>
+        <p>سایت {sample?.name}. <span className="studio-tip-wide">هر چیزی را عوض کنی، همان لحظه در پیش‌نمایش می‌بینی.</span><span className="studio-tip-phone">اسمت را بنویس و یک رنگ بزن، بعد کمی پایین بیا تا سایتت را ببینی. برای دیدن بزرگ‌تر، «تمام‌صفحه» را بزن.</span></p>
       </header>
 
       <div className="studio-basics">
@@ -259,7 +260,7 @@ export default function DemoBuilder() {
     </section>}
 
     {/* Stays mounted, so notes and choices survive going back to change the look. */}
-    <div hidden={step !== "order"}><DemoOrder config={config} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} settings={orderLink} onEdit={() => go("edit")} /></div>
+    <div hidden={step !== "order"}><DemoOrder config={config} hasLogo={Boolean(logo)} hasImage={Boolean(customImage)} settings={orderLink} onEdit={() => go("edit")} onAnother={() => go("pick")} /></div>
   </StudioFrame>;
 }
 

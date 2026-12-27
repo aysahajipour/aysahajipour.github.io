@@ -10,16 +10,19 @@ import { OrderFacts } from "@/app/_panel/OrderDetails";
 import LeadsView from "./LeadsView";
 import VisitStatsView, { fmtDuration } from "./VisitStatsView";
 import { NO_TRACK_KEY } from "@/app/VisitTracker";
-import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
+import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, normalizeDigits, Offline, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 
-type View = "dashboard" | "orders" | "order" | "users" | "designs" | "stats" | "leads";
+const views = ["dashboard", "orders", "order", "users", "designs", "stats", "leads"] as const;
+type View = (typeof views)[number];
 type Reads = Map<string, string> | null;
 
+/** The same text typed with Persian or English digits, or an Arabic ي/ك, should find the same row. */
+const searchKey = (v: string) => normalizeDigits(v).trim().toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک");
 const activity = (o: Order) => o.last_activity_at || o.updated_at;
 
 export default function AdminApp() {
-  const { api, profile, loading, refresh } = usePanel();
-  const [view, arg, go] = useHashView<View>("dashboard");
+  const { api, profile, loading, offline, refresh } = usePanel();
+  const [view, arg, go] = useHashView<View>("dashboard", views);
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [users, setUsers] = useState<ProfileWithCount[] | null>(null);
   const [designs, setDesigns] = useState<DemoDesign[] | null>(null);
@@ -63,6 +66,7 @@ export default function AdminApp() {
   }, [api, openId, openActivity]);
 
   if (loading || !api) return <Loading />;
+  if (!profile && offline) return <Offline onRetry={() => void refresh()} />;
   if (!profile) return <AuthForm api={api} admin />;
   if (!isAdmin) return <div className="p-page p-center"><Empty heading title="این بخش فقط برای مدیر سایت است" text={`با حساب ${profile.email} وارد شده‌ای که دسترسی مدیریت ندارد.`}
     action={<div className="p-row"><a className="p-btn p-btn-primary" href="/account/">رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); clearViewHash(); }}>خروج</button></div>} /></div>;
@@ -143,6 +147,8 @@ export default function AdminApp() {
 
     {view === "leads" && <LeadsView leads={leads} missing={leadsMissing} onStatus={async (id, status) => {
       try { await api.adminSetLeadStatus?.(id, status); await load(); } catch (e) { setError(errorMessage(e)); }
+    }} onDelete={async id => {
+      try { await api.adminDeleteLead?.(id); await load(); } catch (e) { setError(errorMessage(e)); }
     }} />}
 
     {view === "stats" && <VisitStatsView api={api} />}
@@ -222,8 +228,8 @@ function OrdersView({ orders, reads, initialStatus, onOpen }: { orders: Order[] 
   useEffect(() => setStatus(initialStatus), [initialStatus]);
 
   const filtered = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return (orders ?? []).filter(o => (status === "all" || o.status === status) && (!needle || [o.title, o.project_type, o.id, o.customer?.full_name, o.customer?.email, o.customer?.phone].some(v => v?.toLowerCase().includes(needle))));
+    const needle = searchKey(q);
+    return (orders ?? []).filter(o => (status === "all" || o.status === status) && (!needle || [o.title, o.project_type, o.id, o.customer?.full_name, o.customer?.email, o.customer?.phone].some(v => v && searchKey(v).includes(needle))));
   }, [orders, status, q]);
 
   function exportCsv() {
@@ -270,7 +276,8 @@ function AdminOrderTable({ orders, reads, onOpen }: { orders: Order[] | null; re
 
 function UsersView({ users, selfId, onRole }: { users: ProfileWithCount[] | null; selfId: string; onRole: (id: string, role: "admin" | "customer") => void }) {
   const [q, setQ] = useState("");
-  const list = (users ?? []).filter(u => !q.trim() || [u.full_name, u.email, u.phone].some(v => v.toLowerCase().includes(q.trim().toLowerCase())));
+  const needle = searchKey(q);
+  const list = (users ?? []).filter(u => !needle || [u.full_name, u.email, u.phone].some(v => v && searchKey(v).includes(needle)));
   return <>
     <div className="p-page-head"><h1>کاربران</h1><p>{(users?.length ?? 0).toLocaleString("fa-IR")} حساب ثبت‌شده</p></div>
     <div className="p-toolbar"><label className="p-search"><Search size={17} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="جست‌وجوی نام، ایمیل یا تلفن…" aria-label="جست‌وجو" /></label></div>

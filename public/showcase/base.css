@@ -25,7 +25,7 @@ ul,ol{padding:0;list-style:none}
 .demo-bar a:hover{text-decoration:underline}
 .demo-bar span{color:#b6bfc9;text-align:center}
 .demo-bar .demo-bar-back::before{content:"→";margin-inline-end:7px}
-.demo-bar .demo-bar-order{min-height:32px;padding:0 14px;border-radius:8px;background:#a3e635;color:#0d1117;font-weight:800}
+.demo-bar .demo-bar-order{min-height:44px;padding:0 14px;border-radius:8px;background:#a3e635;color:#0d1117;font-weight:800}
 .demo-bar .demo-bar-order:hover{background:#bef264;text-decoration:none}
 @media (max-width:640px){.demo-bar span{display:none}}
 

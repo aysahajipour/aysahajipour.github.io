@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowUpLeft, BriefcaseBusiness, Cpu, FileText, LayoutGrid, Mail, Menu, MessageCircle, MonitorPlay, Route, UserRound, Wrench, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
+import { useBackClose } from "./useBackClose";
 import LanguageSwitcher from "./LanguageSwitcher";
 import "./mobile-menu.css";
 
@@ -49,6 +50,8 @@ export default function MobileMenu({ lang, groups, labels, orderHref, accountHre
     window.addEventListener("resize", onResize);
     return () => { window.clearTimeout(t); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); unlock(); };
   }, [open, close]);
+
+  useBackClose(open, close);
 
   // Unlock scrolling before the browser follows an in-page link, so the jump works.
   const onLink = () => close(false);

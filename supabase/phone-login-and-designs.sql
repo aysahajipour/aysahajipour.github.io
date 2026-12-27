@@ -34,24 +34,33 @@ revoke all on public.phone_login_attempts from anon, authenticated;
 create or replace function public.email_for_phone_login(p_phone text, p_password text) returns text
 language plpgsql security definer set search_path = '' as $$
 declare
-  v_phone text := public.normalize_phone(p_phone);
-  v_email text;
-  v_tries int;
+  v_phone text := public.normalize_phone(left(p_phone, 40));
+  v_row record;
+  v_seen boolean := false;
 begin
-  if char_length(v_phone) < 10 or char_length(coalesce(p_password, '')) < 8 then return null; end if;
-  select count(*) into v_tries from public.phone_login_attempts
-   where phone = v_phone and at > now() - interval '15 minutes';
-  if v_tries >= 8 then raise exception 'rate_limited'; end if;
+  if char_length(v_phone) not between 10 and 15 or char_length(coalesce(p_password, '')) not between 8 and 72 then return null; end if;
+  -- One at a time per number, so parallel guesses cannot slip past the count.
+  perform pg_advisory_xact_lock(hashtext('phone_login:' || v_phone));
+  if (select count(*) from public.phone_login_attempts
+       where phone = v_phone and at > now() - interval '15 minutes') >= 8 then raise exception 'rate_limited'; end if;
   insert into public.phone_login_attempts (phone) values (v_phone);
   delete from public.phone_login_attempts where at < now() - interval '1 day';
-  select u.email into v_email
-    from public.profiles p join auth.users u on u.id = p.id
-   where public.normalize_phone(p.phone) = v_phone
-     and coalesce(u.encrypted_password, '') <> ''
-     and u.encrypted_password = extensions.crypt(p_password, u.encrypted_password)
-   order by u.created_at
-   limit 1;
-  return v_email;
+  -- Find the number first, then check only those passwords. An admin's number is printed on the site,
+  -- so admins sign in with email or Google only.
+  for v_row in
+    select u.email, u.encrypted_password as hash
+      from (select p.id from public.profiles p
+             where public.normalize_phone(p.phone) = v_phone and p.role <> 'admin'
+             order by p.created_at limit 3) p
+      join auth.users u on u.id = p.id
+     where coalesce(u.encrypted_password, '') <> ''
+  loop
+    v_seen := true;
+    if v_row.hash = extensions.crypt(p_password, v_row.hash) then return v_row.email; end if;
+  end loop;
+  -- An unknown number takes as long as a wrong password, so numbers cannot be probed.
+  if not v_seen then perform extensions.crypt(p_password, extensions.gen_salt('bf', 10)); end if;
+  return null;
 end;
 $$;
 revoke all on function public.email_for_phone_login(text, text) from public;
@@ -68,6 +77,14 @@ create table if not exists public.demo_designs (
   updated_at timestamptz not null default now(),
   primary key (user_id, business)
 );
+-- Only the builder's own business types, and only plain text values, so a saved design can never break a list that shows it.
+-- "not valid": rows saved earlier are left alone; new ones are checked.
+alter table public.demo_designs drop constraint if exists demo_designs_business_known;
+alter table public.demo_designs add constraint demo_designs_business_known
+  check (business in ('restaurant', 'clinic', 'shop', 'realestate', 'hotel', 'fitness', 'beauty', 'law', 'interior', 'education')) not valid;
+alter table public.demo_designs drop constraint if exists demo_designs_settings_flat;
+alter table public.demo_designs add constraint demo_designs_settings_flat
+  check (jsonb_typeof(settings) = 'object' and not jsonb_path_exists(settings, '$.* ? (@.type() != "string")')) not valid;
 alter table public.demo_designs enable row level security;
 grant select, insert, update, delete on public.demo_designs to authenticated;
 

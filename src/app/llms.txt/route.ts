@@ -1,7 +1,8 @@
 import { site } from "@/lib/site";
 import { cheatSheets } from "@/lib/cheatsheets";
 import { businessPages } from "@/lib/businessPages";
-import { formatUsd, packages, usdOf, type PackageId } from "@/lib/packages";
+import { getDictionary } from "@/i18n";
+import { formatToman, formatUsd, packages, usdOf, type PackageId } from "@/lib/packages";
 
 export const dynamic = "force-static";
 
@@ -65,6 +66,16 @@ ${businessPages.map(b => `  - [${b.title}](${u(`/website/${b.slug}/`)})`).join("
 - [Free programming cheat sheets (Persian)](${u("/free/")}): ${cheatSheets.length} downloadable sheets (terminal, Git, Python strings, Regex, Docker, Flexbox, HTTP, SQL JOINs, APIs, networking, data structures, OOP, frontend interview questions, frontend roadmap), each with a text version.
 - [Programming challenges with answers (Persian)](${u("/challenges/")})
 - [Full code from the Instagram reels (Persian)](${u("/code/")}): BFS and Dijkstra in Python, a small café page in HTML and CSS.
+
+## خلاصه‌ی فارسی
+
+آیسا حاجی‌پور (limestack.dev) طراح سایت و توسعه‌دهنده‌ی فول‌استک در ایران است و برای کسب‌وکارها سایت معرفی، فروشگاه آنلاین، سیستم نوبت‌دهی و چت‌بات هوش مصنوعی می‌سازد. قیمت قطعی و زمان تحویل پیش از شروع کار کتبی اعلام می‌شود. ثبت سفارش: ${u("/#project-brief")} · تلفن و واتساپ: ${site.phone}
+
+${packages.fa.items.map(p => `- ${p.name}: از ${formatToman(p.id, "fa")} (${p.time}). ${p.summary}`).join("\n")}
+
+### سؤال‌های رایج
+
+${getDictionary("fa").faq.items.map(f => `- ${f.q} ${f.a}`).join("\n")}
 
 ## Optional
 
