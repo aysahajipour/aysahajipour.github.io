@@ -5,7 +5,7 @@
 
 
 /* Moving strip of tools. */
-.fx-marquee{position:relative;overflow:hidden;margin-top:8px;border-block:1px solid var(--ct-line);font-family:var(--font-mono);-webkit-mask-image:linear-gradient(90deg,transparent,#0d0e14 12%,#0d0e14 88%,transparent);mask-image:linear-gradient(90deg,transparent,#0d0e14 12%,#0d0e14 88%,transparent)}
+.fx-marquee{position:relative;overflow:hidden;margin-top:8px;border-block:1px solid var(--ct-line);font-family:var(--font-mono);-webkit-mask-image:linear-gradient(90deg,transparent,#07070e 12%,#07070e 88%,transparent);mask-image:linear-gradient(90deg,transparent,#07070e 12%,#07070e 88%,transparent)}
 .fx-marquee-track{display:flex;width:max-content}
 .fx-marquee-set{display:flex;flex:none}
 .fx-marquee span{display:flex;align-items:center;white-space:nowrap;padding:20px 0;color:var(--ct-text);font-size:clamp(17px,1.6vw,22px);font-weight:600}
@@ -14,7 +14,7 @@ html .studio-home .v2-dark-top+section .v2-section-label{border-color:transparen
 
 /* A light that follows the pointer over cards. */
 .studio-home :is(.real-project-card,.capability-card,.v2-package){position:relative}
-.studio-home :is(.real-project-card,.capability-card,.v2-package):after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--fx-x,50%) var(--fx-y,50%),#2be4ff24,transparent 70%)}
+.studio-home :is(.real-project-card,.capability-card,.v2-package):after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--fx-x,50%) var(--fx-y,50%),#5ad7ff24,transparent 70%)}
 @media(hover:hover) and (pointer:fine){.studio-home :is(.real-project-card,.capability-card,.v2-package):hover:after{opacity:1}}
 
 /* The click sounds only exist with a mouse, so their switch does too. */

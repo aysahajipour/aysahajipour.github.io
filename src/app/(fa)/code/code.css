@@ -4,9 +4,9 @@
 .code-card h3{font-size:1.05rem;margin:6px 0 0}
 .code-card p{margin:0;color:var(--muted)}
 .code-card ol{list-style:persian;margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
-.code-file{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#11131a;color:#e6edf3}
-.code-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;background:#222533;font-family:"JetBrains Mono Variable",monospace;font-size:.85rem}
-.code-copy{min-height:44px;min-width:76px;padding:0 14px;border:0;border-radius:11px;background:#2be4ff;color:#13151d;font:800 .9rem "Vazirmatn Variable",Vazirmatn,sans-serif;cursor:pointer}
+.code-file{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b0c16;color:#e6edf3}
+.code-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;background:#1c1e35;font-family:"JetBrains Mono Variable",monospace;font-size:.85rem}
+.code-copy{min-height:44px;min-width:76px;padding:0 14px;border:0;border-radius:11px;background:#5ad7ff;color:#0d0e1a;font:800 .9rem "Vazirmatn Variable",Vazirmatn,sans-serif;cursor:pointer}
 .code-copy:focus-visible{outline:3px solid #ffffff;outline-offset:-5px}
 .code pre{margin:0;overflow-x:auto;font-family:"JetBrains Mono Variable","Vazirmatn Variable",monospace;font-size:.82rem;line-height:1.8;font-variant-ligatures:none}
 .code-file pre{padding:14px 16px;max-height:560px}

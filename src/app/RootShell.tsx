@@ -52,7 +52,7 @@ export function rootMetadata(lang: Locale): Metadata {
   };
 }
 
-export const rootViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#13151d", colorScheme: "dark" };
+export const rootViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0d0e1a", colorScheme: "dark" };
 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   // Persian and Arabic pages need the Vazirmatn Arabic-script file for their first paint; React emits one <link rel=preload>.

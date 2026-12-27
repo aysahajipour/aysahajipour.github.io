@@ -1,16 +1,16 @@
 .ps{position:relative;display:flex;justify-content:center;width:100%}
-.ps-frame{position:relative;width:100%;border-radius:18px;overflow:hidden;background:#0d0e14;border:1px solid #32374a;box-shadow:0 40px 90px -40px #0d0e14cc,0 0 0 6px #ffffff08}
-.ps-mobile .ps-frame{width:390px;max-width:100%;border-radius:34px;border:8px solid #0d0e14;box-shadow:0 40px 90px -40px #0d0e14cc,0 0 0 1px #32374a}
-.ps-chrome{display:flex;align-items:center;gap:14px;height:40px;padding:0 14px;background:#101219;border-bottom:1px solid #1f232f;color:#97a7bd;font-size:12px}
+.ps-frame{position:relative;width:100%;border-radius:18px;overflow:hidden;background:#07070e;border:1px solid #2c2f52;box-shadow:0 40px 90px -40px #07070ecc,0 0 0 6px #ffffff08}
+.ps-mobile .ps-frame{width:390px;max-width:100%;border-radius:34px;border:8px solid #07070e;box-shadow:0 40px 90px -40px #07070ecc,0 0 0 1px #2c2f52}
+.ps-chrome{display:flex;align-items:center;gap:14px;height:40px;padding:0 14px;background:#0a0b14;border-bottom:1px solid #191c31;color:#97a7bd;font-size:12px}
 .ps-dots{display:flex;gap:6px}
 .ps-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
-.ps-dots i:nth-child(2){background:#ff6ad5}
-.ps-dots i:nth-child(3){background:#2be4ff}
-.ps-url{display:inline-flex;align-items:center;gap:6px;flex:1;justify-content:center;height:26px;margin-inline-end:40px;border-radius:8px;background:#0d0e14;direction:rtl;overflow:hidden;white-space:nowrap}
+.ps-dots i:nth-child(2){background:#b794ff}
+.ps-dots i:nth-child(3){background:#5ad7ff}
+.ps-url{display:inline-flex;align-items:center;gap:6px;flex:1;justify-content:center;height:26px;margin-inline-end:40px;border-radius:8px;background:#07070e;direction:rtl;overflow:hidden;white-space:nowrap}
 .ps-mobile .ps-dots{display:none}
 .ps-mobile .ps-url{margin:0}
 
-.ps-scroll{height:min(78vh,760px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#434b63 transparent}
+.ps-scroll{height:min(78vh,760px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3d4272 transparent}
 .ps-mobile .ps-scroll{height:min(76vh,720px)}
 .ps-content{position:relative;transition:filter .25s ease}
 
@@ -24,15 +24,15 @@
 
 .ps-shielded .ps-content,.ps-shielded .ps-mark{filter:blur(22px) saturate(.6)}
 .ps-tampered .ps-content{visibility:hidden}
-.ps-shield{position:absolute;inset:40px 0 0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:min(22vh,180px)!important;gap:10px;padding:30px;text-align:center;background:#0d0e14b8;color:#f1f7ff;backdrop-filter:blur(6px)}
-.ps-shield svg{color:#2be4ff}
+.ps-shield{position:absolute;inset:40px 0 0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:min(22vh,180px)!important;gap:10px;padding:30px;text-align:center;background:#07070eb8;color:#f1f7ff;backdrop-filter:blur(6px)}
+.ps-shield svg{color:#5ad7ff}
 .ps-shield strong{font-size:22px}
 .ps-shield p{max-width:420px;margin:0;color:#c4cdda;font-size:14px;line-height:1.9}
-.ps-order{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:11px 22px;border-radius:999px;background:#2be4ff;color:#0d0e14;font-weight:800}
+.ps-order{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:11px 22px;border-radius:999px;background:#5ad7ff;color:#07070e;font-weight:800}
 
 @media print{.ps{display:none!important}}
 /* Phones: the preview already sits on a phone, so no second phone frame; it may hand scrolling back to the page. */
-@media (max-width:1000px){.ps-mobile .ps-frame{width:100%;border:1px solid #32374a;border-radius:16px;box-shadow:none}.ps .ps-scroll{height:min(64vh,560px);overscroll-behavior:auto}}
+@media (max-width:1000px){.ps-mobile .ps-frame{width:100%;border:1px solid #2c2f52;border-radius:16px;box-shadow:none}.ps .ps-scroll{height:min(64vh,560px);overscroll-behavior:auto}}
 .is-full .ps{flex:1;min-height:0}
 .is-full .ps-frame{display:flex;flex-direction:column;height:100%}
 .is-full .ps-viewport{flex:1;min-height:0}
