@@ -1,4 +1,5 @@
 globals.css
+showcase-redesign.css
 home-v2.css
 hero-code.css
 brand-theme.css
