@@ -18,7 +18,6 @@ import { allSkills, pick } from "@/lib/skills";
 import { homeUi, sectionKickers, type SectionKey } from "@/lib/sections";
 import { testimonials } from "@/lib/testimonials";
 import { resumeUi } from "@/lib/resume";
-import OrderFab, { MobileCtaBar } from "./OrderFab";
 import { panelEnabled } from "@/lib/panel/backend";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
@@ -27,6 +26,7 @@ import TechMarquee from "./TechMarquee";
 import LocalePreference from "./LocalePreference";
 import SignupPrompt from "./SignupPrompt";
 import MobileMenu from "./MobileMenu";
+import "./order-callout.css";
 import "./home-v2.css";
 import "./hero-code.css";
 import "./brand-theme.css";
@@ -84,7 +84,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
             labels={{ open: t.common.openMenu, close: t.common.closeMenu, nav: t.common.mobileNav, ready: t.common.menuReady, start: n.start, account: t.order.account, chooseLanguage: t.common.chooseLanguage }}
             groups={[
               { title: t.common.menuWork, items: [{ href: "#projects", label: n.projects, icon: "projects" }, ...(lang === "fa" ? [{ href: "#work", label: n.demos, icon: "demos" as const }] : []), { href: "#pricing", label: homeUi.pricingNav[lang], icon: "approach" }] },
-              { title: t.common.menuMe, items: [...(lang !== "fa" ? [{ href: "#resume", label: n.about, icon: "about" as const }] : []), { href: "#faq", label: homeUi.faqNav[lang], icon: "approach" }, { href: "#project-brief", label: n.contact, icon: "contact" }] },
+              { title: t.common.menuMe, items: [...(lang !== "fa" ? [{ href: "#resume", label: n.about, icon: "about" as const }] : []), { href: "#faq", label: homeUi.faqNav[lang], icon: "approach" }, { href: "#project-brief", label: n.contact, icon: "contact" }, { href: site.whatsapp, label: lang === "fa" ? "واتساپ" : "WhatsApp", icon: "chat" }] },
             ]}/>
         </div>
       </header>
@@ -101,9 +101,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
     <Suspense>{accountHref && <p className="brief-account-line"><Link prefetch={false} href={accountHref}>{t.order.trackLine} <ArrowUpLeft size={15} aria-hidden="true"/></Link></p>}</Suspense>
     <Suspense><section className="v2-faq v2-wrap" id="faq"><div className="v2-section-label"><span aria-hidden="true">{k("faq")}</span><span>{t.faq.label}</span></div><div className="v2-faq-grid"><div><h2>{t.faq.titleA} <em>{t.faq.titleB}</em></h2><p>{t.faq.body}</p></div><div className="v2-faq-list">{t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section></Suspense>
     <Suspense><section className="v2-contact v2-contact-slim" id="contact" aria-label={t.nav.contact}><div className="v2-wrap"><div className="v2-contact-info"><a href={`mailto:${site.email}`}>{site.email} <ArrowUpLeft size={17}/></a><a href={`tel:${site.phoneIntl}`} dir="ltr">{lang === "fa" ? site.phone : site.phoneIntl}</a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WHATSAPP <MessageCircle size={16}/></a>{site.telegram && <a href={site.telegram} target="_blank" rel="noopener noreferrer">TELEGRAM <Send size={16}/></a>}<a href={site.instagram} target="_blank" rel="noopener noreferrer">INSTAGRAM <ExternalLink size={16}/></a><a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB <ExternalLink size={16}/></a>{site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LINKEDIN <ExternalLink size={16}/></a>}{lang === "fa" && <a href={site.karlancer} target="_blank" rel="noopener noreferrer">KARLANCER <ExternalLink size={16}/></a>}</div></div></section></Suspense>
-    <MobileCtaBar label={n.start} href={orderHref} whatsapp={site.whatsapp}/>
     <Suspense><footer className="v2-footer"><div className="v2-wrap"><Link href={localePath(lang, "/")} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span className="v2-logo-text" aria-hidden="true">limestack<b>.dev</b></span><span className="sr-only">{t.common.homeAria}</span></Link><span>© {new Date().getFullYear()} {t.footer.rights}</span><Link prefetch={false} href={legal("/privacy/")}>{t.footer.privacy}</Link><Link prefetch={false} href={legal("/terms/")}>{t.footer.terms}</Link><a href="#top">{t.footer.top}</a></div></footer></Suspense>
-    <OrderFab label={n.start} href={orderHref}/>
     <HashLanding/>
     <LazyStudioEffects/>
   </main>;

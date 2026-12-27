@@ -25,6 +25,12 @@ export default function LocalePreference({ lang, path }: { lang: Locale; path: s
       return () => window.removeEventListener("scroll", onScroll);
     } catch {}
   }, [lang, path]);
+  // It is only a hint: it leaves by itself, so it never stays on top of what is being read.
+  useEffect(() => {
+    if (!hint) return;
+    const timer = window.setTimeout(() => setHint(false), 12000);
+    return () => window.clearTimeout(timer);
+  }, [hint]);
   if (!hint) return null;
   const close = () => { setHint(false); try { window.localStorage.setItem(HINT_KEY, "1"); } catch {} };
   return <div className="ct-lang-hint" dir="ltr" lang="en" role="region" aria-label="Language">

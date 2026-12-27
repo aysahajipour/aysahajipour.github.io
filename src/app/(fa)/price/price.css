@@ -23,3 +23,17 @@
 .calc-wait{color:#c9cbe0;margin:0}
 .calc-result .free-btn-ghost{background:#fff}
 .price-guide{margin-top:64px}
+/* Phones: short choices two in a row, so all four questions fit in about two screens. */
+@media (max-width:640px){
+  .calc{gap:14px}
+  .calc-step{padding:12px 12px 14px;border-radius:18px;box-shadow:0 4px 0 var(--ink)}
+  .calc-step legend{font-size:1.05rem}
+  .calc-step legend span{flex:none;width:30px;height:30px}
+  .calc-opts:not(.calc-opts-wide){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .calc-step:nth-of-type(3) .calc-opts{grid-template-columns:minmax(0,1fr)}
+  .calc-opts button{gap:8px;min-height:52px;padding:8px 10px;font-size:.92rem;line-height:1.6;border-radius:13px}
+  .calc-opts button i{font-size:1.25rem}
+  .calc-opts button small{font-size:.8rem}
+  .calc-result{padding:22px 18px;border-radius:22px}
+  .price-guide{margin-top:40px}
+}

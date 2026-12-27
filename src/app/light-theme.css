@@ -356,7 +356,6 @@ html[data-theme=light] .studio-home .v2-steps article>span{color:#609112}
 html[data-theme=light] .studio-home .v2-showcase-tabs button.active>span,html[data-theme=light] .studio-home .services-options button.active .service-option-number{color:#28303a}
 html[data-theme=light] .studio-home :is(.real-project-more,html[data-theme=light] .work-arch-node>b){color:#046e9f}
 html[data-theme=light] .studio-home .cap-search-result>span{color:#046e9f}
-@media(max-width:640px){html[data-theme=light] .mobile-cta-bar{border:1px solid #bac3cf;background:#ffffffe6;box-shadow:0 12px 30px #00000030}html[data-theme=light] .mobile-cta-main{background:#99e421}html[data-theme=light] .mobile-cta-wa{border:1px solid #619112;color:#619112}}
 :root[data-theme=light]{--halo-border:#699f1366;--halo-shadow:0 40px 90px -50px #99e42136;--halo-shadow-strong:0 44px 100px -44px #99e421cc}
 html[data-theme=light] .studio-home :is(.real-project-card,html[data-theme=light] .service-feature,html[data-theme=light] .brief-simple-form,html[data-theme=light] .work-browser){border:1px solid var(--halo-border)!important;box-shadow:var(--halo-shadow)!important}
 html[data-theme=light] .studio-home :is(.real-project-card,html[data-theme=light] .service-feature,html[data-theme=light] .work-browser){background:linear-gradient(135deg,#99e42114,#a5e73b1a),#ffffff!important}
@@ -584,7 +583,6 @@ html[data-theme=light] .order-callout p{color:#394351}
 html[data-theme=light] .order-callout-steps li{border:1px solid #f0f2f4;background:#ffffff99}
 html[data-theme=light] .order-callout-steps small{color:#609112}
 html[data-theme=light] .order-callout-icon{background:#99e42124;color:#609212}
-html[data-theme=light] .order-fab{background:linear-gradient(135deg,#99e421,#88d7fc);box-shadow:0 14px 34px -12px #99e4211c}
 html[data-theme=light] .v2-header-account{border:1px solid #4b5a6c82}
 html[data-theme=light] .v2-header-account:hover{border-color:#609212;color:#609212}
 html[data-theme=light] .v2-header-contact.v2-header-order{background:#99e421;border-color:#609212}
@@ -907,6 +905,7 @@ html[data-theme=light] .p-lead-new{border-color:var(--p-cyan)}
 html[data-theme=light] .p-lead-head small{color:var(--p-muted)}
 html[data-theme=light] .p-lead-contact a{color:var(--p-cyan)}
 html[data-theme=light] .p-leads summary{color:var(--p-muted)}
+@media (max-width:640px){html[data-theme=light] .p-side button.on{box-shadow:inset 0 -3px 0 var(--p-cyan)}}
 /* (fa)/demo/demo-order.css */
 html[data-theme=light] .order-head h1{color:#161a20}
 html[data-theme=light] .order-head p{color:#394351}

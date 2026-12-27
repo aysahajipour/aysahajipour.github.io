@@ -12,17 +12,8 @@
 .order-callout-steps small{color:#a5e73b;font-weight:800;font-size:.75rem}
 .order-callout-steps p{font-size:.86rem}
 .order-callout-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:rgba(153,228,33,.14);color:#99e421}
-.order-fab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:10px 20px;border-radius:99px;background:linear-gradient(135deg,#99e421,#88d7fc);color:#07080b;font-weight:800;font-size:.92rem;box-shadow:0 14px 34px -12px #99e4211c;transition:transform .2s}
-.order-fab:hover{transform:translateY(-2px)}
-.order-fab.is-hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
-.order-fab{transition:transform .2s,opacity .2s}
 .v2-header-account{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #93a4ba82;border-radius:4px;transition:border-color .2s,color .2s}
 .v2-header-account:hover{border-color:#99e421;color:#99e421}
 @media (max-width:860px){.order-callout-box{grid-template-columns:1fr}}
-@media print{.order-fab{display:none}}
 .v2-header-contact.v2-header-order{background:#99e421;border-color:#99e421;color:#07080b;font-weight:800}
 .v2-header-contact.v2-header-order:hover{background:#a5e73b;border-color:#a5e73b;color:#0e1216}
-/* On phones the site's bottom CTA bar already carries the order button. */
-@media (max-width:640px){.order-fab{display:none}}
-/* Desktop has the order button in the sticky header, so the floating one is only for tablets. */
-@media (min-width:1025px){.order-fab{display:none}}

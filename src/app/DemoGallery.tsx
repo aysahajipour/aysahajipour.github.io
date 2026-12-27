@@ -8,7 +8,7 @@ import { hasDemoSession } from "@/lib/demoAccess";
 import { num } from "@/lib/skills";
 
 /** How many cards show before "more" is pressed: phones see the first PHONE, wider screens the first WIDE (CSS hides the rest). */
-const PHONE = 3;
+const PHONE = 4;
 const WIDE = 6;
 
 /** Persian home page: the sample sites as picture cards. Every card says whose site it is, what it does and opens it. */

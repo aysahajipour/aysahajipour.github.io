@@ -1,0 +1,25 @@
+/* Bottom menu on phones and tablets (PhoneNav.tsx). It carries its own colours because it sits on dark, light and cream pages. */
+.pn{display:none}
+@media(max-width:1023px){
+  :root{--pn-h:calc(64px + env(safe-area-inset-bottom))}
+  .pn{--pn-bg:#0d1117f5;--pn-line:#30363d;--pn-text:#aab4bf;--pn-on:#a3e635;
+    position:fixed;inset-inline:0;bottom:0;z-index:80;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--pn-h);
+    padding:0 max(6px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px,env(safe-area-inset-left));border-top:1px solid var(--pn-line);background:var(--pn-bg);font-family:"Vazirmatn Variable",Vazirmatn,"Manrope Variable",system-ui,sans-serif}
+  html[data-theme=light] .pn{--pn-bg:#fffffff7;--pn-line:#d9dde1;--pn-text:#57616b;--pn-on:#4d7a08}
+  .pn .pn-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;color:var(--pn-text);font-size:12px;font-weight:700;line-height:1.4;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .pn .pn-item>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pn-icon{display:grid;place-items:center;width:44px;height:28px;border-radius:14px;transition:background .2s}
+  .pn .pn-item[aria-current]{color:var(--pn-on)}
+  .pn .pn-item[aria-current]:not(.pn-main) .pn-icon{background:color-mix(in srgb,var(--pn-on) 16%,transparent)}
+  .pn .pn-main{color:var(--pn-text)}
+  .pn .pn-main[aria-current]{color:var(--pn-on)}
+  .pn .pn-main .pn-icon{width:52px;height:32px;border-radius:16px;background:#a3e635;color:#0d1117}
+  .pn .pn-item:active .pn-icon{transform:scale(.94)}
+  .pn .pn-item:focus-visible{outline:3px solid var(--pn-on);outline-offset:-4px;border-radius:12px}
+  /* The page ends above the menu, and jumps to a section stop with a little air. */
+  body:has(>.pn){padding-bottom:var(--pn-h)}
+  /* While typing, the keyboard needs the room: the menu must not sit on top of the field. */
+  body:has(:is(textarea,input:not([type=radio],[type=checkbox],[type=range],[type=color])):focus) .pn{display:none}
+}
+@media(max-width:1023px) and (max-height:430px){.pn .pn-item{flex-direction:row;gap:8px}:root{--pn-h:calc(48px + env(safe-area-inset-bottom))}}
+@media print{.pn{display:none!important}}

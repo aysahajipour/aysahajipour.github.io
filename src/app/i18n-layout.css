@@ -77,16 +77,6 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 [dir=ltr] .studio-home :is(.real-project-card ul,.work-stack){justify-content:flex-start}
 .work-top-inner .lang-menu{inset-inline-start:auto;inset-inline-end:0}
 
-/* Sticky action bar on phones: the page is long, so contact stays in reach. */
-.mobile-cta-bar{display:none}
-@media(max-width:640px){
-  .mobile-cta-bar{position:fixed;inset-inline:12px;bottom:12px;z-index:80;display:flex;gap:8px;padding:6px;border:1px solid #3c4a5e;border-radius:40px;background:#0c0f13e6;backdrop-filter:blur(10px);box-shadow:0 12px 30px #00000088}
-  .mobile-cta-main{flex:1;min-height:48px;display:grid;place-items:center;border-radius:40px;background:#99e421;color:#090b0e;font-weight:700;font-size:15px}
-  .mobile-cta-wa{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #afe950;color:#afe950}
-  .studio-home .v2-footer{padding-bottom:76px}
-  .mobile-cta-bar{transition:transform .25s ease,opacity .25s ease}
-  .mobile-cta-bar.is-hidden{opacity:0;transform:translateY(140%);pointer-events:none}
-}
 [dir=ltr] .studio-home .work-kicker{justify-content:flex-start;text-align:left}
 
 /* Glow halo (same as the order box) for the few boxes that matter most: real projects, the chosen service, the order form and case-study screenshots. */

@@ -42,6 +42,54 @@
   html .studio-home .v2-contact-slim .v2-contact-info{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
   html .studio-home .v2-contact-slim .v2-contact-info a{justify-content:center;gap:8px;min-height:46px;border:1px solid var(--ct-line);border-radius:var(--r-sm);font-size:13.5px}
   html .studio-home .v2-contact-slim .v2-contact-info a:first-child{grid-column:1/-1}
-  /* The sticky order bar must not cover the last lines. */
-  html .studio-home .v2-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+
+  /* Sample sites: small tiles, two in a row. The picture opens the sample; the second button is for trying your own name. */
+  .dg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .dg-card{border-radius:12px}
+  .dg-text{padding:10px 10px 12px}
+  html .studio-home .dg-text h3{font-size:15.5px}
+  html .studio-home .dg-text p{display:none}
+  .dg-actions{flex-direction:column;gap:6px;padding-top:8px}
+  .dg-actions a{flex:none;width:100%;min-height:44px;padding:0 6px;font-size:13.5px}
+  .dg-more{margin-top:14px}
+
+  /* Projects lead straight to the case study; the order button is in the bottom menu. */
+  html .studio-home .v2-mini-brief{display:none!important}
+
+  /* Skills: closed cards are one line each. The whole line is the button. */
+  html .studio-home .cap-stats{display:none!important}
+  html .studio-home .capabilities-grid{gap:8px!important}
+  html .studio-home .capability-card{position:relative;padding:14px 16px!important}
+  html .studio-home .capability-card .capability-card-top{display:none!important}
+  html .studio-home .capability-card h3{margin:0!important;padding-inline-end:36px;font-size:16.5px!important;line-height:1.6!important}
+  html .studio-home .capability-card:not(.is-open) p{display:none!important}
+  html .studio-home .cap-card-more{position:absolute;inset:0 0 auto;width:100%;min-height:54px;margin:0;padding:0 16px;justify-content:flex-end;font-size:0;background:transparent!important}
+  html .studio-home .cap-card-more span{font-size:22px}
+
+  /* Prices: name, price and time first; what each package includes is one tap away. */
+  html .studio-home .v2-packages-grid{gap:12px!important}
+  html .studio-home .v2-package{gap:6px;padding:16px!important}
+  html .studio-home .v2-package-n{position:absolute;inset-block-start:16px;inset-inline-end:16px;min-height:0;font-size:0}
+  html .studio-home .v2-package{position:relative}
+  html .studio-home .v2-package h3{font-size:19px!important;margin:0!important}
+  html .studio-home .v2-package-featured h3{padding-inline-end:108px}
+  html .studio-home .v2-package-price{margin:0!important}
+  html .studio-home .v2-package-price strong{font-size:22px!important}
+  html .studio-home .v2-package :is(.v2-package-summary,.v2-package-time){margin:0!important;line-height:1.8}
+  .v2-package-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;border-top:1px solid var(--ct-line);background:transparent;color:var(--ct-lime);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .v2-package-toggle svg{transition:transform .2s}
+  .v2-package-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+  .v2-package-list:not(.is-open){display:none}
+  html .studio-home .v2-package-cta{min-height:46px;margin-top:4px}
+
+  /* Order form: straight to the questions. */
+  html .studio-home :is(.brief-simple-how,.brief-simple-privacy){display:none!important}
+  html .studio-home .brief-simple-grid{gap:18px!important}
+  html .studio-home .brief-simple-form{padding:16px!important;gap:18px}
+  html .studio-home .brief-simple-form .brief-option-grid.brief-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html .studio-home .brief-simple-form .brief-option-marker{display:none}
+
+  /* Small links are full tap targets. */
+  html .studio-home :is(.capabilities-cta,.v2-ghost){min-height:44px}
+  html .studio-home .v2-footer{padding-bottom:20px!important}
 }

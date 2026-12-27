@@ -27,8 +27,9 @@ html .studio-home .v2-package-price small{font-size:13px!important}
 }
 html .studio-home .v2-footer .v2-wrap>a:not(.v2-logo){white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
 
-/* "View in English" hint: a slim bottom bar on phones. */
-@media (max-width:760px){.ct-lang-hint{inset-inline:12px!important;bottom:12px!important;max-width:none!important;padding:8px 10px!important;font-size:12px!important}}
+/* "View in English" hint: a slim bar just above the bottom menu. */
+@media (max-width:1023px){.ct-lang-hint{bottom:calc(var(--pn-h,0px) + 10px)!important}.ct-lang-hint :is(a,button){min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center}}
+@media (max-width:760px){.ct-lang-hint{inset-inline:12px!important;max-width:none!important;padding:8px 10px!important;font-size:12px!important}}
 
 /* Case-study pages. */
 @media (max-width:767px){
@@ -106,16 +107,18 @@ html .studio-home .project-brief.brief-simple{padding-bottom:clamp(48px,6vw,72px
 .p-page .p-btn-primary{background:#a3e635!important;color:#0d1117!important;box-shadow:0 10px 24px -14px #a3e63580}
 .p-page .p-btn-primary:hover{background:#b5ef4f!important}
 
-/* Panels on phones: one scrolling row of tabs and filter chips instead of tall wrapped grids. */
+/* Panels on phones: filter chips in one scrolling row; the panel menu is a grid of tiles (panel.css), a strip on small tablets. */
 @media (max-width:860px){
+  .p-page .p-toolbar .p-chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;display:flex!important}
+  .p-page .p-toolbar .p-chips>button{flex:0 0 auto;white-space:nowrap;border-radius:999px!important}
+}
+@media (min-width:641px) and (max-width:860px){
   .p-page .p-side{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px;scrollbar-width:none;padding:6px!important;position:static}
   .p-page .p-side .p-side-head{display:none}
   .p-page .p-side button{width:auto!important;padding:9px 12px}
   .p-page .p-side::-webkit-scrollbar{display:none}
   .p-page .p-side>*{flex:0 0 auto}
   .p-page .p-side :is(button,a){white-space:nowrap}
-  .p-page .p-toolbar .p-chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;display:flex!important}
-  .p-page .p-toolbar .p-chips>button{flex:0 0 auto;white-space:nowrap;border-radius:999px!important}
 }
 .p-page .p-contact{text-align:start;unicode-bidi:plaintext}
 .p-page .p-contact a{color:inherit}
