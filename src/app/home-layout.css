@@ -1,0 +1,52 @@
+/* Layout of the home page sections: closer headings, projects with pictures, compact skills. Colours stay in neon*.css. */
+
+/* Section rhythm: label, heading and its text belong together. */
+@media(min-width:761px){
+  html .studio-home{--section-y:clamp(64px,6vw,88px)}
+  html .studio-home .v2-section-label{margin-bottom:0!important;padding-top:20px!important}
+  html .studio-home .v2-section-label span:first-child{font-size:15px!important}
+  html .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading){align-items:end;margin:14px 0 32px!important;padding-top:0!important}
+  html .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2{font-size:clamp(36px,3.7vw,52px)!important;line-height:1.35!important}
+  html .studio-home .v2-faq-grid{padding-top:22px}
+  html .studio-home .capabilities{padding-top:var(--section-y)!important;padding-bottom:0!important}
+}
+html .studio-home .capabilities-kicker{display:none}
+
+/* Real projects: the picture opens the card. */
+html .studio-home .real-project-card{overflow:hidden;gap:14px;padding-top:0!important}
+.rp-pic{position:relative;height:clamp(200px,21vw,300px);margin:0 -30px 8px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 34%,transparent),color-mix(in srgb,#7c4dff 22%,transparent))}
+.rp-window{position:absolute;inset:28px 30px auto;overflow:hidden;border:1px solid var(--ct-line);border-radius:14px 14px 0 0;background:var(--ct-panel);box-shadow:0 30px 60px -20px #0009;transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+html[data-theme=light] .rp-window{box-shadow:0 26px 50px -24px #2b1c6b80}
+.rp-bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 13px;background:var(--ct-raised);border-bottom:1px solid var(--ct-line)}
+.rp-bar i{width:8px;height:8px;border-radius:50%;background:var(--ct-muted);opacity:.5}
+.rp-bar span{margin:0 auto;padding-right:36px;color:var(--ct-muted);font:500 12px var(--font-mono)}
+.rp-window img{display:block;width:100%;height:auto}
+html .studio-home .rp-window ol{background:radial-gradient(60% 80% at 50% 45%,color-mix(in srgb,var(--c) 26%,transparent),transparent);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px;min-height:240px;margin:0;padding:20px 26px;list-style:none}
+html .studio-home .rp-window li{position:relative;display:flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--ct-panel));color:var(--ct-text);font:600 14px var(--font-body)}
+@media(hover:hover){.real-project-card:hover .rp-window{transform:translateY(-10px)}}
+html body .studio-home .real-project-card h3{margin:0;font-size:clamp(28px,2.6vw,38px)!important}
+
+/* Skills: rounded, as tall as their text. */
+html .studio-home .cap-visual{display:none}
+html .studio-home .capabilities :is(.capability-card,.cap-stats>div,.cap-glossary){min-height:0!important;border-radius:16px!important}
+html .studio-home .capabilities .capability-card h3{margin-top:12px;font-size:20px}
+html .studio-home .capabilities .capability-card .cap-card-head>p{font-size:15px;line-height:1.9}
+html .studio-home .capability-tags button{border-radius:8px;border-color:var(--ct-line);font-size:13px}
+html .studio-home .cap-stats>div{border-color:var(--ct-line);background:var(--ct-panel)}
+html .studio-home .cap-stats span{font-size:14px;color:var(--ct-muted)}
+
+/* The recommended package carries the main action. */
+html .studio-home .v2-package-featured .v2-package-cta{border-color:transparent!important;background:linear-gradient(100deg,#d13a8e,#7c4dff 75%)!important;color:#fff!important}
+html .studio-home .v2-package :is(li,.v2-package-summary){font-size:14.5px}
+
+/* Contact links as one tidy row. */
+@media(min-width:761px){
+  html .studio-home .v2-contact-info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  html .studio-home .v2-contact-info a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:1px solid var(--ct-line);border-radius:12px;background:var(--ct-panel);font-size:13px}
+  html .studio-home .v2-contact-info a:hover{border-color:var(--ct-lime);color:var(--ct-lime)}
+}
+@media(max-width:900px){.rp-pic{margin-inline:-22px}.rp-window{inset-inline:22px}}
+@media(max-width:760px){
+  .rp-pic{height:190px}.rp-window{inset:20px 18px auto}
+  html .studio-home .rp-window ol{gap:9px;min-height:140px;padding:14px 12px}html .studio-home .rp-window li{min-height:36px;padding:0 11px;font-size:12.5px}
+}
