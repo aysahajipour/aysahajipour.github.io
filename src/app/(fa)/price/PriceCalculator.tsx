@@ -2,38 +2,39 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Bot, Building2, CalendarDays, Coffee, CreditCard, FilePenLine, Languages, MapPin, Scissors, Search, ShoppingBag, Sparkles, UserRound, Zap, type LucideIcon } from "lucide-react";
 import { saveBriefDraft } from "@/lib/leads";
 import { packages, formatToman, type PackageId } from "@/lib/packages";
 
-type Opt<T extends string> = { id: T; label: string; icon: string };
+type Opt<T extends string> = { id: T; label: string; icon: LucideIcon };
 
 const kinds: Opt<string>[] = [
-  { id: "cafe", label: "کافه یا رستوران", icon: "☕" },
-  { id: "shop", label: "فروشگاه", icon: "🛍️" },
-  { id: "beauty", label: "سالن زیبایی یا کلینیک", icon: "💅" },
-  { id: "service", label: "شرکت یا خدمات", icon: "🏢" },
-  { id: "personal", label: "شخصی یا نمونه‌کار", icon: "👤" },
-  { id: "other", label: "چیز دیگر", icon: "✨" },
+  { id: "cafe", label: "کافه یا رستوران", icon: Coffee },
+  { id: "shop", label: "فروشگاه", icon: ShoppingBag },
+  { id: "beauty", label: "سالن زیبایی یا کلینیک", icon: Scissors },
+  { id: "service", label: "شرکت یا خدمات", icon: Building2 },
+  { id: "personal", label: "شخصی یا نمونه‌کار", icon: UserRound },
+  { id: "other", label: "چیز دیگر", icon: Sparkles },
 ];
 
 type Goal = "intro" | "content" | "online";
 const goals: (Opt<Goal> & { hint: string })[] = [
-  { id: "intro", label: "فقط معرفی کسب‌وکار", icon: "📍", hint: "آدرس، خدمات، چند عکس و دکمه‌ی تماس" },
-  { id: "content", label: "سایت کامل که خودم به‌روزش کنم", icon: "📝", hint: "چند صفحه، وبلاگ و پنل مدیریت" },
-  { id: "online", label: "فروش، سفارش یا رزرو آنلاین", icon: "💳", hint: "پرداخت آنلاین، حساب مشتری و مدیریت سفارش‌ها" },
+  { id: "intro", label: "فقط معرفی کسب‌وکار", icon: MapPin, hint: "آدرس، خدمات، چند عکس و دکمه‌ی تماس" },
+  { id: "content", label: "سایت کامل که خودم به‌روزش کنم", icon: FilePenLine, hint: "چند صفحه، وبلاگ و پنل مدیریت" },
+  { id: "online", label: "فروش، سفارش یا رزرو آنلاین", icon: CreditCard, hint: "پرداخت آنلاین، حساب مشتری و مدیریت سفارش‌ها" },
 ];
 
 type Extra = "lang" | "ai" | "seo" | "pay";
 const extras: Opt<Extra>[] = [
-  { id: "lang", label: "دو زبانه (مثلاً فارسی و انگلیسی)", icon: "🌐" },
-  { id: "seo", label: "دیده شدن در گوگل (سئوی کامل)", icon: "🔎" },
-  { id: "pay", label: "درگاه پرداخت", icon: "💳" },
-  { id: "ai", label: "چت‌بات هوش مصنوعی که جواب مشتری را بدهد", icon: "🤖" },
+  { id: "lang", label: "دو زبانه (مثلاً فارسی و انگلیسی)", icon: Languages },
+  { id: "seo", label: "دیده شدن در گوگل (سئوی کامل)", icon: Search },
+  { id: "pay", label: "درگاه پرداخت", icon: CreditCard },
+  { id: "ai", label: "چت‌بات هوش مصنوعی که جواب مشتری را بدهد", icon: Bot },
 ];
 
 const speeds: Opt<"normal" | "rush">[] = [
-  { id: "normal", label: "عجله‌ای ندارم", icon: "🐢" },
-  { id: "rush", label: "هر چه زودتر", icon: "⚡" },
+  { id: "normal", label: "عجله‌ای ندارم", icon: CalendarDays },
+  { id: "rush", label: "هر چه زودتر", icon: Zap },
 ];
 
 /** The smallest tier that covers what was picked: each tier includes everything in the one before. */
@@ -78,7 +79,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
         <legend><span>۱</span> چه کسب‌وکاری داری؟</legend>
         <div className="calc-opts">
           {kinds.map(o => (
-            <button type="button" key={o.id} aria-pressed={kind === o.id} onClick={() => setKind(o.id)}><i aria-hidden>{o.icon}</i>{o.label}</button>
+            <button type="button" key={o.id} aria-pressed={kind === o.id} onClick={() => setKind(o.id)}><o.icon aria-hidden="true"/>{o.label}</button>
           ))}
         </div>
       </fieldset>
@@ -87,7 +88,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
         <legend><span>۲</span> سایت قرار است چه کاری برایت بکند؟</legend>
         <div className="calc-opts calc-opts-wide">
           {goals.map(o => (
-            <button type="button" key={o.id} aria-pressed={goal === o.id} onClick={() => setGoal(o.id)}><i aria-hidden>{o.icon}</i><span>{o.label}<small>{o.hint}</small></span></button>
+            <button type="button" key={o.id} aria-pressed={goal === o.id} onClick={() => setGoal(o.id)}><o.icon aria-hidden="true"/><span>{o.label}<small>{o.hint}</small></span></button>
           ))}
         </div>
       </fieldset>
@@ -96,7 +97,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
         <legend><span>۳</span> این‌ها را هم می‌خواهی؟ <small>(اختیاری)</small></legend>
         <div className="calc-opts">
           {extras.map(o => (
-            <button type="button" key={o.id} aria-pressed={picked.includes(o.id)} onClick={() => toggle(o.id)}><i aria-hidden>{o.icon}</i>{o.label}</button>
+            <button type="button" key={o.id} aria-pressed={picked.includes(o.id)} onClick={() => toggle(o.id)}><o.icon aria-hidden="true"/>{o.label}</button>
           ))}
         </div>
       </fieldset>
@@ -105,7 +106,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
         <legend><span>۴</span> کی آماده باشد؟</legend>
         <div className="calc-opts">
           {speeds.map(o => (
-            <button type="button" key={o.id} aria-pressed={speed === o.id} onClick={() => setSpeed(o.id)}><i aria-hidden>{o.icon}</i>{o.label}</button>
+            <button type="button" key={o.id} aria-pressed={speed === o.id} onClick={() => setSpeed(o.id)}><o.icon aria-hidden="true"/>{o.label}</button>
           ))}
         </div>
       </fieldset>
@@ -116,7 +117,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
             <span className="free-kicker">بسته‌ی مناسب تو</span>
             <h2>{pkg.name}</h2>
             <p className="calc-price">از <strong>{formatToman(pkg.id, "fa")}</strong></p>
-            <p className="calc-time">⏱️ {pkg.time}{speed === "rush" ? " (برای تحویل زودتر، زمان‌بندی دقیق را با هم می‌چینیم)" : ""}</p>
+            <p className="calc-time">{pkg.time}{speed === "rush" ? " (برای تحویل زودتر، زمان‌بندی دقیق را با هم می‌چینیم)" : ""}</p>
             <p>{pkg.summary}</p>
             <ul>{pkg.base && <li><b>{pkg.base}</b></li>}{pkg.includes.map(i => <li key={i}>{i}</li>)}</ul>
             <p className="calc-note">این قیمت شروع بسته است. قیمت قطعی پیش از شروع کار، کتبی اعلام می‌شود. {pkg.id === "platform" && "اگر کارت از این بزرگ‌تر است، رایگان بررسی‌اش می‌کنم."}</p>
@@ -128,7 +129,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
             </div>
           </>
         ) : (
-          <p className="calc-wait">به سؤال‌ها جواب بده تا بسته‌ی مناسب و قیمتش این‌جا بیاید 👆</p>
+          <p className="calc-wait">به سؤال‌ها جواب بده تا بسته‌ی مناسب و قیمتش این‌جا بیاید.</p>
         )}
       </section>
     </div>

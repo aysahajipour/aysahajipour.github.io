@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { cheatSheets } from "@/lib/cheatsheets";
 import SheetLinks from "./SheetLinks";
+import FreeNav from "./FreeNav";
 import "./free.css";
 
 const title = "چیت‌شیت‌های رایگان برنامه‌نویسی";
@@ -54,12 +55,11 @@ export default function FreePage() {
   return (
     <main className="free" dir="rtl" lang="fa">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav className="free-nav" aria-label="ناوبری">
-        <Link prefetch={false} href="/">limestack.dev</Link>
+      <FreeNav>
         <Link prefetch={false} href="/challenges/">چالش‌ها</Link>
         <Link prefetch={false} href="/code/">کدها</Link>
-        {site.instagram && <a href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
-      </nav>
+        {site.instagram && <a className="free-nav-extra" href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
+      </FreeNav>
       <header className="free-head">
         <span className="free-kicker">رایگان · فارسی · قابل دانلود</span>
         <h1>چیت‌شیت‌های <em>برنامه‌نویسی</em></h1>

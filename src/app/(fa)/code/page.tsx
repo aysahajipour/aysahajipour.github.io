@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { reelCodes, type ReelCode } from "@/lib/reelCodes";
 import CopyButton from "./CopyButton";
+import FreeNav from "../free/FreeNav";
 import "../free/free.css";
 import "./code.css";
 
@@ -44,11 +45,10 @@ export default function CodePage() {
   return (
     <main className="free code" dir="rtl" lang="fa">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav className="free-nav" aria-label="ناوبری">
-        <Link prefetch={false} href="/">limestack.dev</Link>
+      <FreeNav>
         <Link prefetch={false} href="/free/">چیت‌شیت‌ها</Link>
-        {site.instagram && <a href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
-      </nav>
+        {site.instagram && <a className="free-nav-extra" href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
+      </FreeNav>
       <header className="free-head">
         <span className="free-kicker">رایگان · آماده‌ی کپی</span>
         <h1>کد کامل <em>ریل‌ها</em></h1>

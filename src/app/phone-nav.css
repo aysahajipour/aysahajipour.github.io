@@ -1,4 +1,4 @@
-/* Bottom menu on phones and tablets (PhoneNav.tsx). It carries its own colours because it sits on dark, light and cream pages. */
+/* Bottom menu on phones and tablets (PhoneNav.tsx). It carries its own colours because it sits on dark and light pages. */
 .pn{display:none}
 @media(max-width:1023px){
   :root{--pn-h:calc(64px + env(safe-area-inset-bottom))}

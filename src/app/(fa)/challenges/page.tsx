@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { challenges } from "@/lib/challenges";
 import ChallengeList from "./ChallengeList";
+import FreeNav from "../free/FreeNav";
 import "../free/free.css";
 import "./challenges.css";
 
@@ -37,11 +38,10 @@ export default function ChallengesPage() {
   return (
     <main className="free chl" dir="rtl" lang="fa">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav className="free-nav" aria-label="ناوبری">
-        <Link prefetch={false} href="/">limestack.dev</Link>
+      <FreeNav>
         <Link prefetch={false} href="/free/">چیت‌شیت‌های رایگان</Link>
-        {site.instagram && <a href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
-      </nav>
+        {site.instagram && <a className="free-nav-extra" href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
+      </FreeNav>
       <header className="free-head">
         <span className="free-kicker">{challenges.length.toLocaleString("fa-IR")} چالش · با جواب و توضیح</span>
         <h1>چالش‌های <em>برنامه‌نویسی</em></h1>
