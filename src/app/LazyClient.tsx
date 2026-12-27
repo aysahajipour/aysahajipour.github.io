@@ -1,10 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 // Decoration only: when its script does not arrive (weak connection), show nothing instead of failing the page.
 const nothing = () => ({ default: () => null });
+const PixelCursor = dynamic(() => import("./PixelCursor").catch(nothing), { ssr: false });
 const HeroVoxelLogo = dynamic(() => import("./HeroVoxelLogo").catch(nothing), { ssr: false });
 const StudioEffects = dynamic(() => import("./StudioEffects").catch(nothing), { ssr: false });
 
@@ -52,21 +53,17 @@ function useIdleMatch(query: string) {
   return ok;
 }
 
-/** The 3D brand mark beside the questions; its script is not downloaded on small screens or before it is near. */
+/** The 3D brand mark in the hero; its script is not downloaded on small screens, where it is hidden. */
 export function LazyVoxelLogo() {
-  const wide = useIdleMatch("(min-width: 1024px)");
-  const ref = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    if (!wide || !ref.current) return;
-    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); seen.disconnect(); } }, { rootMargin: "400px 0px" });
-    seen.observe(ref.current);
-    return () => seen.disconnect();
-  }, [wide]);
-  return <div ref={ref} className="fx-voxel-box" aria-hidden="true">{near && <HeroVoxelLogo/>}</div>;
+  return useIdleMatch("(min-width: 1024px)") ? <HeroVoxelLogo/> : null;
 }
 
-/** Light that follows the pointer and click sounds: mouse only. */
+/** The mouse pixel trail: only for a fine pointer with hover, never on touch screens or with reduced motion. */
+export function LazyPixelCursor() {
+  return useIdleMatch("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)") ? <PixelCursor/> : null;
+}
+
+/** Card light, tilt and click sounds: mouse only. */
 export function LazyStudioEffects() {
   return useIdleMatch("(hover: hover) and (pointer: fine)") ? <StudioEffects/> : null;
 }

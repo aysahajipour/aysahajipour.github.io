@@ -11,6 +11,7 @@ import { getDictionary, languageAlternates, localeMeta, localePath, locales, typ
 import { preload } from "react-dom";
 import DetailsAutoClose from "./DetailsAutoClose";
 import VisitTracker from "./VisitTracker";
+import { LazyPixelCursor } from "./LazyClient";
 import PhoneNav from "./PhoneNav";
 import HistoryFix from "./HistoryFix";
 
@@ -66,7 +67,7 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
-      <body>{children}<PhoneNav lang={lang}/><HistoryFix/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
+      <body>{children}<PhoneNav lang={lang}/><HistoryFix/><LazyPixelCursor/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
     </html>
   );
 }

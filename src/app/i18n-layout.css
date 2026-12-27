@@ -3,6 +3,8 @@
 /* Arrows are drawn for right-to-left reading; mirror them for English and French. */
 [dir=ltr] :is(.lucide-arrow-up-left,.lucide-arrow-down-left,.lucide-chevron-left,.lucide-arrow-left){transform:scaleX(-1)}
 [dir=ltr] .studio-home :is(.work-hero h1,.real-project-card h3){text-align:left}
+[dir=ltr] .studio-home .v2-showcase-tabs button.active{box-shadow:inset -4px 0 0 var(--brand-pink)}
+[dir=ltr] .studio-home .v2-step-rule:before{right:auto;left:0}
 [dir=ltr] .studio-home .v2-kicker{justify-content:flex-start}
 
 /* Latin headings: the Persian scale uses tall line-heights that look loose in Manrope. */
@@ -12,11 +14,14 @@ html:is([lang=en],[lang=fr]) .studio-home p{line-height:1.7}
 html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 
 /* Readability: body copy never drops below 15px, small print never below 12px. */
-.studio-home :is(.v2-hero-copy>p,.v2-work-heading p,.v2-contact p,.v2-faq p,.capabilities-heading p,.capability-card p,.real-projects-head p,.real-project-card p){font-size:max(15px,1em)}
-.studio-home :is(.v2-nav,.v2-header-contact,.v2-primary,.v2-ghost,.v2-footer>.v2-wrap){font-size:max(13px,1em)}
+.studio-home :is(.v2-hero-copy>p,.v2-work-heading p,.v2-services-heading p,.v2-tech-copy>p,.v2-about-copy>p,.v2-contact p,.v2-faq p,.intro-story-copy p,.pixel-lab-copy>p,.concept-copy p,.service-feature-copy p,.capabilities-heading p,.capability-card p,.real-projects-head p,.real-project-card p,.v2-steps p){font-size:max(15px,1em)}
+.studio-home :is(.v2-nav,.v2-header-contact,.v2-primary,.v2-ghost,.v2-inline-link,.v2-hero-availability,.intro-story-outcomes p,.pixel-lab-controls>span,.pixel-color-controls>span,.project-brief-privacy,.project-brief-notice,.v2-footer>.v2-wrap){font-size:max(13px,1em)}
 .studio-home .v2-section-label>span:last-child{font-size:13px}
 
 /* Language switcher placement and notes. */
+.lang-note{font-size:.78em;font-weight:500;opacity:.8}
+.lang-note-block{font-size:13px!important;color:#9baabf!important;margin-top:-6px!important}
+.v2-about-links{display:flex;flex-wrap:wrap;gap:6px 26px}
 .v2-footer .lang-inline a{color:#c7cfdb;font-size:13px}
 .work-top-inner{gap:16px}
 .work-top-inner .work-crumbs{flex:1;min-width:0}
@@ -41,7 +46,8 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 /* The account link is in the menu too. Keeping it here as well pushed the menu button off the edge of phones up to 400px wide. */
 @media(max-width:480px){html .studio-home .v2-header .v2-header-account{display:none}}
 @media(max-width:350px){html .studio-home .v2-header .v2-logo>.v2-logo-text{display:none!important}}
-@media(max-width:420px){.studio-home .v2-header{gap:12px}}
+@media(max-width:420px){.studio-home .pixel-effect-toggle{display:none}.studio-home .v2-header{gap:12px}}
+@media(hover:none){.pixel-effect-toggle{display:none}}
 .fa-badge{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:20px;font:700 12px/1 var(--font-label);letter-spacing:.04em;opacity:.75}
 @media(max-width:900px){.studio-home .v2-header .lang-switch,.work-top-inner .lang-switch{position:static}.studio-home .v2-header .lang-menu,.work-top-inner .lang-menu{inset-inline-start:auto;inset-inline-end:0;top:calc(100% - 6px)}.work-top-inner{position:relative}}
 
@@ -52,26 +58,41 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 
 /* Contrast (WCAG AA) on the navy background. */
 .studio-home .v2-section-label{color:#a1afc3!important;border-color:#3c4a5e!important}
+.studio-home .v2-steps article>span{color:#c0ee76}
+.studio-home .v2-showcase-tabs button.active>span,.studio-home .services-options button.active .service-option-number{color:#d4dae3}
 .studio-home :is(.real-project-more,.work-arch-node>b){color:#b4e6fd}
 .studio-home .cap-search-result>span{color:#19b2f9}
 
 /* Small print: mono labels ≥11px. */
-.studio-home .v2-section-label>span:first-child,.studio-home .v2-kicker,.studio-home .real-project-top,.studio-home .work-kicker{font-size:12px!important}
+.studio-home .v2-section-label>span:first-child,.studio-home .v2-kicker,.studio-home .concept-header,.studio-home .concept-bottom,.studio-home .real-project-top,.studio-home .work-kicker{font-size:12px!important}
 .studio-home .real-project-card ul li,.studio-home .work-stack li{font-size:12px}
 
 /* Touch targets. */
 .studio-home .capability-tags button{min-height:40px;padding-inline:12px}
+.studio-home .pixel-color-controls button{width:36px;height:36px}
+.studio-home .pixel-lab-bottom button{min-height:40px;padding:8px 10px}
+.studio-home .pixel-lab-controls button{min-height:40px}
 
 /* Direction leftovers. */
 [dir=ltr] .studio-home :is(.real-project-card ul,.work-stack){justify-content:flex-start}
 .work-top-inner .lang-menu{inset-inline-start:auto;inset-inline-end:0}
 
+/* Sticky action bar on phones: the page is long, so contact stays in reach. */
+.mobile-cta-bar{display:none}
+@media(max-width:640px){
+  .mobile-cta-bar{position:fixed;inset-inline:12px;bottom:12px;z-index:80;display:flex;gap:8px;padding:6px;border:1px solid #3c4a5e;border-radius:40px;background:#0c0f13e6;backdrop-filter:blur(10px);box-shadow:0 12px 30px #00000088}
+  .mobile-cta-main{flex:1;min-height:48px;display:grid;place-items:center;border-radius:40px;background:#99e421;color:#090b0e;font-weight:700;font-size:15px}
+  .mobile-cta-wa{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #afe950;color:#afe950}
+  .studio-home .v2-footer{padding-bottom:76px}
+  .mobile-cta-bar{transition:transform .25s ease,opacity .25s ease}
+  .mobile-cta-bar.is-hidden{opacity:0;transform:translateY(140%);pointer-events:none}
+}
 [dir=ltr] .studio-home .work-kicker{justify-content:flex-start;text-align:left}
 
 /* Glow halo (same as the order box) for the few boxes that matter most: real projects, the chosen service, the order form and case-study screenshots. */
 :root{--halo-border:rgba(153,228,33,.4);--halo-shadow:0 40px 90px -50px #99e42136;--halo-shadow-strong:0 44px 100px -44px rgba(153,228,33,.8)}
-.studio-home :is(.real-project-card,.brief-simple-form,.work-browser){border:1px solid var(--halo-border)!important;border-radius:20px;box-shadow:var(--halo-shadow)!important}
-.studio-home :is(.real-project-card,.work-browser){background:linear-gradient(135deg,rgba(153,228,33,.08),rgba(165,231,59,.10)),#0e1116!important}
+.studio-home :is(.real-project-card,.service-feature,.brief-simple-form,.work-browser){border:1px solid var(--halo-border)!important;border-radius:20px;box-shadow:var(--halo-shadow)!important}
+.studio-home :is(.real-project-card,.service-feature,.work-browser){background:linear-gradient(135deg,rgba(153,228,33,.08),rgba(165,231,59,.10)),#0e1116!important}
 .studio-home .real-project-card:hover{border-color:rgba(153,228,33,.7)!important;box-shadow:var(--halo-shadow-strong)!important}
 @media(prefers-reduced-motion:no-preference){.studio-home .real-project-card{transition:transform .25s,border-color .25s,box-shadow .25s}}
 
@@ -84,5 +105,5 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 html[lang=fr] .studio-home .v2-nav{gap:clamp(14px,1.4vw,28px)}
 @media(max-width:1399px){html[lang=fr] .studio-home .v2-nav{display:none}html[lang=fr] .studio-home .v2-mobile-nav{display:block;position:relative}}
 /* Localized eyebrows in Persian/Arabic read right to left, and letter-spacing would break the joined script. */
-[dir=rtl] .studio-home :is(.v2-section-label>span:first-child,.v2-kicker,.real-project-top,.capability-card-top>span){direction:rtl;letter-spacing:0}
+[dir=rtl] .studio-home :is(.v2-section-label>span:first-child,.v2-kicker,.v2-hero-side,.real-project-top,.about-code-foot>span:first-child,.capability-card-top>span,.pixel-lab-top,.pixel-lab-bottom>span){direction:rtl;letter-spacing:0}
 [dir=rtl] .studio-home .v2-kicker{justify-content:flex-start}

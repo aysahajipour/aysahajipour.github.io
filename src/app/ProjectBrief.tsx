@@ -187,8 +187,8 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
       <div className="brief-simple-copy">
         <h2 id="brief-title">{demoSummary ? <>{t.demoTitleA} <em>{t.demoTitleB}</em></> : <>{t.titleA} <em>{t.titleB}</em></>}</h2>
         <p>{t.intro}</p>
+        <ol className="brief-simple-how">{t.stepNames.map((step, i) => <li key={step}><b aria-hidden="true">{i + 1}</b><span>{step}</span></li>)}</ol>
         <p className="brief-simple-privacy"><Sparkles size={15} aria-hidden="true"/> {demoSummary ? t.demoSideNote : t.privacy}</p>
-        {direct !== "sent" && <OrderPath lang={lang}/>}
       </div>
       {direct === "sent" ? <div className="brief-simple-form brief-simple-done" role="status" tabIndex={-1} ref={doneRef}>
         <CheckCircle2 size={44} aria-hidden="true"/>

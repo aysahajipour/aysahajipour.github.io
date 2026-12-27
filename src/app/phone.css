@@ -87,3 +87,6 @@
   html .studio-home :is(.capabilities-cta,.v2-ghost){min-height:44px}
   html .studio-home .v2-footer{padding-bottom:20px!important}
 }
+
+/* "View in English" on phones: the button at one end, the close button at the other. */
+@media(max-width:520px){.ct-lang-hint{justify-content:space-between}.ct-lang-hint>span{display:none}}

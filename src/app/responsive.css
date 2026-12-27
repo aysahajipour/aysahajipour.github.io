@@ -1,7 +1,7 @@
 /* Responsive polish across widths (phones, tablets). Not part of the generated light theme. */
 
 /* Home hero: let the editor keep its full height on tablets. */
-@media (min-width:761px) and (max-width:1023px){html .studio-home .v2-hero-art{height:auto!important;min-height:0!important}}
+@media (min-width:761px) and (max-width:1023px){html .studio-home .v2-hero-art{height:500px!important;min-height:0!important}}
 
 /* Pricing: two columns on tablets instead of four stretched cards. */
 @media (min-width:640px) and (max-width:1023px){html .studio-home .v2-packages-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
@@ -101,6 +101,13 @@ html .studio-home .project-brief.brief-simple{padding-bottom:clamp(48px,6vw,72px
 .p-page .p-btn-primary{background:#a3e635!important;color:#0d1117!important;box-shadow:0 10px 24px -14px #a3e63580}
 .p-page .p-btn-primary:hover{background:#b5ef4f!important}
 
+@media (min-width:600px) and (max-width:1023px){html .studio-home .v2-showcase-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+html .studio-home .concept-browser{position:relative;cursor:pointer}
+html .studio-home .concept-browser .concept-browser-live iframe{pointer-events:none}
+.concept-edit-hint{position:absolute;inset-inline:50%;bottom:22px;transform:translateX(50%) translateY(8px);white-space:nowrap;padding:10px 18px;border-radius:999px;background:#a3e635;color:#0d1117;font-weight:700;font-size:14px;box-shadow:0 18px 40px -16px #000c;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:3;width:max-content}
+html .studio-home .concept-browser:is(:hover,:focus-visible) .concept-edit-hint{opacity:1;transform:translateX(50%) translateY(0)}
+@media (hover:none){.concept-edit-hint{opacity:1;transform:translateX(50%)}}
+html body .studio-home .concept-copy h3{font-size:clamp(24px,2.2vw,32px)!important}
 /* Panels on phones: filter chips in one scrolling row; the panel menu is a grid of tiles (panel.css), a strip on small tablets. */
 @media (max-width:860px){
   .p-page .p-toolbar .p-chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;display:flex!important}
@@ -134,9 +141,9 @@ html body .studio-home #projects.real-projects{padding-bottom:clamp(48px,6vw,88p
 
 /* One type scale for every home section: same heading size, a readable lead beside it, proportionate card titles. */
 html body .studio-home :is(#work,#projects,#capabilities,#pricing,#project-brief,#faq) h2{font-size:clamp(32px,3.9vw,56px)!important;line-height:1.18!important}
-html body .studio-home :is(.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child)>p,
+html body .studio-home :is(.v2-work-guide,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child)>p,
 html body .studio-home .v2-packages-heading>div>p{font-size:clamp(15px,1.15vw,17px)!important;line-height:1.95!important;max-width:46ch}
-html:not([data-theme=light]) body .studio-home :is(.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child)>p,
+html:not([data-theme=light]) body .studio-home :is(.v2-work-guide,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child)>p,
 html:not([data-theme=light]) body .studio-home .v2-packages-heading>div>p{color:#b9c4d2!important}
 html body .studio-home .real-project-card h3{font-size:clamp(30px,3vw,44px)!important}
 html body .studio-home .v2-package h3{font-size:clamp(20px,1.6vw,23px)!important}

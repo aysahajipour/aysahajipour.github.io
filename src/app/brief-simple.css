@@ -6,6 +6,9 @@
 .brief-simple-copy h2{margin:0 0 18px}
 .brief-simple-copy h2 em{color:var(--accent-em,#c0ee76)}
 .brief-simple-copy>p{color:#c1cad7;font-size:16px;line-height:1.9;max-width:440px}
+.brief-simple-how{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;max-width:440px}
+.brief-simple-how li{display:flex;align-items:center;gap:14px;font-size:15px;color:#e7eaf0}
+.brief-simple-how b{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#99e4211f;border:1px solid #99e421;color:#bced6c;font:700 14px/1 var(--font-label)}
 .brief-simple-privacy{display:flex;align-items:center;gap:8px;margin-top:26px!important;font-size:13px!important;color:#97a7bd!important}
 .brief-simple-form{background:#0c0f13;border:1px solid #2f3a49;border-radius:16px;padding:28px;display:grid;gap:22px;box-shadow:0 24px 60px #00000066}
 .brief-simple-field{display:grid;gap:8px;min-width:0}
