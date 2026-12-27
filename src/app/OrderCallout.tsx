@@ -3,7 +3,6 @@ import { ArrowUpLeft, ClipboardCheck, MessagesSquare, PenLine, UserRound } from 
 import type { Dictionary } from "@/i18n";
 import "./order-callout.css";
 import { orderHref, panelEnabled } from "@/lib/panel/backend";
-export { default as OrderFab } from "./OrderFab";
 
 const icons = [UserRound, PenLine, ClipboardCheck, MessagesSquare];
 

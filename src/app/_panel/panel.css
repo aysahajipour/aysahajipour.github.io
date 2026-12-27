@@ -370,3 +370,13 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
 .p-lead-contact a{display:inline-flex;align-items:center;gap:6px;min-height:36px;color:var(--p-cyan)}
 .p-leads summary{cursor:pointer;color:var(--p-muted);min-height:32px}
 .p-leads pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8}
+/* Phones: every section of the panel is in view as a tile, instead of half of them hiding at the end of a sideways strip. */
+@media (max-width:640px){
+  html .p-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;padding:6px;overflow:visible}
+  html .p-side button{position:relative;flex-direction:column;justify-content:center;gap:4px;width:100%;min-height:58px;padding:7px 4px;font-size:.8rem;line-height:1.5;text-align:center}
+  html .p-side button span{flex:none}
+  html .p-side button b{position:absolute;inset-block-start:5px;inset-inline-start:8px}
+  html .p-side button.on{box-shadow:inset 0 -3px 0 var(--p-cyan)}
+  html .p-side .p-signout{display:none}
+  .p-bars button,.p-page .p-card a{min-height:40px}
+}

@@ -42,7 +42,7 @@ html:not([data-theme=light]) .studio{--ct-bg:#0d1117;--ct-panel:#161b22;--ct-rai
 .studio-color-input{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px 0 14px;border:1px solid var(--ct-line);border-radius:999px;color:var(--ct-text);font-size:14px;cursor:pointer}
 .studio-color-input input{width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .studio-images{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.studio-images>button,.studio-upload-tile{position:relative;aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:12px;background:var(--ct-raised) center/cover no-repeat;cursor:pointer}
+.studio-images>button,.studio-upload-tile{position:relative;min-width:0;overflow:hidden;aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:12px;background:var(--ct-raised) center/cover no-repeat;cursor:pointer}
 .studio-images>button[aria-pressed=true],.studio-upload-tile.active{border-color:var(--ct-lime);box-shadow:0 0 0 1px var(--ct-lime)}
 .studio-upload-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed var(--ct-muted);color:var(--ct-text);font-size:12.5px}
 .studio :is(.studio-upload-tile,.studio-upload) input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none}

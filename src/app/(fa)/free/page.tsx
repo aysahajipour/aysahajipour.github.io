@@ -65,18 +65,23 @@ export default function FreePage() {
       <header className="free-head">
         <span className="free-kicker">رایگان · فارسی · قابل دانلود</span>
         <h1>چیت‌شیت‌های <em>برنامه‌نویسی</em></h1>
-        <p>همان چیت‌شیت‌هایی که در ریلزهای اینستاگرام ساختیم، این‌جا یک‌جا. روی هرکدام بزن تا بزرگ شود، یا دانلودش کن و در گالری نگه دار.</p>
-        <ul className="free-index" id="all">{cheatSheets.map(c => <li key={c.id}><a href={`#${c.id}`}>{c.keyword}</a></li>)}</ul>
+        <p>همان چیت‌شیت‌های ریلزهای اینستاگرام. روی هرکدام بزن تا باز شود، بعد بخوان یا دانلودش کن.</p>
+        <ul className="free-index">{cheatSheets.map(c => <li key={c.id}><a href={`#${c.id}`}>{c.keyword}</a></li>)}</ul>
       </header>
-      <section className="free-grid" aria-label="چیت‌شیت‌ها">
+      <section className="free-grid" id="all" aria-label="چیت‌شیت‌ها">
         {cheatSheets.map(c => {
           const List = c.ordered ? "ol" : "ul";
           return (
             <article key={c.id} id={c.id} className="free-card">
+              {/* Phones: a small tile first; tapping it opens this same card at full width (:target in free.css). */}
+              <a href={`#${c.id}`} className="free-tile">
+                <img src={`/free/thumb/${c.id}.webp`} alt="" width={540} height={675} loading="lazy" decoding="async"/>
+                <b><Mixed text={c.title}/></b>
+              </a>
               <div className="free-top">
                 <div className="free-row">
                   <span className="free-tag" dir="ltr">{c.keyword}</span>
-                  <a className="free-all" href="#all">همه‌ی چیت‌شیت‌ها ↑</a>
+                  <a className="free-all" href="#all"><span className="free-all-wide">همه‌ی چیت‌شیت‌ها ↑</span><span className="free-all-phone">بستن ✕</span></a>
                 </div>
                 <h2><Mixed text={c.title}/></h2>
                 <p><Mixed text={c.summary}/></p>

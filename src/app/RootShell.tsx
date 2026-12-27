@@ -12,6 +12,8 @@ import { preload } from "react-dom";
 import { LazyPixelCursor } from "./LazyClient";
 import DetailsAutoClose from "./DetailsAutoClose";
 import VisitTracker from "./VisitTracker";
+import PhoneNav from "./PhoneNav";
+import HistoryFix from "./HistoryFix";
 
 /** Site-wide metadata for one language; pages add their own title and canonical URL. */
 export function rootMetadata(lang: Locale): Metadata {
@@ -50,7 +52,7 @@ export function rootMetadata(lang: Locale): Metadata {
   };
 }
 
-export const rootViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0d1117", colorScheme: "dark" };
+export const rootViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0d1117", colorScheme: "dark" };
 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   // Persian and Arabic pages need the Vazirmatn Arabic-script file for their first paint; React emits one <link rel=preload>.
@@ -65,7 +67,7 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
-      <body>{children}<LazyPixelCursor/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
+      <body>{children}<PhoneNav lang={lang}/><HistoryFix/><LazyPixelCursor/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
     </html>
   );
 }

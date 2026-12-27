@@ -3,6 +3,7 @@ import { ArrowDownLeft, ArrowUpLeft, Check } from "lucide-react";
 import type { Locale } from "@/i18n";
 import { defaultCurrency, formatToman, formatUsd, packagesFor, usdOf, withRate } from "@/lib/packages";
 import CurrencyToggle from "./CurrencyToggle";
+import PackageList from "./PackageList";
 import "./starter-packages.css";
 
 /** Starter packages with a USD / Toman price switch, on every home page. */
@@ -19,8 +20,10 @@ export default function StarterPackages({ lang, kicker }: { lang: Locale; kicker
       <p className="v2-package-price"><small>{p.from}</small> <strong dir="ltr" className="cur-usd">{formatUsd(usdOf(item.id))}</strong>{lang === "fa" && <strong className="cur-irt">{formatToman(item.id, lang)}</strong>}</p>
       <p className="v2-package-time">{item.time}</p>
       <p className="v2-package-summary">{item.summary}</p>
-      {item.base && <p className="v2-package-base">{item.base}</p>}
-      <ul>{item.includes.map(x => <li key={x}><Check size={15} aria-hidden="true"/>{x}</li>)}</ul>
+      <PackageList lang={lang} name={item.name}>
+        {item.base && <p className="v2-package-base">{item.base}</p>}
+        <ul>{item.includes.map(x => <li key={x}><Check size={15} aria-hidden="true"/>{x}</li>)}</ul>
+      </PackageList>
       <a href="#project-brief" data-package={item.name} className="v2-package-cta">{p.cta} <ArrowDownLeft size={16} aria-hidden="true"/></a>
     </article>)}
       <article className="v2-package v2-package-custom">
@@ -29,7 +32,7 @@ export default function StarterPackages({ lang, kicker }: { lang: Locale; kicker
         <p className="v2-package-price"><strong>{p.custom.price}</strong></p>
         <p className="v2-package-time">{p.custom.time}</p>
         <p className="v2-package-summary">{p.custom.summary}</p>
-        <ul>{p.custom.includes.map(x => <li key={x}><Check size={15} aria-hidden="true"/>{x}</li>)}</ul>
+        <PackageList lang={lang} name={p.custom.name}><ul>{p.custom.includes.map(x => <li key={x}><Check size={15} aria-hidden="true"/>{x}</li>)}</ul></PackageList>
         <a href="#project-brief" data-package={p.custom.name} className="v2-package-cta">{p.custom.cta} <ArrowDownLeft size={16} aria-hidden="true"/></a>
       </article>
     </div>

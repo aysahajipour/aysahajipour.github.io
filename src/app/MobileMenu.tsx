@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowUpLeft, BriefcaseBusiness, Cpu, FileText, LayoutGrid, Mail, Menu, MonitorPlay, Route, UserRound, Wrench, X } from "lucide-react";
+import { ArrowUpLeft, BriefcaseBusiness, Cpu, FileText, LayoutGrid, Mail, Menu, MessageCircle, MonitorPlay, Route, UserRound, Wrench, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import LanguageSwitcher from "./LanguageSwitcher";
 import "./mobile-menu.css";
 
-const icons = { projects: BriefcaseBusiness, demos: MonitorPlay, services: Wrench, capabilities: Cpu, resume: FileText, approach: Route, about: UserRound, contact: Mail, grid: LayoutGrid };
+const icons = { projects: BriefcaseBusiness, demos: MonitorPlay, services: Wrench, capabilities: Cpu, resume: FileText, approach: Route, about: UserRound, contact: Mail, chat: MessageCircle, grid: LayoutGrid };
 export type MenuIcon = keyof typeof icons;
 export type MenuGroup = { title: string; items: { href: string; label: string; icon: MenuIcon }[] };
 
