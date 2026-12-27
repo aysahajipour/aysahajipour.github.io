@@ -113,4 +113,31 @@ html{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.45) transparent}
 .demo-nudge-close{width:44px;height:44px;top:3px;left:3px;background:none}
 .demo-nudge-close::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#ffffff1a}
 /* Fingers: controls that were a few pixels short. */
-@media(pointer:coarse){html body :is(.chip,.product__add,.stepper__btn,.stepper-btn,.strip-nav,.slot,.mi-add,.nav-toggle,.dial-btn,.legend-chip){min-width:44px;min-height:44px}}
+@media(pointer:coarse){
+  html body :is(button.chip,label.chip,.product__add,.stepper__btn,.stepper-btn,.strip-nav,.slot,.mi-add,.nav-toggle,.dial-btn,.legend-chip,.icon-btn,.qty__btn,.line__remove,.lb-close,.cal-nav,.btn-sm,.p-link,.link-btn,.card-open,.menu-tab,.day-tab){min-width:44px;min-height:44px}
+  html body :is(.seg-opt,.seg__opt,.sky-option,.cal-day,label.switch,label.check,input.range){min-height:44px}
+  html body header a[class*="brand"]{min-width:44px;min-height:44px}
+  /* Footer links get full-height rows; the row replaces the list gap, so the footer keeps its length. */
+  html body footer a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+  html body footer a:has(>svg:only-child){min-width:44px;justify-content:center}
+  html body footer ul:has(>li>a:not(:has(>svg:only-child))){row-gap:0}
+  html body main a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
+  /* No double-tap zoom delay, and an answer the moment a finger lands. */
+  a,button,label,summary,select,input{touch-action:manipulation}
+  input[type=range]{touch-action:pan-y}
+  html body :is(button,summary,[role=tab],a[class*="btn"]):active{opacity:.78}
+}
+
+/* An open dialog holds the page still behind it. */
+html:has(dialog[open]){overflow:hidden}
+dialog{overscroll-behavior:contain}
+
+/* Phones: the badge sits on the left, where Persian lines end, and messages float above it.
+   Headers paint a solid colour (each site sets its own), so text never ghosts through and scrolling stays light. */
+@media(max-width:640px){
+  .demo-badge{inset-inline:8px auto}
+  .toast{bottom:42px}
+  html body .site-header{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+/* Short screens (a phone on its side): long menus scroll inside themselves. */
+@media(max-height:600px){html body nav[data-open]{max-height:calc(100dvh - 118px);overflow-y:auto;overscroll-behavior:contain}}
