@@ -45,12 +45,10 @@ html .studio-home :is(.work-mid-cta,.work-cta){scroll-margin-top:80px}
 
 /* Account page: no iOS zoom on focus, bigger tap targets. */
 @media (max-width:767px){.p-page input,.p-page select,.p-page textarea{font-size:16px!important}}
-.p-page .p-auth-logo{min-height:44px}
 .p-page form button[type=button]:not(.p-btn){min-width:44px;min-height:44px}
 
 /* Sign-up popup and mobile menu tap targets. */
-.sp-bar button{width:40px;height:40px;display:inline-grid;place-items:center}
-.sp-later{padding:12px 18px!important}
+
 .mm-lang a{min-height:44px;display:inline-flex;align-items:center}
 
 /* Demo preview CTA: dark label on lime in both themes. */
@@ -68,10 +66,7 @@ html[data-theme=light] .studio-home .work-problem{color:#424a53!important}
 /* Legal pages in light mode. */
 html[data-theme=light] .legal a{color:#124f62}
 /* Sign-up popup: 44px close button, theme-coloured window dots. */
-.sp-bar button{width:44px!important;height:44px!important}
-.sp-bar{height:48px!important}
-.sp-bar i{background:#2f3257!important}.sp-bar i:nth-child(2){background:#b794ff!important}.sp-bar i:nth-child(3){background:#5ad7ff!important}
-.sp-later{text-decoration:underline;text-underline-offset:4px;font-size:14px!important}
+
 /* Mobile menu: dim the page beside the drawer. */
 .mm-backdrop{background:rgba(1,4,9,.7)!important}
 html[data-theme=light] .mm-backdrop{background:rgba(13,17,23,.35)!important}

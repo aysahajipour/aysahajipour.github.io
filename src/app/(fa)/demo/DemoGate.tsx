@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Check, LogIn, UserPlus } from "lucide-react";
 import { getBackend } from "@/lib/panel/backend";
 import { demoGateEnabled, demoSignupHref, hasDemoSession } from "@/lib/demoAccess";
 import PlayStage from "../../PlayStage";
+import SignupPrompt from "../../SignupPrompt";
+import { askAccount } from "@/lib/askAccount";
 import { demoBySlug, demos } from "@/lib/demos";
 import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
 import "./studio.css";
@@ -46,9 +48,11 @@ function DemoTeaser({ checking }: { checking: boolean }) {
     setHere(window.location.pathname + window.location.search);
     setChosen(demoBySlug(new URLSearchParams(window.location.search).get("business") ?? ""));
   }, []);
-  if (!chosen) return <StudioFrame step="pick" busy={checking}><section className="studio-page"><PickIntro /><TemplateGrid /></section></StudioFrame>;
+  if (!chosen) return <StudioFrame step="pick" busy={checking}><section className="studio-page"><PickIntro /><TemplateGrid />{!checking && <SignupPrompt />}</section></StudioFrame>;
 
   const signup = demoSignupHref(here);
+  const wanted = { next: here, name: chosen.name };
+  const ask = (e: MouseEvent) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && askAccount(wanted)) e.preventDefault(); };
   const login = signup.replace("signup=1&", "");
   return <StudioFrame step="edit" busy={checking}><section className="studio-page demo-lock">
     <header className="studio-title">
@@ -64,9 +68,10 @@ function DemoTeaser({ checking }: { checking: boolean }) {
         <li><Check size={17} aria-hidden="true" /> اسم، رنگ و عکس خودت را رویش می‌بینی</li>
         <li><Check size={17} aria-hidden="true" /> اگر پسندیدی، همان را سفارش می‌دهی</li>
       </ul>
-      <a href={signup} className="studio-main"><UserPlus size={18} aria-hidden="true" /> ثبت‌نام رایگان</a>
-      <a href={login} className="studio-alt"><LogIn size={18} aria-hidden="true" /> حساب دارم</a>
+      <a href={signup} onClick={ask} className="studio-main"><UserPlus size={18} aria-hidden="true" /> ثبت‌نام رایگان</a>
+      <a href={login} onClick={ask} className="studio-alt"><LogIn size={18} aria-hidden="true" /> حساب دارم</a>
     </div>}
+    {!checking && <SignupPrompt wanted={wanted} />}
     <a href="/demo/" className="studio-textlink">دیدن نمونه‌های دیگر</a>
   </section></StudioFrame>;
 }

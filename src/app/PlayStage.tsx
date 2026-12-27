@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowUpLeft, Bell, ChevronLeft, ChevronRight, Lock, Palette, RotateCcw, X } from "lucide-react";
+import { ACCOUNT_READY, askAccount } from "@/lib/askAccount";
 import { hasDemoSession } from "@/lib/demoAccess";
 import { demoSite } from "@/lib/demos";
 import { playBySlug, playDemos, playPic, tones, type PlayDemo, type PlayItem } from "@/lib/playDemos";
@@ -128,7 +129,6 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
   function enter(event: MouseEvent) {
     if (!site || step >= 0 || (event.target as Element).closest("button,a")) return;
     onEnter?.();
-    location.assign(site);
   }
 
   function onKey(event: KeyboardEvent) {
@@ -163,7 +163,7 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
       <p className="ps-sign" dir="auto">{name || demo.brand}</p>
       <div className="ps-reel-box">
         <div className="ps-reel" ref={reel} tabIndex={-1}>
-          {items.map((x, i) => <button key={x.id} type="button" className="ps-thing" tabIndex={-1} aria-label={site ? `باز کردن سایت کامل: ${x.name}` : x.name} onClick={() => { if (i !== at) go(i); else if (site) { onEnter?.(); location.assign(site); } else choose(i); }}>
+          {items.map((x, i) => <button key={x.id} type="button" className="ps-thing" tabIndex={-1} aria-label={site ? `باز کردن سایت کامل: ${x.name}` : x.name} onClick={() => { if (i !== at) go(i); else if (site) onEnter?.(); else choose(i); }}>
             <Pic src={playPic(slug, x.id)} alt="" width={560} height={560} decoding="async" loading="lazy" draggable={false}/>
           </button>)}
         </div>
@@ -223,7 +223,12 @@ export default function PlayStage({ only }: { only?: string }) {
   const [near, setNear] = useState(false);
   const [opening, setOpening] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { setLocked(!hasDemoSession()); }, []);
+  useEffect(() => {
+    const check = () => setLocked(!hasDemoSession());
+    check();
+    window.addEventListener(ACCOUNT_READY, check);
+    return () => window.removeEventListener(ACCOUNT_READY, check);
+  }, []);
 
   // The visitor is about to reach this part: from here on its pictures and the chosen site are fetched ahead.
   useEffect(() => {
@@ -262,10 +267,14 @@ export default function PlayStage({ only }: { only?: string }) {
     (event.currentTarget.parentElement?.children[to] as HTMLElement | undefined)?.focus();
   }
 
+  /** A sample site needs the free account: signed-out visitors get the sign-up window here, and the site right after it. */
+  const ask = () => locked && askAccount({ next: demoSite(demo.slug), name: demo.tab });
+
   if (only) return <div className="ps ps-one"><Stage key={demo.slug} demo={demo} name=""/></div>;
   return <div className="ps" ref={box} onClickCapture={e => {
     // A new tab leaves this page as it is.
-    if (!e.ctrlKey && !e.metaKey && !e.shiftKey && (e.target as Element).closest("a")?.getAttribute("href") === demoSite(demo.slug)) setOpening(true);
+    if (e.ctrlKey || e.metaKey || e.shiftKey || (e.target as Element).closest("a")?.getAttribute("href") !== demoSite(demo.slug)) return;
+    if (ask()) e.preventDefault(); else setOpening(true);
   }}>
     {opening && <p className="ps-opening" role="status"><i aria-hidden="true"/>سایت {demo.tab} دارد باز می‌شود…</p>}
     <div className="ps-tabs" role="tablist" aria-label="کسب‌وکار">
@@ -276,7 +285,7 @@ export default function PlayStage({ only }: { only?: string }) {
       <p>نمایش کوتاه<span>، نه خود سایت</span></p>
       <a href={demoSite(demo.slug)}>باز کردن سایت کامل <ArrowUpLeft size={16} aria-hidden="true"/></a>
     </div>
-    <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name} site={demoSite(demo.slug)} locked={locked} onEnter={() => setOpening(true)}/></div>
+    <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name} site={demoSite(demo.slug)} locked={locked} onEnter={() => { if (!ask()) { setOpening(true); location.assign(demoSite(demo.slug)); } }}/></div>
     {/* The stage is only a taste. This card shows the finished site itself, as a page in a browser, with the way in. */}
     <section className="ps-site" aria-labelledby="ps-site-title">
       <div className="ps-site-words">
