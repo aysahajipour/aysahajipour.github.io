@@ -3,7 +3,7 @@ import type { PackageId } from "./packages";
 /**
  * Persian landing pages, one per kind of business (/website/<slug>/).
  * Every page answers that business's own questions; do not add a page by swapping the name in another one's text.
- * `slug` is also the id of the matching template in the demo studio and of its images in /demos/cartoon/.
+ * `slug` is also the id of the matching template in the demo studio and of its images in /demos/photo/.
  * Prices and delivery times are never written here: they come from packages.ts.
  */
 export type BusinessPage = {

@@ -9,7 +9,7 @@
   const FREE_SHIPPING_FROM = 1500000;
   const SHIPPING_FEE = 90000;
   const STORAGE_KEY = "absang-cart-v2";
-  const ART_PATH = "../../demos/cartoon/";
+  const ART_PATH = "../../demos/photo/";
 
   const CATEGORY_LABEL = { serum: "سرم", cream: "کرم و ماسک", body: "لب و بدن", cleanser: "شوینده و میست", set: "ست هدیه" };
   const BADGE_LABEL = { new: "جدید", best: "پرفروش", gift: "هدیه" };
@@ -324,7 +324,7 @@
     $("#qv-blurb").textContent = p.blurb;
     $("#qv-inci").textContent = p.inci;
     $("#qv-rating").replaceChildren(ratingNode(p, "rating rating--lg"));
-    $("#qv-art").replaceChildren(artNode(p, "qv__img", `تصویرسازی ${p.name}`));
+    $("#qv-art").replaceChildren(artNode(p, "qv__img", `عکس ${p.name}`));
     if (p.badge) $("#qv-art").append(el("span", `badge badge--${p.badge}`, BADGE_LABEL[p.badge]));
 
     const sizes = $("#qv-sizes");

@@ -13,7 +13,7 @@
 
   /* ---------- Content ---------- */
 
-  const IMG = "../../demos/cartoon/";
+  const IMG = "../../demos/photo/";
   const MENU = [
     {
       id: "starters",
@@ -228,7 +228,7 @@
     media.style.setProperty("--pos", dish.pos);
     media.style.setProperty("--zoom", dish.zoom);
     media.setAttribute("role", "img");
-    media.setAttribute("aria-label", "تصویرسازی " + dish.name);
+    media.setAttribute("aria-label", "عکس " + dish.name);
     const body = el("div", "feature__body");
     body.append(el("p", "feature__kicker", "انتخاب ویژه‌ی این بخش"));
     body.append(el("h3", "feature__name", dish.name));
