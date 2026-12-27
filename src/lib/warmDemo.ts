@@ -13,6 +13,12 @@ export function mayFetchAhead() {
   return !net?.saveData && !/2g/.test(net?.effectiveType ?? "");
 }
 
+/** Pictures the visitor may never ask for are fetched ahead only where they cost next to nothing. */
+export function fastLine() {
+  const type = (navigator as Navigator & { connection?: Net }).connection?.effectiveType;
+  return !type || type === "4g";
+}
+
 /**
  * Gets a sample site ready before it is opened: its page, styles, fonts and first picture for everyone, and for
  * signed-in visitors the site itself, which otherwise has to come from Supabase after the click.

@@ -359,3 +359,5 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
   .p-btn{transition:transform .18s cubic-bezier(.2,.9,.25,1),background .15s,border-color .15s}
   .p-btn:active:not(:disabled){transform:scale(.97)}
 }
+/* Until the server answers: the sign-in form for everyone, except visitors with an account (theme.ts), who see the spinner. */
+.p-wait{position:fixed;inset:0;z-index:50}html:not([data-member]) .p-wait{display:none}

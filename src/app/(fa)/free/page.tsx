@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Pic from "../../Pic";
 import { site } from "@/lib/site";
 import { cheatSheets } from "@/lib/cheatsheets";
 import SheetLinks from "./SheetLinks";
@@ -73,7 +74,7 @@ export default function FreePage() {
             <article key={c.id} id={c.id} className="free-card">
               {/* Phones: a small tile first; tapping it opens this same card at full width (:target in free.css). */}
               <a href={`#${c.id}`} className="free-tile">
-                <img src={`/free/thumb/${c.id}.webp`} alt="" width={540} height={675} loading="lazy" decoding="async"/>
+                <Pic src={`/free/thumb/${c.id}.webp`} alt="" width={540} height={675} loading="lazy" decoding="async"/>
                 <b><Mixed text={c.title}/></b>
               </a>
               <div className="free-top">

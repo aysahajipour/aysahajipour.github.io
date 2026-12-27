@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./vazirmatn.css";
 import "./manrope.css";
-import "@fontsource-variable/jetbrains-mono";
+import "./jetbrains.css";
 import "./globals.css";
 import "./light-theme.css";
 import "./light-tweaks.css";
@@ -16,6 +16,7 @@ import VisitTracker from "./VisitTracker";
 import { LazyPixelCursor } from "./LazyClient";
 import PhoneNav from "./PhoneNav";
 import HistoryFix from "./HistoryFix";
+import KeepFiles from "./KeepFiles";
 import { THEME_BAR, themeScript } from "./theme";
 
 /** Site-wide metadata for one language; pages add their own title and canonical URL. */
@@ -59,7 +60,7 @@ export const rootViewport: Viewport = { width: "device-width", initialScale: 1, 
 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   // Persian and Arabic pages need the Vazirmatn Arabic-script file for their first paint; React emits one <link rel=preload>.
-  if (localeMeta[lang].dir === "rtl") preload("/fonts/vazirmatn-arabic-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  if (localeMeta[lang].dir === "rtl") preload("/fonts/vazirmatn-arabic-2.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   // English and French text is set in Manrope; preloading its Latin file avoids a late swap that reflows the text.
   else preload("/fonts/manrope-latin-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
@@ -70,7 +71,7 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
-      <body>{children}<PhoneNav lang={lang}/><HistoryFix/><LazyPixelCursor/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
+      <body>{children}<PhoneNav lang={lang}/><HistoryFix/><KeepFiles/><LazyPixelCursor/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
     </html>
   );
 }

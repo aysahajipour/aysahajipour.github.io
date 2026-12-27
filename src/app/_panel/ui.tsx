@@ -75,6 +75,7 @@ export function usePanel() {
     setApi(b);
     try { setProfile(await b.getProfile()); setOffline(false); } catch { setOffline(true); }
     setLoading(false);
+    delete document.documentElement.dataset.member;
   }, []);
 
   useEffect(() => {
@@ -174,8 +175,8 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
   </div>;
 }
 
-export function Loading() {
-  return <div className="p-page p-center" aria-busy="true"><div className="p-spinner" /><p>در حال بارگذاری…</p></div>;
+export function Loading({ wait = false }: { /** Shown only to visitors who probably have an account (theme.ts). */ wait?: boolean }) {
+  return <div className={`p-page p-center${wait ? " p-wait" : ""}`} aria-busy="true"><div className="p-spinner" /><p>در حال بارگذاری…</p></div>;
 }
 
 /** The panel could not reach the server and does not know who this is yet. */

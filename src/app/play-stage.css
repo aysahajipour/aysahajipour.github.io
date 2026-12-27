@@ -65,7 +65,6 @@ html .studio-home .ps-way p,.ps-way p{margin:0;color:var(--ct-muted);font-size:1
 .ps-show{position:relative;overflow:hidden;background:radial-gradient(60% 60% at 50% 46%,#ffffff47,transparent),linear-gradient(160deg,color-mix(in srgb,#ff7ac3 60%,var(--ground)),color-mix(in srgb,#7c4dff 72%,var(--ground)))}
 .ps-scene-1 .ps-show{background:radial-gradient(60% 60% at 50% 46%,#ffffff47,transparent),linear-gradient(160deg,color-mix(in srgb,#5ad7ff 58%,var(--ground)),color-mix(in srgb,#7c4dff 68%,var(--ground)))}
 .ps-scene-2 .ps-show{background:radial-gradient(60% 60% at 50% 46%,#ffffff57,transparent),linear-gradient(160deg,color-mix(in srgb,#6ff2c0 58%,var(--ground)),color-mix(in srgb,#4c63ff 66%,var(--ground)))}
-.ps-stage picture{display:contents}
 .ps-show img{position:absolute;inset:6% 0 3%;width:100%;height:91%;object-fit:contain}
 .ps-show .ps-ahead{visibility:hidden}
 .ps-close{position:absolute;top:12px;left:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ground) 55%,transparent);color:var(--ink);cursor:pointer}
