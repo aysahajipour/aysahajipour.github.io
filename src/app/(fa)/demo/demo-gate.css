@@ -1,6 +1,5 @@
 /* Signed-out view of a chosen sample: its picture, then the sign-up card (see DemoGate.tsx). */
 .demo-lock{max-width:640px;text-align:start}
-.demo-lock-shot{display:block;width:100%;aspect-ratio:8/5;overflow:hidden;border:1px solid var(--ct-line);border-radius:16px}
 .demo-lock-card{margin-top:18px;padding:20px;border:1px solid var(--ct-line);border-radius:16px;background:var(--ct-panel)}
 .demo-lock-card h2{font-size:20px;line-height:1.6}
 .demo-lock-card p{margin-top:4px;color:var(--ct-muted);font-size:15px;line-height:1.9}

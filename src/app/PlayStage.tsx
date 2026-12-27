@@ -108,6 +108,19 @@ function Stage({ demo, name }: { demo: PlayDemo; name: string }) {
     event.preventDefault();
   }
 
+  // The bottom menu of a phone must not cover the button that comes next.
+  useEffect(() => {
+    if (!picked.length) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = setTimeout(() => {
+      const menu = document.querySelector(".pn")?.getBoundingClientRect();
+      const floor = menu?.height ? menu.top : innerHeight;
+      const hidden = (bar.current?.getBoundingClientRect().bottom ?? 0) + 12 - floor;
+      if (hidden > 0) scrollBy({ top: hidden, behavior: calm ? "auto" : "smooth" });
+    }, 650);
+    return () => clearTimeout(wait);
+  }, [picked.length]);
+
   function restart() { setStep(-1); setPicked([]); setLine(""); }
 
   const [a, b] = tones[item.tone];
