@@ -9,6 +9,8 @@
   const BUCKET = "demos";
   const slug = document.documentElement.getAttribute("data-demo") || "";
   const next = encodeURIComponent(location.pathname);
+  // Each upload has its own name, so a page and its demo always belong to the same deploy.
+  const file = document.documentElement.getAttribute("data-demo-file") || slug + ".html";
   const inFrame = window.top !== window.self;
 
   const TEXT = {
@@ -35,7 +37,7 @@
       headers: { apikey: SB_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ refresh_token: session.refresh_token }),
     });
-    if (!res.ok) throw new Error("refresh " + res.status);
+    if (!res.ok) throw Object.assign(new Error("refresh " + res.status), { signedOut: res.status >= 400 && res.status < 500 && res.status !== 429 });
     const s = await res.json();
     if (!s.access_token) throw new Error("refresh");
     if (!s.expires_at && s.expires_in) s.expires_at = Math.round(Date.now() / 1000) + s.expires_in;
@@ -44,7 +46,7 @@
   }
 
   async function download(token) {
-    return fetch(SB_URL + "/storage/v1/object/authenticated/" + BUCKET + "/" + encodeURIComponent(slug) + ".html", {
+    return fetch(SB_URL + "/storage/v1/object/authenticated/" + BUCKET + "/" + encodeURIComponent(file), {
       headers: { apikey: SB_KEY, Authorization: "Bearer " + token },
       cache: "no-store",
     });
@@ -81,16 +83,19 @@
     card(t[6], t[7], [[t[8], location.pathname, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
   }
 
+  /* Only a refused session means "sign in again"; a dropped connection means "try again". */
+  const stop = (e) => (e && e.signedOut ? locked() : failed());
+
   async function open() {
     const session = readSession();
     if (!session || !session.refresh_token || !slug) return locked();
     let token;
-    try { token = await freshToken(session); } catch (e) { return locked(); }
+    try { token = await freshToken(session); } catch (e) { return stop(e); }
     let res;
     try { res = await download(token); } catch (e) { return failed(); }
     if (res.status === 400 || res.status === 401 || res.status === 403) {
       // Token refused (e.g. revoked): try once with a forced refresh, else ask to sign in again.
-      try { token = await freshToken(Object.assign({}, session, { expires_at: 0 })); res = await download(token); } catch (e) { return locked(); }
+      try { token = await freshToken(Object.assign({}, session, { expires_at: 0 })); res = await download(token); } catch (e) { return stop(e); }
     }
     if (!res.ok) return failed();
     const html = await res.text();

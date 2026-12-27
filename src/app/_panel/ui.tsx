@@ -24,7 +24,8 @@ export function urlAuthError(): string {
   if (typeof window === "undefined") return "";
   const params = new URLSearchParams(window.location.search + "&" + window.location.hash.slice(1));
   const code = params.get("error_code") || params.get("error");
-  if (!code) return "";
+  // Supabase removes ?code= once it has signed the visitor in. Still there: the link was opened in another browser.
+  if (!code) return params.get("code") ? "با این لینک ورود انجام نشد. اگر تازه ایمیلت را تأیید کرده‌ای، همین‌جا وارد شو. اگر برای رمز تازه آمده‌ای، لینک را در همان مرورگری باز کن که درخواست دادی." : "";
   if (/otp_expired|expired/i.test(code + (params.get("error_description") ?? ""))) return "این لینک منقضی شده یا قبلاً استفاده شده است. دوباره درخواست بده.";
   if (/access_denied/i.test(code)) return "ورود لغو شد یا اجازه داده نشد. دوباره امتحان کن.";
   return "ورود با این لینک انجام نشد. دوباره امتحان کن؛ اگر لینک را در مرورگر دیگری باز کرده‌ای، آن را در همان مرورگری باز کن که درخواست دادی.";
@@ -35,7 +36,7 @@ export function clearUrlAuthError() {
   if (typeof window === "undefined") return;
   const { pathname, search, hash } = window.location;
   const params = new URLSearchParams(search);
-  for (const key of ["error", "error_code", "error_description"]) params.delete(key);
+  for (const key of ["code", "error", "error_code", "error_description"]) params.delete(key);
   const query = params.toString();
   const keepHash = hash && !/(^#|&)error/.test(hash) ? hash : "";
   window.history.replaceState(window.history.state, "", pathname + (query ? `?${query}` : "") + keepHash);
@@ -65,11 +66,13 @@ export function usePanel() {
   const [api, setApi] = useState<Backend | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  // The server could not be asked. That is not the same as signed out, so the last known profile stays.
+  const [offline, setOffline] = useState(false);
 
   const refresh = useCallback(async () => {
     const b = await getBackend();
     setApi(b);
-    try { setProfile(await b.getProfile()); } catch { setProfile(null); }
+    try { setProfile(await b.getProfile()); setOffline(false); } catch { setOffline(true); }
     setLoading(false);
   }, []);
 
@@ -80,7 +83,7 @@ export function usePanel() {
     return () => off();
   }, [refresh]);
 
-  return { api, profile, loading, refresh };
+  return { api, profile, loading, offline, refresh };
 }
 
 /** After sign-out: back to the default view, with no bare "#" left in the address bar. */
@@ -91,7 +94,7 @@ export function clearViewHash() {
 }
 
 /** Keeps the current view in the URL hash so reloads and the back button work. */
-export function useHashView<T extends string>(fallback: T): [T, string, (view: T, arg?: string) => void] {
+export function useHashView<T extends string>(fallback: T, views: readonly T[]): [T, string, (view: T, arg?: string) => void] {
   const [state, setState] = useState<[T, string]>([fallback, ""]);
   useEffect(() => {
     const read = () => {
@@ -100,11 +103,12 @@ export function useHashView<T extends string>(fallback: T): [T, string, (view: T
       // Supabase may leave #error=… in the URL; that is not a view.
       if (raw.includes("=")) raw = "";
       const [view, arg = ""] = raw.split("/");
-      setState([(view || fallback) as T, arg]);
+      setState(views.includes(view as T) ? [view as T, arg] : [fallback, ""]);
     };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fallback]);
   const go = useCallback((view: T, arg?: string) => {
     window.location.hash = arg ? `${view}/${arg}` : view;
@@ -141,6 +145,8 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
   // After sign-in/sign-up the auth form unmounts and focus would fall back to <body>:
   // land it on the first view's heading instead.
   useEffect(() => {
+    // The sign-in form can be longer than the screen; the panel itself starts at the top.
+    window.scrollTo({ top: 0, behavior: "instant" });
     const t = window.setTimeout(() => {
       if (document.activeElement && document.activeElement !== document.body) return;
       const h = document.querySelector<HTMLElement>(".p-main h1") ?? document.querySelector<HTMLElement>(".p-main");
@@ -169,6 +175,12 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
 
 export function Loading() {
   return <div className="p-page p-center" aria-busy="true"><div className="p-spinner" /><p>در حال بارگذاری…</p></div>;
+}
+
+/** The panel could not reach the server and does not know who this is yet. */
+export function Offline({ onRetry }: { onRetry: () => void }) {
+  return <div className="p-page p-center"><Empty heading title="اتصال برقرار نشد" text="اینترنتت را بررسی کن. حسابت سر جایش است و لازم نیست دوباره وارد شوی."
+    action={<button type="button" className="p-btn p-btn-primary" onClick={onRetry}>تلاش دوباره</button>} /></div>;
 }
 
 /** `heading`: the empty state is the whole view, so its title is the view's h1. */

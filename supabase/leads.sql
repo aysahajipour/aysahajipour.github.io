@@ -33,6 +33,15 @@ create policy "leads admin update" on public.leads for update to authenticated
 drop policy if exists "leads admin delete" on public.leads;
 create policy "leads admin delete" on public.leads for delete to authenticated using ((select public.is_admin()));
 
+-- Requests per visitor, for the limit below. Only a one-way hash of the IP address is kept, for one day. No API access.
+create table if not exists public.lead_hits (
+  ip text not null,
+  at timestamptz not null default now()
+);
+create index if not exists lead_hits_ip_at on public.lead_hits (ip, at);
+alter table public.lead_hits enable row level security;
+revoke all on public.lead_hits from anon, authenticated;
+
 -- Returns true only when the request is stored (or the same one already was); the form then tells the
 -- visitor it arrived. On any error the form offers WhatsApp, email and phone instead.
 create or replace function public.submit_lead(p_name text, p_contact text, p_goal text,
@@ -42,19 +51,26 @@ language plpgsql security definer set search_path = '' as $$
 declare
   v_contact text := btrim(coalesce(p_contact, ''));
   v_goal text := btrim(coalesce(p_goal, ''));
+  v_message text := left(coalesce(p_message, ''), 6000);
+  v_headers json := nullif(current_setting('request.headers', true), '')::json;
+  v_ip text := md5(coalesce(v_headers->>'cf-connecting-ip', split_part(v_headers->>'x-forwarded-for', ',', 1), 'unknown'));
 begin
   -- One at a time, so parallel requests cannot slip past the counts below.
   perform pg_advisory_xact_lock(hashtext('public.submit_lead'));
-  -- A double click, or a retry after a slow answer, is the same request.
-  if exists (select 1 from public.leads where contact = v_contact and goal = v_goal
+  -- A double click, or a retry after a slow answer, is the same request. Changed details are a new one.
+  if exists (select 1 from public.leads where contact = v_contact and goal = v_goal and message = v_message
              and created_at > now() - interval '1 day') then return true; end if;
-  if (select count(*) from public.leads where contact = v_contact and created_at > now() - interval '1 day') >= 5
-     or (select count(*) from public.leads where created_at > now() - interval '1 hour') >= 40 then
+  delete from public.lead_hits where at < now() - interval '1 day';
+  -- The limit is per visitor; the one for the whole site is high enough that a single sender cannot use it up for others.
+  if (select count(*) from public.lead_hits where ip = v_ip and at > now() - interval '1 hour') >= 15
+     or (select count(*) from public.leads where contact = v_contact and created_at > now() - interval '1 day') >= 5
+     or (select count(*) from public.leads where created_at > now() - interval '1 hour') >= 300 then
     raise exception 'rate_limited';
   end if;
+  insert into public.lead_hits (ip) values (v_ip);
   insert into public.leads (name, contact, goal, project_type, package, message, lang)
   values (btrim(coalesce(p_name, '')), v_contact, v_goal, left(coalesce(p_project_type, ''), 80),
-          left(coalesce(p_package, ''), 80), left(coalesce(p_message, ''), 6000), left(coalesce(p_lang, 'fa'), 8));
+          left(coalesce(p_package, ''), 80), v_message, left(coalesce(p_lang, 'fa'), 8));
   return true;
 end $$;
 revoke all on function public.submit_lead(text, text, text, text, text, text, text) from public;

@@ -17,9 +17,15 @@ export default function DetailsAutoClose() {
       if (event.key !== "Escape") return;
       for (const menu of openMenus()) { menu.open = false; menu.querySelector("summary")?.focus(); }
     };
+    // A menu opened before this script was ready would otherwise stay open while the page moves on.
+    let from = window.scrollY;
+    const closeAll = () => { for (const menu of openMenus()) menu.open = false; };
+    const onScroll = () => { if (Math.abs(window.scrollY - from) > 120) { from = window.scrollY; closeAll(); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("hashchange", closeAll);
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
-    return () => { document.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); };
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("hashchange", closeAll); document.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey); };
   }, []);
   return null;
 }

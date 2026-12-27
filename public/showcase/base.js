@@ -173,6 +173,16 @@
     setTimeout(show, 35000);
   }
 
+  /* "I want one like this": the order form opens with this sample already named (see src/lib/leads.ts). */
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest && e.target.closest('a[href$="#project-brief"]');
+    if (!link) return;
+    const name = document.title.split(/[|·—–-]/)[0].trim();
+    try {
+      sessionStorage.setItem("aysa-brief-draft", JSON.stringify({ pkg: "", notes: "نمونه‌ی انتخابی: " + name + " (" + location.pathname + ")", goal: "سایتی شبیه نمونه‌ی «" + name + "» می‌خواهم." }));
+    } catch (err) { /* storage blocked */ }
+  });
+
   document.addEventListener("DOMContentLoaded", () => {
     if (lockIfCopied()) { document.documentElement.classList.add("demo-open"); return; }
     const open = gate();

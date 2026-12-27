@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
@@ -39,8 +37,13 @@ jobs:
           # Optional CAPTCHA on sign-up/login (see supabase/README.md). Leave unset to disable.
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_PlpcrslLbA-Um3dulTHo0w_lEd7UyKv' }}
+      # The secret key exists only in this step, after the site has been built, so no package script can read it.
+      - run: npm run seal
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://qmpkvzyjmegskzvqrmls.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_PlpcrslLbA-Um3dulTHo0w_lEd7UyKv' }}
           # Server-side demo lock (scripts/seal-demos.mjs): uploads the demos to the private Storage bucket
-          # "demos" and publishes only a loader. A repository *secret*, used only during this build step and
+          # "demos" and publishes only a loader. A repository *secret*, used only during this step and
           # never written into the site. Without it the demos keep the front-end sign-up gate.
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       - uses: actions/upload-pages-artifact@v4
@@ -53,6 +56,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4

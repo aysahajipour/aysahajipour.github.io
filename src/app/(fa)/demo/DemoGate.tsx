@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Check, LogIn, UserPlus } from "lucide-react";
 import { getBackend } from "@/lib/panel/backend";
-import { demoGateEnabled, demoSignupHref } from "@/lib/demoAccess";
+import { demoGateEnabled, demoSignupHref, hasDemoSession } from "@/lib/demoAccess";
 import { demoBySlug, demos, demoShot } from "@/lib/demos";
 import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
 import "./studio.css";
@@ -24,7 +24,8 @@ export default function DemoGate({ children }: { children: ReactNode }) {
     const check = async () => {
       const api = await getBackend();
       let ok = false;
-      try { ok = Boolean(await api.getProfile()); } catch { ok = false; }
+      // No answer from the server is not a sign-out: a visitor who has a session here keeps working.
+      try { ok = Boolean(await api.getProfile()); } catch { ok = hasDemoSession(); }
       setState(ok ? "open" : "locked");
     };
     void check();

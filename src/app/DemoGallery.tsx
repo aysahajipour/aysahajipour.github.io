@@ -15,6 +15,8 @@ const WIDE = 6;
 export default function DemoGallery() {
   const [all, setAll] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [brand, setBrand] = useState("");
+  const name = brand.trim();
   const grid = useRef<HTMLUListElement>(null);
   useEffect(() => { setLocked(!hasDemoSession()); }, []);
 
@@ -26,17 +28,21 @@ export default function DemoGallery() {
   }
 
   return <>
+    <label className="dg-name"><span>اسم کسب‌وکارت را بنویس تا روی نمونه‌ها ببینی</span>
+      <input value={brand} onChange={e => setBrand(e.target.value)} maxLength={30} placeholder="مثلاً کافه نارنج" autoComplete="organization" enterKeyHint="done" onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}/>
+    </label>
     <ul ref={grid} className={`dg-grid${all ? " is-all" : ""}`}>{demos.map((d, i) => <li key={d.slug} className={`dg-card${i >= WIDE ? " dg-extra" : i >= PHONE ? " dg-extra-phone" : ""}`}>
       <a href={demoSite(d.slug)} className="dg-shot" tabIndex={-1} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={demoShot(d.slug)} alt="" width={800} height={500} loading="lazy" decoding="async"/>
+        {name && <span className="dg-sign" dir="auto">{name}</span>}
       </a>
       <div className="dg-text">
         <h3>سایت {d.name}</h3>
         <p>{d.does}</p>
         <div className="dg-actions">
           <a href={demoSite(d.slug)} className="dg-open">دیدن سایت<span className="sr-only"> نمونه‌ی {d.name}</span> <ArrowUpLeft size={17} aria-hidden="true"/></a>
-          <Link prefetch={false} href={`/demo/?business=${d.slug}`} className="dg-try"><Palette size={16} aria-hidden="true"/> با اسم و رنگ خودم<span className="sr-only">، سایت {d.name}</span></Link>
+          <Link prefetch={false} href={`/demo/?business=${d.slug}${name ? `&name=${encodeURIComponent(name)}` : ""}`} className="dg-try"><Palette size={16} aria-hidden="true"/> با اسم و رنگ خودم<span className="sr-only">، سایت {d.name}</span></Link>
         </div>
       </div>
     </li>)}</ul>

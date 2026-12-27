@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, MessageCircle, Send, UserRound } from "lucide-react";
 import { sameAs, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
-import { HashLanding, LazyStudioEffects } from "./LazyClient";
+import { HashLanding, LazyStudioEffects, LazyVoxelLogo } from "./LazyClient";
 import ProjectBrief from "./ProjectBrief";
 import DemoGallery from "./DemoGallery";
-import HeroCodeWindow from "./HeroCodeWindow";
+import HeroBrackets from "./HeroBrackets";
 import RealProjects from "./RealProjects";
 import ResumeSection from "./ResumeSection";
 import StarterPackages from "./StarterPackages";
@@ -19,6 +19,7 @@ import { homeUi, sectionKickers, type SectionKey } from "@/lib/sections";
 import { testimonials } from "@/lib/testimonials";
 import { resumeUi } from "@/lib/resume";
 import { panelEnabled } from "@/lib/panel/backend";
+import Entrances from "./Entrances";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import SoundToggle from "./SoundToggle";
@@ -88,7 +89,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
             ]}/>
         </div>
       </header>
-      <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> {homeUi.heroKicker[lang]}</div><h1>{t.hero.titleA} <em>{t.hero.titleB}<span className="v2-cursor" aria-hidden="true"/></em></h1><p>{t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a><a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a></div><p className="v2-hero-proof">{t.hero.proof}</p></div><div className="v2-hero-art"><HeroCodeWindow t={t.hero}/></div></section>
+      <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> {homeUi.heroKicker[lang]}</div><h1>{t.hero.titleA} <em>{t.hero.titleB}<span className="v2-cursor" aria-hidden="true"/></em></h1><p>{t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a><a href={lang === "fa" ? "#work" : "#projects"} className="v2-ghost">{lang === "fa" ? "دیدن سایت‌های نمونه" : t.hero.seeWork} <ArrowDownLeft size={17}/></a></div><p className="v2-hero-proof">{t.hero.proof}</p></div><div className="v2-hero-art"><HeroBrackets lang={lang}/></div></section>
       <TechMarquee/>
     </div>
     {lang === "fa" && <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span></div><div className="v2-work-heading dg-head"><h2>سایت تو <em>این شکلی می‌شود.</em></h2><p>کسب‌وکارت را پیدا کن و سایت نمونه‌اش را ببین. برای تو با اسم، رنگ، عکس و متن خودت ساخته می‌شود.</p></div><DemoGallery/><nav className="v2-business-links" aria-label="راهنمای سایت هر کسب‌وکار"><span>امکانات و قیمت سایت برای:</span>{businessPages.map(b => <Link key={b.slug} prefetch={false} href={`/website/${b.slug}/`}>{b.name}</Link>)}</nav></div></section></Suspense>}
@@ -99,10 +100,11 @@ export default function HomePage({ lang }: { lang: Locale }) {
     <Suspense><Testimonials lang={lang} kicker={k("testimonials")}/></Suspense>
     <Suspense><ProjectBrief t={t.brief} lang={lang} kicker={k("brief")}/></Suspense>
     <Suspense>{accountHref && <p className="brief-account-line"><Link prefetch={false} href={accountHref}>{t.order.trackLine} <ArrowUpLeft size={15} aria-hidden="true"/></Link></p>}</Suspense>
-    <Suspense><section className="v2-faq v2-wrap" id="faq"><div className="v2-section-label"><span aria-hidden="true">{k("faq")}</span><span>{t.faq.label}</span></div><div className="v2-faq-grid"><div><h2>{t.faq.titleA} <em>{t.faq.titleB}</em></h2><p>{t.faq.body}</p></div><div className="v2-faq-list">{t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section></Suspense>
+    <Suspense><section className="v2-faq v2-wrap" id="faq"><div className="v2-section-label"><span aria-hidden="true">{k("faq")}</span><span>{t.faq.label}</span></div><div className="v2-faq-grid"><div><h2>{t.faq.titleA} <em>{t.faq.titleB}</em></h2><p>{t.faq.body}</p><LazyVoxelLogo/></div><div className="v2-faq-list">{t.faq.items.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section></Suspense>
     <Suspense><section className="v2-contact v2-contact-slim" id="contact" aria-label={t.nav.contact}><div className="v2-wrap"><div className="v2-contact-info"><a href={`mailto:${site.email}`}>{site.email} <ArrowUpLeft size={17}/></a><a href={`tel:${site.phoneIntl}`} dir="ltr">{lang === "fa" ? site.phone : site.phoneIntl}</a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WHATSAPP <MessageCircle size={16}/></a>{site.telegram && <a href={site.telegram} target="_blank" rel="noopener noreferrer">TELEGRAM <Send size={16}/></a>}<a href={site.instagram} target="_blank" rel="noopener noreferrer">INSTAGRAM <ExternalLink size={16}/></a><a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB <ExternalLink size={16}/></a>{site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LINKEDIN <ExternalLink size={16}/></a>}{lang === "fa" && <a href={site.karlancer} target="_blank" rel="noopener noreferrer">KARLANCER <ExternalLink size={16}/></a>}</div></div></section></Suspense>
     <Suspense><footer className="v2-footer"><div className="v2-wrap"><Link href={localePath(lang, "/")} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span className="v2-logo-text" aria-hidden="true">limestack<b>.dev</b></span><span className="sr-only">{t.common.homeAria}</span></Link><span>© {new Date().getFullYear()} {t.footer.rights}</span><Link prefetch={false} href={legal("/privacy/")}>{t.footer.privacy}</Link><Link prefetch={false} href={legal("/terms/")}>{t.footer.terms}</Link><a href="#top">{t.footer.top}</a></div></footer></Suspense>
     <HashLanding/>
+    <Entrances/>
     <LazyStudioEffects/>
   </main>;
 }

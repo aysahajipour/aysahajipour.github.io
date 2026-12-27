@@ -171,6 +171,7 @@ export interface Backend {
   /** Requests from the public order form; null until supabase/leads.sql has been run. */
   adminLeads?(): Promise<Lead[] | null>;
   adminSetLeadStatus?(id: string, status: LeadStatus): Promise<void>;
+  adminDeleteLead?(id: string): Promise<void>;
 }
 
 export class PanelError extends Error {

@@ -114,12 +114,6 @@
 .p-auth-links a:hover,.p-auth-links button:hover{color:var(--p-cyan)}
 
 /* Order form */
-.p-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.p-steps button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:1px solid var(--p-line);border-radius:12px;background:#0b0e12;color:var(--p-muted);font-weight:650;font-size:.86rem;text-align:start}
-.p-steps b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--p-card-2);font-size:.75rem}
-.p-steps .on button{border-color:var(--p-cyan);color:var(--p-ink)}
-.p-steps .on b{background:var(--p-cyan);color:#07080b}
-.p-steps .done b{background:var(--p-green);color:#07080b}
 .p-form-step{display:grid;gap:20px}
 .p-packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .p-packages label{position:relative;display:grid;gap:4px;padding:16px;border:1px solid var(--p-line);border-radius:14px;background:#0b0e12;cursor:pointer;transition:border-color .15s,background .15s}
@@ -130,10 +124,6 @@
 .p-packages p{color:var(--p-muted);font-size:.82rem}
 .p-pkg-check{position:absolute;top:14px;left:14px;color:var(--p-line)}
 .p-packages label.on .p-pkg-check{color:var(--p-cyan)}
-.p-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;border-radius:14px;border:1px dashed var(--p-line)}
-.p-review div{display:grid}
-.p-review small{color:var(--p-muted);font-size:.76rem}
-.p-review strong{font-size:.9rem;font-weight:650}
 .p-form-nav{display:flex;justify-content:space-between;gap:10px;padding-top:6px;border-top:1px solid var(--p-line)}
 
 /* Lists + tables */
@@ -242,8 +232,7 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
   .p-top-user small{display:none}
 }
 @media (max-width:540px){
-  .p-steps button{flex-direction:column;gap:4px;font-size:.74rem;text-align:center}
-  .p-review,.p-facts dl{grid-template-columns:1fr}
+  .p-facts dl{grid-template-columns:1fr}
   .p-track span{font-size:.64rem}
   .p-hello .p-btn{width:100%}
   .p-help-card{grid-template-columns:1fr}
@@ -379,4 +368,22 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
   html .p-side button.on{box-shadow:inset 0 -3px 0 var(--p-cyan)}
   html .p-side .p-signout{display:none}
   .p-bars button,.p-page .p-card a{min-height:40px}
+}
+/* First visit: the three steps from a new account to an order. */
+.p-start h2{margin:0 0 6px;font-size:1.15rem;line-height:1.7}
+.p-start ol{display:grid;margin:0;padding:0;list-style:none}
+.p-start li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:16px 0;border-top:1px solid var(--p-line)}
+.p-start li:first-child{border-top:0}
+.p-start li>b{display:grid;place-items:center;width:36px;height:36px;border:2px solid var(--p-cyan);border-radius:50%;color:var(--p-cyan);line-height:1}
+.p-start p{margin:2px 0 0;color:var(--p-muted);font-size:.9rem;line-height:1.8}
+.p-start .p-btn{min-width:150px;justify-content:center}
+@media(max-width:640px){.p-start li{grid-template-columns:auto minmax(0,1fr)}.p-start .p-btn{grid-column:1/-1;width:100%;margin-top:6px}}
+.p-lead-delete{margin-inline-start:auto}
+.p-field [aria-invalid=true]{border-color:#f59e0b}
+@media(prefers-reduced-motion:no-preference){
+  .p-main>*{animation:p-in .32s cubic-bezier(.2,.9,.25,1) backwards}
+  .p-main>:nth-child(2){animation-delay:40ms}.p-main>:nth-child(3){animation-delay:80ms}.p-main>:nth-child(n+4){animation-delay:120ms}
+  @keyframes p-in{from{transform:translateY(12px);opacity:.3}}
+  .p-btn{transition:transform .18s cubic-bezier(.2,.9,.25,1),background .15s,border-color .15s}
+  .p-btn:active:not(:disabled){transform:scale(.97)}
 }

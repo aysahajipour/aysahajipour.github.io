@@ -90,7 +90,11 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
       }
     } catch (err) {
       setError(errorMessage(err));
-      if (err instanceof PanelError && err.code === "email_not_confirmed") setResendTo(email.trim());
+      if (err instanceof PanelError && err.code === "email_not_confirmed") {
+        // Signed in with a phone number: the address is not known here, so ask for it instead.
+        if (emailOk(email)) setResendTo(email.trim());
+        else setError("ایمیلت هنوز تأیید نشده است. لینک تأیید را در صندوق ایمیل بزن، یا این‌جا به‌جای شماره ایمیلت را بنویس تا لینک را دوباره بفرستم.");
+      }
     }
     if (turnstileSiteKey) setCaptchaRound(r => r + 1);
     setBusy(false);

@@ -1,11 +1,5 @@
 /* Home page on phones: calmer, shorter, one rhythm. Loaded last. */
 
-/* The "rise as you scroll" effect needs height to finish. On a phone it left headings and whole cards half faded and
-   on top of each other while reading (Chrome on Android supports it, Safari mostly does not), so it is desktop only. */
-@media(max-width:1023px){
-  html .studio-home :is(h2,.real-project-card,.capability-card,.v2-package,.cap-stats>div){animation:none!important;translate:none!important;scale:none!important;opacity:1!important}
-}
-
 @media(max-width:640px){
   html .studio-home{--section-y:56px}
   html .studio-home .v2-wrap{width:calc(100% - 32px)}
@@ -83,7 +77,7 @@
   html .studio-home .v2-package-cta{min-height:46px;margin-top:4px}
 
   /* Order form: straight to the questions. */
-  html .studio-home :is(.brief-simple-how,.brief-simple-privacy){display:none!important}
+  html .studio-home .brief-simple-privacy{display:none!important}
   html .studio-home .brief-simple-grid{gap:18px!important}
   html .studio-home .brief-simple-form{padding:16px!important;gap:18px}
   html .studio-home .brief-simple-form .brief-option-grid.brief-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}

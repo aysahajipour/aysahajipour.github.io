@@ -63,7 +63,8 @@ export default function PhoneNav({ lang }: { lang: Locale }) {
   ];
   const active = onHome ? section : /^\/(free|code|challenges)\//.test(path) ? "free" : /^\/price\//.test(path) ? "price" : /^(\/\w\w)?\/(work|website)\//.test(path) ? "work" : "";
 
-  return <nav className="pn" aria-label={t.nav}>{items.map(({ id, label, href, icon: Icon, main }) => {
+  const spot = items.findIndex(item => item.id === active);
+  return <nav className="pn" aria-label={t.nav}><i className="pn-glide" aria-hidden="true" data-off={spot < 0 || items[spot].main ? "" : undefined} style={{ "--i": Math.max(spot, 0) } as React.CSSProperties}/>{items.map(({ id, label, href, icon: Icon, main }) => {
     const props = { className: `pn-item${main ? " pn-main" : ""}`, "aria-current": active === id ? (onHome ? "location" as const : "page" as const) : undefined };
     const inner = <><span className="pn-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.9}/></span><span>{label}</span></>;
     // In-page jumps and WhatsApp are plain links; other pages open without a full reload.

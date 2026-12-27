@@ -24,14 +24,12 @@ export async function submitLead(lead: LeadInput): Promise<boolean> {
   finally { window.clearTimeout(timer); }
 }
 
-/** Hand-off from the price calculator to the order form on the home page. */
+/** Hand-off to the order form on the home page: from the price calculator, the business guides and the sample sites
+ *  (public/showcase/base.js writes the same key). Kept until the order is sent, so a reload does not lose it. */
 const DRAFT_KEY = "aysa-brief-draft";
-export type BriefDraft = { pkg: string; notes: string };
+export type BriefDraft = { pkg: string; notes: string; goal?: string; projectType?: string };
 export function saveBriefDraft(draft: BriefDraft) { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch { /* storage blocked */ } }
-export function takeBriefDraft(): BriefDraft | null {
-  try {
-    const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null") as BriefDraft | null;
-    sessionStorage.removeItem(DRAFT_KEY);
-    return draft;
-  } catch { return null; }
+export function readBriefDraft(): BriefDraft | null {
+  try { return JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null") as BriefDraft | null; } catch { return null; }
 }
+export function clearBriefDraft() { try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* storage blocked */ } }

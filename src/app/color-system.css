@@ -13,17 +13,11 @@ html .studio-home .cap-stats>div:nth-child(even) b{color:var(--accent-emphasis)}
 html .studio-home .capabilities-kicker{color:var(--accent-action-soft)}
 
 /* Links are actions: cyan, not green. */
-html .studio-home .v2-inline-link{color:var(--accent-action-soft)}
-html .studio-home .v2-inline-link:hover{color:#ffffff}
 
 /* Highlighted heading words are always purple. */
-html .studio-home :is(.v2-tech h2 em,.pixel-lab-copy h2 em){color:var(--brand-purple,#a5e73b);text-shadow:none}
-html .studio-home .pixel-lab-kicker{color:var(--accent-action-soft);text-shadow:none}
 
 /* Resume timeline markers follow the action color; green stays for live status. */
 html .studio-home .resume-timeline>li::before{background:var(--accent-action-soft);box-shadow:0 0 0 4px #101419,0 0 14px #b7ec620d}
 html .studio-home .resume-job-head time{color:var(--accent-action-soft);border-color:#303b4a}
 html .studio-home .resume-timeline ul li::marker{color:var(--accent-emphasis)}
 html .studio-home :is(.capabilities h2 em,.resume h2 em){color:var(--brand-purple,#a5e73b);text-shadow:none}
-html .studio-home :is(.v2-about h2 em,.v2-services-heading h2 span,.v2-accent-dot){color:var(--brand-purple,#a5e73b);text-shadow:none}
-html .studio-home .v2-tech-tags span:nth-child(3n){border-color:#b7ec6299;color:#dcf6b4}

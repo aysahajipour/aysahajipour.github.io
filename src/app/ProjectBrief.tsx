@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, CheckCircle2, Mail, MessageCircle, Phone, Send, Sparkles, X } from "lucide-react";
 import { site } from "@/lib/site";
-import { submitLead, takeBriefDraft } from "@/lib/leads";
+import { clearBriefDraft, readBriefDraft, submitLead } from "@/lib/leads";
+import { contactOk } from "@/lib/contact";
 import { requestedTechOptions } from "@/lib/tech";
+import OrderPath from "./OrderPath";
 import BriefOptionPicker, { type BriefOption } from "./BriefOptionPicker";
 import type { Dictionary, Locale } from "@/i18n";
 import { localeMeta } from "@/i18n/config";
@@ -73,14 +75,20 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
 
   // A package button further up the page ("start with this package") or the price calculator chose a package.
   useEffect(() => {
-    const draft = takeBriefDraft();
-    if (draft) { setPkg(draft.pkg); setNotes(draft.notes); }
+    const draft = readBriefDraft();
+    if (draft) {
+      setPkg(draft.pkg || ""); setNotes(draft.notes || "");
+      if (draft.goal) setGoal(current => current || draft.goal!);
+      if (draft.projectType && t.projectTypes.some(o => o.label === draft.projectType)) setProjectType(draft.projectType);
+    }
     const onClick = (e: MouseEvent) => {
       const name = (e.target as Element | null)?.closest?.<HTMLElement>("[data-package]")?.dataset.package;
-      if (name) setPkg(name);
+      // Choosing a package after an order was sent starts a new order.
+      if (name) { setPkg(name); setDirect(state => state === "sent" ? "idle" : state); }
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const sep = t.listSeparator;
@@ -117,7 +125,7 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
   const checks: Record<FieldId, () => string | undefined> = {
     "brief-goal": () => goal.trim().length < 10 ? t.errors.goal : undefined,
     "brief-name": () => name.trim().length < 2 ? t.errors.name : undefined,
-    "brief-contact": () => contact.trim().length < 5 ? t.errors.contact : undefined,
+    "brief-contact": () => !contactOk(contact) ? t.errors.contact : undefined,
     "brief-url": () => existingUrl.trim() && !/^https?:\/\/[^\s.]+\.\S+$/i.test(existingUrl.trim()) ? t.errors.url : undefined,
   };
   /** Inline, localized validation: marks each field, then moves focus to the first one to fix. */
@@ -153,6 +161,7 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
     if (direct === "busy" || !validate()) return;
     setDirect("busy");
     const ok = await submitLead({ name: name.trim(), contact: contact.trim(), goal: goal.trim(), projectType, pkg, message, lang });
+    if (ok) clearBriefDraft();
     setDirect(ok ? "sent" : "failed");
   }
   function sendWhatsapp() {
@@ -178,21 +187,24 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
       <div className="brief-simple-copy">
         <h2 id="brief-title">{demoSummary ? <>{t.demoTitleA} <em>{t.demoTitleB}</em></> : <>{t.titleA} <em>{t.titleB}</em></>}</h2>
         <p>{t.intro}</p>
-        <ol className="brief-simple-how">{t.stepNames.map((step, i) => <li key={step}><b aria-hidden="true">{i + 1}</b><span>{step}</span></li>)}</ol>
         <p className="brief-simple-privacy"><Sparkles size={15} aria-hidden="true"/> {demoSummary ? t.demoSideNote : t.privacy}</p>
+        {direct !== "sent" && <OrderPath lang={lang}/>}
       </div>
       {direct === "sent" ? <div className="brief-simple-form brief-simple-done" role="status" tabIndex={-1} ref={doneRef}>
         <CheckCircle2 size={44} aria-hidden="true"/>
         <h3>{t.sentTitle}</h3>
         <p>{t.sentBody}</p>
         <p className="brief-simple-done-contact" dir="auto">{contact.trim()}</p>
+        <OrderPath lang={lang} done={1}/>
         <button type="button" className="brief-simple-email" onClick={sendWhatsapp}>{t.sentWhatsapp} <MessageCircle size={16} aria-hidden="true"/></button>
+        <button type="button" className="brief-simple-again" onClick={() => { setGoal(""); setNotes(""); setPkg(""); setDirect("idle"); }}>{t.sentAgain}</button>
       </div> : <form ref={formRef} className="brief-simple-form" onSubmit={send} noValidate>
-        {pkg && <p className="brief-simple-package"><span>{t.packageLabel}{colon}<strong>{pkg}</strong></span><button type="button" onClick={() => setPkg("")} aria-label={t.packageClear}><X size={16} aria-hidden="true"/></button></p>}
+        {pkg && <p className="brief-simple-package"><span>{t.packageLabel}{colon}<strong>{pkg}</strong></span><button type="button" onClick={() => { setPkg(""); clearBriefDraft(); }} aria-label={t.packageClear}><X size={16} aria-hidden="true"/></button></p>}
         <BriefOptionPicker name="project-type" title={t.projectTypeTitle} value={projectType} options={projectOptions} onChange={setProjectType} variant="project" pickOne={t.pickOne}/>
         <div className="brief-simple-field">
           <label htmlFor="brief-goal">{t.goal}</label>
           <textarea {...fieldProps("brief-goal")} required minLength={10} maxLength={500} rows={3} value={goal} onChange={e => setGoal(e.target.value)} placeholder={t.goalPlaceholder}/>
+          {goal.trim().length < 10 && <div className="brief-ideas"><span>{t.goalIdeasLead}</span>{t.goalIdeas.map(idea => <button key={idea} type="button" onClick={() => setGoal(idea)}>{idea}</button>)}</div>}
           {fieldError("brief-goal")}
         </div>
         <div className="brief-simple-two">

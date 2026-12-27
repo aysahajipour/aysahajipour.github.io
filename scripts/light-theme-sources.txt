@@ -1,5 +1,4 @@
 globals.css
-services-showcase.css
 home-v2.css
 hero-code.css
 brand-theme.css
@@ -12,12 +11,9 @@ brief-simple.css
 capabilities-atlas.css
 capabilities-visual.css
 capabilities.css
-intro-story.css
 language-switcher.css
 mobile-menu.css
 order-callout.css
-pixel-effect-toggle.css
-pixel-lab.css
 resume.css
 starter-packages.css
 work.css

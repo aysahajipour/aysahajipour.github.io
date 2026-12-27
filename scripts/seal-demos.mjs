@@ -11,8 +11,9 @@
 // Pictures, fonts and the shared base.css/base.js stay public; they are not the demo on their own.
 //
 // Needs NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and the secret SUPABASE_SERVICE_ROLE_KEY
-// (GitHub → Settings → Secrets and variables → Actions → Secrets). Without them, or if any check fails,
-// nothing is changed and the demos keep the front-end gate only: a deploy never breaks because of this.
+// (GitHub → Settings → Secrets and variables → Actions → Secrets). Without the secret nothing is changed and the
+// demos keep the front-end gate only. With the secret the lock is wanted, so a failed check stops the deploy:
+// the site that is already online, with its demos sealed, simply stays.
 import { createHash, randomBytes } from "node:crypto";
 import { readdir, readFile, writeFile, rm, stat } from "node:fs/promises";
 import path from "node:path";
@@ -23,7 +24,10 @@ const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 // Trimmed: a key pasted into GitHub with a trailing newline or spaces is otherwise sent as a broken token.
 const service = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim().replace(/^["']|["']$/g, "");
 const BUCKET = "demos";
-const warn = (msg) => console.log(`::warning title=Demos not sealed::${msg}`);
+const stop = (msg) => {
+  console.log(`::error title=Demos not sealed::${msg}. Nothing was published; the site that is online stays as it is. Run the workflow again.`);
+  process.exit(1);
+};
 
 if (!url || !anon || !service) {
   console.log("seal-demos: SUPABASE_SERVICE_ROLE_KEY not set, demos keep the front-end gate only");
@@ -45,8 +49,21 @@ const APP_JS_RE = /<script src="app\.js"[^>]*><\/script>/;
 
 /** New-style keys (sb_secret_…, sb_publishable_…) go only in the apikey header; legacy JWT keys also as Bearer. */
 const keyHeaders = (key) => (key.startsWith("sb_") ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` });
+/** fetch with a time limit; a network failure or a server error is tried three times before giving up. */
+async function request(target, options) {
+  for (let attempt = 1; ; attempt++) {
+    let problem;
+    try {
+      const res = await fetch(target, { ...options, signal: AbortSignal.timeout(20000) });
+      if (res.status < 500 || attempt === 3) return res;
+      problem = `status ${res.status}`;
+    } catch (e) { problem = e.message; }
+    if (attempt === 3) stop(`Supabase could not be reached (${problem})`);
+    await new Promise(done => setTimeout(done, attempt * 3000));
+  }
+}
 async function api(method, pathname, { key = service, body, headers = {} } = {}) {
-  return fetch(url + pathname, { method, headers: { ...keyHeaders(key), ...headers }, body });
+  return request(url + pathname, { method, headers: { ...keyHeaders(key), ...headers }, body });
 }
 
 // 1. Bundle every demo.
@@ -60,8 +77,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     [html, css, app] = await Promise.all(["index.html", "style.css", "app.js"].map(f => readFile(path.join(dir, f), "utf8")));
   } catch { continue; } // fonts/, previews/
   if (!CSP_RE.test(html) || !STYLE_RE.test(html) || !BASE_JS_RE.test(html) || !APP_JS_RE.test(html) || !html.includes("</body>")) {
-    warn(`showcase/${entry.name}/index.html has an unexpected layout; nothing was sealed`);
-    process.exit(0);
+    stop(`showcase/${entry.name}/index.html has an unexpected layout`);
   }
   const csp = html.match(CSP_RE)[0];
   const scripts = [safeScript(baseJs), safeScript(app)];
@@ -75,17 +91,19 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   const stubCsp = csp
     .replace("script-src 'self'", `script-src 'self' ${scripts.map(sha).join(" ")}`)
     .replace("connect-src 'self'", `connect-src 'self' ${url}`);
-  if (!stubCsp.includes("sha256-") || !stubCsp.includes(url)) { warn(`could not extend the CSP of showcase/${entry.name}`); process.exit(0); }
+  if (!stubCsp.includes("sha256-") || !stubCsp.includes(url)) stop(`could not extend the CSP of showcase/${entry.name}`);
+  // A new name for new content: visitors with the previous page open keep getting the previous demo.
+  const file = `${entry.name}.${createHash("sha256").update(bundle).digest("hex").slice(0, 12)}.html`;
   const head = html.slice(0, html.indexOf("</head>"))
     .replace(CSP_RE, stubCsp)
     .replace(STYLE_RE, "")
     .replace(BASE_JS_RE, "")
     .replace(APP_JS_RE, "")
-    .replace(/<html([^>]*)>/i, `<html$1 data-demo="${entry.name}" class="demo-loading">`);
+    .replace(/<html([^>]*)>/i, `<html$1 data-demo="${entry.name}" data-demo-file="${file}" class="demo-loading">`);
   const stub = `${head}<script src="../loader.js" defer></script></head><body>` +
     `<div class="demo-poster" style="background-image:url('../previews/${entry.name}.webp')" aria-hidden="true"></div>` +
     `<div class="demo-spinner" role="status" aria-label="loading"></div></body></html>`;
-  demos.push({ slug: entry.name, dir, bundle, stub });
+  demos.push({ slug: entry.name, file, dir, bundle, stub });
 }
 if (!demos.length) { console.log("seal-demos: no demos found"); process.exit(0); }
 
@@ -93,46 +111,47 @@ if (!demos.length) { console.log("seal-demos: no demos found"); process.exit(0);
 let res = await api("POST", "/storage/v1/bucket", { body: JSON.stringify({ id: BUCKET, name: BUCKET, public: false }), headers: { "Content-Type": "application/json" } });
 if (!res.ok) {
   res = await api("PUT", `/storage/v1/bucket/${BUCKET}`, { body: JSON.stringify({ id: BUCKET, public: false }), headers: { "Content-Type": "application/json" } });
-  if (!res.ok) { warn(`could not create or update the "${BUCKET}" bucket (${res.status} ${await res.text()}); key: ${keyKind}`); process.exit(0); }
+  if (!res.ok) stop(`could not create or update the "${BUCKET}" bucket (${res.status} ${await res.text()}); key: ${keyKind}`);
 }
 for (const d of demos) {
-  res = await api("POST", `/storage/v1/object/${BUCKET}/${d.slug}.html`, { body: d.bundle, headers: { "Content-Type": "text/html; charset=utf-8", "x-upsert": "true", "cache-control": "no-cache" } });
-  if (!res.ok) { warn(`upload of ${d.slug} failed (${res.status} ${await res.text()})`); process.exit(0); }
+  res = await api("POST", `/storage/v1/object/${BUCKET}/${d.file}`, { body: d.bundle, headers: { "Content-Type": "text/html; charset=utf-8", "x-upsert": "true", "cache-control": "no-cache" } });
+  if (!res.ok) stop(`upload of ${d.slug} failed (${res.status} ${await res.text()})`);
 }
 console.log(`seal-demos: uploaded ${demos.length} demos to the private bucket`);
 
 // 3. Check access: anonymous must be refused, a signed-in user must get the file.
-const probe = `/storage/v1/object/authenticated/${BUCKET}/${demos[0].slug}.html`;
+const probe = `/storage/v1/object/authenticated/${BUCKET}/${demos[0].file}`;
 res = await api("GET", probe, { key: anon });
-if (res.ok) { warn(`anonymous visitors can read the "${BUCKET}" bucket; check supabase/demos-storage.sql`); process.exit(0); }
-res = await api("GET", `/storage/v1/object/public/${BUCKET}/${demos[0].slug}.html`, { key: anon });
-if (res.ok) { warn(`the "${BUCKET}" bucket is public`); process.exit(0); }
+if (res.ok) stop(`anonymous visitors can read the "${BUCKET}" bucket; check supabase/demos-storage.sql`);
+res = await api("GET", `/storage/v1/object/public/${BUCKET}/${demos[0].file}`, { key: anon });
+if (res.ok) stop(`the "${BUCKET}" bucket is public`);
 
 const email = `ci-demo-check-${Date.now()}@example.com`;
 const password = randomBytes(24).toString("base64url");
 res = await api("POST", "/auth/v1/admin/users", { body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { full_name: "CI demo check" } }), headers: { "Content-Type": "application/json" } });
-if (!res.ok) { warn(`could not create the test user (${res.status})`); process.exit(0); }
+if (!res.ok) stop(`could not create the test user (${res.status})`);
 const userId = (await res.json()).id;
 let readable = false, reason = "";
 try {
-  res = await fetch(`${url}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: anon, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
+  res = await request(`${url}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: anon, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
   if (!res.ok) reason = `test sign-in failed (${res.status}); if CAPTCHA is on, the check cannot sign in`;
   else {
     const { access_token } = await res.json();
-    res = await fetch(url + probe, { headers: { apikey: anon, Authorization: `Bearer ${access_token}` } });
+    res = await request(url + probe, { headers: { apikey: anon, Authorization: `Bearer ${access_token}` } });
     readable = res.ok && (await res.text()).includes("<body");
     if (!readable) reason = `a signed-in user cannot read the demos (${res.status}); run supabase/demos-storage.sql in the SQL Editor`;
   }
 } finally {
-  await api("DELETE", `/auth/v1/admin/users/${userId}`);
+  const gone = await api("DELETE", `/auth/v1/admin/users/${userId}`);
+  if (!gone.ok) console.log(`::warning title=Test user left behind::delete ${email} in Supabase → Authentication → Users (${gone.status})`);
 }
-if (!readable) { warn(reason); process.exit(0); }
+if (!readable) stop(reason);
 
 // 4. Swap the public files for the loader.
 let loader = await readFile(path.join(root, "loader.js"), "utf8");
 // Unquoted: the minifier may have folded the constants into longer strings.
 loader = loader.replaceAll("__AISA_SB_URL__", url).replaceAll("__AISA_SB_KEY__", anon).replaceAll("__AISA_AUTH_KEY__", authKey);
-if (loader.includes("__AISA_")) { warn("loader.js placeholders were not all filled"); process.exit(0); }
+if (loader.includes("__AISA_")) stop("loader.js placeholders were not all filled");
 await writeFile(path.join(root, "loader.js"), loader);
 for (const d of demos) {
   await writeFile(path.join(d.dir, "index.html"), d.stub);

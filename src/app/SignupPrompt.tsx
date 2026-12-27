@@ -2,35 +2,56 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LogIn, UserPlus, X } from "lucide-react";
+import { useBackClose } from "./useBackClose";
 import "./signup-prompt.css";
 
 const KEY = "signup-prompt-closed";
 
-/** Persian home page: right after arrival, invite visitors who are not signed in to create the free
+/** Persian home page: once the opening scene has played, invite visitors who are not signed in to create the free
  *  account that unlocks the demos. Closing it keeps it away for the rest of the visit (browser session). Signed-in visitors never see it:
  *  Supabase keeps its session under an sb-…-auth-token key, read here without loading the Supabase client. */
 export default function SignupPrompt() {
   const [open, setOpen] = useState(false);
   const first = useRef<HTMLAnchorElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   useEffect(() => {
     try {
       if (Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))) return;
       if (sessionStorage.getItem(KEY)) return; // closed earlier in this visit
     } catch { return; }
-    const id = window.setTimeout(() => setOpen(true), 600);
+    // Never over the order form or the menu: look again a little later instead.
+    let id = 0;
+    const ask = () => {
+      const form = document.getElementById("project-brief")?.getBoundingClientRect();
+      const busy = window.location.hash === "#project-brief" || (form && form.top < window.innerHeight * .8 && form.bottom > 0)
+        || document.documentElement.classList.contains("mm-locked") || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "");
+      if (busy) id = window.setTimeout(ask, 8000); else setOpen(true);
+    };
+    id = window.setTimeout(ask, 2600);
     return () => window.clearTimeout(id);
   }, []);
   useEffect(() => {
     if (!open) return;
     first.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const root = document.documentElement;
+    root.classList.add("mm-locked");
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return close();
+      if (e.key !== "Tab") return;
+      const items = dialog.current?.querySelectorAll<HTMLElement>("a[href],button");
+      if (!items?.length) return;
+      const start = items[0], end = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === start) { e.preventDefault(); end.focus(); }
+      else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); start.focus(); }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => { root.classList.remove("mm-locked"); window.removeEventListener("keydown", onKey); };
   }, [open]);
+  useBackClose(open, close);
   function close() { setOpen(false); try { sessionStorage.setItem(KEY, "1"); } catch {} }
   if (!open) return null;
   return <div className="sp-backdrop" onClick={e => { if (e.target === e.currentTarget) close(); }}>
-    <div className="sp-dialog" role="dialog" aria-modal="true" aria-labelledby="sp-title" aria-describedby="sp-body">
+    <div ref={dialog} className="sp-dialog" role="dialog" aria-modal="true" aria-labelledby="sp-title" aria-describedby="sp-body">
       <div className="sp-bar" dir="ltr"><i/><i/><i/><span>signup<b>.sh</b></span><button type="button" onClick={close} aria-label="بستن"><X size={16}/></button></div>
       <div className="sp-content">
         <p className="sp-comment" dir="ltr">{"// free account · 30 seconds"}</p>

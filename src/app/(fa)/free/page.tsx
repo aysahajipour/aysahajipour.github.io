@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { cheatSheets } from "@/lib/cheatsheets";
+import SheetLinks from "./SheetLinks";
 import "./free.css";
 
 const title = "چیت‌شیت‌های رایگان برنامه‌نویسی";
@@ -48,9 +49,6 @@ const dirOf = (text: string) => (/[\u0600-\u06FF]/.test(text) ? "rtl" : "ltr");
 function Mixed({ text }: { text: string }) {
   return text.split(/([A-Za-z](?:[\w.+#/:()-]| (?=[A-Za-z\d+]))*)/).map((part, i) => (i % 2 ? <bdi key={i}>{part}</bdi> : part));
 }
-
-/** DMs link straight to one sheet (/free/#roadmap): show that sheet's text without another tap. */
-const openLinkedSheet = `(function(){function o(){var c=location.hash.length>1&&document.getElementById(location.hash.slice(1));var d=c&&c.querySelector("details");if(d)d.open=true}o();addEventListener("hashchange",o)})()`;
 
 export default function FreePage() {
   return (
@@ -111,7 +109,7 @@ export default function FreePage() {
           );
         })}
       </section>
-      <script dangerouslySetInnerHTML={{ __html: openLinkedSheet }} />
+      <SheetLinks/>
       <section className="free-cta">
         <h2>برای کسب‌وکارت سایت می‌خواهی؟</h2>
         <p>طراحی سایت اختصاصی، فروشگاه آنلاین، نوبت‌دهی و چت‌بات هوش مصنوعی. قبل از سفارش، دموی سایتت را همین حالا ببین.</p>

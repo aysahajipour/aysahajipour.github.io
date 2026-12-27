@@ -50,6 +50,8 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
   const [speed, setSpeed] = useState<"normal" | "rush" | null>(null);
 
   const done = kind && goal && speed;
+  const answered = [kind, goal, speed].filter(Boolean).length;
+  const missing = !kind ? "نوع کسب‌وکار را بزن." : !goal ? "حالا بگو سایت چه کاری بکند." : !speed ? "فقط مانده بگویی کی آماده باشد." : "آماده است؛ قیمتت پایین همین صفحه است.";
   const tier = goal ? tierFor(goal, picked) : null;
   const pkg = tier ? packages.fa.items.find(i => i.id === tier)! : null;
   const toggle = (e: Extra) => setPicked(p => (p.includes(e) ? p.filter(x => x !== e) : [...p, e]));
@@ -68,6 +70,10 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
 
   return (
     <div className="calc">
+      <div className="calc-progress" role="status">
+        <i style={{ transform: `scaleX(${answered / 3})` }} aria-hidden="true"/>
+        <span>{missing}</span>{done && <a href="#calc-result">دیدن قیمت ↓</a>}
+      </div>
       <fieldset className="calc-step">
         <legend><span>۱</span> چه کسب‌وکاری داری؟</legend>
         <div className="calc-opts">
@@ -104,7 +110,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
         </div>
       </fieldset>
 
-      <section className={`calc-result${done ? " is-ready" : ""}`} aria-live="polite">
+      <section id="calc-result" className={`calc-result${done ? " is-ready" : ""}`} aria-live="polite">
         {done && pkg ? (
           <>
             <span className="free-kicker">بسته‌ی مناسب تو</span>
@@ -115,7 +121,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
             <ul>{pkg.base && <li><b>{pkg.base}</b></li>}{pkg.includes.map(i => <li key={i}>{i}</li>)}</ul>
             <p className="calc-note">این قیمت شروع بسته است. قیمت قطعی پیش از شروع کار، کتبی اعلام می‌شود. {pkg.id === "platform" && "اگر کارت از این بزرگ‌تر است، رایگان بررسی‌اش می‌کنم."}</p>
             <div className="free-cta-row">
-              <a className="free-btn" href="/#project-brief" onClick={() => saveBriefDraft({ pkg: pkg.name, notes: summary.split("\n").slice(1, -1).join("\n") })}>ثبت سفارش با همین انتخاب‌ها</a>
+              <a className="free-btn" href="/#project-brief" onClick={() => saveBriefDraft({ pkg: pkg.name, notes: summary.split("\n").slice(1, -1).join("\n"), goal: `${goals.find(g => g.id === goal)!.label} برای ${kinds.find(k => k.id === kind)!.label}`, projectType: kind === "shop" && goal === "online" ? "فروشگاه آنلاین" : "سایت معرفی" })}>ثبت سفارش با همین انتخاب‌ها</a>
               {waHref && <a className="free-btn free-btn-ghost" href={waHref} target="_blank" rel="noopener noreferrer">ارسال همین خلاصه در واتساپ</a>}
               <Link prefetch={false} className="free-btn free-btn-ghost" href="/demo/">اول دموی رایگان سایتت را ببین</Link>
               <a className="free-btn free-btn-ghost" href={instagram} target="_blank" rel="noopener noreferrer">دایرکت اینستاگرام</a>
