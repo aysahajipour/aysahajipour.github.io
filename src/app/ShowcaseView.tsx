@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpLeft, Check, ChevronLeft } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
 import { pad2 } from "@/lib/sections";
-import DemoCover from "./DemoCover";
+import DemoCover, { DemoFace } from "./DemoCover";
 import DemoLock from "./DemoLock";
 
 export const showcaseBase = [
@@ -44,10 +44,10 @@ export default function ShowcaseView({ t, lang, index, onSelect, onTabKey }: Pro
         <a href={`/showcase/${active.slug}/index.html`} className="concept-cta" hrefLang="fa">{t.fullSite} {active.label} <ArrowUpLeft size={18} aria-hidden="true"/></a>
         <Link prefetch={false} href={`/demo?business=${active.slug}`} className="concept-cta concept-cta-secondary">{t.customize}</Link>
       </div>
-      {/* What the demo does, drawn in the colours of this site; the whole frame opens the demo builder for this business. */}
+      {/* The people the demo is for, as a cartoon; the whole frame opens the demo builder for this business. */}
       <Link prefetch={false} href={`/demo?business=${active.slug}`} hrefLang="fa" className={`concept-browser concept-${active.slug}`} aria-label={`${t.customize}: ${active.label}`}>
         <div className="concept-browser-bar" aria-hidden="true"><span><i/><i/><i/></span><small>{active.brand}</small><b>↗</b></div>
-        <div className="concept-browser-body concept-browser-live"><DemoCover slug={active.slug} lang={lang} tiles={active.tags}/>{t.lockedPreview && <DemoLock label={t.lockedPreview}/>}</div>
+        <div className="concept-browser-body concept-browser-live"><DemoCover slug={active.slug} tiles={active.tags} sizes="(max-width:640px) 86vw, 520px"/>{t.lockedPreview && <DemoLock label={t.lockedPreview}/>}</div>
         <span className="concept-edit-hint" aria-hidden="true">{t.customize} ←</span>
       </Link>
     </div>
@@ -55,7 +55,7 @@ export default function ShowcaseView({ t, lang, index, onSelect, onTabKey }: Pro
   </>;
   return <div className="v2-showcase showcase-redesign">
     <div className="v2-showcase-tabs" role="tablist" aria-label={t.tablistAria}>
-      {items.map((item, i) => <button key={item.slug} id={`showcase-tab-${item.slug}`} type="button" role="tab" aria-selected={i === index} tabIndex={i === index ? 0 : -1} aria-controls="showcase-panel" data-index={i} onKeyDown={onTabKey} className={i === index ? "active" : ""} onClick={onSelect && (() => onSelect(i))}><span>{item.n}</span><strong>{item.label}</strong><ChevronLeft size={17} aria-hidden="true"/></button>)}
+      {items.map((item, i) => <button key={item.slug} id={`showcase-tab-${item.slug}`} type="button" role="tab" aria-selected={i === index} tabIndex={i === index ? 0 : -1} aria-controls="showcase-panel" data-index={i} onKeyDown={onTabKey} className={i === index ? "active" : ""} onClick={onSelect && (() => onSelect(i))}><DemoFace slug={item.slug}/><strong>{item.label}</strong><ChevronLeft size={17} aria-hidden="true"/></button>)}
     </div>
     <div className="v2-showcase-panel" id="showcase-panel" role="tabpanel" aria-labelledby={`showcase-tab-${active.slug}`} tabIndex={0} style={{ "--concept-accent": active.accent } as CSSProperties}>
       {/* The key restarts the entrance (showcase-redesign.css) each time another business is picked. */}

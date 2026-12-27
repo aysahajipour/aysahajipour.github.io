@@ -21,6 +21,10 @@ html[data-theme=light] .rp-window{box-shadow:0 26px 50px -24px #2b1c6b80}
 .rp-bar i{width:8px;height:8px;border-radius:50%;background:var(--ct-muted);opacity:.5}
 .rp-bar span{margin:0 auto;padding-right:36px;color:var(--ct-muted);font:500 12px var(--font-mono)}
 .rp-window img{display:block;width:100%;height:auto}
+/* The screenshot is a white page: at night it is dimmed and takes on the card's colour, so it does not outshine the rest. */
+.rp-window:has(img)::after{content:"";position:absolute;inset:32px 0 0;pointer-events:none;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,#7c4dff 34%,transparent) 55%,color-mix(in srgb,var(--ct-panel) 80%,transparent));mix-blend-mode:multiply}
+html:not([data-theme=light]) .rp-window img{filter:brightness(.72) contrast(1.05)}
+html[data-theme=light] .rp-window:has(img)::after{opacity:.35}
 html .studio-home .rp-window ol{background:radial-gradient(60% 80% at 50% 45%,color-mix(in srgb,var(--c) 26%,transparent),transparent);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px;min-height:240px;margin:0;padding:20px 26px;list-style:none}
 html .studio-home .rp-window li{position:relative;display:flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--ct-panel));color:var(--ct-text);font:600 14px var(--font-body)}
 @media(hover:hover){.real-project-card:hover .rp-window{transform:translateY(-10px)}}
@@ -50,3 +54,9 @@ html .studio-home .v2-package :is(li,.v2-package-summary){font-size:14.5px}
   .rp-pic{height:190px}.rp-window{inset:20px 18px auto}
   html .studio-home .rp-window ol{gap:9px;min-height:140px;padding:14px 12px}html .studio-home .rp-window li{min-height:36px;padding:0 11px;font-size:12.5px}
 }
+/* The robot stands in front of the VitMeet window, the parts of the system beside it. */
+.rp-toon{position:absolute;inset:auto auto -4px 26px;width:44%;height:88%}
+html .studio-home .rp-pic:has(.rp-toon) ol{justify-content:flex-start;padding-inline-end:47%}
+@media(max-width:760px){.rp-toon{left:6px;width:50%;height:84%}html .studio-home .rp-pic:has(.rp-toon) ol{padding-inline-end:50%}.rp-pic:has(.rp-toon) li:nth-child(n+4){display:none!important}}
+/* The one who builds it, next to the order form. */
+.brief-toon{max-width:440px;height:clamp(220px,24vw,330px);margin-top:26px}

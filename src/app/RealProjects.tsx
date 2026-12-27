@@ -4,6 +4,7 @@ import { ArrowUpLeft } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { getDictionary, localePath, type Locale } from "@/i18n";
 import { homeUi, pad2 } from "@/lib/sections";
+import ToonArt from "./ToonArt";
 import "./work.css";
 
 /** A real screenshot where there is one; otherwise the parts of the system, one after another. */
@@ -16,6 +17,7 @@ function ProjectPicture({ slug, host, parts }: { slug: string; host?: string; pa
         ? <img src="/work/asllmarket-1000.webp" alt="" width={1000} height={625} loading="lazy" decoding="async"/>
         : <ol>{parts.map(part => <li key={part}>{part}</li>)}</ol>}
     </div>
+    {slug === "vitmeet" && <div className="rp-toon"><ToonArt name="robot" sizes="(max-width:760px) 50vw, 340px"/></div>}
   </div>;
 }
 

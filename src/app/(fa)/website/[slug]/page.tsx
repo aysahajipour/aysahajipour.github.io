@@ -60,8 +60,8 @@ export default async function BusinessWebsitePage({ params }: Props) {
           </div>
         </section>
         <figure style={{ margin: 0 }}>
-          <div className="site-hero"><DemoCover slug={b.slug}/></div>
-          <figcaption className="site-caption">طرحی از کاری که این سایت می‌کند. نمونه‌ی کاملش در دموساز است.</figcaption>
+          <div className="site-hero"><DemoCover slug={b.slug} sizes="(max-width:640px) 90vw, 640px"/></div>
+          <figcaption className="site-caption">نمونه‌ی کامل این سایت در دموساز است.</figcaption>
         </figure>
         <section><h2>{b.needsTitle}</h2><div className="site-needs">{b.needs.map(([h, t]) => <div key={h}><h3>{h}</h3><p>{t}</p></div>)}</div></section>
         <section>
