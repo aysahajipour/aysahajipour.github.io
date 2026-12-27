@@ -7,8 +7,8 @@ import type { Backend } from "./types";
  * demo mode, with data kept only in the visitor's browser.
  */
 export const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") || "";
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
-export const panelMode: Backend["mode"] = supabaseUrl && supabaseKey ? "supabase" : "local";
+export const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+export const panelMode: Backend["mode"] = supabaseUrl && supabaseAnonKey ? "supabase" : "local";
 /**
  * Cloudflare Turnstile site key (optional). When set at build time, the sign-in, sign-up and
  * password-reset forms show a CAPTCHA and pass its answer to Supabase Auth; enable the same
@@ -22,7 +22,7 @@ let instance: Promise<Backend> | null = null;
 export function getBackend(): Promise<Backend> {
   if (!instance) {
     instance = panelMode === "supabase"
-      ? import("./supabase").then(m => m.createSupabaseBackend(supabaseUrl, supabaseKey, `${window.location.origin}/account/`))
+      ? import("./supabase").then(m => m.createSupabaseBackend(supabaseUrl, supabaseAnonKey, `${window.location.origin}/account/`))
       : Promise.resolve(createLocalBackend());
   }
   return instance;

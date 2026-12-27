@@ -143,6 +143,8 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       fail((await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: accountUrl, queryParams: { prompt: "select_account" } } })).error);
     },
     async signOut() {
+      // The sample sites this browser kept (src/lib/warmDemo.ts) are for signed-in visitors.
+      try { await caches.delete("sample-sites"); } catch { /* no storage */ }
       const { error } = await sb.auth.signOut();
       // If the server can't be reached, still forget the session on this device.
       if (error) await sb.auth.signOut({ scope: "local" });

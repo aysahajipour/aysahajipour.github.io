@@ -66,6 +66,23 @@ async function api(method, pathname, { key = service, body, headers = {} } = {})
   return request(url + pathname, { method, headers: { ...keyHeaders(key), ...headers }, body });
 }
 
+// The loader and the shared styles go inside each page: on a slow line every separate file costs another wait.
+// Unquoted: the minifier may have folded the constants into longer strings.
+const loader = (await readFile(path.join(root, "loader.js"), "utf8")).replaceAll("__AISA_SB_URL__", url).replaceAll("__AISA_SB_KEY__", anon).replaceAll("__AISA_AUTH_KEY__", authKey);
+if (loader.includes("__AISA_")) stop("loader.js placeholders were not all filled");
+const loaderJs = safeScript(loader);
+const SHARED_CSS_RE = /<link rel="stylesheet" href="\.\.\/((?:fonts\/)?[\w-]+\.css)"[^>]*>/g;
+async function inlineSharedCss(html) {
+  const css = new Map();
+  for (const [, file] of html.matchAll(SHARED_CSS_RE)) {
+    const dir = path.posix.dirname(`../${file}`);
+    const text = await readFile(path.join(root, file), "utf8");
+    // Addresses inside the file were relative to it; now they are read from the demo's own page.
+    css.set(file, text.replace(/url\((["']?)(?!data:|https?:|\/|#)([^)"']+)\1\)/g, (_, q, target) => `url(${q}${path.posix.join(dir, target)}${q})`));
+  }
+  return html.replace(SHARED_CSS_RE, (_, file) => `<style>${css.get(file)}</style>`);
+}
+
 // 1. Bundle every demo.
 const baseJs = await readFile(path.join(root, "base.js"), "utf8");
 const demos = [];
@@ -79,6 +96,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   if (!CSP_RE.test(html) || !STYLE_RE.test(html) || !BASE_JS_RE.test(html) || !APP_JS_RE.test(html) || !html.includes("</body>")) {
     stop(`showcase/${entry.name}/index.html has an unexpected layout`);
   }
+  html = await inlineSharedCss(html);
   const csp = html.match(CSP_RE)[0];
   const scripts = [safeScript(baseJs), safeScript(app)];
   const bundle = html
@@ -89,18 +107,18 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     .replace("</body>", () => scripts.map(s => `<script>${s}</script>`).join("") + "</body>");
   // The loader page keeps the demo's own policy, plus Supabase for the download and the demo's two inline scripts.
   const stubCsp = csp
-    .replace("script-src 'self'", `script-src 'self' ${scripts.map(sha).join(" ")}`)
+    .replace("script-src 'self'", `script-src 'self' ${[loaderJs, ...scripts].map(sha).join(" ")}`)
     .replace("connect-src 'self'", `connect-src 'self' ${url}`);
   if (!stubCsp.includes("sha256-") || !stubCsp.includes(url)) stop(`could not extend the CSP of showcase/${entry.name}`);
   // A new name for new content: visitors with the previous page open keep getting the previous demo.
   const file = `${entry.name}.${createHash("sha256").update(bundle).digest("hex").slice(0, 12)}.html`;
   const head = html.slice(0, html.indexOf("</head>"))
-    .replace(CSP_RE, () => `${stubCsp}<link rel="preconnect" href="${url}" crossorigin>`)
+    .replace(CSP_RE, () => `${stubCsp}<link rel="preconnect" href="${url}" crossorigin><script>${loaderJs}</script>`)
     .replace(STYLE_RE, "")
     .replace(BASE_JS_RE, "")
     .replace(APP_JS_RE, "")
     .replace(/<html([^>]*)>/i, `<html$1 data-demo="${entry.name}" data-demo-file="${file}" class="demo-loading">`);
-  const stub = `${head}<script src="../loader.js" async></script></head><body>` +
+  const stub = `${head}</head><body>` +
     `<div class="demo-poster" style="background-image:url('../previews/${entry.name}.webp')" aria-hidden="true"></div>` +
     `<div class="demo-spinner" role="status" aria-label="loading"></div></body></html>`;
   demos.push({ slug: entry.name, file, dir, bundle, stub });
@@ -150,10 +168,7 @@ try {
 if (!readable) stop(reason);
 
 // 4. Swap the public files for the loader.
-let loader = await readFile(path.join(root, "loader.js"), "utf8");
-// Unquoted: the minifier may have folded the constants into longer strings.
-loader = loader.replaceAll("__AISA_SB_URL__", url).replaceAll("__AISA_SB_KEY__", anon).replaceAll("__AISA_AUTH_KEY__", authKey);
-if (loader.includes("__AISA_")) stop("loader.js placeholders were not all filled");
+// (loader.js itself stays too: pages kept in a browser from an earlier deploy still ask for it.)
 await writeFile(path.join(root, "loader.js"), loader);
 for (const d of demos) {
   await writeFile(path.join(d.dir, "index.html"), d.stub);
