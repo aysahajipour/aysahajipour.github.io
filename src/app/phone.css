@@ -18,7 +18,6 @@
   html .studio-home .v2-section-label span:first-child:before{display:none}
 
   /* Skills: a plain list of cards; the code slider and the little drawings are for bigger screens. */
-  html .studio-home :is(.code-reveal,.cap-visual){display:none!important}
   html .studio-home :is(.capability-card,.cap-stats>div,.cap-glossary,.v2-mini-brief){border-color:var(--ct-line)!important;border-radius:var(--r-md)!important}
   html .studio-home .capabilities-grid{gap:12px!important}
   html .studio-home .capability-card{padding:18px!important}

@@ -126,19 +126,10 @@ const en: Dictionary = {
   },
   capabilities: {
     label: "— Capabilities",
-    kicker: "From interface to infrastructure",
-    titleA: "From UI to server,",
-    titleB: "hands on the code.",
-    body: "I have used these tools in real projects. Tap any name to see what it does in a product.",
+    titleA: "What I can",
+    titleB: "do for you.",
+    body: "Tell me what you need; choosing the tools is my job.",
     cta: "Let’s talk about your project",
-    items: [
-      { title: "Interfaces and custom websites", detail: "From a company site to a shop or a dashboard, an experience that works well on mobile too." },
-      { title: "Product logic and integrations", detail: "I connect forms, accounts, payments and data behind one dependable flow." },
-      { title: "Practical AI features", detail: "An assistant or search that relies on the business’s real data and does a specific job." },
-      { title: "Data, deployment and upkeep", detail: "I take a product to real use with a database, deployment and monitoring." },
-      { title: "Speed, accessibility and SEO", detail: "I build the technical base for visibility: sound structure, speed, accessibility and analytics." },
-    ],
-    visual: { user: "User", data: "Data", question: "Answer from my files ✦", searchLabel: "google / search result", searchTitle: "A page that gets found", score: "98", responsive: "RESPONSIVE / READY", aiFlow: "DATA → CONTEXT → ANSWER", live: "● LIVE", ops: "DB / CACHE / DEPLOY", perf: "PERFORMANCE", botFlow: "TRIGGER → TASK → DONE" },
   },
   tech: {
     React: "Interactive interfaces that respond without reloading the page.",

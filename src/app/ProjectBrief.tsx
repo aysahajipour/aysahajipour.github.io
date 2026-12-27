@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, CheckCircle2, Mail, MessageCircle, Phone, Send, Sparkles, X } from "lucide-react";
 import { site } from "@/lib/site";
-import { clearBriefDraft, readBriefDraft, submitLead } from "@/lib/leads";
+import { clearBriefDraft, DRAFT_EVENT, type BriefDraft, readBriefDraft, submitLead } from "@/lib/leads";
 import { contactOk } from "@/lib/contact";
 import { requestedTechOptions } from "@/lib/tech";
 import OrderPath from "./OrderPath";
@@ -75,19 +75,27 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
 
   // A package button further up the page ("start with this package") or the price calculator chose a package.
   useEffect(() => {
-    const draft = readBriefDraft();
-    if (draft) {
-      setPkg(draft.pkg || ""); setNotes(draft.notes || "");
+    let filled = "";
+    const fill = (draft: BriefDraft) => {
+      setPkg(draft.pkg || "");
+      // Notes the visitor typed stay; only an earlier automatic text is replaced.
+      const before = filled;
+      filled = draft.notes || "";
+      setNotes(current => !current.trim() || current === before ? draft.notes || "" : current);
       if (draft.goal) setGoal(current => current || draft.goal!);
       if (draft.projectType && t.projectTypes.some(o => o.label === draft.projectType)) setProjectType(draft.projectType);
-    }
+    };
+    const saved = readBriefDraft();
+    if (saved) fill(saved);
+    const onDraft = (e: Event) => { fill((e as CustomEvent<BriefDraft>).detail); setDirect(state => state === "sent" ? "idle" : state); };
+    window.addEventListener(DRAFT_EVENT, onDraft);
     const onClick = (e: MouseEvent) => {
       const name = (e.target as Element | null)?.closest?.<HTMLElement>("[data-package]")?.dataset.package;
       // Choosing a package after an order was sent starts a new order.
       if (name) { setPkg(name); setDirect(state => state === "sent" ? "idle" : state); }
     };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    return () => { document.removeEventListener("click", onClick); window.removeEventListener(DRAFT_EVENT, onDraft); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
