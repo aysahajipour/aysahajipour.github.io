@@ -40,11 +40,18 @@ html .studio-home .ps-bubble,.ps-bubble{position:relative;width:calc(100% - 176p
 .ps-bubble::after{content:"";position:absolute;left:-6px;top:26px;width:16px;height:16px;border-radius:3px;background:inherit;rotate:45deg}
 .ps-bar{position:relative;z-index:2;display:flex;align-items:center;gap:8px;min-height:72px;padding:10px 12px;background:color-mix(in srgb,var(--b) 26%,var(--ground));color:var(--ink)}
 .ps-hint{flex:1;font-size:14.5px;font-weight:700;text-align:center}
-.ps-bar-pics{display:flex}.ps-bar-pics img{width:42px;height:42px;object-fit:contain}.ps-bar-pics img+img{margin-inline-start:-14px}
+.ps-bar-pics{display:flex}.ps-bar-pics img{width:42px;height:42px;object-fit:contain}.ps-bar-pics picture+picture img{margin-inline-start:-14px}
 .ps-bar-text{flex:1;min-width:0;font-size:14.5px;font-weight:800;line-height:1.6}
 .ps-clear{display:grid;flex:none;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
 .ps-send{flex:none;min-height:50px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
 .ps-ghost{position:absolute;z-index:3;pointer-events:none}
+
+/* The picture is the door to the real site */
+.ps-main.is-door{cursor:pointer}
+.ps-hint svg{display:inline;vertical-align:-4px}
+.ps-opening{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;gap:12px;margin:0;padding:12px 22px;border-radius:16px;background:#fff;color:#171930;font-size:15.5px;font-weight:800;white-space:nowrap;box-shadow:0 14px 44px #0a082080;translate:-50% 0}
+.ps-opening i{width:20px;height:20px;border:3px solid #d9d4ff;border-top-color:#7c4dff;border-radius:50%;animation:ps-turn .8s linear infinite}
+@keyframes ps-turn{to{rotate:1turn}}
 
 /* Outside the picture, so it is not taken for part of the show */
 .ps-way{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-4px}
@@ -58,8 +65,9 @@ html .studio-home .ps-way p,.ps-way p{margin:0;color:var(--ct-muted);font-size:1
 .ps-show{position:relative;overflow:hidden;background:radial-gradient(60% 60% at 50% 46%,#ffffff47,transparent),linear-gradient(160deg,color-mix(in srgb,#ff7ac3 60%,var(--ground)),color-mix(in srgb,#7c4dff 72%,var(--ground)))}
 .ps-scene-1 .ps-show{background:radial-gradient(60% 60% at 50% 46%,#ffffff47,transparent),linear-gradient(160deg,color-mix(in srgb,#5ad7ff 58%,var(--ground)),color-mix(in srgb,#7c4dff 68%,var(--ground)))}
 .ps-scene-2 .ps-show{background:radial-gradient(60% 60% at 50% 46%,#ffffff57,transparent),linear-gradient(160deg,color-mix(in srgb,#6ff2c0 58%,var(--ground)),color-mix(in srgb,#4c63ff 66%,var(--ground)))}
-.ps-show>img{position:absolute;inset:6% 0 3%;width:100%;height:91%;object-fit:contain}
-.ps-show>.ps-ahead{visibility:hidden}
+.ps-stage picture{display:contents}
+.ps-show img{position:absolute;inset:6% 0 3%;width:100%;height:91%;object-fit:contain}
+.ps-show .ps-ahead{visibility:hidden}
 .ps-close{position:absolute;top:12px;left:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ground) 55%,transparent);color:var(--ink);cursor:pointer}
 .ps-tell{display:grid;gap:12px;padding:16px 18px 18px}
 html .studio-home .ps-tell h3,.ps-tell h3{font-size:23px}

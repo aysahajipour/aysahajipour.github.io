@@ -92,9 +92,32 @@
   /* Only a refused session means "sign in again"; a dropped connection means "try again". */
   const stop = (e) => (e && e.signedOut ? locked() : failed());
 
+  /* A signed-in visitor's browser keeps the site it downloaded (or that the home page fetched ahead, see
+     src/lib/warmDemo.ts), so opening it needs no trip to the server. The name changes with every new version. */
+  const STORE = "sample-sites";
+  const key = "/showcase/" + slug + "/" + file;
+  async function kept() {
+    try { const hit = await (await caches.open(STORE)).match(key); return hit ? await hit.text() : ""; } catch (e) { return ""; }
+  }
+  async function keep(html) {
+    try {
+      const store = await caches.open(STORE);
+      for (const old of await store.keys()) if (new URL(old.url).pathname.indexOf("/showcase/" + slug + "/") === 0) await store.delete(old);
+      await store.put(key, new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
+    } catch (e) { /* no room or no storage: it is downloaded again next time */ }
+  }
+  async function show(html) {
+    await parsed;
+    document.open();
+    document.write(html);
+    document.close();
+  }
+
   async function open() {
     const session = readSession();
     if (!session || !session.refresh_token || !slug) return locked();
+    const copy = await kept();
+    if (copy) return show(copy);
     let token;
     try { token = await freshToken(session); } catch (e) { return stop(e); }
     let res;
@@ -105,10 +128,8 @@
     }
     if (!res.ok) return failed();
     const html = await res.text();
-    await parsed;
-    document.open();
-    document.write(html);
-    document.close();
+    void keep(html);
+    return show(html);
   }
 
   open();

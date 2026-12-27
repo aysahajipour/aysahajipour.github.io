@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowRight, ArrowUpLeft, CheckCircle2, ClipboardList, KeyRound, LayoutDashboard, MessageCircle, Palette, PlusCircle, RefreshCw, Sparkles, UserRound } from "lucide-react";
+import { ArrowRight, ArrowUpLeft, CheckCircle2, ClipboardList, KeyRound, LayoutDashboard, MessageCircle, Palette, PlusCircle, RefreshCw, UserRound } from "lucide-react";
 import { readOrderDraft } from "@/lib/panel/backend";
 import { AFTER_LOGIN_KEY } from "@/lib/panel/keys";
 import { rememberDemoReturn, takeDemoReturn } from "@/lib/demoAccess";
@@ -85,15 +85,9 @@ export default function AccountApp() {
 
   if (loading || !api) return <Loading />;
   if (!profile && offline) return <Offline onRetry={() => void refresh()} />;
-  if (!profile) return <AuthForm api={api} key={wantsSignup ? "register" : "login"} initialMode={wantsSignup ? "register" : "login"} intro={fromDemo && !hasDraft ? <>
-    <small>دسترسی به دموها</small>
-    <h1>دموها مخصوص اعضاست؛ <em>رایگان ثبت‌نام کن.</em></h1>
-    <p className="p-auth-lead"><Sparkles size={18} /> بعد از ثبت‌نام یا ورود، مستقیم به همان دمویی برمی‌گردی که باز کرده بودی.</p>
-  </> : hasDraft ? <>
-    <small>پنل مشتری</small>
-    <h1>طرحت آماده است؛ <em>فقط وارد شو.</em></h1>
-    <p className="p-auth-lead"><Sparkles size={18} /> تنظیمات دموساز ذخیره شد. بعد از ورود یا ساخت حساب، فرم سفارش با همان طرح پر شده است.</p>
-  </> : undefined} />;
+  if (!profile) return <AuthForm api={api} key={wantsSignup ? "register" : "login"} initialMode={wantsSignup ? "register" : "login"}
+    title={hasDraft ? "طرحت آماده است" : fromDemo ? "برای دیدن این نمونه عضو شو" : undefined}
+    hello={hasDraft ? "طرحت را نگه داشته‌ام. وارد شو تا فرم سفارش با همان پر شود." : fromDemo ? "سلام! بعد از ثبت‌نام یا ورود، همان سایتی باز می‌شود که می‌خواستی." : undefined} />;
 
   const open = orders?.filter(o => !["delivered", "cancelled"].includes(o.status)) ?? [];
   const current = openOrder;

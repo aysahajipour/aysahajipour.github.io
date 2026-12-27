@@ -1,68 +1,112 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LogIn, UserPlus, X } from "lucide-react";
+import { X } from "lucide-react";
+import { ACCOUNT_READY, ASK_ACCOUNT, type AccountRequest } from "@/lib/askAccount";
+import { hasDemoSession, rememberDemoReturn } from "@/lib/demoAccess";
+import type { Backend } from "@/lib/panel/types";
+import type { AuthCardProps } from "./_panel/AuthForm";
 import { useBackClose } from "./useBackClose";
 import "./signup-prompt.css";
 
 const KEY = "signup-prompt-closed";
+/** Someone has signed in on this device before, so the window opens on "sign in". */
+const MEMBER_KEY = "had-account";
 
-/** Persian home page: once the opening scene has played, invite visitors who are not signed in to create the free
- *  account that unlocks the demos. Closing it keeps it away for the rest of the visit (browser session). Signed-in visitors never see it:
- *  Supabase keeps its session under an sb-…-auth-token key, read here without loading the Supabase client. */
-export default function SignupPrompt() {
+type Ready = { api: Backend; Card: (props: AuthCardProps) => React.ReactNode };
+let ready: Promise<Ready> | null = null;
+/** The form and the sign-in client are not part of the page: they load only for visitors who are signed out. */
+function load(): Promise<Ready> {
+  ready ??= Promise.all([import("./_panel/AuthForm"), import("@/lib/panel/backend").then(m => m.getBackend())])
+    .then(([form, api]) => ({ Card: form.AuthCard, api }));
+  ready.catch(() => { ready = null; });
+  return ready;
+}
+
+/**
+ * The sign-up window. It opens by itself soon after a signed-out visitor arrives (once per visit), and whenever
+ * they try to open a sample site (askAccount). Signing in happens right here; a requested sample then opens.
+ * `wanted` is the sample this page itself is about.
+ */
+export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
   const [open, setOpen] = useState(false);
-  const first = useRef<HTMLAnchorElement>(null);
+  const [parts, setParts] = useState<Ready | null>(null);
+  const [request, setRequest] = useState<AccountRequest | null>(null);
+  const [member, setMember] = useState(false);
   const dialog = useRef<HTMLDivElement>(null);
+  const page = useRef(wanted);
+  useEffect(() => { page.current = wanted; });
+  const before = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
-    try {
-      if (Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))) return;
-      if (sessionStorage.getItem(KEY)) return; // closed earlier in this visit
-    } catch { return; }
+    if (hasDemoSession()) { try { localStorage.setItem(MEMBER_KEY, "1"); } catch { /* storage blocked */ } return; }
+    let id = 0, gone = false;
+    try { setMember(Boolean(localStorage.getItem(MEMBER_KEY))); } catch { /* storage blocked */ }
+    const show = (asked: AccountRequest | null) => load().then(p => { if (!gone) { setParts(p); setRequest(asked); setOpen(true); } });
+    const onAsk = (e: Event) => {
+      if (hasDemoSession()) return;
+      e.preventDefault();
+      window.clearTimeout(id);
+      const asked = (e as CustomEvent<AccountRequest>).detail;
+      show(asked).catch(() => { window.location.assign(asked.next); });
+    };
+    window.addEventListener(ASK_ACCOUNT, onAsk);
+    // Coming back to a page the browser kept as it was: the window has done its job.
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) setOpen(false); };
+    window.addEventListener("pageshow", onShow);
     // Never over the order form or the menu: look again a little later instead.
-    let id = 0;
-    const ask = () => {
+    const greet = () => {
       const form = document.getElementById("project-brief")?.getBoundingClientRect();
       const busy = window.location.hash === "#project-brief" || (form && form.top < window.innerHeight * .8 && form.bottom > 0)
         || document.documentElement.classList.contains("mm-locked") || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "");
-      if (busy) id = window.setTimeout(ask, 8000); else setOpen(true);
+      if (busy) id = window.setTimeout(greet, 8000); else show(page.current ?? null).catch(() => { /* offline: no window */ });
     };
-    id = window.setTimeout(ask, 2600);
-    return () => window.clearTimeout(id);
+    let closed = false;
+    try { closed = Boolean(sessionStorage.getItem(KEY)); } catch { closed = true; }
+    if (!closed) id = window.setTimeout(greet, 700);
+    return () => { gone = true; window.clearTimeout(id); window.removeEventListener(ASK_ACCOUNT, onAsk); window.removeEventListener("pageshow", onShow); };
   }, []);
+
   useEffect(() => {
     if (!open) return;
-    first.current?.focus();
+    before.current = document.activeElement as HTMLElement | null;
+    // The window itself, not its first field: on a phone that would bring up the keyboard at once.
+    dialog.current?.focus({ preventScroll: true });
     const root = document.documentElement;
     root.classList.add("mm-locked");
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return close();
       if (e.key !== "Tab") return;
-      const items = dialog.current?.querySelectorAll<HTMLElement>("a[href],button");
-      if (!items?.length) return;
-      const start = items[0], end = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === start) { e.preventDefault(); end.focus(); }
-      else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); start.focus(); }
+      const items = [...dialog.current?.querySelectorAll<HTMLElement>("a[href],button:not(:disabled),input") ?? []];
+      if (!items.length) return;
+      const start = items[0], end = items[items.length - 1], at = document.activeElement;
+      if (e.shiftKey && (at === start || at === dialog.current)) { e.preventDefault(); end.focus(); }
+      else if (!e.shiftKey && at === end) { e.preventDefault(); start.focus(); }
     };
     window.addEventListener("keydown", onKey);
-    return () => { root.classList.remove("mm-locked"); window.removeEventListener("keydown", onKey); };
+    return () => { root.classList.remove("mm-locked"); window.removeEventListener("keydown", onKey); before.current?.focus({ preventScroll: true }); };
   }, [open]);
   useBackClose(open, close);
-  function close() { setOpen(false); try { sessionStorage.setItem(KEY, "1"); } catch {} }
-  if (!open) return null;
-  return <div className="sp-backdrop" onClick={e => { if (e.target === e.currentTarget) close(); }}>
-    <div ref={dialog} className="sp-dialog" role="dialog" aria-modal="true" aria-labelledby="sp-title" aria-describedby="sp-body">
-      <div className="sp-bar" dir="ltr"><i/><i/><i/><span>signup<b>.sh</b></span><button type="button" onClick={close} aria-label="بستن"><X size={16}/></button></div>
-      <div className="sp-content">
-        <p className="sp-comment">رایگان · کمتر از یک دقیقه</p>
-        <h2 id="sp-title">یک حساب رایگان، <em>دسترسی کامل.</em></h2>
-        <p id="sp-body">با ثبت‌نام، همه‌ی دموهای زنده را کامل می‌بینی، سبک دلخواهت را در دموساز می‌سازی و سفارشت را از پنل خودت پیگیری می‌کنی.</p>
-        <div className="sp-actions">
-          <a ref={first} href="/account/?signup=1" className="sp-primary" onClick={close}><UserPlus size={17}/> ثبت‌نام رایگان</a>
-          <a href="/account/" className="sp-ghost" onClick={close}><LogIn size={17}/> ورود</a>
-        </div>
-        <button type="button" className="sp-later" onClick={close}>بعداً</button>
-      </div>
+
+  function close() { setOpen(false); try { sessionStorage.setItem(KEY, "1"); } catch { /* storage blocked */ } }
+  function done() {
+    try { localStorage.setItem(MEMBER_KEY, "1"); } catch { /* storage blocked */ }
+    window.dispatchEvent(new Event(ACCOUNT_READY));
+    // replace, so that Back from the sample returns to this page and not to the window over it.
+    if (request && request.next !== window.location.pathname + window.location.search) window.location.replace(request.next);
+    else window.setTimeout(close, 1100);
+  }
+
+  if (!open || !parts) return null;
+  const { Card, api } = parts;
+  return <div className="sp-backdrop" onPointerDown={e => { if (e.target === e.currentTarget) close(); }}>
+    <div ref={dialog} tabIndex={-1} className="sp-dialog p-page" role="dialog" aria-modal="true" aria-labelledby="sp-title">
+      <button type="button" className="sp-close" onClick={close} aria-label="بستن"><X size={22} aria-hidden="true"/></button>
+      <Card key={request?.next ?? ""} api={api} heading="h2" headingId="sp-title" initialMode={member ? "login" : "register"}
+        title={request ? `${member ? "وارد شو" : "عضو شو"} تا سایت ${request.name ?? "نمونه"} باز شود` : undefined}
+        hello={request ? "سلام! کمتر از یک دقیقه طول می‌کشد و بعدش همان سایت باز می‌شود." : undefined}
+        onStart={() => { if (request) rememberDemoReturn(request.next); }} onDone={done}
+        aside={<button type="button" onClick={close}>فعلاً فقط سایت را می‌بینم</button>}/>
     </div>
   </div>;
 }

@@ -670,7 +670,6 @@ html[data-theme=light] .p-mini:hover{color:var(--p-ink);border-color:var(--p-cya
 html[data-theme=light] .p-field>span small,html[data-theme=light] .p-help{color:var(--p-muted)}
 html[data-theme=light] .p-page input,html[data-theme=light] .p-page textarea,html[data-theme=light] .p-page select{border:1px solid var(--p-line);background:var(--p-well);color:var(--p-ink)}
 html[data-theme=light] .p-page input:focus,html[data-theme=light] .p-page textarea:focus{outline:none;border-color:var(--p-cyan);box-shadow:0 0 0 3px #5ad7ff2e}
-html[data-theme=light] .p-pass button{border:0;background:none;color:var(--p-muted)}
 html[data-theme=light] .p-chips button{border:1px solid var(--p-line);background:var(--p-well);color:var(--p-muted)}
 html[data-theme=light] .p-chips button:hover{color:var(--p-ink);border-color:var(--p-purple)}
 html[data-theme=light] .p-chips button.on{border-color:var(--p-cyan);background:#5ad7ff24;color:var(--p-ink)}
@@ -680,17 +679,6 @@ html[data-theme=light] .p-success{border-color:#007ca373;background:#5ad7ff1a}
 html[data-theme=light] .p-demo svg{color:var(--p-purple)}
 html[data-theme=light] .p-demo{border:1px dashed color-mix(in srgb,var(--p-purple) 60%,transparent);background:color-mix(in srgb,var(--p-purple) 9%,transparent);color:var(--p-ink)}
 html[data-theme=light] .p-demo code{background:#ffffff4c;color:#171717}
-html[data-theme=light] .p-auth-side small{color:var(--p-cyan)}
-html[data-theme=light] .p-auth-side ul{color:var(--p-muted)}
-html[data-theme=light] .p-auth-side li svg{color:var(--p-green)}
-html[data-theme=light] .p-auth-lead{color:var(--p-muted)}
-html[data-theme=light] .p-auth-lead svg{color:var(--p-yellow)}
-html[data-theme=light] .p-auth-form{box-shadow:0 30px 80px -40px #00000047}
-html[data-theme=light] .p-tabs{background:var(--p-well);border:1px solid var(--p-line)}
-html[data-theme=light] .p-tabs button{border:0;background:none;color:var(--p-muted)}
-html[data-theme=light] .p-tabs button.on{background:var(--p-card-2);color:var(--p-ink);box-shadow:inset 0 -2px 0 var(--p-cyan)}
-html[data-theme=light] .p-auth-links a,html[data-theme=light] .p-auth-links button{border:0;background:none;color:var(--p-muted)}
-html[data-theme=light] .p-auth-links a:hover,html[data-theme=light] .p-auth-links button:hover{color:var(--p-cyan)}
 html[data-theme=light] .p-packages label{border:1px solid var(--p-line);background:var(--p-well)}
 html[data-theme=light] .p-packages label:hover{border-color:var(--p-purple)}
 html[data-theme=light] .p-packages label.on{border-color:var(--p-cyan);background:#5ad7ff14}
@@ -747,10 +735,6 @@ html[data-theme=light] .p-customer small{color:var(--p-muted)}
 html[data-theme=light] .p-help-card p{color:var(--p-muted)}
 html[data-theme=light] .p-spinner{border:3px solid var(--p-line);border-top-color:var(--p-cyan)}
 @media (max-width:820px){html[data-theme=light] .p-side .p-signout{border:0}}
-html[data-theme=light] .p-btn-google{background:#171717;color:#f4f4f7;border-color:#31343a}
-html[data-theme=light] .p-btn-google:not(:disabled):hover{background:#171b21}
-html[data-theme=light] .p-or{color:var(--p-muted)}
-html[data-theme=light] .p-or::before,html[data-theme=light] .p-or::after{background:var(--p-line)}
 html[data-theme=light] .p-top-signout{border:1px solid var(--p-line);background:none;color:var(--p-muted)}
 html[data-theme=light] .p-top-signout:hover{color:var(--p-ink);border-color:var(--p-cyan)}
 html[data-theme=light] .p-main h1:focus{outline:none}
@@ -762,8 +746,6 @@ html[data-theme=light] .p-list button.p-await{border-color:#007ca3a6;background:
 html[data-theme=light] .p-await-tag{background:#5ad7ff38;color:#007ca3}
 html[data-theme=light] .p-quote-accepted{border-color:#007ca380;background:#5ad7ff14}
 html[data-theme=light] .p-quote-accepted small{color:#007ca3}
-html[data-theme=light] .p-terms{color:var(--p-muted)}
-html[data-theme=light] .p-terms a{color:var(--p-ink)}
 html[data-theme=light] .p-resend{color:var(--p-muted)}
 html[data-theme=light] .p-sr{border:0}
 html[data-theme=light] .p-more{border:1px solid var(--p-line)}

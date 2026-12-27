@@ -1,13 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowUpLeft, Bell, ChevronLeft, ChevronRight, Lock, Palette, RotateCcw, X } from "lucide-react";
+import { ACCOUNT_READY, askAccount } from "@/lib/askAccount";
 import { hasDemoSession } from "@/lib/demoAccess";
 import { demoSite } from "@/lib/demos";
 import { playBySlug, playDemos, playPic, tones, type PlayDemo, type PlayItem } from "@/lib/playDemos";
 import { num } from "@/lib/skills";
 import { toons, type ToonName } from "@/lib/toons";
+import { mayFetchAhead, warmDemo } from "@/lib/warmDemo";
 import { DemoFace } from "./DemoCover";
 import "./play-stage.css";
 
@@ -16,11 +18,33 @@ const calm = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 /** When each step of the closing scene starts, in ms. */
 const STEP_AT = [0, 3400, 7000];
 
+const light = (src: string) => src.replace(/webp$/, "avif");
+const figurePic = (slug: string) => playPic(slug, "self");
+
+/** AVIF is half the weight; the few browsers without it get the WebP. */
+function Pic({ src, ...rest }: ImgHTMLAttributes<HTMLImageElement> & { src: string }) {
+  return <picture><source srcSet={light(src)} type="image/avif"/>
+    {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+    <img {...rest} src={src}/>
+  </picture>;
+}
+
+/** Fetches a picture ahead, in the format this browser will use. */
+function fetchPic(src: string) {
+  return new Promise<void>(done => {
+    const box = document.createElement("picture"), source = document.createElement("source"), img = document.createElement("img");
+    source.type = "image/avif"; source.srcset = light(src);
+    box.append(source, img);
+    img.onload = img.onerror = () => done();
+    img.src = src;
+  });
+}
+
 /**
  * The first look at a sample site: flick through what the business offers, choose, and watch what happens next.
- * Everything stays in the page. The real sample site opens from the button below it.
+ * A click on the picture opens the real sample site; "I want this one" plays what a customer would see.
  */
-function Stage({ demo, name, site, locked }: { demo: PlayDemo; name: string; site?: string; locked?: boolean }) {
+function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: string; site?: string; locked?: boolean; onEnter?: () => void }) {
   const { slug, items } = demo;
   const reel = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -89,6 +113,7 @@ function Stage({ demo, name, site, locked }: { demo: PlayDemo; name: string; sit
     if (!picture || !box || !end || calm()) return;
     const a = picture.getBoundingClientRect(), b = end.getBoundingClientRect(), c = box.getBoundingClientRect();
     const ghost = picture.cloneNode() as HTMLImageElement;
+    ghost.src = picture.currentSrc || picture.src;
     ghost.className = "ps-ghost";
     ghost.style.cssText = `left:${a.left - c.left}px;top:${a.top - c.top}px;width:${a.width}px`;
     box.append(ghost);
@@ -98,6 +123,12 @@ function Stage({ demo, name, site, locked }: { demo: PlayDemo; name: string; sit
       { transform: `translate(${x * 0.25}px,-46px) scale(.8) rotate(-18deg)`, offset: 0.32 },
       { transform: `translate(${x}px,${y}px) scale(.12) rotate(-190deg)` },
     ], { duration: 640, easing: "cubic-bezier(.5,0,.8,.6)" }).onfinish = () => ghost.remove();
+  }
+
+  /** Anywhere on the picture except its own buttons leads into the real site. */
+  function enter(event: MouseEvent) {
+    if (!site || step >= 0 || (event.target as Element).closest("button,a")) return;
+    onEnter?.();
   }
 
   function onKey(event: KeyboardEvent) {
@@ -128,13 +159,12 @@ function Stage({ demo, name, site, locked }: { demo: PlayDemo; name: string; sit
   const summary = demo.many ? `${num(picked.length, "fa")} ${demo.unit}${total ? `، ${toman(total)}` : ""}` : picked[0]?.name;
 
   return <div ref={root} className="ps-stage" style={{ "--a": a, "--b": b } as CSSProperties} onKeyDown={onKey}>
-    <div className="ps-main" inert={step >= 0}>
+    <div className={`ps-main${site ? " is-door" : ""}`} inert={step >= 0} onClick={enter}>
       <p className="ps-sign" dir="auto">{name || demo.brand}</p>
       <div className="ps-reel-box">
         <div className="ps-reel" ref={reel} tabIndex={-1}>
-          {items.map((x, i) => <button key={x.id} type="button" className="ps-thing" tabIndex={-1} aria-label={x.name} onClick={() => (i === at ? choose(i) : go(i))}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={playPic(slug, x.id)} alt="" width={560} height={560} decoding="async" loading="lazy" draggable={false}/>
+          {items.map((x, i) => <button key={x.id} type="button" className="ps-thing" tabIndex={-1} aria-label={site ? `باز کردن سایت کامل: ${x.name}` : x.name} onClick={() => { if (i !== at) go(i); else if (site) onEnter?.(); else choose(i); }}>
+            <Pic src={playPic(slug, x.id)} alt="" width={560} height={560} decoding="async" loading="lazy" draggable={false}/>
           </button>)}
         </div>
         <button type="button" className="ps-nav ps-prev" aria-label="قبلی" disabled={at === 0} onClick={() => go(at - 1)}><ChevronRight size={24} aria-hidden="true"/></button>
@@ -149,19 +179,17 @@ function Stage({ demo, name, site, locked }: { demo: PlayDemo; name: string; sit
         <button type="button" onClick={() => choose(at)}>{demo.add}</button>
       </div>
       <div className="ps-who">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={hops} className={hops ? "is-hop" : ""} src={`/toons/${slug}-0.webp`} alt="" width={figure.w} height={figure.h} loading="lazy" decoding="async"/>
+        <Pic key={hops} className={hops ? "is-hop" : ""} src={figurePic(slug)} alt="" width={figure.w} height={figure.h} loading="lazy" decoding="async"/>
         <p className="ps-bubble" key={line || item.id}>{line || item.line}</p>
       </div>
       <div className={`ps-bar${picked.length ? " is-on" : ""}`} ref={bar}>
         {picked.length ? <>
           <span className="ps-bar-pics" aria-hidden="true">{Array.from(new Set(picked)).slice(-3).map(x =>
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={x.id} src={playPic(slug, x.id)} alt=""/>)}</span>
+            <Pic key={x.id} src={playPic(slug, x.id)} alt=""/>)}</span>
           <span className="ps-bar-text" role="status">{summary}</span>
           <button type="button" className="ps-clear" aria-label="پاک کردن انتخاب" onClick={() => { setPicked([]); setLine(""); }}><X size={18} aria-hidden="true"/></button>
           <button type="button" className="ps-send" onClick={() => setStep(0)}>{demo.send}</button>
-        </> : <span className="ps-hint">ورق بزن و هر کدام را خواستی لمس کن</span>}
+        </> : <span className="ps-hint">{site ? <>روی تصویر بزن تا سایت {demo.tab} باز شود <ArrowUpLeft size={18} aria-hidden="true"/></> : "ورق بزن و هر کدام را خواستی لمس کن"}</span>}
       </div>
     </div>
 
@@ -169,11 +197,9 @@ function Stage({ demo, name, site, locked }: { demo: PlayDemo; name: string; sit
       <button type="button" className="ps-close" autoFocus aria-label="برگشتن" onClick={restart}><X size={22} aria-hidden="true"/></button>
       <div className="ps-show" aria-hidden="true">
         {demo.steps[step].art === "go" && <span className="ps-road"><i/><i/><i/></span>}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={step} src={playPic(slug, demo.steps[step].art)} alt="" className={demo.steps[step].art === "go" ? "is-go" : done ? "is-done" : "is-busy"}/>
+        <Pic key={step} src={playPic(slug, demo.steps[step].art)} alt="" className={demo.steps[step].art === "go" ? "is-go" : done ? "is-done" : "is-busy"}/>
         {/* The next picture is fetched before its turn. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {!done && <img className="ps-ahead" src={playPic(slug, demo.steps[step + 1].art)} alt=""/>}
+        {!done && <Pic className="ps-ahead" src={playPic(slug, demo.steps[step + 1].art)} alt=""/>}
       </div>
       <div className="ps-tell">
         <div aria-live="polite"><h3>{demo.steps[step].title}</h3><p>{demo.steps[step].text}</p></div>
@@ -194,7 +220,40 @@ export default function PlayStage({ only }: { only?: string }) {
   const [slug, setSlug] = useState(only ?? playDemos[0].slug);
   const [brand, setBrand] = useState("");
   const [locked, setLocked] = useState(false);
-  useEffect(() => { setLocked(!hasDemoSession()); }, []);
+  const [near, setNear] = useState(false);
+  const [opening, setOpening] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const check = () => setLocked(!hasDemoSession());
+    check();
+    window.addEventListener(ACCOUNT_READY, check);
+    return () => window.removeEventListener(ACCOUNT_READY, check);
+  }, []);
+
+  // The visitor is about to reach this part: from here on its pictures and the chosen site are fetched ahead.
+  useEffect(() => {
+    if (!box.current) return;
+    const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); eye.disconnect(); } }, { rootMargin: "700px" });
+    eye.observe(box.current);
+    // Coming back with the browser's Back button must not find the "opening" note still there.
+    const back = () => setOpening(false);
+    addEventListener("pageshow", back);
+    return () => { eye.disconnect(); removeEventListener("pageshow", back); };
+  }, []);
+  useEffect(() => {
+    if (!near || only || !mayFetchAhead()) return;
+    let stop = false;
+    void (async () => {
+      const now = playBySlug(slug);
+      await Promise.all(now.items.slice(0, 2).map(i => fetchPic(playPic(slug, i.id))));
+      if (stop) return;
+      await warmDemo(slug);
+      for (const i of now.items.slice(2)) if (!stop) await fetchPic(playPic(slug, i.id));
+      // Then the first picture of every other business, so that changing tabs shows it at once.
+      for (const d of playDemos) if (!stop && d.slug !== slug) await Promise.all([fetchPic(playPic(d.slug, d.items[0].id)), fetchPic(figurePic(d.slug))]);
+    })();
+    return () => { stop = true; };
+  }, [near, slug, only]);
   const demo = playBySlug(only ?? slug);
   const name = brand.trim();
 
@@ -208,8 +267,16 @@ export default function PlayStage({ only }: { only?: string }) {
     (event.currentTarget.parentElement?.children[to] as HTMLElement | undefined)?.focus();
   }
 
+  /** A sample site needs the free account: signed-out visitors get the sign-up window here, and the site right after it. */
+  const ask = () => locked && askAccount({ next: demoSite(demo.slug), name: demo.tab });
+
   if (only) return <div className="ps ps-one"><Stage key={demo.slug} demo={demo} name=""/></div>;
-  return <div className="ps">
+  return <div className="ps" ref={box} onClickCapture={e => {
+    // A new tab leaves this page as it is.
+    if (e.ctrlKey || e.metaKey || e.shiftKey || (e.target as Element).closest("a")?.getAttribute("href") !== demoSite(demo.slug)) return;
+    if (ask()) e.preventDefault(); else setOpening(true);
+  }}>
+    {opening && <p className="ps-opening" role="status"><i aria-hidden="true"/>سایت {demo.tab} دارد باز می‌شود…</p>}
     <div className="ps-tabs" role="tablist" aria-label="کسب‌وکار">
       {playDemos.map(d => <button key={d.slug} id={`ps-tab-${d.slug}`} type="button" role="tab" aria-selected={d === demo} aria-controls="ps-panel" tabIndex={d === demo ? 0 : -1} onKeyDown={onTab}
         onClick={e => { setSlug(d.slug); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" }); }}><DemoFace slug={d.slug}/><span>{d.tab}</span></button>)}
@@ -218,7 +285,7 @@ export default function PlayStage({ only }: { only?: string }) {
       <p>نمایش کوتاه<span>، نه خود سایت</span></p>
       <a href={demoSite(demo.slug)}>باز کردن سایت کامل <ArrowUpLeft size={16} aria-hidden="true"/></a>
     </div>
-    <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name} site={demoSite(demo.slug)} locked={locked}/></div>
+    <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name} site={demoSite(demo.slug)} locked={locked} onEnter={() => { if (!ask()) { setOpening(true); location.assign(demoSite(demo.slug)); } }}/></div>
     {/* The stage is only a taste. This card shows the finished site itself, as a page in a browser, with the way in. */}
     <section className="ps-site" aria-labelledby="ps-site-title">
       <div className="ps-site-words">
