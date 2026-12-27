@@ -47,3 +47,4 @@ html:not([data-theme=light]) .fx-marquee-set span:nth-child(3n+2) i{color:var(--
   html:not([data-theme=light]) :is(.hb-editor,.hb-site):after,html:not([data-theme=light]) .studio-home .v2-package-featured:before{animation:nx 7s linear infinite}
   @keyframes nx{to{--nx:480deg}}
 }
+html:not([data-theme=light]) body{background:var(--ct-bg)}

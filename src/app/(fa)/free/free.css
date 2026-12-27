@@ -1,7 +1,7 @@
 /* Price, guides, cheat sheets, challenges and code share this look: the graphite and lime of the home page, day and night.
    --lime is the readable accent for text and lines; --fill is the neon brand cyan behind dark text (--on). */
 html:has(.free),body:has(.free){background:#0d0e1a}
-html[data-theme=light]:has(.free),html[data-theme=light] body:has(.free){background:#fff}
+html[data-theme=light]:has(.free),html[data-theme=light] body:has(.free){background:radial-gradient(70% 420px at 85% 0,#5ad7ff47,transparent),radial-gradient(70% 460px at 10% 120px,#ff7ac336,transparent),#fbfaff}
 .free{--ink:#eef0ff;--muted:#aeb4d6;--line:#30345a;--bg:#0d0e1a;--panel:#151728;--raised:#1e2138;--lime:#5ad7ff;--amber:#b794ff;--fill:#5ad7ff;--on:#0d0e1a;
   max-width:1120px;margin:0 auto;padding:22px 20px 80px;color:var(--ink);font-family:"Vazirmatn Variable",Vazirmatn,system-ui,sans-serif;line-height:1.9}
 html[data-theme=light] .free{--ink:#1e252b;--muted:#57606a;--line:#d0d7de;--bg:#fff;--panel:#f7f8fa;--raised:#eef1f4;--lime:#0f627c;--amber:#6b3fd4}

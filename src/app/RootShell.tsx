@@ -5,6 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import "./light-theme.css";
 import "./light-tweaks.css";
+import "./neon-day.css";
 import "./responsive.css";
 import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, languageAlternates, localeMeta, localePath, locales, type Locale } from "@/i18n";
@@ -14,6 +15,7 @@ import VisitTracker from "./VisitTracker";
 import { LazyPixelCursor } from "./LazyClient";
 import PhoneNav from "./PhoneNav";
 import HistoryFix from "./HistoryFix";
+import { THEME_BAR, themeScript } from "./theme";
 
 /** Site-wide metadata for one language; pages add their own title and canonical URL. */
 export function rootMetadata(lang: Locale): Metadata {
@@ -52,7 +54,7 @@ export function rootMetadata(lang: Locale): Metadata {
   };
 }
 
-export const rootViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0d0e1a", colorScheme: "dark" };
+export const rootViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: THEME_BAR.light }, { media: "(prefers-color-scheme: dark)", color: THEME_BAR.dark }], colorScheme: "light dark" };
 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   // Persian and Arabic pages need the Vazirmatn Arabic-script file for their first paint; React emits one <link rel=preload>.
@@ -62,8 +64,8 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
   return (
     <html lang={lang} dir={localeMeta[lang].dir} suppressHydrationWarning>
       <head>
-        {/* Day theme, applied before first paint so the page does not flash dark first. */}
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('site-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}" }} />
+        {/* Day or night, applied before first paint so the page does not flash in the wrong one. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>

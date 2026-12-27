@@ -77,7 +77,6 @@ html[data-theme=light] .legal a{color:#124f62}
 html[data-theme=light] .mm-backdrop{background:rgba(13,17,23,.35)!important}
 /* Panel/account: back link tap target; solid lime primary button in light mode. */
 .p-page a[href="/"],.p-page a[href="/en/"]{display:inline-flex;align-items:center;min-height:44px}
-html[data-theme=light] .p-btn-primary{background:#35bbe6!important;color:#0d1117!important;border:1px solid #127c9e}
 html .studio-home .work-cta .v2-ghost{border:1px solid var(--ct-line)!important;border-radius:var(--r-sm);padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
 /* Persian/Arabic text set in the mono font falls back without shaping: use Vazirmatn first there. */
 html:is([lang=fa],[lang=ar]) :is(.v2-kicker,.brief-option-marker){font-family:"Vazirmatn Variable",Vazirmatn,"JetBrains Mono Variable","JetBrains Mono",monospace!important;word-spacing:normal!important}
@@ -98,8 +97,6 @@ html[data-theme=light] ::-webkit-scrollbar-thumb:hover{background:#0f627c;backgr
 html .studio-home .project-brief.brief-simple{padding-bottom:clamp(48px,6vw,72px)!important}
 
 /* Panel primary buttons: solid brand lime, no lime→sky gradient. */
-.p-page .p-btn-primary{background:#5ad7ff!important;color:#0d0e1a!important;box-shadow:0 10px 24px -14px #5ad7ff80}
-.p-page .p-btn-primary:hover{background:#5ad7ff!important}
 
 @media (min-width:600px) and (max-width:1023px){html .studio-home .v2-showcase-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 html .studio-home .concept-browser{position:relative;cursor:pointer}
