@@ -180,11 +180,11 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
         <button type="submit" className="p-btn p-btn-primary p-btn-block" disabled={busy}>
           {busy ? "لطفاً صبر کن…" : mode === "login" ? "ورود" : mode === "register" ? "ساخت حساب" : "ارسال لینک بازیابی"} <ArrowUpLeft size={17} />
         </button>
-        {mode === "register" && <p className="p-terms">با ساخت حساب، <Link href="/terms/">شرایط</Link> و <Link href="/privacy/">حریم خصوصی</Link> را می‌پذیری.</p>}
+        {mode === "register" && <p className="p-terms">با ساخت حساب، <Link prefetch={false} href="/terms/">شرایط</Link> و <Link prefetch={false} href="/privacy/">حریم خصوصی</Link> را می‌پذیری.</p>}
         <div className="p-auth-links">
           {mode === "login" && panelMode === "supabase" && <button type="button" onClick={() => switchMode("forgot")}><KeyRound size={15} /> رمز را فراموش کرده‌ای؟</button>}
           {mode === "forgot" && <button type="button" onClick={() => switchMode("login")}>بازگشت به ورود</button>}
-          {admin ? <Link href="/account/">ورود مشتری‌ها</Link> : <Link href="/">بازگشت به سایت</Link>}
+          {admin ? <Link prefetch={false} href="/account/">ورود مشتری‌ها</Link> : <Link prefetch={false} href="/">بازگشت به سایت</Link>}
         </div>
         {admin && panelMode === "local" && <button type="button" className="p-btn p-btn-ghost p-btn-block" onClick={demoAdmin} disabled={busy}>ورود سریع با حساب ادمین نمایشی</button>}
         <DemoBanner admin={admin} />

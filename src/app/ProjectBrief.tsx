@@ -11,7 +11,6 @@ import ToonArt from "./ToonArt";
 import BriefOptionPicker, { type BriefOption } from "./BriefOptionPicker";
 import type { Dictionary, Locale } from "@/i18n";
 import { localeMeta } from "@/i18n/config";
-import fa from "@/i18n/dictionaries/fa";
 import "./brief-simple.css";
 
 const projectMarkers = ["WWW", "BAG", "AI", "APP", "R2", "?"];
@@ -24,7 +23,7 @@ const emptyTech: string[] = [];
 type FieldId = "brief-goal" | "brief-name" | "brief-contact" | "brief-url";
 const fieldOrder: FieldId[] = ["brief-goal", "brief-name", "brief-contact", "brief-url"];
 
-export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyTech, t = fa.brief, lang = "fa", kicker }: { demoSummary?: string; initialSelectedTech?: string[]; t?: Dictionary["brief"]; lang?: Locale; kicker?: string }) {
+export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyTech, t, lang, kicker }: { demoSummary?: string; initialSelectedTech?: string[]; t: Dictionary["brief"]; lang: Locale; kicker?: string }) {
   const projectOptions: BriefOption[] = t.projectTypes.map((o, i) => ({ value: o.label, label: o.label, detail: o.detail, marker: projectMarkers[i] }));
   const pageOptions = toOptions(t.pages, pageMarkers);
   const timelineOptions = toOptions(t.timelines, timelineMarkers);

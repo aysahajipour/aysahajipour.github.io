@@ -20,7 +20,8 @@ export default function Capabilities({ lang, t, kicker }: { lang: Locale; t: Dic
         skills={allSkills.map(s => ({ name: skillName(s.name, lang), group: s.group, kind: pick(s.kind, lang), what: pick(s.what, lang), like: pick(s.like, lang), used: s.used && pick(s.used, lang), en: lang === "en" ? "" : `${s.name} ${s.kind.en}` }))}
         labels={{ usedIn: pick(ui.usedIn, lang), glossaryTitle: pick(ui.glossaryTitle, lang), glossaryAll: pick(ui.glossaryAll, lang).replace("{n}", num(allSkills.length, lang)), search: pick(ui.search, lang), placeholder: pick(ui.searchPlaceholder, lang), filter: pick(ui.filterLabel, lang), all: pick(ui.all, lang), empty: pick(ui.empty, lang) }}/>
 
-      <div className="cap-actions"><a className="capabilities-cta" href="#project-brief">{t.cta} <ArrowUpLeft size={17}/></a><a className="capabilities-cta" href="#resume">{pick(ui.ctaResume, lang)} <ArrowUpLeft size={17}/></a></div>
+      <div className="cap-actions"><a className="capabilities-cta" href="#project-brief">{t.cta} <ArrowUpLeft size={17}/></a>{/* The Persian home page has no resume section. */}
+        {lang !== "fa" && <a className="capabilities-cta" href="#resume">{pick(ui.ctaResume, lang)} <ArrowUpLeft size={17}/></a>}</div>
     </div>
   </section>;
 }

@@ -24,8 +24,11 @@
   @media(prefers-reduced-motion:reduce){.pn-glide,.pn .pn-icon{transition:none}}
   /* The page ends above the menu, and jumps to a section stop with a little air. */
   body:has(>.pn){padding-bottom:var(--pn-h)}
-  /* While typing, the keyboard needs the room: the menu must not sit on top of the field. */
-  body:has(:is(textarea,input:not([type=radio],[type=checkbox],[type=range],[type=color])):focus) .pn{display:none}
+  /* While typing, the keyboard needs the room: the menu must not sit on top of the field. It comes back half a second
+     after the field is left: a tap on "send" leaves the field first, and a menu that came back at once would slide
+     under the finger and swallow that tap. */
+  .pn{transition:visibility 0s .5s}
+  body:has(:is(textarea,input:not([type=radio],[type=checkbox],[type=range],[type=color])):focus) .pn{visibility:hidden;transition:none}
 }
 @media(max-width:1023px) and (max-height:430px){.pn .pn-item{flex-direction:row;gap:8px}:root{--pn-h:calc(48px + env(safe-area-inset-bottom))}}
 @media print{.pn{display:none!important}}

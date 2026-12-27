@@ -31,14 +31,33 @@ create index if not exists phone_login_attempts_phone_at on public.phone_login_a
 alter table public.phone_login_attempts enable row level security;
 revoke all on public.phone_login_attempts from anon, authenticated;
 
+-- Tries per visitor, over all numbers: without this, one sender could test a common password against thousands of numbers.
+-- Only a one-way hash of the IP address is kept, for one day. No API access.
+create table if not exists public.phone_login_hits (
+  ip text not null,
+  at timestamptz not null default now()
+);
+create index if not exists phone_login_hits_ip_at on public.phone_login_hits (ip, at);
+alter table public.phone_login_hits enable row level security;
+revoke all on public.phone_login_hits from anon, authenticated;
+
 create or replace function public.email_for_phone_login(p_phone text, p_password text) returns text
 language plpgsql security definer set search_path = '' as $$
 declare
   v_phone text := public.normalize_phone(left(p_phone, 40));
   v_row record;
   v_seen boolean := false;
+  v_headers json := nullif(current_setting('request.headers', true), '')::json;
+  v_ip text := md5(coalesce(v_headers->>'cf-connecting-ip', split_part(v_headers->>'x-forwarded-for', ',', 1), 'unknown'));
 begin
   if char_length(v_phone) not between 10 and 15 or char_length(coalesce(p_password, '')) not between 8 and 72 then return null; end if;
+  -- Per visitor. The limit is roomy because phones on one mobile network can share an address. Refused tries are not
+  -- counted, so a full window empties by itself.
+  perform pg_advisory_xact_lock(hashtext('phone_login_ip:' || v_ip));
+  if (select count(*) from public.phone_login_hits
+       where ip = v_ip and at > now() - interval '15 minutes') >= 60 then raise exception 'rate_limited'; end if;
+  insert into public.phone_login_hits (ip) values (v_ip);
+  delete from public.phone_login_hits where at < now() - interval '1 day';
   -- One at a time per number, so parallel guesses cannot slip past the count.
   perform pg_advisory_xact_lock(hashtext('phone_login:' || v_phone));
   if (select count(*) from public.phone_login_attempts
