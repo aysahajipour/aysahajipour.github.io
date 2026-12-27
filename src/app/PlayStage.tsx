@@ -166,7 +166,7 @@ function Stage({ demo, name }: { demo: PlayDemo; name: string }) {
         <div aria-live="polite"><h3>{demo.steps[step].title}</h3><p>{demo.steps[step].text}</p></div>
         <ol>{demo.steps.map((s, i) => <li key={s.label} className={i < step || done ? "is-past" : i === step ? "is-now" : ""}>{s.label}</li>)}</ol>
         <p className="ps-phone"><Bell size={20} aria-hidden="true"/><span><b>{demo.owner}</b><small>هم‌زمان روی گوشی صاحب کار: {summary}</small></span></p>
-        <button type="button" className="ps-again" disabled={!done} onClick={restart}><RotateCcw size={17} aria-hidden="true"/> دوباره بازی کن</button>
+        <button type="button" className="ps-again" disabled={!done} onClick={restart}><RotateCcw size={17} aria-hidden="true"/> دوباره ببین</button>
       </div>
     </div>}
   </div>;
