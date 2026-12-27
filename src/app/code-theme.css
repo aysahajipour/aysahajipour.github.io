@@ -168,4 +168,3 @@ html .studio-home .v2-package-time{color:var(--ct-muted)!important}
 /* Prices and check marks keep their own code colours. */
 html .studio-home .v2-package-price strong{color:var(--sx-str)}
 html .studio-home .v2-package li svg{color:var(--sx-num)}
-html:not([data-theme=light]) body{background:var(--ct-bg)}

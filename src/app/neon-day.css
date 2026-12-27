@@ -1,0 +1,43 @@
+/* Day version of the neon look (neon.css is the night one): the same ice blue, violet, rose and mint, deep enough to read
+   on a white ground with a hint of violet. Loaded for every page; follows the generated day theme and light-tweaks.css. */
+html:root[data-theme=light]{--ct-bg:#fbfaff;--ct-panel:#ffffff;--ct-raised:#f1effc;--ct-line:#dcd8f0;--ct-text:#17152b;--ct-muted:#4f4d70;--ct-lime:#0071a8;--ct-lime-soft:#005f8f;--ct-amber:#6a35d6;--ct-sky:#3d49cf;
+  --sx-tag:#bd1f78;--sx-attr:#6a35d6;--sx-str:#07775a;--sx-num:#3d49cf;--sx-key:#bd1f78;--sx-fn:#3d49cf;
+  --brand-night:#fbfaff;--brand-paper:#fbfaff;--brand-ink:#17152b;--brand-muted:#4f4d70;--brand-line:#dcd8f0;--brand-purple:#0071a8;--brand-cyan:#0071a8;--brand-green:#0071a8;--brand-blue:#3d49cf;--brand-pink:#6a35d6;
+  --day-headline:linear-gradient(100deg,#d1267f,#7a3cf0 48%,#0082c4 90%);--day-action:linear-gradient(100deg,#d13a8e,#7c4dff 75%);color-scheme:light}
+html[data-theme=light] body{background:var(--ct-bg)}
+html[data-theme=light] .free{--ink:#17152b;--muted:#4f4d70;--line:#dcd8f0;--bg:#fbfaff;--panel:#fff;--raised:#f1effc;--lime:#0071a8;--amber:#6a35d6;--fill:#5ad7ff;--on:#090a14}
+
+/* Headlines */
+html[data-theme=light] :is(.studio-home .v2-hero h1 em,.free-head h1 em){width:fit-content;background:var(--day-headline);background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+html[data-theme=light] .v2-cursor{background:#7c4dff}
+html[data-theme=light] .studio-home h2 em{color:var(--sec,var(--ct-lime))!important}
+
+/* Grounds: soft daylight versions of the lights behind the opening scene. */
+html[data-theme=light] .studio-home .v2-dark-top:before{background:radial-gradient(38% 60% at 90% 4%,#5ad7ff52,transparent 72%),radial-gradient(42% 62% at 22% 62%,#ff7ac345,transparent 72%),radial-gradient(40% 50% at 48% 100%,#9b7bff4a,transparent 72%),radial-gradient(#6a35d61f 1.2px,transparent 1.3px)!important;background-size:auto,auto,auto,28px 28px!important}
+html[data-theme=light] .studio-home :is(.v2-work,.v2-faq,.project-brief,.v2-contact,.capabilities,.v2-packages,.real-projects){background-color:transparent!important}
+
+html[data-theme=light] :is(.legal,body:has(.legal),html:has(.legal)){background:#fbfaff}
+html[data-theme=light] .p-page{--p-bg:#fbfaff;--p-card-2:#f6f4fe;--p-line:#dcd8f0;--p-ink:#17152b;--p-muted:#4f4d70;--p-cyan:#0071a8;--p-purple:#6a35d6;--p-green:#07775a;--p-pink:#bd1f78;background:radial-gradient(70% 420px at 90% 0,#5ad7ff47,transparent),radial-gradient(70% 460px at 5% 140px,#ff7ac336,transparent),var(--p-bg)}
+
+/* Opening scene */
+html[data-theme=light] .hb-editor{border-color:#c9bdf5;box-shadow:0 30px 70px -30px #5b36c966}
+html[data-theme=light] .hb-site{border-color:#e9b3d4;box-shadow:0 36px 80px -26px #b0308077}
+html[data-theme=light] .hb-toast{border-color:#07775a66;background:#fff;box-shadow:0 14px 34px -12px #07775a66}
+
+html:not([data-theme=light]){background:#0d0e1a}
+
+/* Main actions on every page, day and night: violet to rose with white text (the home page at night: neon.css). */
+html:root :is(.p-btn-primary,.studio .studio-main,.order-primary,.free-btn:not(.free-btn-ghost),.pn .pn-main .pn-icon){border-color:transparent;background:linear-gradient(100deg,#d13a8e,#7c4dff 75%);color:#fff!important;box-shadow:0 12px 28px -14px #7c4dffcc}
+html[data-theme=light] .studio-home :is(.v2-primary,.v2-header .v2-header-order,.dg-open,.brief-simple-send,.concept-cta:not(.concept-cta-secondary)),html[data-theme=light] .pn .pn-main .pn-icon{border-color:transparent!important;background:var(--day-action)!important;color:#fff!important;box-shadow:0 12px 28px -12px #7c4dffb3}
+html[data-theme=light] .studio-home :is(.v2-primary,.v2-header .v2-header-order,.dg-open,.brief-simple-send):hover{box-shadow:0 16px 36px -10px #7c4dff}
+
+/* Cards: each takes one colour, as at night. */
+html[data-theme=light] .studio-home :is(.real-project-card,.v2-package,.capability-card){--c:var(--ct-lime)}
+html[data-theme=light] .studio-home :is(.real-project-card:nth-child(2),.v2-package:nth-child(3),.capability-card:nth-child(4n+2)){--c:var(--sx-key)}
+html[data-theme=light] .studio-home :is(.v2-package:nth-child(1),.capability-card:nth-child(4n+3)){--c:var(--sx-str)}
+html[data-theme=light] .studio-home :is(.v2-package:nth-child(4),.capability-card:nth-child(4n+4)){--c:var(--sx-fn)}
+html[data-theme=light] .studio-home :is(.real-project-card,.v2-package,.capability-card):not(#x){border-color:color-mix(in srgb,var(--c) 34%,transparent)!important;background:radial-gradient(100% 60% at 100% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent),#fff!important;box-shadow:0 22px 44px -32px color-mix(in srgb,var(--c) 70%,transparent)!important}
+html[data-theme=light] .studio-home .v2-package :is(.v2-package-n,.v2-package-price strong,li svg){color:var(--c)!important}
+html[data-theme=light] .studio-home .v2-package-featured:not(#x){border:2px solid #7c4dff!important;box-shadow:0 30px 60px -30px #7c4dff99!important}
+html[data-theme=light] .studio-home .brief-simple-form{border-color:#cfc6f3;background:#fff;box-shadow:0 30px 70px -40px #5b36c980}
+html[data-theme=light] .fx-marquee-set span:nth-child(3n+2) i{color:var(--sx-key)}html[data-theme=light] .fx-marquee-set span:nth-child(3n) i{color:var(--sx-str)}

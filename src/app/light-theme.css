@@ -976,4 +976,3 @@ html[data-theme=light] .v2-package-price small{color:var(--ct-muted)!important}
 html[data-theme=light] .studio-home .v2-package-time{color:var(--ct-muted)!important}
 html[data-theme=light] .studio-home .v2-package-price strong{color:var(--sx-str)}
 html[data-theme=light] .studio-home .v2-package li svg{color:var(--sx-num)}
-html[data-theme=light]:not([data-theme=light]) body{background:var(--ct-bg)}
