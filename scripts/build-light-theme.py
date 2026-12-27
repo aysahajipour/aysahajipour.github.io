@@ -9,7 +9,7 @@ HEX=re.compile(r'#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b')
 RGB=re.compile(r'rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+%?)\s*)?\)')
 NAMED=re.compile(r'(?<![\w-])(white|black)(?![\w-])')
 FG={'color','border','border-color','border-top','border-bottom','border-left','border-right','border-top-color','border-bottom-color','border-left-color','border-right-color','border-inline-start','border-inline-end','border-block-start','border-block-end','border-inline-start-color','border-inline-end-color','outline','outline-color','fill','stroke','text-decoration-color','caret-color','column-rule','accent-color','-webkit-text-fill-color','-webkit-text-stroke','text-emphasis-color'}
-PTS=[(0,1.0),(0.08,1.0),(0.12,0.965),(0.22,0.86),(0.35,0.72),(0.58,0.42),(0.8,0.24),(0.93,0.14),(1,0.09)]
+PTS=[(0,1.0),(0.1,1.0),(0.14,0.972),(0.18,0.94),(0.26,0.86),(0.35,0.72),(0.58,0.42),(0.8,0.24),(0.93,0.14),(1,0.09)]
 def lmap(l):
     for (a,fa),(b,fb) in zip(PTS,PTS[1:]):
         if l<=b: return fa+(fb-fa)*(l-a)/(b-a)

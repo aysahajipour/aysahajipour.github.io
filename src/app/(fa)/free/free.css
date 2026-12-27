@@ -1,10 +1,10 @@
 /* Price, guides, cheat sheets, challenges and code share this look: the graphite and lime of the home page, day and night.
-   --lime is the readable accent for text and lines; --fill is the bright brand lime behind dark text (--on). */
-html:has(.free),body:has(.free){background:#0d1117}
+   --lime is the readable accent for text and lines; --fill is the neon brand cyan behind dark text (--on). */
+html:has(.free),body:has(.free){background:#13151d}
 html[data-theme=light]:has(.free),html[data-theme=light] body:has(.free){background:#fff}
-.free{--ink:#e6edf3;--muted:#a3adb8;--line:#30363d;--bg:#0d1117;--panel:#161b22;--raised:#1c2128;--lime:#a3e635;--amber:#f59e0b;--fill:#a3e635;--on:#0d1117;
+.free{--ink:#eceff8;--muted:#adb5cb;--line:#363c50;--bg:#13151d;--panel:#1b1e29;--raised:#242836;--lime:#2be4ff;--amber:#ff6ad5;--fill:#2be4ff;--on:#13151d;
   max-width:1120px;margin:0 auto;padding:22px 20px 80px;color:var(--ink);font-family:"Vazirmatn Variable",Vazirmatn,system-ui,sans-serif;line-height:1.9}
-html[data-theme=light] .free{--ink:#1e252b;--muted:#57606a;--line:#d0d7de;--bg:#fff;--panel:#f7f8fa;--raised:#eef1f4;--lime:#4d7c0f;--amber:#b45309}
+html[data-theme=light] .free{--ink:#1e252b;--muted:#57606a;--line:#d0d7de;--bg:#fff;--panel:#f7f8fa;--raised:#eef1f4;--lime:#0f6e7c;--amber:#b01e86}
 .free a{color:inherit}
 .free-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .free-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
@@ -80,3 +80,7 @@ html[data-theme=light] .free{--ink:#1e252b;--muted:#57606a;--line:#d0d7de;--bg:#
   .free-cta{margin-top:36px;padding:28px 18px;border-radius:22px}
   .free-cta-row .free-btn{flex:1 1 100%;min-height:48px}
 }
+
+/* Neon, as on the home page: only the headline and the ground behind it. */
+html:not([data-theme=light]) .free-head h1 em{background:linear-gradient(100deg,#ff6ad5,#a98bff 45%,var(--lime) 85%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px #a98bff66)}
+html:not([data-theme=light]) body:has(.free){background:radial-gradient(70% 420px at 85% 0,#2be4ff24,transparent),radial-gradient(70% 460px at 10% 120px,#ff3fc21f,transparent),#13151d}

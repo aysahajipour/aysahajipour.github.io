@@ -7,7 +7,7 @@
 .chl-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--raised);color:var(--lime);font-weight:900}
 .chl-link{display:inline-grid;place-items:center;min-width:44px;min-height:44px;margin-inline-start:auto;color:var(--muted);text-decoration:none;font-weight:900;font-size:1.2rem}
 .chl-card h2{font-size:1.2rem;margin:12px 0}
-.chl-code{border:1px solid var(--line);background:#0b0f14;color:#e6edf3;border-radius:16px;padding:16px 18px;margin:0 0 14px;overflow-x:auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.95rem;line-height:1.7;text-align:left;font-variant-ligatures:none}
+.chl-code{border:1px solid var(--line);background:#11131a;color:#e6edf3;border-radius:16px;padding:16px 18px;margin:0 0 14px;overflow-x:auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.95rem;line-height:1.7;text-align:left;font-variant-ligatures:none}
 .chl-opts{display:flex;flex-direction:column;gap:10px}
 .chl-opts button{font:inherit;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;cursor:pointer;text-align:start}
 .chl-opts button b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--raised);color:var(--ink);flex:none}
@@ -22,4 +22,4 @@
 .chl-reveal{min-height:44px;font:inherit;margin-top:12px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-weight:700}
 .chl-ans{margin-top:14px;border:1px solid var(--line);border-inline-start:3px solid var(--lime);background:var(--raised);border-radius:10px;padding:14px 16px}
 .chl-ans p{margin:6px 0 0;line-height:1.9}
-.chl-fix code{background:#0b0f14;color:#bef264;border-radius:8px;padding:2px 8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9rem;unicode-bidi:isolate;font-variant-ligatures:none}
+.chl-fix code{background:#11131a;color:#2be4ff;border-radius:8px;padding:2px 8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9rem;unicode-bidi:isolate;font-variant-ligatures:none}

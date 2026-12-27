@@ -21,7 +21,7 @@ export default function PixelCursor() {
     let x = -200;
     let y = -200;
     // Always the brand accent: lime on the dark theme, a deeper green on the light one.
-    const themeColor = () => document.documentElement.dataset.theme === "light" ? "#4D7C0F" : "#A3E635";
+    const themeColor = () => document.documentElement.dataset.theme === "light" ? "#0b6e99" : "#2be4ff";
     let color = themeColor();
     let enabled = window.localStorage.getItem("yeksel-pixel-enabled") !== "off";
     const trail: { x: number; y: number; time: number }[] = [];
