@@ -48,11 +48,17 @@
   async function download(token) {
     return fetch(SB_URL + "/storage/v1/object/authenticated/" + BUCKET + "/" + encodeURIComponent(file), {
       headers: { apikey: SB_KEY, Authorization: "Bearer " + token },
-      cache: "no-store",
     });
   }
 
-  function card(title, body, actions) {
+  /* This script runs before the page is parsed, so that the download starts at once; drawing waits for the body. */
+  const parsed = new Promise(done => {
+    if (document.readyState !== "loading") done();
+    else document.addEventListener("DOMContentLoaded", done, { once: true });
+  });
+
+  async function card(title, body, actions) {
+    await parsed;
     const box = document.querySelector(".demo-gate") || document.createElement("div");
     box.className = "demo-gate";
     box.setAttribute("role", "dialog");
@@ -74,12 +80,12 @@
   }
 
   function locked() {
-    if (inFrame) { document.documentElement.classList.remove("demo-loading"); return; }
+    if (inFrame) return document.documentElement.classList.remove("demo-loading");
     card(t[0], t[1], [[t[2], "/account/?signup=1&next=" + next, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
   }
 
   function failed() {
-    if (inFrame) { document.documentElement.classList.remove("demo-loading"); return; }
+    if (inFrame) return document.documentElement.classList.remove("demo-loading");
     card(t[6], t[7], [[t[8], location.pathname, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
   }
 
@@ -99,6 +105,7 @@
     }
     if (!res.ok) return failed();
     const html = await res.text();
+    await parsed;
     document.open();
     document.write(html);
     document.close();
