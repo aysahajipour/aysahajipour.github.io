@@ -143,7 +143,7 @@
 
   /* A one-time card that invites the visitor to order this design (not inside the home page preview). */
   function nudge() {
-    if (window.top !== window.self) return;
+    if (window.top !== window.self || document.documentElement.dataset.nudge === "off") return;
     try { if (sessionStorage.getItem("aisa-nudge")) return; } catch (e) { /* storage blocked */ }
     const parts = location.pathname.split("/");
     const slug = parts[parts.indexOf("showcase") + 1] || "";

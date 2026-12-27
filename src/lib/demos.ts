@@ -1,6 +1,6 @@
 /** The sample sites in public/showcase: what each one is for, in one plain sentence. The slug is also the id in the demo builder. */
 export const demos = [
-  { slug: "restaurant", name: "رستوران و کافه", does: "مشتری منو را می‌بیند و میز رزرو می‌کند." },
+  { slug: "restaurant", name: "رستوران و کافه", does: "مشتری غذا را در سینی می‌گذارد، سفارش می‌دهد و میزش را انتخاب می‌کند." },
   { slug: "clinic", name: "کلینیک و مطب", does: "بیمار پزشک را انتخاب می‌کند و نوبت می‌گیرد." },
   { slug: "shop", name: "فروشگاه", does: "مشتری محصول را می‌بیند و آنلاین می‌خرد." },
   { slug: "beauty", name: "سالن زیبایی", does: "مشتری خدمت و متخصص را انتخاب می‌کند و نوبت می‌گیرد." },

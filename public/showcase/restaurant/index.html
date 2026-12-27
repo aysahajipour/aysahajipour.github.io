@@ -1,369 +1,153 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-nudge="off">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ترنج | رستوران ایرانی در ولنجک تهران</title>
-  <meta name="description" content="ترنج؛ رستوران ایرانی در ولنجک تهران با کباب روی زغال بلوط، پلوهای زعفرانی و منظره‌ی شبانه‌ی شهر. منو را ببینید و میز رزرو کنید.">
-  <meta name="theme-color" content="#1f070c">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ترنج | رستوران ایرانی با سفارش و رزرو آنلاین</title>
+  <meta name="description" content="ترنج؛ غذا را ورق بزن، توی سینی بگذار، میزت را روی نقشه‌ی سالن انتخاب کن و آماده شدن سفارشت را زنده ببین.">
+  <meta name="theme-color" content="#0d0e1a">
   <meta name="robots" content="noindex">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ترنج | رستوران ایرانی در ولنجک تهران">
-  <meta property="og:description" content="ترنج؛ رستوران ایرانی در ولنجک تهران با کباب روی زغال بلوط، پلوهای زعفرانی و منظره‌ی شبانه‌ی شهر. منو را ببینید و میز رزرو کنید.">
-  <meta property="og:image" content="https://aysahajipour.github.io/demos/photo/restaurant-hero.webp">
-  <meta property="og:image:width" content="1600">
-  <meta property="og:image:height" content="900">
+  <meta property="og:title" content="ترنج | رستوران ایرانی با سفارش و رزرو آنلاین">
+  <meta property="og:description" content="غذا را ورق بزن، میزت را روی نقشه انتخاب کن و آماده شدن سفارشت را زنده ببین.">
+  <meta property="og:image" content="https://aysahajipour.github.io/opengraph-image.png">
   <meta property="og:locale" content="fa_IR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../fonts/aref-ruqaa-arabic-400.woff2" crossorigin>
-  <link rel="preload" as="image" href="../../demos/photo/restaurant-hero.webp" imagesrcset="../../demos/photo/restaurant-hero-800.webp 800w, ../../demos/photo/restaurant-hero-1100.webp 1100w, ../../demos/photo/restaurant-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw" fetchpriority="high">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f070c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f0b43c'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../fonts/aref-ruqaa.css">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="#top" aria-label="ترنج، بازگشت به بالای صفحه">ترنج</a>
-
-      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false">
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-        <span class="sr-only">باز و بسته کردن فهرست پیمایش</span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="فهرست اصلی">
-        <ul class="site-nav__list">
-          <li><a href="#story">داستان ما</a></li>
-          <li><a href="#menu">منوی غذا</a></li>
-          <li><a href="#hours">ساعت کار</a></li>
-          <li><a href="#contact">نشانی</a></li>
-          <li><a class="site-nav__cta" href="#reserve">رزرو میز</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="top">
+    <form class="sign" data-sign>
+      <label class="sr-only" for="sign-name">اسم رستوران؛ هر اسمی می‌خواهی بنویس</label>
+      <span class="sign__box">
+        <input id="sign-name" class="sign__name" value="ترنج" maxlength="18" autocomplete="off" enterkeyhint="done" spellcheck="false">
+        <svg class="sign__pen" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4L16.5 4.5a2 2 0 0 1 3 3L8 19Z"/></svg>
+      </span>
+      <span class="sign__tip" data-sign-tip aria-hidden="true">اسم رستوران خودت را بنویس</span>
+    </form>
+    <p class="open" data-open role="status"></p>
+    <button class="tray-btn" type="button" data-tray-open aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18M5 16a7 7 0 0 1 14 0M12 9V6.5M10 6.5h4M2.5 19.5h19"/></svg>
+      <span class="sr-only">سینی سفارش،</span><b data-count>۰</b><span class="sr-only">قلم</span>
+    </button>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <img
-        class="hero__img"
-        src="../../demos/photo/restaurant-hero.webp" srcset="../../demos/photo/restaurant-hero-800.webp 800w, ../../demos/photo/restaurant-hero-1100.webp 1100w, ../../demos/photo/restaurant-hero.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw"
-        width="1600"
-        height="900"
-        fetchpriority="high"
-        alt="عکس میز شام ایرانی با چلوکباب، چای و فانوس روشن کنار گل‌های سرخ">
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow">رستوران ایرانی در ولنجک تهران</p>
-          <h1 class="hero__title" id="hero-title">
-            <span class="hero__name">ترنج</span>
-            <span class="sr-only">رستوران ایرانی در ولنجک تهران</span>
-          </h1>
-          <p class="hero__lede">
-            سفره‌ی ایرانی با آتش زغال و زعفران قائنات،
-            در طبقه‌ی سوم ولنجک، رو به البرز.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#reserve">رزرو میز برای امشب</a>
-            <a class="btn btn--ghost" href="#menu">دیدن منو</a>
-          </div>
-          <p class="status" data-status data-state="unknown" role="status">
-            <span class="status__dot" aria-hidden="true"></span>
-            <span class="status__label" data-status-label>در حال بررسی ساعت کار</span>
-            <span class="status__detail" data-status-detail></span>
-          </p>
+    <section class="stage" data-stage aria-labelledby="dish-name">
+      <div class="cats" role="group" aria-label="بخش‌های منو" data-cats></div>
+
+      <div class="reel-wrap">
+        <button class="nav nav--prev" type="button" data-prev aria-label="غذای قبلی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="reel" data-reel tabindex="-1"></div>
+        <button class="nav nav--next" type="button" data-next aria-label="غذای بعدی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      </div>
+
+      <div class="say" data-say aria-live="polite">
+        <h1 class="say__name" id="dish-name" data-name></h1>
+        <p class="say__desc" data-desc></p>
+        <div class="say__buy">
+          <span class="say__price" data-price></span>
+          <button class="btn" type="button" data-add>بگذار توی سینی</button>
         </div>
+      </div>
+
+      <div class="chef" data-chef>
+        <img class="chef__img" src="../../toons/restaurant-0.webp" width="692" height="756" alt="آشپز رستوران با سبیل فرخورده">
+        <div class="bubble" data-bubble aria-live="polite"><p data-line></p><button class="bubble__add" type="button" data-pair hidden></button></div>
+      </div>
+      <p class="hint">ورق بزن و روی بشقاب بزن تا برود توی سینی</p>
+    </section>
+
+    <section class="hall" id="table" aria-labelledby="hall-title">
+      <div class="wrap hall__grid">
+        <div class="hall__side">
+          <h2 class="title" id="hall-title">میزت را خودت انتخاب کن</h2>
+          <p class="lead">روز و ساعت را بزن؛ میزهای خالی روشن می‌شوند.</p>
+          <div class="pick"><span class="pick__label" id="l-day">روز</span><div class="seg" role="radiogroup" aria-labelledby="l-day" data-days></div></div>
+          <div class="pick"><span class="pick__label" id="l-time">ساعت</span><div class="seg" role="radiogroup" aria-labelledby="l-time" data-times></div></div>
+          <div class="pick"><span class="pick__label" id="l-guests">چند نفرید؟</span>
+            <div class="step" role="group" aria-labelledby="l-guests"><button type="button" data-guest="1" aria-label="یک نفر بیشتر">+</button><output data-guests aria-live="polite">۲</output><button type="button" data-guest="-1" aria-label="یک نفر کمتر">−</button></div>
+          </div>
+        </div>
+
+        <div class="room" data-room role="group" aria-label="نقشه‌ی سالن">
+          <div class="room__window" aria-hidden="true"><i class="moon"></i><svg viewBox="0 0 400 44" preserveAspectRatio="none"><path d="M0 44V30l40-14 34 12 46-22 52 24 38-12 44 16 46-24 54 22 46-10v22Z"/></svg><span>پنجره رو به البرز</span></div>
+          <div class="room__pass" aria-hidden="true"><span>آشپزخانه‌ی باز</span></div>
+        </div>
+
+        <form class="book" data-book>
+          <p class="book__line" data-book-line aria-live="polite"></p>
+          <button class="btn" type="submit" data-book-go disabled>رزرو همین میز</button>
+        </form>
       </div>
     </section>
 
-    <section class="story" id="story" aria-labelledby="story-title">
-      <div class="container story__grid">
-        <figure class="story__figure">
-          <img loading="lazy"
-            class="story__img"
-            src="../../demos/photo/restaurant-2.webp" srcset="../../demos/photo/restaurant-2-800.webp 800w, ../../demos/photo/restaurant-2.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 70vw"
-            width="1200"
-            height="900"
-            decoding="async"
-            alt="عکس سالن گرم رستوران با طاق‌های آجری، کاشی آبی و صندلی‌های زرشکی">
-        </figure>
-
-        <div class="story__copy">
-          <p class="eyebrow">داستان ما</p>
-          <h2 class="section-title" id="story-title">آتش، زعفران و کمی صبر</h2>
-          <p>
-            ترنج را دو سال پیش در ولنجک باز کردیم، با یک ایده‌ی ساده:
-            غذای خانگی ایران، با دقت آشپزخانه‌ای که به تک‌تک بشقاب‌ها فکر می‌کند.
-            کباب‌ها روی زغال بلوط می‌پزند و برنج از شب قبل خیس می‌خورد.
-          </p>
-          <blockquote class="story__quote">
-            <p>«ما چیزی اختراع نکردیم؛ فقط آهسته‌تر پختیم.»</p>
-            <footer>نیما سپهری، سرآشپز</footer>
-          </blockquote>
-          <dl class="facts">
-            <div class="facts__item">
-              <dt>زغال بلوط</dt>
-              <dd>کباب‌ها روی آتش واقعی می‌پزند، نه گریل برقی.</dd>
-            </div>
-            <div class="facts__item">
-              <dt>برنج طارم</dt>
-              <dd>دوازده ساعت خیس‌خورده و دم‌کشیده در دیگ مسی.</dd>
-            </div>
-            <div class="facts__item">
-              <dt>چهل و دو صندلی</dt>
-              <dd>تالار کوچک و آشپزخانه‌ی باز؛ همه‌چیز در دید شماست.</dd>
-            </div>
-          </dl>
+    <section class="find" aria-labelledby="find-title">
+      <div class="wrap find__grid">
+        <div>
+          <h2 class="title" id="find-title">کجاییم؟</h2>
+          <p class="lead">تهران، ولنجک، خیابان دانشجو، پلاک ۱۴، طبقه‌ی سوم. پارکینگ مهمان داریم.</p>
         </div>
+        <dl class="times">
+          <div><dt>شنبه تا چهارشنبه</dt><dd>۱۲ تا ۲۳</dd></div>
+          <div><dt>پنجشنبه و جمعه</dt><dd>۱۲ تا ۲۴</dd></div>
+        </dl>
+        <a class="btn btn--line" href="tel:+982122001234">تماس با رستوران</a>
       </div>
-    </section>
-
-    <section class="menu" id="menu" aria-labelledby="menu-title">
-      <div class="container">
-        <div class="menu__head">
-          <p class="eyebrow">سفره‌ی امشب</p>
-          <h2 class="section-title" id="menu-title">منوی ترنج</h2>
-          <p class="menu__note">قیمت‌ها به تومان و با مالیات است. اگر حساسیت غذایی دارید، پیش از سفارش به گارسون بگویید.</p>
-        </div>
-
-        <div class="tabs" data-tabs>
-          <div class="tabs__list" role="tablist" aria-label="دسته‌های منو" data-tablist></div>
-          <div class="tabs__panels" data-panels>
-            <div class="skeleton" data-skeleton aria-hidden="true">
-              <span class="skeleton__card"></span>
-              <span class="skeleton__line"></span><span class="skeleton__line"></span>
-              <span class="skeleton__line"></span><span class="skeleton__line"></span>
-            </div>
-          </div>
-        </div>
-        <noscript><p class="menu__note">برای دیدن منو، جاوااسکریپت را فعال کنید یا با رستوران تماس بگیرید.</p></noscript>
-      </div>
-    </section>
-
-    <section class="hours" id="hours" aria-labelledby="hours-title">
-      <div class="container hours__grid">
-        <figure class="hours__figure">
-          <img loading="lazy"
-            class="hours__img"
-            src="../../demos/photo/restaurant-3.webp" srcset="../../demos/photo/restaurant-3-800.webp 800w, ../../demos/photo/restaurant-3.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 92vw, 48vw"
-            width="1200"
-            height="900"
-            decoding="async"
-            alt="عکس بشقاب خورش فسنجان با پلو زعفرانی، انار و گردو">
-          <figcaption class="hours__caption">
-            <span class="hours__caption-kicker">پیشنهاد این فصل</span>
-            فسنجان گیلانی با پلوی زعفرانی، دانه‌ی انار و گردوی تازه؛ هر شب از ساعت ۱۸:۳۰.
-          </figcaption>
-        </figure>
-
-        <div class="hours__copy">
-          <p class="eyebrow">ساعت کار</p>
-          <h2 class="section-title" id="hours-title">ساعت پذیرایی</h2>
-          <p class="status status--large" data-status data-state="unknown" role="status">
-            <span class="status__dot" aria-hidden="true"></span>
-            <span class="status__label" data-status-label>در حال بررسی ساعت کار</span>
-            <span class="status__detail" data-status-detail></span>
-          </p>
-          <table class="hours__table">
-            <caption class="sr-only">ساعت کار رستوران به وقت تهران</caption>
-            <thead class="sr-only">
-              <tr><th scope="col">روز</th><th scope="col">ساعت</th></tr>
-            </thead>
-            <tbody data-hours></tbody>
-          </table>
-          <p class="hours__foot">ساعت‌ها به وقت تهران است. آخرین سفارش یک ساعت پیش از بستن ثبت می‌شود.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="reserve" id="reserve" aria-labelledby="reserve-title">
-      <div class="container reserve__grid">
-        <aside class="reserve__intro" aria-label="درباره‌ی رزرو">
-          <div class="reserve__sticky">
-            <p class="eyebrow">رزرو آنلاین</p>
-            <h2 class="section-title" id="reserve-title">یک میز برای شما نگه می‌داریم</h2>
-            <p class="reserve__lede">روز، تعداد نفرات و ساعت را انتخاب کنید؛ تأیید رزرو را تا چند دقیقه‌ی بعد پیامک می‌کنیم.</p>
-
-            <figure class="reserve__figure">
-              <img loading="lazy" src="../../demos/photo/restaurant-2.webp" srcset="../../demos/photo/restaurant-2-800.webp 800w, ../../demos/photo/restaurant-2.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 92vw, 32vw" width="1200" height="900" decoding="async" alt="عکس تالار ترنج با طاق‌های آجری و فانوس‌های روشن">
-              <figcaption>تالار اصلی، چهل و دو صندلی زیر طاق‌های آجری</figcaption>
-            </figure>
-
-            <ul class="expect" aria-label="آنچه انتظارش را دارید">
-              <li class="expect__item">
-                <svg class="expect__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-                <div><strong>میز تا ۱۵ دقیقه نگه داشته می‌شود</strong><span>اگر دیرتر می‌رسید، فقط یک پیام بدهید.</span></div>
-              </li>
-              <li class="expect__item">
-                <svg class="expect__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/></svg>
-                <div><strong>منظره‌ی البرز از میزهای کنار پنجره</strong><span>در یادداشت بنویسید تا اولویت بدهیم.</span></div>
-              </li>
-              <li class="expect__item">
-                <svg class="expect__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
-                <div><strong>تولد و سالگرد</strong><span>دسر و شمع با ما؛ کافی است مناسبت را بگویید.</span></div>
-              </li>
-            </ul>
-
-            <p class="reserve__aside">
-              گروه بیش از دوازده نفر یا مراسم خصوصی؟
-              <a href="tel:+982122001234" class="num" dir="ltr">۰۲۱ ۲۲۰۰ ۱۲۳۴</a>
-            </p>
-          </div>
-        </aside>
-
-        <div class="booking">
-          <form class="booking__form" id="booking-form" novalidate>
-            <div class="booking__step">
-              <span class="booking__step-num" aria-hidden="true">۱</span>
-              <p class="booking__step-title">زمان و نفرات</p>
-            </div>
-
-            <fieldset class="field days" aria-describedby="b-date-hint b-date-error">
-              <legend class="field__label">روز</legend>
-              <div class="days__wrap">
-                <div class="days__strip" data-days></div>
-              </div>
-              <p class="field__hint" id="b-date-hint" data-date-hint></p>
-              <p class="field__error" id="b-date-error" data-error="date" hidden></p>
-            </fieldset>
-
-            <div class="field field--guests">
-              <span class="field__label" id="b-guests-label">تعداد نفرات</span>
-              <div class="stepper" role="group" aria-labelledby="b-guests-label">
-                <button class="stepper__btn" type="button" data-step="1" aria-label="اضافه کردن یک نفر">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                </button>
-                <output class="stepper__value num" id="b-guests" for="b-guests-label" aria-live="polite" data-guests>۲ نفر</output>
-                <button class="stepper__btn" type="button" data-step="-1" aria-label="کم کردن یک نفر">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <fieldset class="field slots" aria-describedby="b-time-error">
-              <legend class="field__label">ساعت</legend>
-              <div class="slots__groups" data-slots></div>
-              <p class="field__error" id="b-time-error" data-error="time" hidden></p>
-            </fieldset>
-
-            <div class="booking__step">
-              <span class="booking__step-num" aria-hidden="true">۲</span>
-              <p class="booking__step-title">اطلاعات تماس</p>
-            </div>
-
-            <div class="field">
-              <label class="field__label" for="b-name">نام و نام خانوادگی</label>
-              <input class="field__input" id="b-name" name="name" type="text" autocomplete="name" placeholder="مثلاً سارا احمدی" required aria-describedby="b-name-error">
-              <p class="field__error" id="b-name-error" data-error="name" hidden></p>
-            </div>
-
-            <div class="field">
-              <label class="field__label" for="b-phone">شماره‌ی موبایل</label>
-              <input class="field__input num" id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" required aria-describedby="b-phone-error">
-              <p class="field__error" id="b-phone-error" data-error="phone" hidden></p>
-            </div>
-
-            <div class="field field--wide">
-              <label class="field__label" for="b-note">مناسبت یا ملاحظات <span class="field__opt">(اختیاری)</span></label>
-              <textarea class="field__input" id="b-note" name="note" rows="3" placeholder="تولد، سالگرد، میز کنار پنجره، صندلی کودک…"></textarea>
-            </div>
-
-            <div class="booking__foot">
-              <p class="booking__summary-line" data-live-summary aria-live="polite"></p>
-              <button class="btn btn--primary booking__submit" type="submit">ثبت رزرو</button>
-            </div>
-          </form>
-
-          <div class="booking__done" data-done hidden>
-            <span class="booking__done-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-            </span>
-            <h3 class="booking__done-title" tabindex="-1" data-done-title>رزرو نمایشی ثبت شد</h3>
-            <p data-done-text></p>
-            <dl class="booking__summary" data-done-summary></dl>
-            <button class="btn btn--ghost" type="button" data-reset>ثبت رزرو دیگر</button>
-          </div>
-        </div>
-      </div>
+      <p class="wrap fine">نمونه‌ی نمایشی است؛ نام، نشانی، شماره و قیمت‌ها فرضی‌اند و چیزی واقعاً سفارش داده نمی‌شود.</p>
     </section>
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="container site-footer__grid">
-      <div class="site-footer__brand">
-        <p class="site-footer__logo">ترنج</p>
-        <p>سفره‌ی ایرانی با آتش زغال و زعفران قائنات؛ ولنجک، تهران.</p>
-        <ul class="social" aria-label="شبکه‌های اجتماعی">
-          <li><a href="#contact" aria-label="اینستاگرام ترنج"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a></li>
-          <li><a href="#contact" aria-label="تلگرام ترنج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5 3.8 11.1c-.8.3-.8 1.4.1 1.6l4.3 1.2 1.6 5c.2.7 1.1.9 1.6.3l2.4-2.5 4.3 3.1c.6.4 1.4.1 1.6-.6l2.8-12.5c.2-.9-.7-1.6-1.6-1.2Z"/><path d="m8.2 13.9 8.3-5.6"/></svg></a></li>
-          <li><a href="#contact" aria-label="واتس‌اپ ترنج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2Z"/></svg></a></li>
-        </ul>
-      </div>
+  <div class="bar" data-bar hidden>
+    <button class="bar__btn" type="button" data-tray-open aria-haspopup="dialog"><span class="bar__pics" data-bar-pics aria-hidden="true"></span><span class="bar__sum" data-bar-sum></span><b>دیدن سینی</b></button>
+  </div>
 
-      <div class="site-footer__col">
-        <h2 class="site-footer__title">نشانی و تماس</h2>
-        <address class="site-footer__address">
-          <p>تهران، ولنجک، خیابان دانشجو، پلاک ۱۴، طبقه‌ی سوم</p>
-          <p><a class="num" dir="ltr" href="tel:+982122001234">۰۲۱ ۲۲۰۰ ۱۲۳۴</a></p>
-          <p>واتس‌اپ رزرو: <a class="num" dir="ltr" href="tel:+989122201234">۰۹۱۲ ۲۲۰ ۱۲۳۴</a></p>
-        </address>
-        <p class="site-footer__note">پارکینگ مهمان در زیرزمین. ورود با ویلچر از ورودی شرقی.</p>
-      </div>
-
-      <div class="site-footer__col">
-        <h2 class="site-footer__title">ساعت پذیرایی</h2>
-        <dl class="site-footer__hours">
-          <div><dt>شنبه تا چهارشنبه</dt><dd class="num">ناهار ۱۲ تا ۱۶، شام ۱۸:۳۰ تا ۲۳</dd></div>
-          <div><dt>پنجشنبه</dt><dd class="num">ناهار ۱۲ تا ۱۶، شام ۱۸:۳۰ تا ۲۴</dd></div>
-          <div><dt>جمعه</dt><dd class="num">یکسره ۱۲:۳۰ تا ۲۴</dd></div>
-        </dl>
-        <a class="site-footer__cta" href="#reserve">رزرو میز ←</a>
-      </div>
-
-      <div class="site-footer__col">
-        <h2 class="site-footer__title">مسیر</h2>
-        <figure class="map">
-          <svg class="map__svg" viewBox="0 0 280 180" role="img" aria-label="نقشه‌ی ساده‌ی مسیر ترنج در ولنجک">
-            <defs>
-              <linearGradient id="map-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e0b12"/><stop offset="1" stop-color="#1a0609"/></linearGradient>
-              <radialGradient id="map-glow" cx=".62" cy=".46" r=".35"><stop offset="0" stop-color="#f0b43c" stop-opacity=".35"/><stop offset="1" stop-color="#f0b43c" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect width="280" height="180" fill="url(#map-bg)"/>
-            <path d="M0 150 C 60 120 90 140 140 110 S 230 70 280 40" fill="none" stroke="#5a2a2f" stroke-width="10" stroke-linecap="round"/>
-            <path d="M0 150 C 60 120 90 140 140 110 S 230 70 280 40" fill="none" stroke="#7d4a3f" stroke-width="1.5" stroke-dasharray="6 6"/>
-            <path d="M60 0 L 110 180" stroke="#4a1c22" stroke-width="7"/>
-            <path d="M175 0 C 170 60 180 120 210 180" fill="none" stroke="#4a1c22" stroke-width="7"/>
-            <path d="M0 60 L 280 95" stroke="#3d141a" stroke-width="5"/>
-            <path d="M220 0 C 240 30 250 30 280 20 L 280 0Z" fill="#2f3a2a" opacity=".8"/>
-            <circle cx="40" cy="40" r="18" fill="#2f3a2a" opacity=".6"/>
-            <circle cx="250" cy="150" r="22" fill="#2f3a2a" opacity=".5"/>
-            <rect width="280" height="180" fill="url(#map-glow)"/>
-            <g transform="translate(174 86)">
-              <ellipse cx="0" cy="18" rx="9" ry="3" fill="#000" opacity=".35"/>
-              <path d="M0 18 C -4 10 -12 4 -12 -4 a12 12 0 0 1 24 0 c0 8 -8 14 -12 22Z" fill="#f0b43c"/>
-              <circle cx="0" cy="-4" r="4.5" fill="#2b0a11"/>
-            </g>
-            <rect x="142" y="40" width="64" height="26" rx="13" fill="#f7ecd9"/>
-            <text x="174" y="58.5" fill="#2b0a11" font-size="15" font-weight="700" font-family="Vazirmatn, sans-serif" text-anchor="middle">ترنج</text>
-            <text x="236" y="116" text-anchor="middle" fill="#c4a9a2" font-size="15" font-family="Vazirmatn, sans-serif" direction="rtl">خ. دانشجو</text>
-            <text x="92" y="150" text-anchor="middle" fill="#c4a9a2" font-size="15" font-family="Vazirmatn, sans-serif" direction="rtl">بزرگراه ولنجک</text>
-          </svg>
-          <figcaption>۵ دقیقه از میدان ولنجک، کنار پارک دانشجو</figcaption>
-        </figure>
-      </div>
+  <dialog class="sheet" data-tray aria-labelledby="tray-title">
+    <div class="sheet__head"><h2 class="title" id="tray-title">سینی تو</h2><button class="x" type="button" data-close aria-label="بستن">×</button></div>
+    <ul class="lines" data-lines></ul>
+    <p class="sheet__empty" data-empty>هنوز خالی است. یک غذا انتخاب کن تا آشپز دست‌به‌کار شود.</p>
+    <div class="sheet__foot" data-foot>
+      <div class="seg" role="radiogroup" aria-label="چطور برسد؟" data-modes></div>
+      <dl class="sums"><div data-fee-row><dt>پیک</dt><dd data-fee></dd></div><div class="sums__all"><dt>جمع</dt><dd data-total></dd></div></dl>
+      <button class="btn btn--wide" type="button" data-order>سفارش بده</button>
     </div>
-    <div class="container site-footer__legal">
-      <p>© ۱۴۰۵ ترنج. همه‌ی حقوق محفوظ است.</p>
-      <p>نمونه‌ی نمایشی؛ نام، نشانی و شماره‌ها فرضی‌اند.</p>
+  </dialog>
+
+  <dialog class="live" data-live aria-labelledby="live-title">
+    <button class="x" type="button" data-close aria-label="بستن">×</button>
+    <div class="live__scene" data-scene aria-hidden="true">
+      <div class="street"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <img class="act act--cook" data-act="cook" alt="" width="700" height="700">
+      <img class="act act--go" data-act="go" alt="" width="700" height="700">
+      <img class="act act--done" data-act="done" alt="" width="700" height="700">
     </div>
-  </footer>
+    <div class="live__info">
+      <h2 class="title" id="live-title" data-live-title aria-live="polite"></h2>
+      <p class="lead" data-live-text></p>
+      <ol class="path" data-path></ol>
+      <div class="owner" data-owner>
+        <p class="owner__cap">هم‌زمان، روی گوشی صاحب رستوران</p>
+        <div class="owner__card"><span class="owner__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15ZM10 21h4"/></svg></span><div><strong data-owner-title></strong><p data-owner-text></p></div><b data-owner-state>پذیرفته شد</b></div>
+      </div>
+      <a class="btn btn--wide live__cta" href="../../#project-brief" data-cta hidden>این را برای رستوران خودم می‌خواهم</a>
+    </div>
+  </dialog>
+
+  <dialog class="ticket" data-ticket aria-labelledby="ticket-title">
+    <button class="x" type="button" data-close aria-label="بستن">×</button>
+    <img class="ticket__chef" data-ticket-chef alt="" width="400" height="400">
+    <h2 class="title" id="ticket-title">میزت آماده است</h2>
+    <dl class="ticket__rows" data-ticket-rows></dl>
+    <p class="fine">در سایت واقعی، اسم و موبایل پرسیده می‌شود و پیامک تأیید می‌رود.</p>
+    <a class="btn btn--wide" href="../../#project-brief">این را برای رستوران خودم می‌خواهم</a>
+  </dialog>
 
   <script src="../base.js"></script>
   <script src="app.js"></script>
