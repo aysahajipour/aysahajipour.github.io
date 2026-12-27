@@ -65,10 +65,10 @@ const stayDate = (days: number) => new Intl.DateTimeFormat("fa-IR-u-ca-persian",
 
 function BookingBar({ business, city, action }: { business: Business; city: string; action: string }) {
   const fields: [string, string, typeof Search][] =
-    business === "realestate" ? [["نوع معامله", "خرید", ChevronDown], ["منطقه", city || "همهٔ مناطق", ChevronDown], ["نوع ملک", "آپارتمان", ChevronDown]]
+    business === "realestate" ? [["نوع معامله", "خرید", ChevronDown], ["منطقه", city || "همه‌ی مناطق", ChevronDown], ["نوع ملک", "آپارتمان", ChevronDown]]
     : business === "hotel" ? [["ورود", stayDate(7), CalendarDays], ["خروج", stayDate(10), CalendarDays], ["مهمان", "۲ نفر", Users]]
     : business === "restaurant" ? [["تاریخ", "امشب", CalendarDays], ["ساعت", "۲۰:۳۰", ChevronDown], ["نفرات", "۴ نفر", Users]]
-    : business === "clinic" ? [["تخصص", "پوست و مو", ChevronDown], ["پزشک", "همهٔ پزشکان", ChevronDown], ["زمان", "نزدیک‌ترین", CalendarDays]]
+    : business === "clinic" ? [["تخصص", "پوست و مو", ChevronDown], ["پزشک", "همه‌ی پزشکان", ChevronDown], ["زمان", "نزدیک‌ترین", CalendarDays]]
     : business === "shop" ? [["دسته", "مراقبت پوست", ChevronDown], ["نوع پوست", "همه", ChevronDown], ["مرتب‌سازی", "پرفروش", ChevronDown]]
     : business === "beauty" ? [["خدمت", "رنگ و لایت", ChevronDown], ["متخصص", "فرقی ندارد", ChevronDown], ["روز", "پنجشنبه", CalendarDays]]
     : business === "law" ? [["موضوع", "ملکی", ChevronDown], ["نوع جلسه", "آنلاین", ChevronDown], ["زمان", "نزدیک‌ترین", CalendarDays]]
@@ -129,7 +129,7 @@ export default function SitePreview({ config }: { config: PreviewConfig }) {
     </section>
 
     <section className="sp-section sp-items-section">
-      <div className="sp-section-head sp-row"><h3>{c.itemsTitle}</h3><span className="sp-link">مشاهدهٔ همه <ArrowUpLeft size={14} /></span></div>
+      <div className="sp-section-head sp-row"><h3>{c.itemsTitle}</h3><span className="sp-link">مشاهده‌ی همه <ArrowUpLeft size={14} /></span></div>
       <div className="sp-items">{c.items.map((item, i) => { const img = [others[0], others[1], hero][i] || hero; return <div key={item.title} className="sp-item"><Photo src={img.src} position={img.position} lazy /><div><small>{item.meta}</small><strong>{item.title}</strong><span>{item.price}</span></div></div>; })}</div>
     </section>
 

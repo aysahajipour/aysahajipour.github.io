@@ -35,9 +35,9 @@ const emptyTexts: Texts = { brand: "", headline: "", subline: "", cta: "", city:
 const textFields: { key: Exclude<keyof Texts, "brand">; label: string; max: number; multiline?: boolean }[] = [
   { key: "headline", label: "تیتر اصلی", max: 60 },
   { key: "subline", label: "توضیح زیر تیتر", max: 160, multiline: true },
-  { key: "cta", label: "متن دکمهٔ اصلی", max: 24 },
+  { key: "cta", label: "متن دکمه‌ی اصلی", max: 24 },
   { key: "city", label: "شهر یا محله", max: 30 },
-  { key: "phone", label: "شمارهٔ تماس نمایشی", max: 20 },
+  { key: "phone", label: "شماره‌ی تماس نمایشی", max: 20 },
 ];
 
 export default function DemoBuilder() {

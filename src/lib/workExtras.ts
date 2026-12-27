@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
  * in projects.ts / the dictionaries (built, seo, problem); nothing here is new information.
  */
 export const workUi: Record<Locale, { kicker: string; live: string; problem: string; built: string; decisions: string; stack: string; seo: string; outcomes: string; timeline: string; decisionsTitle: string; midA: string; midB: string; midCta: string }> = {
-  fa: { kicker: "مطالعهٔ موردی", live: "در حال اجرا", problem: "مسئله", built: "آنچه ساختم", decisions: "تصمیم‌های کلیدی", stack: "فناوری‌ها", seo: "جست‌وجو و رشد", outcomes: "نتیجه‌ها", timeline: "بازهٔ زمانی", decisionsTitle: "— تصمیم‌های کلیدی", midA: "پروژه‌ات به چیزی شبیه این نیاز دارد؟", midB: "فرم کوتاه را پر کن؛ ظرف ۲۴ ساعت جواب می‌دهم.", midCta: "شروع پروژه" },
+  fa: { kicker: "مطالعه‌ی موردی", live: "در حال اجرا", problem: "مسئله", built: "آنچه ساختم", decisions: "تصمیم‌های کلیدی", stack: "فناوری‌ها", seo: "جست‌وجو و رشد", outcomes: "نتیجه‌ها", timeline: "بازه‌ی زمانی", decisionsTitle: "— تصمیم‌های کلیدی", midA: "پروژه‌ات به چیزی شبیه این نیاز دارد؟", midB: "فرم کوتاه را پر کن؛ ظرف ۲۴ ساعت جواب می‌دهم.", midCta: "شروع پروژه" },
   en: { kicker: "CASE STUDY", live: "IN PRODUCTION", problem: "THE PROBLEM", built: "WHAT I BUILT", decisions: "KEY DECISIONS", stack: "STACK", seo: "SEARCH & GROWTH", outcomes: "OUTCOMES", timeline: "Timeline", decisionsTitle: "— Key decisions", midA: "Does your project need something like this?", midB: "Fill in the short brief and I’ll reply within 24 hours.", midCta: "Start a project" },
   fr: { kicker: "ÉTUDE DE CAS", live: "EN PRODUCTION", problem: "LE PROBLÈME", built: "CE QUE J’AI CONSTRUIT", decisions: "CHOIX CLÉS", stack: "TECHNOLOGIES", seo: "RECHERCHE ET CROISSANCE", outcomes: "RÉSULTATS", timeline: "Période", decisionsTitle: "— Choix clés", midA: "Votre projet a besoin de quelque chose de ce genre ?", midB: "Remplissez le court formulaire : réponse sous 24 heures.", midCta: "Lancer un projet" },
   ar: { kicker: "دراسة حالة", live: "قيد التشغيل", problem: "المشكلة", built: "ما الذي بنيته", decisions: "قرارات أساسية", stack: "التقنيات", seo: "البحث والنمو", outcomes: "النتائج", timeline: "الفترة الزمنية", decisionsTitle: "— قرارات أساسية", midA: "هل يحتاج مشروعك إلى شيء مشابه؟", midB: "املأ النموذج القصير وسأرد خلال 24 ساعة.", midCta: "ابدأ مشروعًا" },
@@ -16,7 +16,7 @@ export const workDecisions: Record<string, Record<Locale, string[]>> = {
     fa: [
       "رندر سمت سرور، تا موتور جست‌وجو متن کامل، محصولات و لینک‌ها را بدون اجرای جاوااسکریپت ببیند.",
       "پرداخت امانی: مبلغ تا تأیید دریافت کالا نگه داشته می‌شود؛ اعتماد بخشی از خود فرایند است.",
-      "ترجمهٔ خودکار با هوش مصنوعی همراه با اعتبارسنجی خروجی و پیگیری خطا، نه خروجی خام ماشین.",
+      "ترجمه‌ی خودکار با هوش مصنوعی همراه با اعتبارسنجی خروجی و پیگیری خطا، نه خروجی خام ماشین.",
     ],
     en: [
       "Server-side rendering, so search engines see the full text, products and links without running JavaScript.",

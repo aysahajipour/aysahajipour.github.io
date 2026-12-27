@@ -29,7 +29,7 @@ export default function ProfileForm({ api, profile, onSaved }: { api: Backend; p
     e.preventDefault();
     if (name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ نویسه).");
     const cleanPhone = normalizeDigits(phone.trim()).replace(/[\s-]/g, "");
-    if (!phoneOk(cleanPhone)) return invalid("phone", "شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
+    if (!phoneOk(cleanPhone)) return invalid("phone", "شماره‌ی موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
     setBusy(true);
     try { await api.updateProfile({ full_name: name.trim(), phone: cleanPhone }); setPhone(cleanPhone); setMsg({ ok: true, text: "ذخیره شد.", at: "info" }); onSaved(); }
     catch (err) { setMsg({ ok: false, text: errorMessage(err), at: "info" }); }

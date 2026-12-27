@@ -7,9 +7,9 @@ import "./protected-stage.css";
 type Reason = "away" | "capture" | "print" | "tamper";
 
 const messages: Record<Reason, { title: string; text: string }> = {
-  away: { title: "پیش‌نمایش موقتاً پنهان شد", text: "وقتی صفحه از دید خارج می‌شود، دمو پنهان می‌ماند. برای ادامهٔ ویرایش روی صفحه کلیک کنید." },
-  capture: { title: "این دمو برای ثبت تصویر نیست", text: "پیش‌نمایش فقط برای دیدن و آزمودن است. نسخهٔ کامل و بدون نشان، پس از سفارش ساخته و تحویل می‌شود." },
-  print: { title: "چاپ و ذخیرهٔ دمو در دسترس نیست", text: "اگر این طرح را دوست دارید، همین تنظیمات را برای ساخت سایت واقعی بفرستید." },
+  away: { title: "پیش‌نمایش موقتاً پنهان شد", text: "وقتی صفحه از دید خارج می‌شود، دمو پنهان می‌ماند. برای ادامه‌ی ویرایش روی صفحه کلیک کنید." },
+  capture: { title: "این دمو برای ثبت تصویر نیست", text: "پیش‌نمایش فقط برای دیدن و آزمودن است. نسخه‌ی کامل و بدون نشان، پس از سفارش ساخته و تحویل می‌شود." },
+  print: { title: "چاپ و ذخیره‌ی دمو در دسترس نیست", text: "اگر این طرح را دوست دارید، همین تنظیمات را برای ساخت سایت واقعی بفرستید." },
   tamper: { title: "نشان پیش‌نمایش تغییر کرده است", text: "پیش‌نمایش بدون نشان استودیو نمایش داده نمی‌شود. صفحه را دوباره بارگذاری کنید." },
 };
 
@@ -141,7 +141,7 @@ export default function ProtectedStage({ brand, device, children }: { brand: str
     <div className="ps-frame">
       <div className="ps-chrome" aria-hidden="true"><span className="ps-dots"><i /><i /><i /></span><span className="ps-url"><ShieldCheck size={12} /> {brand ? `${brand} · ` : ""}پیش‌نمایش</span></div>
       <div className="ps-viewport">
-        <div className="ps-scroll" tabIndex={0} aria-label="پیش‌نمایش زندهٔ سایت">
+        <div className="ps-scroll" tabIndex={0} aria-label="پیش‌نمایش زنده‌ی سایت">
           <div className="ps-content">{children}</div>
         </div>
         <div ref={markRef} className="ps-mark" aria-hidden="true" style={tile ? { backgroundImage: `url("${tile}")` } : undefined} />
