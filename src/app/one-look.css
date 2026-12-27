@@ -56,3 +56,54 @@ html:root .p-logo .p-logo-mark span{all:unset}
 /* Bars in the colour of their status; on phones the open section is marked below, not at the side. */
 html:root .p-bars em.p-status-new{color:var(--p-pink)}html:root .p-bars em.p-status-reviewing{color:var(--p-yellow)}html:root .p-bars em.p-status-quoted{color:var(--p-purple)}html:root .p-bars em.p-status-delivered{color:var(--p-green)}html:root .p-bars em.p-status-cancelled{color:var(--p-muted)}
 @media(max-width:640px){html:root .p-side button.on{box-shadow:inset 0 -3px 0 var(--p-purple)}}
+
+/* ---- Shared finish: touch sizes, small text, one shape for buttons ---- */
+html:root .theme-toggle{width:44px;height:44px}
+@media(max-width:1023px){html:root .studio-home .v2-header-actions :is(.mm-trigger,.lang-switch>summary,.theme-toggle,.v2-header-account){height:44px!important;min-height:44px!important;min-width:44px}}
+html:root .mm-panel{background:var(--look-ground),var(--ct-bg);border-inline-start-color:var(--ct-line);color:var(--ct-text)}
+html:root .mm-panel :is(.mm-close,.mm-logo .v2-logo-mark){border-radius:10px}
+html:root .mm-panel .mm-close{width:44px;height:44px;border-color:var(--ct-line);color:var(--ct-text)}
+html:root .mm-panel .mm-group h2{color:var(--ct-muted);font-size:13px;letter-spacing:0}
+html:root .mm-panel :is(.mm-group a,.mm-order,.mm-account,.mm-lang a){min-height:44px}
+html:root .mm-panel .mm-order{background:linear-gradient(100deg,#d13a8e,#7c4dff 75%);color:#fff;border-radius:12px}
+html:root .mm-panel .mm-account{border-color:var(--ct-line);border-radius:12px;color:var(--ct-text)}
+html:root .sp-bar{height:48px}html:root .sp-bar button{width:44px;height:44px;margin-inline-end:-8px;color:var(--ct-text)}
+html:root .sp-comment{font-family:var(--font-body);font-weight:600;text-align:start}
+html:root .sp-content>p:not(.sp-comment){margin-top:12px}html:root .sp-content>h2#sp-title{margin-top:10px;line-height:1.5}
+html:root .sp-later{min-height:44px;font-size:14px}
+/* What is wrong in a form is rose, never the violet of a focused field. */
+html:root :is(.brief-simple-error,.brief-simple-error-summary,.order-field em,.order-error,.studio-error){color:var(--sx-key)!important}
+html:root:root:root :is(.brief-simple-field,.order-field,.p-field) :is(input,textarea)[aria-invalid=true]{border-color:var(--sx-key)!important;box-shadow:0 0 0 1px var(--sx-key)}
+html:root .p-auth-side small{font-size:14px}html:root .p-auth-links a{min-height:44px}
+html:root .studio-home .resume-job-head time{color:var(--ct-text)}
+html[data-theme=light]:root .ct-lang-hint a{background:var(--ct-lime)!important;color:#fff!important}
+
+/* Project pages: air under the name, everything on one edge, readable small text. */
+html:root .work-page .work-hero h1{margin:18px 0 22px;font-size:clamp(46px,9vw,112px);line-height:1.1}
+html:root .work-page .work-meta div{padding-inline:0 24px}
+html:root .work-page .work-meta dt{font-size:14px;color:var(--ct-muted)}
+html:root .work-page .work-meta dd{margin:0;font-size:15.5px}
+html:root .work-page .work-links small{font-size:14px;color:var(--ct-muted)}
+html:root .work-page .work-links a{min-height:44px;justify-self:start;border-bottom:0;font-size:16px;text-decoration:underline;text-underline-offset:6px;color:var(--ct-lime)}
+html:root .work-page .work-browser{border-color:var(--ct-line);background:var(--ct-panel)}
+html:root .work-page .work-browser figcaption{border-color:var(--ct-line);background:var(--ct-panel);color:var(--ct-muted);font-size:14px;line-height:1.9}
+html:root .work-page .work-browser-bar small{font-size:13px}
+html:root .work-page .work-list li:before{content:"";top:.82em;width:7px;height:7px;border-radius:50%;background:var(--ct-lime)}
+html:root .work-page .work-stack{justify-content:flex-start}html:root[dir=rtl] .work-page .work-stack{justify-content:flex-end}
+html:root .work-page .work-stack li{font-size:14px;border-color:var(--ct-line);border-radius:10px;background:var(--ct-panel);color:var(--ct-text)}
+html:root .work-page .work-cta{background:none;border-top:1px solid var(--ct-line)}
+@media(max-width:900px){
+  html:root .work-page .work-top-inner>.theme-toggle{margin-inline-start:auto}
+  html:root .work-page .work-top-inner{gap:8px;height:76px}
+  html:root .work-page .work-body{padding:48px 0 56px}html:root .work-page .work-grid{gap:40px}
+  html:root .work-page .work-cta{padding:56px 0 64px}
+  html:root .work-page .work-hero{padding-top:36px}
+  html:root .work-page .work-meta{gap:20px;margin-top:32px}html:root .work-page .work-meta div{padding-top:0}html:root .work-page .work-meta div:first-child{padding-top:20px}
+}
+@media(max-width:1023px){
+  html:root .studio-home :is(.v2-header,.work-top) .v2-logo{min-height:44px}
+  html:root .work-top :is(.theme-toggle,.lang-switch>summary){height:44px!important;min-height:44px!important}
+  html:root .studio-home .v2-footer .v2-wrap>a:not(.v2-logo){min-height:44px;min-width:44px}
+  html:root .studio-home .brief-chips button{min-height:44px}
+}
+@media(max-width:640px){html:root .studio-home :is(.resume-meta,.resume-job-head time,.resume-card span,.resume-card b){font-size:13.5px}}

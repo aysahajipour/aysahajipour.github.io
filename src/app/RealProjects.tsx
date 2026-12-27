@@ -21,6 +21,12 @@ function ProjectPicture({ slug, host, parts }: { slug: string; host?: string; pa
   </div>;
 }
 
+/** Phones show the first sentence only (see phone.css), so the card never ends in the middle of a word. */
+function Summary({ text }: { text: string }) {
+  const end = text.search(/[.؛;] /);
+  return end < 0 ? <p>{text}</p> : <p>{text.slice(0, end)}<span className="rp-first-stop">.</span><span className="rp-rest">{text.slice(end)}</span></p>;
+}
+
 export default function RealProjects({ lang, kicker, after }: { lang: Locale; kicker: string; after?: ReactNode }) {
   const t = getDictionary(lang);
   return <section className="real-projects" id="projects" aria-labelledby="projects-title"><div className="v2-wrap">
@@ -30,7 +36,7 @@ export default function RealProjects({ lang, kicker, after }: { lang: Locale; ki
       <ProjectPicture slug={p.slug} host={p.urlLabel} parts={t.projects[p.slug]?.architecture ?? p.architecture}/>
       <div className="real-project-top"><span aria-hidden="true">{pad2(i + 1, lang)} / {homeUi.caseStudy[lang]}</span><span className="real-project-live"><i/> {homeUi.live[lang]}</span></div>
       <h3 dir="ltr">{p.name}</h3>
-      <p>{t.projects[p.slug]?.summary ?? p.summary}</p>
+      <Summary text={t.projects[p.slug]?.summary ?? p.summary}/>
       <ul dir="ltr">{p.stack.slice(0, 5).map(t => <li key={t}>{t}</li>)}</ul>
       <span className="real-project-more">{t.projectsSection.more} <ArrowUpLeft size={17}/></span>
     </Link>)}</div>

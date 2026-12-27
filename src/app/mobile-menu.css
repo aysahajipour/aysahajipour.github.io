@@ -34,10 +34,8 @@ html.mm-locked{overflow:hidden}
 .mm-group a{display:flex;align-items:center;gap:14px;min-height:52px;padding:6px 8px;border-radius:10px;color:#f3f4f7;font-size:16px;font-weight:600;transition:background .2s}
 .mm-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #2a2e50;border-radius:8px;background:#ffffff06;color:#5ad7ff;transition:border-color .2s,box-shadow .2s,background .2s}
 .mm-label{flex:1}
-.mm-num{font:500 12px var(--font-mono);color:#596e8b;direction:ltr}
 .mm-group a:hover{background:#ffffff0b}
 .mm-group a:hover .mm-icon{border-color:#5ad7ff;background:#5ad7ff14;box-shadow:0 0 16px #5ad7ff06}
-.mm-group a:hover .mm-num{color:#5ad7ff}
 
 .mm-lang{margin:14px 8px 0;padding-top:16px;border-top:1px solid #1c1f36}
 .mm-lang .lang-inline{gap:8px}
@@ -45,9 +43,9 @@ html.mm-locked{overflow:hidden}
 
 .mm-foot{display:grid;gap:10px;padding:16px 20px calc(18px + env(safe-area-inset-bottom));border-top:1px solid #1c1f36;background:#090912cc}
 .mm-foot p{margin:0;font-size:13px;color:#a6b3c6}
-.mm-order{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:4px;background:#5ad7ff;color:#07070e;font-weight:800;font-size:16px;box-shadow:0 14px 34px -14px #5ad7ff19;transition:transform .2s,box-shadow .2s}
+.mm-order{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:12px;background:linear-gradient(100deg,#d13a8e,#7c4dff 75%);color:#fff;font-weight:800;font-size:16px;box-shadow:0 14px 34px -14px #5ad7ff19;transition:transform .2s,box-shadow .2s}
 .mm-order:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px #5ad7ff1e}
-.mm-account{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid #464c82;border-radius:4px;color:#f3f4f7;font-weight:700;font-size:15px;transition:border-color .2s,color .2s}
+.mm-account{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid #464c82;border-radius:12px;color:#f3f4f7;font-weight:700;font-size:15px;transition:border-color .2s,color .2s}
 .mm-account:hover{border-color:#5ad7ff;color:#5ad7ff}
 
 @media (prefers-reduced-motion:reduce){.mm-panel,.mm-backdrop,.mm-group li,.mm-layer{transition:none}.mm-group li{transition-delay:0s}}
