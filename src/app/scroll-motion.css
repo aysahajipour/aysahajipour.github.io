@@ -1,0 +1,53 @@
+/* Motion tied to scrolling on the home page. It is all CSS, no scroll listeners; browsers without scroll-driven
+   animations and visitors who prefer reduced motion get the finished page. Everything is fully readable by the time it is
+   a third of the way up the screen. "translate", "scale" and "rotate" are used so hover transforms keep working. */
+@property --sm-sweep{syntax:"<percentage>";inherits:false;initial-value:0%}
+
+@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()) and (animation-range:entry 0% cover 30%){
+  /* Opening scene: code and site part in depth as the page moves on. */
+  .hb-editor{animation:sm-editor linear both;animation-timeline:scroll(root);animation-range:0 640px}
+  .hb-site{animation:hb-rise .8s cubic-bezier(.16,1,.3,1) .7s both,sm-site linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 640px}
+  @keyframes sm-editor{to{translate:0 46px;scale:.95;opacity:.55}}
+  @keyframes sm-site{to{translate:0 -34px}}
+
+  /* The strip of tools runs faster while scrolling. */
+  .fx-marquee-set{animation:sm-push linear both;animation-timeline:view(block);animation-range:cover}
+  @keyframes sm-push{to{translate:-260px 0}}
+
+  /* Headings light up in reading direction. */
+  .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2{
+    --sm-dir:90deg;-webkit-mask:linear-gradient(var(--sm-dir),#000 var(--sm-sweep),#0003 calc(var(--sm-sweep) + 22%)) no-clip;mask:linear-gradient(var(--sm-dir),#000 var(--sm-sweep),#0003 calc(var(--sm-sweep) + 22%)) no-clip;
+    animation:sm-light linear both;animation-timeline:view();animation-range:entry 40% cover 32%}
+  [dir=rtl] .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2,
+  .studio-home[dir=rtl] :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2{--sm-dir:270deg}
+  @keyframes sm-light{from{--sm-sweep:-22%;translate:0 26px}to{--sm-sweep:100%;translate:0 0}}
+
+  /* Windows stand up from the page: the sample site, the projects and the code slider. */
+  .studio-home :is(.rp-window,.work-wide,.code-reveal){transform-origin:50% 100%;animation:sm-stand linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+  .studio-home .work-wide,.studio-home .code-reveal{animation-name:sm-stand-wide}
+  @keyframes sm-stand{from{transform:perspective(900px) rotateX(38deg) translateY(56px) scale(.9)}}
+  @keyframes sm-stand-wide{from{transform:perspective(1600px) rotateX(24deg) translateY(50px) scale(.93);opacity:.4}}
+
+  /* Cards arrive one after another. */
+  .studio-home :is(.real-project-card,.capability-card,.v2-package,.cap-stats>div){animation:sm-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @media(min-width:1024px){
+    .studio-home .v2-package{animation-name:sm-deal}
+    .studio-home .v2-package:nth-child(1){--sm-x:60px;--sm-r:3deg;animation-range-end:entry 45%}
+    .studio-home .v2-package:nth-child(2){--sm-x:20px;--sm-r:1deg;animation-range-end:entry 60%}
+    .studio-home .v2-package:nth-child(3){--sm-x:-20px;--sm-r:-1deg;animation-range-end:entry 75%}
+    .studio-home .v2-package:nth-child(4){--sm-x:-60px;--sm-r:-3deg;animation-range-end:entry 90%}
+    [dir=ltr] .studio-home .v2-package{--sm-flip:-1}
+  }
+  @keyframes sm-rise{from{opacity:0;translate:0 56px;scale:.96}}
+  @keyframes sm-deal{from{opacity:0;translate:calc(var(--sm-x)*var(--sm-flip,1)) 130px;rotate:calc(var(--sm-r)*var(--sm-flip,1))}}
+
+  /* Phones: the second project slides over the first, which steps back. */
+  @media(max-width:760px) and (min-height:600px){
+    .studio-home .real-projects-grid{timeline-scope:--sm-next}
+    .studio-home .real-project-card:nth-child(1){position:sticky;top:76px;animation:sm-rise linear both,sm-back linear both;animation-timeline:view(),--sm-next;animation-range:entry 0% entry 55%,cover 25% cover 62%}
+    .studio-home .real-project-card:nth-child(2){view-timeline:--sm-next;z-index:1}
+    @keyframes sm-back{from{transform:none;filter:none}to{transform:scale(.92);filter:brightness(.6)}}
+  }
+}
+}
