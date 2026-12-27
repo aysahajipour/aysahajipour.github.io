@@ -108,3 +108,9 @@ html:not([data-theme=light]) .studio{--ct-bg:#0d0e1a;--ct-panel:#151728;--ct-rai
   @keyframes studio-in{from{transform:translateX(18px)}}
   @keyframes studio-full{from{transform:translateY(24px) scale(.97)}}
 }
+.studio-colors>button{width:44px;height:44px}.studio-color-input{min-height:44px}
+.studio :is(.studio-tools button,.studio-more-foot button),.studio-seg button{min-height:44px}
+.studio-upload-tile{font-size:13px}
+.studio .studio-colors{gap:8px}
+@media(min-width:1200px){.studio-templates{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
+@media(max-width:350px){.studio-next :is(.studio-main,.studio-alt){padding:0 10px;font-size:14.5px}}
