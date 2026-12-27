@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MoveHorizontal } from "lucide-react";
 import type { Locale } from "@/i18n";
+import { SeatPlan } from "./HeroArt";
 import "./code-reveal.css";
 
 type Text = { label: string; code: string; result: string; brand: string; title: string; body: string; cta: string };
@@ -18,7 +19,7 @@ const lines: Token[][] = [
   [["purple", "export default function "], ["yellow", "Hero"], ["white", "() {"]],
   [["purple", "  return "], ["white", "("]],
   [["muted", "    <"], ["blue", "section"], ["orange", " className"], ["muted", "="], ["green", '"hero"'], ["muted", ">"]],
-  [["muted", "      <"], ["yellow", "Image"], ["orange", " src"], ["muted", "="], ["green", '"/restaurant.webp"'], ["orange", " fill"], ["muted", " />"]],
+  [["muted", "      <"], ["yellow", "SeatPlan"], ["orange", " live"], ["muted", " />"]],
   [["muted", "      <"], ["blue", "small"], ["muted", ">"], ["white", "{brand}"], ["muted", "</"], ["blue", "small"], ["muted", ">"]],
   [["muted", "      <"], ["blue", "h1"], ["muted", ">"], ["white", "{title}"], ["muted", "</"], ["blue", "h1"], ["muted", ">"]],
   [["muted", "      <"], ["blue", "p"], ["muted", ">"], ["white", "{body}"], ["muted", "</"], ["blue", "p"], ["muted", ">"]],
@@ -64,7 +65,7 @@ export default function CodeReveal({ lang }: { lang: Locale }) {
     <div className="code-reveal-stage">
       <div className="code-reveal-code" aria-hidden="true">{lines.map((line, i) => <div key={i}><small>{i + 1}</small><code>{line.map(([kind, s], j) => <span className={`syntax-${kind}`} key={j}>{s}</span>)}</code></div>)}</div>
       <div className="code-reveal-result" aria-hidden="true" dir={lang === "fa" || lang === "ar" ? "rtl" : "ltr"}>
-        <img src="/demos/cartoon/restaurant-hero-1100.webp" alt="" loading="lazy" decoding="async"/>
+        <i className="code-reveal-art"><SeatPlan/></i>
         <div><small>{t.brand}</small><strong>{t.title}</strong><p>{t.body}</p><span>{t.cta}</span></div>
       </div>
       <span className="code-reveal-line" aria-hidden="true"><i><MoveHorizontal size={18}/></i></span>

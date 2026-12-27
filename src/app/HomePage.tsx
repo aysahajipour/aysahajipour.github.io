@@ -39,6 +39,7 @@ import "./i18n-layout.css";
 import "./color-system.css";
 import "./code-theme.css";
 import "./neon.css";
+import "./home-layout.css";
 import "./studio-effects.css";
 import "./demo-gallery.css";
 import "./phone.css";
