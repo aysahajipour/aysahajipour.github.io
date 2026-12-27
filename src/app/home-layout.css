@@ -54,3 +54,9 @@ html .studio-home .v2-package :is(li,.v2-package-summary){font-size:14.5px}
   .rp-pic{height:190px}.rp-window{inset:20px 18px auto}
   html .studio-home .rp-window ol{gap:9px;min-height:140px;padding:14px 12px}html .studio-home .rp-window li{min-height:36px;padding:0 11px;font-size:12.5px}
 }
+/* The robot stands in front of the VitMeet window, the parts of the system beside it. */
+.rp-toon{position:absolute;inset:auto auto -4px 26px;width:44%;height:88%}
+html .studio-home .rp-pic:has(.rp-toon) ol{justify-content:flex-start;padding-inline-end:47%}
+@media(max-width:760px){.rp-toon{left:6px;width:50%;height:84%}html .studio-home .rp-pic:has(.rp-toon) ol{padding-inline-end:50%}.rp-pic:has(.rp-toon) li:nth-child(n+4){display:none!important}}
+/* The one who builds it, next to the order form. */
+.brief-toon{max-width:440px;height:clamp(220px,24vw,330px);margin-top:26px}

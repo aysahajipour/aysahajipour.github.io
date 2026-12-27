@@ -7,6 +7,7 @@ import { clearBriefDraft, DRAFT_EVENT, type BriefDraft, readBriefDraft, submitLe
 import { contactOk } from "@/lib/contact";
 import { requestedTechOptions } from "@/lib/tech";
 import OrderPath from "./OrderPath";
+import ToonArt from "./ToonArt";
 import BriefOptionPicker, { type BriefOption } from "./BriefOptionPicker";
 import type { Dictionary, Locale } from "@/i18n";
 import { localeMeta } from "@/i18n/config";
@@ -197,6 +198,7 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
         <p>{t.intro}</p>
         <ol className="brief-simple-how">{t.stepNames.map((step, i) => <li key={step}><b aria-hidden="true">{i + 1}</b><span>{step}</span></li>)}</ol>
         <p className="brief-simple-privacy"><Sparkles size={15} aria-hidden="true"/> {demoSummary ? t.demoSideNote : t.privacy}</p>
+        <div className="brief-toon"><ToonArt name="coder" sizes="(max-width:900px) 70vw, 400px"/></div>
       </div>
       {direct === "sent" ? <div className="brief-simple-form brief-simple-done" role="status" tabIndex={-1} ref={doneRef}>
         <CheckCircle2 size={44} aria-hidden="true"/>

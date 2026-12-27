@@ -16,10 +16,10 @@ html .studio-home .dg-text h3{font-size:19px;line-height:1.5;color:var(--ct-text
 html .studio-home .dg-text p{margin:4px 0 16px;color:var(--ct-muted);font-size:15px;line-height:1.8}
 .dg-actions{display:flex;gap:8px;margin-top:auto}
 .dg-actions a{display:inline-flex;flex:1 1 0;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:800;white-space:nowrap}
-.dg-open{background:#5ad7ff;color:#0d0e1a!important}
+.dg-open{background:#7c4dff;color:#ffffff!important}
 .dg-try{border:1px solid var(--ct-line);color:var(--ct-text)}
 .dg-actions a:focus-visible,.dg-more:focus-visible{outline:3px solid var(--ct-lime);outline-offset:2px}
-@media(hover:hover){.dg-open:hover{background:#5ad7ff}.dg-try:hover{border-color:var(--ct-lime);color:var(--ct-lime)}.dg-shot .dc-art{transition:transform .4s ease}.dg-card:hover .dg-shot .dc-art{transform:scale(1.05)}}
+@media(hover:hover){.dg-try:hover{border-color:var(--ct-lime);color:var(--ct-lime)}.dg-shot .dc-art{transition:transform .4s ease}.dg-card:hover .dg-shot .dc-art{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.dg-card:hover .dg-shot .dc-art{transform:none}}
 .dg-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:20px;border:1px solid var(--ct-line);border-radius:12px;background:transparent;color:var(--ct-text);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .dg-more-phone,.dg-grid:not(.is-all) .dg-extra{display:none}
