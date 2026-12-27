@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowUpLeft, BriefcaseBusiness, Cpu, FileText, LayoutGrid, Mail, Menu, MessageCircle, MonitorPlay, Route, UserRound, Wrench, X } from "lucide-react";
+import { ArrowUpLeft, BriefcaseBusiness, CircleHelp, Cpu, FileText, LayoutGrid, Mail, Menu, MessageCircle, MonitorPlay, Route, Tag, UserRound, Wrench, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { useBackClose } from "./useBackClose";
 import LanguageSwitcher from "./LanguageSwitcher";
 import "./mobile-menu.css";
 
-const icons = { projects: BriefcaseBusiness, demos: MonitorPlay, services: Wrench, capabilities: Cpu, resume: FileText, approach: Route, about: UserRound, contact: Mail, chat: MessageCircle, grid: LayoutGrid };
+const icons = { projects: BriefcaseBusiness, demos: MonitorPlay, services: Wrench, capabilities: Cpu, resume: FileText, approach: Route, about: UserRound, contact: Mail, chat: MessageCircle, grid: LayoutGrid, price: Tag, faq: CircleHelp };
 export type MenuIcon = keyof typeof icons;
 export type MenuGroup = { title: string; items: { href: string; label: string; icon: MenuIcon }[] };
 
@@ -74,7 +74,6 @@ export default function MobileMenu({ lang, groups, labels, orderHref, accountHre
               <a href={item.href} onClick={onLink}>
                 <span className="mm-icon" aria-hidden="true"><Icon size={19} strokeWidth={1.8} /></span>
                 <span className="mm-label">{item.label}</span>
-                <span className="mm-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               </a>
             </li>;
           })}</ul>

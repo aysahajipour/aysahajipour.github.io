@@ -84,3 +84,7 @@ html[data-theme=light] .free{--ink:#1e252b;--muted:#57606a;--line:#d0d7de;--bg:#
 /* Neon, as on the home page: only the headline and the ground behind it. */
 html:not([data-theme=light]) .free-head h1 em{background:linear-gradient(100deg,#ff7ac3,#9b7bff 45%,var(--lime) 85%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px #9b7bff66)}
 html:not([data-theme=light]) body:has(.free){background:radial-gradient(70% 420px at 85% 0,#5ad7ff24,transparent),radial-gradient(70% 460px at 10% 120px,#ff7ac31f,transparent),#0d0e1a}
+/* One size for small print and for taps. */
+.free-tag{font-size:.84rem}.free-meta{font-size:.86rem}
+.free-nav-links a{min-width:44px;justify-content:center}
+@media(max-width:480px){.free-nav-links{gap:8px}}

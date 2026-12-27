@@ -22,6 +22,15 @@ export type PreviewConfig = {
   logo: string | null;
 };
 
+const channels = (hex: string) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+/** The same hue, dark enough to read as text on a light page and behind white text. */
+export function readableAccent(hex: string) {
+  let rgb = channels(hex);
+  const light = (c: number[]) => { const [r, g, b] = c.map(v => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  while (light(rgb) > 0.145) rgb = rgb.map(v => v * 0.96);
+  return `#${rgb.map(v => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+}
+
 /** Readable text colour for a given accent background. */
 export function onAccent(hex: string) {
   const n = parseInt(hex.slice(1), 16);
@@ -56,10 +65,10 @@ const stayDate = (days: number) => new Intl.DateTimeFormat("fa-IR-u-ca-persian",
 
 function BookingBar({ business, city, action }: { business: Business; city: string; action: string }) {
   const fields: [string, string, typeof Search][] =
-    business === "realestate" ? [["نوع معامله", "خرید", ChevronDown], ["منطقه", city || "همهٔ مناطق", ChevronDown], ["نوع ملک", "آپارتمان", ChevronDown]]
+    business === "realestate" ? [["نوع معامله", "خرید", ChevronDown], ["منطقه", city || "همه‌ی مناطق", ChevronDown], ["نوع ملک", "آپارتمان", ChevronDown]]
     : business === "hotel" ? [["ورود", stayDate(7), CalendarDays], ["خروج", stayDate(10), CalendarDays], ["مهمان", "۲ نفر", Users]]
     : business === "restaurant" ? [["تاریخ", "امشب", CalendarDays], ["ساعت", "۲۰:۳۰", ChevronDown], ["نفرات", "۴ نفر", Users]]
-    : business === "clinic" ? [["تخصص", "پوست و مو", ChevronDown], ["پزشک", "همهٔ پزشکان", ChevronDown], ["زمان", "نزدیک‌ترین", CalendarDays]]
+    : business === "clinic" ? [["تخصص", "پوست و مو", ChevronDown], ["پزشک", "همه‌ی پزشکان", ChevronDown], ["زمان", "نزدیک‌ترین", CalendarDays]]
     : business === "shop" ? [["دسته", "مراقبت پوست", ChevronDown], ["نوع پوست", "همه", ChevronDown], ["مرتب‌سازی", "پرفروش", ChevronDown]]
     : business === "beauty" ? [["خدمت", "رنگ و لایت", ChevronDown], ["متخصص", "فرقی ندارد", ChevronDown], ["روز", "پنجشنبه", CalendarDays]]
     : business === "law" ? [["موضوع", "ملکی", ChevronDown], ["نوع جلسه", "آنلاین", ChevronDown], ["زمان", "نزدیک‌ترین", CalendarDays]]
@@ -77,7 +86,10 @@ export default function SitePreview({ config }: { config: PreviewConfig }) {
   const images = c.images;
   const hero = config.customImage ? { src: config.customImage, position: "center" } : images[config.imageIndex] || images[0];
   const others = images.filter((_, i) => i !== config.imageIndex);
-  const style = { "--acc": config.accent, "--on-acc": onAccent(config.accent) } as CSSProperties;
+  const onAcc = onAccent(config.accent);
+  const readable = readableAccent(config.accent);
+  // White text needs a deep enough colour behind it; text in the accent colour needs the same on a light page.
+  const style = { "--acc": onAcc === "#ffffff" ? readable : config.accent, "--acc-ink": config.surface === "dark" ? config.accent : readable, "--on-acc": onAcc } as CSSProperties;
   const brand = config.brand;
   const BizIcon = c.icon;
 
@@ -117,7 +129,7 @@ export default function SitePreview({ config }: { config: PreviewConfig }) {
     </section>
 
     <section className="sp-section sp-items-section">
-      <div className="sp-section-head sp-row"><h3>{c.itemsTitle}</h3><span className="sp-link">مشاهدهٔ همه <ArrowUpLeft size={14} /></span></div>
+      <div className="sp-section-head sp-row"><h3>{c.itemsTitle}</h3><span className="sp-link">مشاهده‌ی همه <ArrowUpLeft size={14} /></span></div>
       <div className="sp-items">{c.items.map((item, i) => { const img = [others[0], others[1], hero][i] || hero; return <div key={item.title} className="sp-item"><Photo src={img.src} position={img.position} lazy /><div><small>{item.meta}</small><strong>{item.title}</strong><span>{item.price}</span></div></div>; })}</div>
     </section>
 

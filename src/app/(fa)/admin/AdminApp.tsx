@@ -124,8 +124,8 @@ export default function AdminApp() {
 
     {view === "orders" && <OrdersView orders={orders} reads={reads} initialStatus={(orderStatuses as readonly string[]).includes(arg) ? arg as OrderStatus : "all"} onOpen={id => go("order", id)} />}
 
-    {view === "order" && (orders === null ? <Loading /> : !current ? <Empty heading title="سفارش پیدا نشد" text="ممکن است حذف شده باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>همهٔ سفارش‌ها</button>} /> : <>
-      <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> همهٔ سفارش‌ها</button>
+    {view === "order" && (orders === null ? <Loading /> : !current ? <Empty heading title="سفارش پیدا نشد" text="ممکن است حذف شده باشد." action={<button type="button" className="p-btn p-btn-ghost" onClick={() => go("orders")}>همه‌ی سفارش‌ها</button>} /> : <>
+      <button type="button" className="p-back" onClick={() => go("orders")}><ArrowRight size={16} /> همه‌ی سفارش‌ها</button>
       <div className="p-detail-grid">
         <div className="p-detail-main">
           <OrderFacts order={current} />
@@ -184,7 +184,7 @@ function ManageOrder({ order, onSave, onReload }: { order: Order; onSave: (patch
     } else if (sync === "rebase") {
       // Reloaded after a conflict: keep the admin's edits, now on top of the latest version.
       setBase(order); setSync("none");
-      setMsg({ ok: true, text: "نسخهٔ تازهٔ سفارش بارگذاری شد و تغییرات تو هنوز اینجاست. وضعیت و پیام‌ها را ببین و دوباره ذخیره کن." });
+      setMsg({ ok: true, text: "نسخه‌ی تازه‌ی سفارش بارگذاری شد و تغییرات تو هنوز اینجاست. وضعیت و پیام‌ها را ببین و دوباره ذخیره کن." });
     }
   }, [order, base, dirty, sync]);
 
@@ -217,8 +217,8 @@ function ManageOrder({ order, onSave, onReload }: { order: Order; onSave: (patch
     <label className="p-field"><span>برآورد زمان و هزینه <small>برای مشتری نمایش داده می‌شود{status === "quoted" ? " · لازم" : ""}</small></span><textarea ref={quoteRef} rows={3} value={quote} onChange={e => setQuote(e.target.value)} maxLength={2000} dir="auto" placeholder="مثلاً: ۳ هفته · ۳۵ میلیون تومان در دو قسط"
       aria-invalid={msg && !msg.ok && status === "quoted" && !quote.trim() ? true : undefined} aria-describedby={msg ? "manage-msg" : undefined} /></label>
     <label className="p-field"><span>یادداشت داخلی <small>فقط برای خودت</small></span><textarea rows={2} value={note} onChange={e => setNote(e.target.value)} maxLength={2000} dir="auto" /></label>
-    {msg && <p id="manage-msg" className={msg.ok ? "p-notice p-success" : "p-error"} role={msg.ok ? "status" : "alert"}>{msg.text} {msg.stale && <button type="button" className="p-link" onClick={() => void reload()}><RefreshCw size={14} /> بارگذاری نسخهٔ تازه</button>}</p>}
-    <button type="submit" className="p-btn p-btn-primary" disabled={busy || !dirty}><Save size={17} /> {busy ? "در حال ذخیره…" : "ذخیرهٔ تغییرات"}</button>
+    {msg && <p id="manage-msg" className={msg.ok ? "p-notice p-success" : "p-error"} role={msg.ok ? "status" : "alert"}>{msg.text} {msg.stale && <button type="button" className="p-link" onClick={() => void reload()}><RefreshCw size={14} /> بارگذاری نسخه‌ی تازه</button>}</p>}
+    <button type="submit" className="p-btn p-btn-primary" disabled={busy || !dirty}><Save size={17} /> {busy ? "در حال ذخیره…" : "ذخیره‌ی تغییرات"}</button>
   </form>;
 }
 
@@ -290,7 +290,7 @@ function UsersView({ users, selfId, onRole }: { users: ProfileWithCount[] | null
           <td data-label="سفارش‌ها">{u.order_count.toLocaleString("fa-IR")}</td>
           <td data-label="عضویت">{fmtDay(u.created_at)}</td>
           <td>{u.role === "admin" ? <span className="p-role">مدیر</span> : <span className="p-role p-role-customer">مشتری</span>}
-            {u.id !== selfId && <button type="button" className="p-mini" onClick={() => { if (window.confirm(u.role === "admin" ? "دسترسی مدیریت این کاربر برداشته شود؟" : "این کاربر مدیر شود؟ به همهٔ سفارش‌ها و کاربران دسترسی پیدا می‌کند.")) onRole(u.id, u.role === "admin" ? "customer" : "admin"); }}>
+            {u.id !== selfId && <button type="button" className="p-mini" onClick={() => { if (window.confirm(u.role === "admin" ? "دسترسی مدیریت این کاربر برداشته شود؟" : "این کاربر مدیر شود؟ به همه‌ی سفارش‌ها و کاربران دسترسی پیدا می‌کند.")) onRole(u.id, u.role === "admin" ? "customer" : "admin"); }}>
               {u.role === "admin" ? <><ShieldOff size={14} /> برداشتن</> : <><ShieldCheck size={14} /> مدیر کن</>}
             </button>}</td>
         </tr>)}</tbody>

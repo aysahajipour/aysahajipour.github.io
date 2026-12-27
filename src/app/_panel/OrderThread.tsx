@@ -56,7 +56,7 @@ export default function OrderThread({ api, orderId, asAdmin, closed, onSent }: {
     <h2 className="p-h3">پیام‌ها</h2>
     <p className="p-sr" role="status">{announce}</p>
     <div className="p-thread-list">
-      {messages.length === 0 && <p className="p-muted">{asAdmin ? "هنوز پیامی رد و بدل نشده. سؤال یا توضیحت را برای مشتری بنویس." : "هر سؤال یا توضیحی دربارهٔ این سفارش داری همین‌جا بنویس."}</p>}
+      {messages.length === 0 && <p className="p-muted">{asAdmin ? "هنوز پیامی رد و بدل نشده. سؤال یا توضیحت را برای مشتری بنویس." : "هر سؤال یا توضیحی درباره‌ی این سفارش داری همین‌جا بنویس."}</p>}
       {messages.map(m => {
         const mine = m.from_admin === asAdmin;
         return <div key={m.id} className={`p-msg ${mine ? "mine" : ""}`}>

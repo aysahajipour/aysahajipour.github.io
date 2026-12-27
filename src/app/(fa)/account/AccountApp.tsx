@@ -135,7 +135,7 @@ export default function AccountApp() {
 
     {view === "home" && <>
       <div className="p-hello">
-        <div><small>خوش آمدی</small><h1>سلام {profile.full_name || "دوست من"} 👋</h1><p>از اینجا سفارش تازه ثبت کن، وضعیت سفارش‌هایت را ببین و دربارهٔ هر کدام پیام بده.</p></div>
+        <div><small>خوش آمدی</small><h1>سلام {profile.full_name || "دوست من"} 👋</h1><p>از اینجا سفارش تازه ثبت کن، وضعیت سفارش‌هایت را ببین و درباره‌ی هر کدام پیام بده.</p></div>
         <button type="button" className="p-btn p-btn-primary p-btn-lg" onClick={() => go("new")}><PlusCircle size={19} /> ثبت سفارش جدید</button>
       </div>
       {orders?.length === 0 && designs?.length === 0 && <section className="p-card p-start" aria-labelledby="start-title">
@@ -147,7 +147,7 @@ export default function AccountApp() {
         </ol>
       </section>}
       {(orders?.length ?? 0) > 0 && <div className="p-stats">
-        <div><small>همهٔ سفارش‌ها</small><strong>{(orders?.length ?? 0).toLocaleString("fa-IR")}</strong></div>
+        <div><small>همه‌ی سفارش‌ها</small><strong>{(orders?.length ?? 0).toLocaleString("fa-IR")}</strong></div>
         <div><small>در جریان</small><strong>{open.length.toLocaleString("fa-IR")}</strong></div>
         <div><small>منتظر تأیید تو</small><strong>{(orders?.filter(o => o.status === "quoted").length ?? 0).toLocaleString("fa-IR")}</strong></div>
         <div><small>تحویل‌شده</small><strong>{(orders?.filter(o => o.status === "delivered").length ?? 0).toLocaleString("fa-IR")}</strong></div>
@@ -235,7 +235,7 @@ function SetNewPassword({ api, email, onDone }: { api: Backend; email: string; o
     try { await api.updatePassword(pass); onDone(); } catch (err) { setError(errorMessage(err)); setBusy(false); }
   }
   return <>
-    <div className="p-page-head"><h1>رمز عبور تازه</h1><p>از لینک بازیابی وارد شدی. یک رمز تازه انتخاب کن تا دفعهٔ بعد با آن وارد شوی.</p></div>
+    <div className="p-page-head"><h1>رمز عبور تازه</h1><p>از لینک بازیابی وارد شدی. یک رمز تازه انتخاب کن تا دفعه‌ی بعد با آن وارد شوی.</p></div>
     <form className="p-card" onSubmit={save} noValidate style={{ maxWidth: 480 }}>
       <label className="p-field"><span>رمز تازه</span><input type="password" value={pass} onChange={e => { setPass(e.target.value); setError(""); }} dir="ltr" autoComplete="new-password" minLength={8} maxLength={72} autoFocus
         aria-invalid={error ? true : undefined} aria-describedby={["new-pass-help", error ? "new-pass-error" : ""].filter(Boolean).join(" ")} />
@@ -243,7 +243,7 @@ function SetNewPassword({ api, email, onDone }: { api: Backend; email: string; o
       <label className="p-field"><span>تکرار رمز تازه</span><input type="password" value={pass2} onChange={e => { setPass2(e.target.value); setError(""); }} dir="ltr" autoComplete="new-password" maxLength={72}
         aria-invalid={error === MISMATCH ? true : undefined} aria-describedby={error === MISMATCH ? "new-pass-error" : undefined} /></label>
       {error && <p className="p-error" id="new-pass-error" role="alert">{error}</p>}
-      <button type="submit" className="p-btn p-btn-primary" disabled={busy}><KeyRound size={17} /> {busy ? "در حال ذخیره…" : "ذخیرهٔ رمز تازه"}</button>
+      <button type="submit" className="p-btn p-btn-primary" disabled={busy}><KeyRound size={17} /> {busy ? "در حال ذخیره…" : "ذخیره‌ی رمز تازه"}</button>
     </form>
   </>;
 }

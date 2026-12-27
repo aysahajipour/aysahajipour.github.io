@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { businessPage, businessPages } from "@/lib/businessPages";
-import { packages } from "@/lib/packages";
 import { breadcrumb, faqSchema, graph, packageOffer, personRef } from "@/lib/seo";
 import { site } from "@/lib/site";
 import OrderLink from "../OrderLink";
@@ -37,7 +36,6 @@ export default async function BusinessWebsitePage({ params }: Props) {
   if (!b) notFound();
   const path = `/website/${b.slug}/`;
   const name = b.h1.join(" ");
-  const online = packages.fa.items.find(p => p.id === "platform")!.name;
   const jsonLd = graph(
     { "@type": "Service", "@id": `${site.url}${path}#service`, name, serviceType: name, description: b.description, url: `${site.url}${path}`, provider: personRef,
       areaServed: { "@type": "Country", name: "Iran" }, availableLanguage: "fa", offers: b.fits.map(([id]) => packageOffer(id, path)) },
@@ -80,7 +78,7 @@ export default async function BusinessWebsitePage({ params }: Props) {
         <p>فرم کوتاه است و ثبت‌نام نمی‌خواهد. ظرف ۲۴ ساعت قیمت قطعی و زمان تحویل را می‌گیری.</p>
         <div className="free-cta-row">
           <OrderLink className="free-btn" pkg="" notes={`کسب‌وکار: ${b.name}`} goal={`یک سایت برای ${b.name} می‌خواهم.`}>ثبت درخواست</OrderLink>
-          <OrderLink className="free-btn free-btn-ghost" pkg={online} notes={`کسب‌وکار: ${b.name}`} goal={`یک سایت برای ${b.name} می‌خواهم.`}>درخواست سایت با سیستم آنلاین</OrderLink>
+          <Link prefetch={false} className="free-btn free-btn-ghost" href="/price/">محاسبه‌ی هزینه</Link>
         </div>
       </section>
     </main>

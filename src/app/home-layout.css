@@ -60,3 +60,7 @@ html .studio-home .rp-pic:has(.rp-toon) ol{justify-content:flex-start;padding-in
 @media(max-width:760px){.rp-toon{left:6px;width:50%;height:84%}html .studio-home .rp-pic:has(.rp-toon) ol{padding-inline-end:50%}.rp-pic:has(.rp-toon) li:nth-child(n+4){display:none!important}}
 /* The one who builds it, next to the order form. */
 .brief-toon{max-width:440px;height:clamp(220px,24vw,330px);margin-top:26px}
+
+/* The robot stands on the left edge; in left-to-right languages the chips keep to the right of it. */
+html[dir=ltr] .studio-home .rp-pic:has(.rp-toon) ol{justify-content:flex-end;padding-inline:47% 26px}
+@media(max-width:760px){html[dir=ltr] .studio-home .rp-pic:has(.rp-toon) ol{padding-inline:50% 12px}}

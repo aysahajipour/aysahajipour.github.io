@@ -2704,3 +2704,8 @@ input:checked + .check-box,
 @media (max-width: 52rem) {
   .menu-figure-cap { inset-inline: .75rem auto; max-width: 60%; padding: .5rem .75rem; bottom: .75rem; }
 }
+
+/* Phones: the running total follows the visitor only once something is in it. */
+@media (max-width: 60rem) {
+  .receipt.is-empty { position: static; }
+}
