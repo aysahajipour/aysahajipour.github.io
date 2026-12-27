@@ -17,7 +17,7 @@ for (const entry of await readdir("out", { recursive: true, withFileTypes: true 
   if (path.relative("out", file).startsWith("showcase")) continue;
   const html = await readFile(file, "utf8");
   const policy = html.match(POLICY)?.[2].replaceAll("&#x27;", "'");
-  if (!policy) continue; // the 404 page has none
+  if (!policy) { if (/<script\b/i.test(html)) throw new Error(`hash-csp: ${file} has scripts but no policy`); continue; } // only the Google verification file
   if (!/script-src [^;]*'unsafe-inline'/.test(policy)) throw new Error(`hash-csp: unexpected policy in ${file}`);
   const hashes = new Set();
   for (const [, attributes, code] of html.matchAll(SCRIPT)) if (isCode(attributes) && code) hashes.add(`'sha256-${createHash("sha256").update(code, "utf8").digest("base64")}'`);
