@@ -336,7 +336,7 @@
       const badge = row.querySelector(".hours__today");
       if (isToday && !badge) {
         const mark = el("span", "hours__today", "امروز");
-        row.firstChild.append(mark);
+        row.firstChild.append(" ", mark);
       } else if (!isToday && badge) {
         badge.remove();
       }

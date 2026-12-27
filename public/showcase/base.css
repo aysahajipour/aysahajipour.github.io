@@ -107,3 +107,10 @@ html{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.45) transparent}
 ::-webkit-scrollbar-button{display:none;width:0;height:0}
 /* The hidden attribute always wins over a component's display rule. */
 [hidden]{display:none!important}
+
+/* The order button keeps its 44px tap height but shows as a smaller button with air around it. */
+.demo-bar .demo-bar-order{border-block:5px solid transparent;border-radius:13px;background-clip:padding-box}
+.demo-nudge-close{width:44px;height:44px;top:3px;left:3px;background:none}
+.demo-nudge-close::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#ffffff1a}
+/* Fingers: controls that were a few pixels short. */
+@media(pointer:coarse){html body :is(.chip,.product__add,.stepper__btn,.stepper-btn,.strip-nav,.slot,.mi-add,.nav-toggle,.dial-btn,.legend-chip){min-width:44px;min-height:44px}}

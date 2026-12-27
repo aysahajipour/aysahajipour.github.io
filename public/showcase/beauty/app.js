@@ -537,6 +537,7 @@
     $("#r-when").textContent = whenText() || "انتخاب نشده";
     $("#r-duration").textContent = items.length ? duration(totalMinutes()) : "—";
     $("#r-total").textContent = toman(totalPrice());
+    $(".receipt").classList.toggle("is-empty", !items.length);
     $(".receipt-total span").dataset.mobile = items.length ? fa(items.length) + " خدمت · " + duration(totalMinutes()) : "خدمتی انتخاب نشده";
   }
 
