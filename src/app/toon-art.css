@@ -8,8 +8,8 @@
   .toon-who{animation:toon-sway 4.6s ease-in-out infinite alternate}
   .toon-thing{animation:toon-float 3.4s ease-in-out calc(var(--i)*-1.3s) infinite alternate}
   /* These stand on the floor or hang from the ceiling, so they do not float. */
-  .toon-restaurant .toon-thing:nth-child(2),.toon-interior .toon-thing:nth-child(2){animation:none}
-  .toon-interior .toon-thing:nth-child(4){transform-origin:50% 0;animation-name:toon-swing}
+  .toon-restaurant .toon-1,.toon-interior .toon-1{animation:none}
+  .toon-interior .toon-3{transform-origin:50% 0;animation-name:toon-swing}
   @keyframes toon-sway{from{transform:rotate(-1.4deg) scale(1,.985)}to{transform:rotate(1.4deg) scale(1,1.012)}}
   @keyframes toon-float{from{transform:translateY(5%) rotate(-5deg)}to{transform:translateY(-7%) rotate(5deg)}}
   @keyframes toon-swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}

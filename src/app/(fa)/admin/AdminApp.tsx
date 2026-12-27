@@ -65,9 +65,8 @@ export default function AdminApp() {
     }).catch(() => { /* unread markers are best-effort */ });
   }, [api, openId, openActivity]);
 
-  if (loading || !api) return <Loading />;
   if (!profile && offline) return <Offline onRetry={() => void refresh()} />;
-  if (!profile) return <AuthForm api={api} admin />;
+  if (!profile || !api) return <>{loading && <Loading wait />}<AuthForm api={api} admin /></>;
   if (!isAdmin) return <div className="p-page p-center"><Empty heading title="این بخش فقط برای مدیر سایت است" text={`با حساب ${profile.email} وارد شده‌ای که دسترسی مدیریت ندارد.`}
     action={<div className="p-row"><a className="p-btn p-btn-primary" href="/account/">رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); clearViewHash(); }}>خروج</button></div>} /></div>;
 

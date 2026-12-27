@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes, type KeyboardEvent, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowUpLeft, Bell, ChevronLeft, ChevronRight, Lock, Palette, RotateCcw, X } from "lucide-react";
 import { ACCOUNT_READY, askAccount } from "@/lib/askAccount";
@@ -9,8 +9,9 @@ import { demoSite } from "@/lib/demos";
 import { playBySlug, playDemos, playPic, tones, type PlayDemo, type PlayItem } from "@/lib/playDemos";
 import { num } from "@/lib/skills";
 import { toons, type ToonName } from "@/lib/toons";
-import { mayFetchAhead, warmDemo } from "@/lib/warmDemo";
+import { fastLine, mayFetchAhead, warmDemo } from "@/lib/warmDemo";
 import { DemoFace } from "./DemoCover";
+import Pic from "./Pic";
 import "./play-stage.css";
 
 const toman = (n: number) => `${num(n, "fa")} تومان`;
@@ -20,14 +21,6 @@ const STEP_AT = [0, 3400, 7000];
 
 const light = (src: string) => src.replace(/webp$/, "avif");
 const figurePic = (slug: string) => playPic(slug, "self");
-
-/** AVIF is half the weight; the few browsers without it get the WebP. */
-function Pic({ src, ...rest }: ImgHTMLAttributes<HTMLImageElement> & { src: string }) {
-  return <picture><source srcSet={light(src)} type="image/avif"/>
-    {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-    <img {...rest} src={src}/>
-  </picture>;
-}
 
 /** Fetches a picture ahead, in the format this browser will use. */
 function fetchPic(src: string) {
@@ -233,12 +226,15 @@ export default function PlayStage({ only }: { only?: string }) {
   // The visitor is about to reach this part: from here on its pictures and the chosen site are fetched ahead.
   useEffect(() => {
     if (!box.current) return;
-    const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); eye.disconnect(); } }, { rootMargin: "700px" });
-    eye.observe(box.current);
+    const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); eye.disconnect(); } }, { rootMargin: "200px" });
+    // Not before the page itself has arrived: on a slow line everything shares it.
+    const target = box.current;
+    const watch = () => eye.observe(target);
+    if (document.readyState === "complete") watch(); else addEventListener("load", watch, { once: true });
     // Coming back with the browser's Back button must not find the "opening" note still there.
     const back = () => setOpening(false);
     addEventListener("pageshow", back);
-    return () => { eye.disconnect(); removeEventListener("pageshow", back); };
+    return () => { eye.disconnect(); removeEventListener("load", watch); removeEventListener("pageshow", back); };
   }, []);
   useEffect(() => {
     if (!near || only || !mayFetchAhead()) return;
@@ -250,6 +246,7 @@ export default function PlayStage({ only }: { only?: string }) {
       await warmDemo(slug);
       for (const i of now.items.slice(2)) if (!stop) await fetchPic(playPic(slug, i.id));
       // Then the first picture of every other business, so that changing tabs shows it at once.
+      if (!fastLine()) return;
       for (const d of playDemos) if (!stop && d.slug !== slug) await Promise.all([fetchPic(playPic(d.slug, d.items[0].id)), fetchPic(figurePic(d.slug))]);
     })();
     return () => { stop = true; };

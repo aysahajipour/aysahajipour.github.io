@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { ACCOUNT_READY, ASK_ACCOUNT, type AccountRequest } from "@/lib/askAccount";
 import { hasDemoSession, rememberDemoReturn } from "@/lib/demoAccess";
-import type { Backend } from "@/lib/panel/types";
 import type { AuthCardProps } from "./_panel/AuthForm";
 import { useBackClose } from "./useBackClose";
 import "./signup-prompt.css";
@@ -13,12 +12,11 @@ const KEY = "signup-prompt-closed";
 /** Someone has signed in on this device before, so the window opens on "sign in". */
 const MEMBER_KEY = "had-account";
 
-type Ready = { api: Backend; Card: (props: AuthCardProps) => React.ReactNode };
+type Ready = { Card: (props: AuthCardProps) => React.ReactNode };
 let ready: Promise<Ready> | null = null;
-/** The form and the sign-in client are not part of the page: they load only for visitors who are signed out. */
+/** The form is not part of the page: it loads only for visitors who are signed out. */
 function load(): Promise<Ready> {
-  ready ??= Promise.all([import("./_panel/AuthForm"), import("@/lib/panel/backend").then(m => m.getBackend())])
-    .then(([form, api]) => ({ Card: form.AuthCard, api }));
+  ready ??= import("./_panel/AuthForm").then(form => ({ Card: form.AuthCard }));
   ready.catch(() => { ready = null; });
   return ready;
 }
@@ -69,6 +67,8 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
 
   useEffect(() => {
     if (!open) return;
+    // The larger sign-in client follows while the visitor reads and types.
+    void import("@/lib/panel/backend").then(m => m.getBackend()).catch(() => { /* asked again on submit */ });
     before.current = document.activeElement as HTMLElement | null;
     // The window itself, not its first field: on a phone that would bring up the keyboard at once.
     dialog.current?.focus({ preventScroll: true });
@@ -98,11 +98,11 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
   }
 
   if (!open || !parts) return null;
-  const { Card, api } = parts;
+  const { Card } = parts;
   return <div className="sp-backdrop" onPointerDown={e => { if (e.target === e.currentTarget) close(); }}>
     <div ref={dialog} tabIndex={-1} className="sp-dialog p-page" role="dialog" aria-modal="true" aria-labelledby="sp-title">
       <button type="button" className="sp-close" onClick={close} aria-label="بستن"><X size={22} aria-hidden="true"/></button>
-      <Card key={request?.next ?? ""} api={api} heading="h2" headingId="sp-title" initialMode={member ? "login" : "register"}
+      <Card key={request?.next ?? ""} heading="h2" headingId="sp-title" initialMode={member ? "login" : "register"}
         title={request ? `${member ? "وارد شو" : "عضو شو"} تا سایت ${request.name ?? "نمونه"} باز شود` : undefined}
         hello={request ? "سلام! کمتر از یک دقیقه طول می‌کشد و بعدش همان سایت باز می‌شود." : undefined}
         onStart={() => { if (request) rememberDemoReturn(request.next); }} onDone={done}

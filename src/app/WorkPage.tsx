@@ -5,6 +5,7 @@ import { ArrowUpLeft, ExternalLink } from "lucide-react";
 import { site } from "@/lib/site";
 import { getProject, projects, type Project } from "@/lib/projects";
 import { getDictionary, languageAlternates, localeMeta, localePath, type Locale } from "@/i18n";
+import Pic from "./Pic";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import { resume } from "@/lib/resume";
@@ -116,7 +117,7 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
         <figure className="work-browser">
           <div className="work-browser-bar" dir="ltr"><span><i/><i/><i/></span><small>{project.urlLabel || project.name.toLowerCase()}</small></div>
           {project.image
-            ? <img src={project.image.src} alt={text.imageAlt} width={1600} height={1000} loading="eager" decoding="async"/>
+            ? <Pic src={project.image.src} alt={text.imageAlt} width={1600} height={1000} loading="eager" decoding="async"/>
             : <div className="work-arch" role="img" aria-label={`${w.archAria} ${project.name}`}>
                 {text.architecture.map((node, i) => <div key={node} className="work-arch-node"><b>{pad2(i + 1, lang)}</b><span>{node}</span></div>)}
               </div>}
@@ -152,7 +153,7 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
         <h2>{w.ctaA} <em>{w.ctaB}</em></h2>
         <div className="work-cta-actions">
           <Link prefetch={false} href={`${home}#project-brief`} className="v2-primary">{w.start} <ArrowUpLeft size={18}/></Link>
-          {others.map(o => <Link key={o.slug} href={localePath(lang, `/work/${o.slug}/`)} className="v2-ghost">{w.next} {o.name}</Link>)}
+          {others.map(o => <Link key={o.slug} prefetch={false} href={localePath(lang, `/work/${o.slug}/`)} className="v2-ghost">{w.next} {o.name}</Link>)}
         </div>
       </div></section>
     </main>

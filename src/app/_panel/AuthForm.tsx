@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpLeft, AtSign, Eye, EyeOff, KeyRound, LockKeyhole, MailCheck, RefreshCw, Smartphone, UserRound } from "lucide-react";
-import { panelMode, turnstileSiteKey } from "@/lib/panel/backend";
+import { getBackend, panelMode, turnstileSiteKey } from "@/lib/panel/backend";
 import { DEMO_ADMIN } from "@/lib/panel/local";
 import { looksLikePhone, PanelError, type Backend } from "@/lib/panel/types";
 import ToonArt from "../ToonArt";
@@ -28,7 +28,8 @@ function strength(password: string) {
 const strengthText = ["دست‌کم ۸ نویسه، و نه خودِ ایمیلت", "قبول است، ولی بلندتر بهتر است", "رمز خوبی است", "رمزت محکم است"];
 
 export type AuthCardProps = {
-  api: Backend; admin?: boolean; initialMode?: "login" | "register";
+  /** Missing while its code is still on the way; the form can be read and filled in already. */
+  api?: Backend | null; admin?: boolean; initialMode?: "login" | "register";
   /** The heading and the character's first words, when the visitor came here for something particular. */
   title?: string; hello?: string;
   heading?: "h1" | "h2"; headingId?: string;
@@ -49,7 +50,8 @@ export default function AuthForm({ admin = false, ...card }: Omit<AuthCardProps,
 }
 
 /** Sign in, sign up or ask for a new password. A character next to the form greets the visitor and answers what they type. */
-export function AuthCard({ api, admin = false, title, hello, heading: Heading = "h2", headingId, initialMode = "login", onStart, onDone, aside }: AuthCardProps) {
+export function AuthCard({ api: given, admin = false, title, hello, heading: Heading = "h2", headingId, initialMode = "login", onStart, onDone, aside }: AuthCardProps) {
+  const canGoogle = given ? Boolean(given.signInWithGoogle) : panelMode === "supabase";
   const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -115,6 +117,7 @@ export function AuthCard({ api, admin = false, title, hello, heading: Heading = 
     setBusy(true);
     if (mode !== "forgot") onStart?.();
     try {
+      const api = await getBackend();
       if (mode === "login") { await api.signIn(email.trim(), password, token); setDone(true); onDone?.(); }
       else if (mode === "register") {
         const { needsConfirm } = await api.signUp({ email: email.trim(), password, full_name: name.trim(), phone: normalizeDigits(phone.trim()).replace(/[\s-]/g, ""), captchaToken: token });
@@ -139,12 +142,12 @@ export function AuthCard({ api, admin = false, title, hello, heading: Heading = 
   }
 
   async function resend() {
-    if (!api.resendConfirmation || !resendTo || cooldown > 0) return;
+    if (!resendTo || cooldown > 0) return;
     setError(""); setErrorField(null);
     if (needsCaptcha()) return;
     setBusy(true);
     try {
-      await api.resendConfirmation(resendTo, token);
+      await (await getBackend()).resendConfirmation?.(resendTo, token);
       setNotice(`ایمیل تأیید دوباره به ${resendTo} فرستاده شد. پوشه‌ی اسپم را هم نگاه کن.`);
       setCooldown(RESEND_COOLDOWN);
     } catch (err) { setError(errorMessage(err)); }
@@ -154,12 +157,12 @@ export function AuthCard({ api, admin = false, title, hello, heading: Heading = 
 
   async function google() {
     setBusy(true); setError(""); onStart?.();
-    try { await api.signInWithGoogle?.(); } catch (err) { setError(errorMessage(err)); setBusy(false); }
+    try { await (await getBackend()).signInWithGoogle?.(); } catch (err) { setError(errorMessage(err)); setBusy(false); }
   }
 
   async function demoAdmin() {
     setBusy(true); setError("");
-    try { await api.signIn(DEMO_ADMIN.email, DEMO_ADMIN.password); } catch (err) { setError(errorMessage(err)); }
+    try { await (await getBackend()).signIn(DEMO_ADMIN.email, DEMO_ADMIN.password); } catch (err) { setError(errorMessage(err)); }
     setBusy(false);
   }
 
@@ -192,7 +195,7 @@ export function AuthCard({ api, admin = false, title, hello, heading: Heading = 
         <button type="button" aria-pressed={mode === "register"} onClick={() => switchMode("register")}>ثبت‌نام</button>
         <button type="button" aria-pressed={mode === "login"} onClick={() => switchMode("login")}>ورود</button>
       </div>}
-      {mode !== "forgot" && api.signInWithGoogle && <>
+      {mode !== "forgot" && canGoogle && <>
         <button type="button" className="au-google" disabled={busy} onClick={google}>
           <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffc107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#ff3d00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4caf50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976d2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
           {mode === "register" ? "ثبت‌نام با گوگل" : "ورود با گوگل"}
@@ -214,7 +217,7 @@ export function AuthCard({ api, admin = false, title, hello, heading: Heading = 
       {turnstileSiteKey && <Turnstile siteKey={turnstileSiteKey} round={captchaRound} onToken={setCaptchaToken} />}
       {error && <p className="p-error" id="auth-error" role="alert">{error}</p>}
       {notice && <p className="p-notice" role="status"><MailCheck size={17} /> {notice}</p>}
-      {resendTo && api.resendConfirmation && mode === "login" && <div className="p-resend">
+      {resendTo && mode === "login" && <div className="p-resend">
         <span>ایمیل تأیید نرسید؟</span>
         <button type="button" className="p-link" onClick={() => void resend()} disabled={busy || cooldown > 0}>
           <RefreshCw size={14} /> {cooldown > 0 ? `ارسال دوباره تا ${cooldown.toLocaleString("fa-IR")} ثانیه‌ی دیگر` : "ارسال دوباره‌ی ایمیل تأیید"}
