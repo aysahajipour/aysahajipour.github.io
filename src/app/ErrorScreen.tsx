@@ -14,12 +14,12 @@ const words: Record<Locale, { title: string; body: string; again: string; home: 
 export default function ErrorScreen({ reset }: { error: Error; reset: () => void }) {
   const lang = (/^\/(en|fr|ar)(\/|$)/.exec(usePathname() || "/")?.[1] ?? "fa") as Locale;
   const t = words[lang];
-  const button = { display: "inline-flex", alignItems: "center", minHeight: 48, padding: "0 22px", borderRadius: 12, border: "1px solid #2be4ff", font: "inherit", fontWeight: 800, cursor: "pointer" };
-  return <main style={{ display: "grid", placeContent: "center", justifyItems: "center", gap: 16, minHeight: "90vh", padding: 24, textAlign: "center", background: "#13151d", color: "#e6edf3", lineHeight: 1.9 }}>
+  const button = { display: "inline-flex", alignItems: "center", minHeight: 48, padding: "0 22px", borderRadius: 12, border: "1px solid #5ad7ff", font: "inherit", fontWeight: 800, cursor: "pointer" };
+  return <main style={{ display: "grid", placeContent: "center", justifyItems: "center", gap: 16, minHeight: "90vh", padding: 24, textAlign: "center", background: "#0d0e1a", color: "#e6edf3", lineHeight: 1.9 }}>
     <h1 style={{ margin: 0, fontSize: 26 }}>{t.title}</h1>
     <p style={{ margin: 0, maxWidth: 460, color: "#aab4bf" }}>{t.body}</p>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
-      <button type="button" onClick={reset} style={{ ...button, background: "#2be4ff", color: "#13151d" }}>{t.again}</button>
+      <button type="button" onClick={reset} style={{ ...button, background: "#5ad7ff", color: "#0d0e1a" }}>{t.again}</button>
       <a href={lang === "fa" ? "/" : `/${lang}/`} style={{ ...button, background: "transparent", color: "#e6edf3" }}>{t.home}</a>
     </div>
   </main>;

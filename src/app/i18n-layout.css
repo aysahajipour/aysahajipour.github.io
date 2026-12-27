@@ -53,12 +53,12 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 
 /* ---- Review fixes ---- */
 /* One emphasis colour for section titles (the hero keeps the brand purple). */
-:root{--accent-em:#2be4ff}
+:root{--accent-em:#5ad7ff}
 .studio-home h2 em{color:var(--accent-em)!important;text-shadow:none!important}
 
 /* Contrast (WCAG AA) on the navy background. */
-.studio-home .v2-section-label{color:#a1afc3!important;border-color:#49516c!important}
-.studio-home .v2-steps article>span{color:#2be4ff}
+.studio-home .v2-section-label{color:#a1afc3!important;border-color:#43497d!important}
+.studio-home .v2-steps article>span{color:#5ad7ff}
 .studio-home .v2-showcase-tabs button.active>span,.studio-home .services-options button.active .service-option-number{color:#d4dae3}
 .studio-home :is(.real-project-more,.work-arch-node>b){color:#b4e6fd}
 .studio-home .cap-search-result>span{color:#19b2f9}
@@ -80,9 +80,9 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 /* Sticky action bar on phones: the page is long, so contact stays in reach. */
 .mobile-cta-bar{display:none}
 @media(max-width:640px){
-  .mobile-cta-bar{position:fixed;inset-inline:12px;bottom:12px;z-index:80;display:flex;gap:8px;padding:6px;border:1px solid #49516c;border-radius:40px;background:#11131ae6;backdrop-filter:blur(10px);box-shadow:0 12px 30px #0d0e1488}
-  .mobile-cta-main{flex:1;min-height:48px;display:grid;place-items:center;border-radius:40px;background:#2be4ff;color:#0d0f15;font-weight:700;font-size:15px}
-  .mobile-cta-wa{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #2be4ff;color:#2be4ff}
+  .mobile-cta-bar{position:fixed;inset-inline:12px;bottom:12px;z-index:80;display:flex;gap:8px;padding:6px;border:1px solid #43497d;border-radius:40px;background:#0b0c16e6;backdrop-filter:blur(10px);box-shadow:0 12px 30px #07070e88}
+  .mobile-cta-main{flex:1;min-height:48px;display:grid;place-items:center;border-radius:40px;background:#5ad7ff;color:#07080f;font-weight:700;font-size:15px}
+  .mobile-cta-wa{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #5ad7ff;color:#5ad7ff}
   .studio-home .v2-footer{padding-bottom:76px}
   .mobile-cta-bar{transition:transform .25s ease,opacity .25s ease}
   .mobile-cta-bar.is-hidden{opacity:0;transform:translateY(140%);pointer-events:none}
@@ -90,10 +90,10 @@ html[lang=ar] .studio-home :is(h1,h2,h3){line-height:1.5}
 [dir=ltr] .studio-home .work-kicker{justify-content:flex-start;text-align:left}
 
 /* Glow halo (same as the order box) for the few boxes that matter most: real projects, the chosen service, the order form and case-study screenshots. */
-:root{--halo-border:rgba(43,228,255,.4);--halo-shadow:0 40px 90px -50px #2be4ff36;--halo-shadow-strong:0 44px 100px -44px rgba(43,228,255,.8)}
+:root{--halo-border:rgba(90,215,255,.4);--halo-shadow:0 40px 90px -50px #5ad7ff36;--halo-shadow-strong:0 44px 100px -44px rgba(90,215,255,.8)}
 .studio-home :is(.real-project-card,.service-feature,.brief-simple-form,.work-browser){border:1px solid var(--halo-border)!important;border-radius:20px;box-shadow:var(--halo-shadow)!important}
-.studio-home :is(.real-project-card,.service-feature,.work-browser){background:linear-gradient(135deg,rgba(43,228,255,.08),rgba(43,228,255,.10)),#13151d!important}
-.studio-home .real-project-card:hover{border-color:rgba(43,228,255,.7)!important;box-shadow:var(--halo-shadow-strong)!important}
+.studio-home :is(.real-project-card,.service-feature,.work-browser){background:linear-gradient(135deg,rgba(90,215,255,.08),rgba(90,215,255,.10)),#0d0e1a!important}
+.studio-home .real-project-card:hover{border-color:rgba(90,215,255,.7)!important;box-shadow:var(--halo-shadow-strong)!important}
 @media(prefers-reduced-motion:no-preference){.studio-home .real-project-card{transition:transform .25s,border-color .25s,box-shadow .25s}}
 
 /* Header on mid-size screens (tablets, small laptops): seven nav links plus the actions don't fit,

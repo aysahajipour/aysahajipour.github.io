@@ -1,4 +1,4 @@
 .v2-header-account{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #93a4ba82;border-radius:4px;transition:border-color .2s,color .2s}
-.v2-header-account:hover{border-color:#2be4ff;color:#2be4ff}
-.v2-header-contact.v2-header-order{background:#2be4ff;border-color:#2be4ff;color:#0d0e14;font-weight:800}
-.v2-header-contact.v2-header-order:hover{background:#2be4ff;border-color:#2be4ff;color:#13151d}
+.v2-header-account:hover{border-color:#5ad7ff;color:#5ad7ff}
+.v2-header-contact.v2-header-order{background:#5ad7ff;border-color:#5ad7ff;color:#07070e;font-weight:800}
+.v2-header-contact.v2-header-order:hover{background:#5ad7ff;border-color:#5ad7ff;color:#0d0e1a}

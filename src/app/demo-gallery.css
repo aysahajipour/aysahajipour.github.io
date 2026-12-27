@@ -8,19 +8,19 @@ html .studio-home .dg-head p{margin-top:12px;color:var(--ct-muted);font-size:16p
 .dg-name{display:grid;gap:8px;max-width:460px;margin:0 0 24px;color:var(--ct-text);font-size:15px;font-weight:700;line-height:1.7}
 .dg-name input{width:100%;min-height:50px;padding:0 16px;border:1px solid var(--ct-line);border-radius:12px;background:var(--ct-panel);color:var(--ct-text);font:inherit;font-size:16px;font-weight:500}
 .dg-name input::placeholder{color:var(--ct-muted)}
-.dg-name input:focus{border-color:var(--ct-lime);outline:3px solid #2be4ff40;outline-offset:0}
+.dg-name input:focus{border-color:var(--ct-lime);outline:3px solid #5ad7ff40;outline-offset:0}
 /* The visitor's name as a sign hung over the picture. */
-.dg-sign{position:absolute;inset:auto 0 0;padding:26px 14px 10px;background:linear-gradient(transparent,#13151de6 55%);color:#ffffff;font-size:clamp(15px,1.5vw,20px);font-weight:900;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.dg-sign{position:absolute;inset:auto 0 0;padding:26px 14px 10px;background:linear-gradient(transparent,#0d0e1ae6 55%);color:#ffffff;font-size:clamp(15px,1.5vw,20px);font-weight:900;line-height:1.5;text-align:center;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){.dg-sign{animation:dg-sign .36s cubic-bezier(.2,.9,.25,1)}@keyframes dg-sign{from{transform:translateY(100%)}}}
 .dg-text{display:flex;flex:1;flex-direction:column;padding:16px 18px 18px}
 html .studio-home .dg-text h3{font-size:19px;line-height:1.5;color:var(--ct-text)}
 html .studio-home .dg-text p{margin:4px 0 16px;color:var(--ct-muted);font-size:15px;line-height:1.8}
 .dg-actions{display:flex;gap:8px;margin-top:auto}
 .dg-actions a{display:inline-flex;flex:1 1 0;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:800;white-space:nowrap}
-.dg-open{background:#2be4ff;color:#13151d!important}
+.dg-open{background:#5ad7ff;color:#0d0e1a!important}
 .dg-try{border:1px solid var(--ct-line);color:var(--ct-text)}
 .dg-actions a:focus-visible,.dg-more:focus-visible{outline:3px solid var(--ct-lime);outline-offset:2px}
-@media(hover:hover){.dg-open:hover{background:#2be4ff}.dg-try:hover{border-color:var(--ct-lime);color:var(--ct-lime)}.dg-shot img{transition:transform .4s ease}.dg-card:hover .dg-shot img{transform:scale(1.03)}}
+@media(hover:hover){.dg-open:hover{background:#5ad7ff}.dg-try:hover{border-color:var(--ct-lime);color:var(--ct-lime)}.dg-shot img{transition:transform .4s ease}.dg-card:hover .dg-shot img{transform:scale(1.03)}}
 @media(prefers-reduced-motion:reduce){.dg-card:hover .dg-shot img{transform:none}}
 .dg-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:20px;border:1px solid var(--ct-line);border-radius:12px;background:transparent;color:var(--ct-text);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .dg-more-phone,.dg-grid:not(.is-all) .dg-extra{display:none}

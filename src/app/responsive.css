@@ -66,31 +66,31 @@ html .studio-home .work-mid-cta+*{padding-top:clamp(40px,6vw,64px)!important;mar
 html .studio-home .work-problem{color:#b1bac4!important}
 html[data-theme=light] .studio-home .work-problem{color:#424a53!important}
 /* Legal pages in light mode. */
-html[data-theme=light] .legal a{color:#125862}
+html[data-theme=light] .legal a{color:#124f62}
 /* Sign-up popup: 44px close button, theme-coloured window dots. */
 .sp-bar button{width:44px!important;height:44px!important}
 .sp-bar{height:48px!important}
-.sp-bar i{background:#353a4e!important}.sp-bar i:nth-child(2){background:#ff6ad5!important}.sp-bar i:nth-child(3){background:#2be4ff!important}
+.sp-bar i{background:#2f3257!important}.sp-bar i:nth-child(2){background:#b794ff!important}.sp-bar i:nth-child(3){background:#5ad7ff!important}
 .sp-later{text-decoration:underline;text-underline-offset:4px;font-size:14px!important}
 /* Mobile menu: dim the page beside the drawer. */
 .mm-backdrop{background:rgba(1,4,9,.7)!important}
 html[data-theme=light] .mm-backdrop{background:rgba(13,17,23,.35)!important}
 /* Panel/account: back link tap target; solid lime primary button in light mode. */
 .p-page a[href="/"],.p-page a[href="/en/"]{display:inline-flex;align-items:center;min-height:44px}
-html[data-theme=light] .p-btn-primary{background:#2be4ff!important;color:#0d1117!important;border:1px solid #128c9e}
+html[data-theme=light] .p-btn-primary{background:#35bbe6!important;color:#0d1117!important;border:1px solid #127c9e}
 html .studio-home .work-cta .v2-ghost{border:1px solid var(--ct-line)!important;border-radius:var(--r-sm);padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
 /* Persian/Arabic text set in the mono font falls back without shaping: use Vazirmatn first there. */
 html:is([lang=fa],[lang=ar]) :is(.v2-kicker,.brief-option-marker){font-family:"Vazirmatn Variable",Vazirmatn,"JetBrains Mono Variable","JetBrains Mono",monospace!important;word-spacing:normal!important}
 
 /* Site-wide scrollbars in the theme: thin graphite track, lime on hover. */
-html{scrollbar-width:thin;scrollbar-color:#353a4e #13151d}
+html{scrollbar-width:thin;scrollbar-color:#2f3257 #0d0e1a}
 html[data-theme=light]{scrollbar-color:#c9d1d9 #f6f8fa}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#353a4e;border-radius:99px;border:3px solid transparent;background-clip:padding-box}
-::-webkit-scrollbar-thumb:hover{background:#2be4ff;background-clip:padding-box}
+::-webkit-scrollbar-thumb{background:#2f3257;border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#5ad7ff;background-clip:padding-box}
 html[data-theme=light] ::-webkit-scrollbar-thumb{background:#c9d1d9;background-clip:padding-box}
-html[data-theme=light] ::-webkit-scrollbar-thumb:hover{background:#0f6e7c;background-clip:padding-box}
+html[data-theme=light] ::-webkit-scrollbar-thumb:hover{background:#0f627c;background-clip:padding-box}
 ::-webkit-scrollbar-button{display:none;width:0;height:0}
 *{scrollbar-width:thin}
 
@@ -98,13 +98,13 @@ html[data-theme=light] ::-webkit-scrollbar-thumb:hover{background:#0f6e7c;backgr
 html .studio-home .project-brief.brief-simple{padding-bottom:clamp(48px,6vw,72px)!important}
 
 /* Panel primary buttons: solid brand lime, no lime→sky gradient. */
-.p-page .p-btn-primary{background:#2be4ff!important;color:#13151d!important;box-shadow:0 10px 24px -14px #2be4ff80}
-.p-page .p-btn-primary:hover{background:#2be4ff!important}
+.p-page .p-btn-primary{background:#5ad7ff!important;color:#0d0e1a!important;box-shadow:0 10px 24px -14px #5ad7ff80}
+.p-page .p-btn-primary:hover{background:#5ad7ff!important}
 
 @media (min-width:600px) and (max-width:1023px){html .studio-home .v2-showcase-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 html .studio-home .concept-browser{position:relative;cursor:pointer}
 html .studio-home .concept-browser .concept-browser-live iframe{pointer-events:none}
-.concept-edit-hint{position:absolute;inset-inline:50%;bottom:22px;transform:translateX(50%) translateY(8px);white-space:nowrap;padding:10px 18px;border-radius:999px;background:#2be4ff;color:#13151d;font-weight:700;font-size:14px;box-shadow:0 18px 40px -16px #0d0e14cc;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:3;width:max-content}
+.concept-edit-hint{position:absolute;inset-inline:50%;bottom:22px;transform:translateX(50%) translateY(8px);white-space:nowrap;padding:10px 18px;border-radius:999px;background:#5ad7ff;color:#0d0e1a;font-weight:700;font-size:14px;box-shadow:0 18px 40px -16px #07070ecc;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:3;width:max-content}
 html .studio-home .concept-browser:is(:hover,:focus-visible) .concept-edit-hint{opacity:1;transform:translateX(50%) translateY(0)}
 @media (hover:none){.concept-edit-hint{opacity:1;transform:translateX(50%)}}
 html body .studio-home .concept-copy h3{font-size:clamp(24px,2.2vw,32px)!important}
@@ -125,7 +125,7 @@ html body .studio-home .concept-copy h3{font-size:clamp(24px,2.2vw,32px)!importa
 .p-page .p-contact a{color:inherit}
 html[data-theme=light] :is(.order-more>summary,.p-more>summary small){color:#57606a!important}
 html[data-theme=light] .order-more>summary{color:#1f2328!important}
-.p-page .p-logo-mark{background:#13151d!important;color:#2be4ff!important;border:1px solid #2be4ff}
+.p-page .p-logo-mark{background:#0d0e1a!important;color:#5ad7ff!important;border:1px solid #5ad7ff}
 
 /* Type weight: lighter headings and buttons across fa, en, fr and ar, so titles read crisp rather than heavy. */
 html body h1{font-weight:760!important}

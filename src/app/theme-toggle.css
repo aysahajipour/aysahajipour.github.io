@@ -1,2 +1,2 @@
-.theme-toggle{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #353a4e;border-radius:10px;background:transparent;color:#e6edf3;transition:border-color .2s,color .2s}
-.theme-toggle:hover{border-color:#2be4ff;color:#2be4ff}
+.theme-toggle{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #2f3257;border-radius:10px;background:transparent;color:#e6edf3;transition:border-color .2s,color .2s}
+.theme-toggle:hover{border-color:#5ad7ff;color:#5ad7ff}

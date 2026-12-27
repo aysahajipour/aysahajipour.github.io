@@ -21,7 +21,7 @@ export function DesignList({ designs, admin = false }: { designs: DemoDesign[] |
   return <ul className="p-designs">{designs.map(d => {
     const settings = d.settings ?? {};
     return <li key={`${d.user_id}-${d.business}`}>
-    <strong><i style={{ background: /^#[0-9a-f]{6}$/i.test(String(settings.accent ?? "")) ? settings.accent : "#2be4ff" }} aria-hidden="true" />{d.brand || businessLabels[d.business] || d.business}</strong>
+    <strong><i style={{ background: /^#[0-9a-f]{6}$/i.test(String(settings.accent ?? "")) ? settings.accent : "#5ad7ff" }} aria-hidden="true" />{d.brand || businessLabels[d.business] || d.business}</strong>
     <small>{businessLabels[d.business] ?? d.business} · {fmtDay(d.updated_at)}</small>
     {typeof settings.headline === "string" && settings.headline && <small dir="auto">«{settings.headline}»</small>}
     {admin && d.customer && <small dir="auto">{d.customer.full_name || "بی‌نام"} · <bdi dir="ltr">{d.customer.phone || d.customer.email}</bdi></small>}
