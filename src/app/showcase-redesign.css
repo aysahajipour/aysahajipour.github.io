@@ -107,7 +107,9 @@
 .studio-home a.concept-browser:focus-visible{outline:3px solid var(--concept-accent);outline-offset:4px}
 .concept-browser-live .dc{position:absolute;inset:0}
 .concept-browser-body.concept-browser-live{display:block;padding:0;background:#080911}
-.concept-live-lock{position:absolute;inset-inline:0;bottom:14px;margin:auto;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#090a14e6;color:#f3f4f7;font-size:13px;font-weight:800;box-shadow:0 10px 30px #07070e66;border:1px solid #5ad7ff66;z-index:2}
+/* The sign-up note takes the place of the tiles (the same words stand next to the picture), so it never covers them. */
+.concept-browser-live:has(.concept-live-lock) .dc-tiles{visibility:hidden}
+.concept-live-lock{position:absolute;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#090a14e6;color:#f3f4f7;font-size:13px;font-weight:800;box-shadow:0 10px 30px #07070e66;border:1px solid #5ad7ff66;z-index:2}
 @media(prefers-reduced-motion:reduce){.studio-home a.concept-browser{transition:none}}
 @media(min-width:1051px){.studio-home .concept-browser{min-height:390px}}
 @media(max-width:600px){.studio-home .concept-browser{min-height:440px}.studio-home .showcase-redesign .v2-showcase-inner{min-height:0}}
