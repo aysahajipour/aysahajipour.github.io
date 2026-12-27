@@ -20,7 +20,7 @@ const STEP_AT = [0, 3400, 7000];
  * The first look at a sample site: flick through what the business offers, choose, and watch what happens next.
  * Everything stays in the page. The real sample site opens from the button below it.
  */
-function Stage({ demo, name }: { demo: PlayDemo; name: string }) {
+function Stage({ demo, name, site, locked }: { demo: PlayDemo; name: string; site?: string; locked?: boolean }) {
   const { slug, items } = demo;
   const reel = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -179,7 +179,11 @@ function Stage({ demo, name }: { demo: PlayDemo; name: string }) {
         <div aria-live="polite"><h3>{demo.steps[step].title}</h3><p>{demo.steps[step].text}</p></div>
         <ol>{demo.steps.map((s, i) => <li key={s.label} className={i < step || done ? "is-past" : i === step ? "is-now" : ""}>{s.label}</li>)}</ol>
         <p className="ps-phone"><Bell size={20} aria-hidden="true"/><span><b>{demo.owner}</b><small>هم‌زمان روی گوشی صاحب کار: {summary}</small></span></p>
-        <button type="button" className="ps-again" disabled={!done} onClick={restart}><RotateCcw size={17} aria-hidden="true"/> دوباره ببین</button>
+        <div className="ps-after">
+          {site && <a href={site} className="ps-open">باز کردن سایت کامل <ArrowUpLeft size={18} aria-hidden="true"/></a>}
+          <button type="button" className="ps-again" disabled={!done} onClick={restart}><RotateCcw size={17} aria-hidden="true"/> دوباره ببین</button>
+          {site && locked && <p className="ps-lock"><Lock size={14} aria-hidden="true"/> با یک ثبت‌نام رایگان باز می‌شود</p>}
+        </div>
       </div>
     </div>}
   </div>;
@@ -210,16 +214,30 @@ export default function PlayStage({ only }: { only?: string }) {
       {playDemos.map(d => <button key={d.slug} id={`ps-tab-${d.slug}`} type="button" role="tab" aria-selected={d === demo} aria-controls="ps-panel" tabIndex={d === demo ? 0 : -1} onKeyDown={onTab}
         onClick={e => { setSlug(d.slug); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" }); }}><DemoFace slug={d.slug}/><span>{d.tab}</span></button>)}
     </div>
-    <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name}/></div>
+    <div className="ps-way">
+      <p>نمایش کوتاه<span>، نه خود سایت</span></p>
+      <a href={demoSite(demo.slug)}>باز کردن سایت کامل <ArrowUpLeft size={16} aria-hidden="true"/></a>
+    </div>
+    <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name} site={demoSite(demo.slug)} locked={locked}/></div>
+    {/* The stage is only a taste. This card shows the finished site itself, as a page in a browser, with the way in. */}
+    <section className="ps-site" aria-labelledby="ps-site-title">
+      <div className="ps-site-words">
+        <h3 id="ps-site-title">سایت کامل {demo.tab} «{demo.brand}»</h3>
+        <p>آنچه بالا دیدی فقط یک نمایش بود. سایت اصلی اینجاست؛ بازش کن و مثل یک مشتری در آن بگرد.</p>
+        <a href={demoSite(demo.slug)} className="ps-open">باز کردن سایت کامل <ArrowUpLeft size={20} aria-hidden="true"/></a>
+        {locked && <p className="ps-lock"><Lock size={15} aria-hidden="true"/> با یک ثبت‌نام رایگان باز می‌شود</p>}
+      </div>
+      <a href={demoSite(demo.slug)} className="ps-window" tabIndex={-1} aria-hidden="true">
+        <span className="ps-window-bar"><i/><i/><i/><b>{demo.brand}</b></span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img key={demo.slug} src={`/showcase/previews/${demo.slug}.webp`} alt="" width={800} height={500} loading="lazy" decoding="async"/>
+      </a>
+    </section>
     <div className="ps-foot">
-      <label className="ps-name"><span>اسم کسب‌وکارت را بنویس تا روی تابلو برود</span>
+      <label className="ps-name"><span>می‌خواهی با اسم خودت ببینی؟ بنویس تا روی تابلو برود</span>
         <input value={brand} onChange={e => setBrand(e.target.value)} maxLength={24} placeholder={`مثلاً ${demo.brand}`} autoComplete="organization" enterKeyHint="done" onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}/>
       </label>
-      <div className="ps-links">
-        <a href={demoSite(demo.slug)} className="ps-open">دیدن سایت واقعی {demo.tab} <ArrowUpLeft size={18} aria-hidden="true"/></a>
-        <Link prefetch={false} href={`/demo/?business=${demo.slug}${name ? `&name=${encodeURIComponent(name)}` : ""}`} className="ps-own"><Palette size={17} aria-hidden="true"/> با اسم و رنگ خودم</Link>
-      </div>
-      {locked && <p className="ps-lock"><Lock size={15} aria-hidden="true"/> برای باز کردن سایت کامل یک ثبت‌نام رایگان لازم است؛ کمتر از یک دقیقه.</p>}
+      <Link prefetch={false} href={`/demo/?business=${demo.slug}${name ? `&name=${encodeURIComponent(name)}` : ""}`} className="ps-own"><Palette size={17} aria-hidden="true"/> ساختن با اسم و رنگ خودم</Link>
     </div>
   </div>;
 }
