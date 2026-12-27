@@ -1986,3 +1986,16 @@ main section,
 .site-footer {
   scroll-margin-top: 120px;
 }
+
+/* Phones: solid header, and fixes from the tap-through on small screens. */
+@media (max-width: 640px) {
+  .site-header { background: #16282f; }
+  .detail-close { position: sticky; top: 14px; margin: 14px auto -58px 14px; }
+  #calc-form input[type="text"] { min-height: 44px; }
+  #f-sort { font-size: 1rem; }
+  .clear-btn { min-height: 44px; }
+}
+/* A phone on its side: only the slim demo bar stays, the site header moves with the page. */
+@media (max-height: 480px) {
+  .site-header { position: relative; top: 0; }
+}

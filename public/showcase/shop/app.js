@@ -276,7 +276,12 @@
 
   function setCategory(cat) {
     state.cat = cat;
-    $$("#chips .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.cat === cat)));
+    $$("#chips .chip").forEach((c) => {
+      const on = c.dataset.cat === cat;
+      c.setAttribute("aria-pressed", String(on));
+      const row = c.parentElement;
+      if (on && row.scrollWidth > row.clientWidth) row.scrollBy({ left: c.getBoundingClientRect().left + c.offsetWidth / 2 - row.getBoundingClientRect().left - row.clientWidth / 2, behavior: "smooth" });
+    });
     renderGrid();
   }
 
