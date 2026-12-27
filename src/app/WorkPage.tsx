@@ -93,8 +93,8 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <a className="skip-link" href="#main-content">{t.common.skip}</a>
     <header className="work-top"><div className="v2-wrap work-top-inner">
-      <Link href={home} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span className="v2-logo-text" aria-hidden="true">limestack<b>.dev</b></span><span className="sr-only">{t.common.homeAria}</span></Link>
-      <nav aria-label={w.crumbsAria} className="work-crumbs"><Link href={home}>{w.home}</Link><span aria-hidden="true">/</span><Link href={`${home}#projects`}>{t.nav.projects}</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>
+      <Link prefetch={false} href={home} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span className="v2-logo-text" aria-hidden="true">limestack<b>.dev</b></span><span className="sr-only">{t.common.homeAria}</span></Link>
+      <nav aria-label={w.crumbsAria} className="work-crumbs"><Link prefetch={false} href={home}>{w.home}</Link><span aria-hidden="true">/</span><Link prefetch={false} href={`${home}#projects`}>{t.nav.projects}</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>
       <ThemeToggle lang={lang}/><LanguageSwitcher lang={lang} path={`/work/${project.slug}/`} label={t.common.chooseLanguage}/>
     </div></header>
     <main id="main-content">
@@ -126,7 +126,7 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
 
       <aside className="work-mid-cta" aria-labelledby="work-mid-title"><div className="v2-wrap work-mid-cta-inner">
         <p><strong id="work-mid-title">{x.midA}</strong><span>{x.midB}</span></p>
-        <Link href={`${home}#project-brief`} className="v2-primary">{x.midCta} <ArrowUpLeft size={18} aria-hidden="true"/></Link>
+        <Link prefetch={false} href={`${home}#project-brief`} className="v2-primary">{x.midCta} <ArrowUpLeft size={18} aria-hidden="true"/></Link>
       </div></aside>
 
       <section className="work-body"><div className="v2-wrap work-grid">
@@ -151,7 +151,7 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
       <section className="work-cta"><div className="v2-wrap">
         <h2>{w.ctaA} <em>{w.ctaB}</em></h2>
         <div className="work-cta-actions">
-          <Link href={`${home}#project-brief`} className="v2-primary">{w.start} <ArrowUpLeft size={18}/></Link>
+          <Link prefetch={false} href={`${home}#project-brief`} className="v2-primary">{w.start} <ArrowUpLeft size={18}/></Link>
           {others.map(o => <Link key={o.slug} href={localePath(lang, `/work/${o.slug}/`)} className="v2-ghost">{w.next} {o.name}</Link>)}
         </div>
       </div></section>
