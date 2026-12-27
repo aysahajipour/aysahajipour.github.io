@@ -28,7 +28,9 @@ export async function submitLead(lead: LeadInput): Promise<boolean> {
  *  (public/showcase/base.js writes the same key). Kept until the order is sent, so a reload does not lose it. */
 const DRAFT_KEY = "aysa-brief-draft";
 export type BriefDraft = { pkg: string; notes: string; goal?: string; projectType?: string };
-export function saveBriefDraft(draft: BriefDraft) { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch { /* storage blocked */ } }
+/** Sent on every save, so an order form on the same page can fill itself. */
+export const DRAFT_EVENT = "brief-draft";
+export function saveBriefDraft(draft: BriefDraft) { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch { /* storage blocked */ } window.dispatchEvent(new CustomEvent(DRAFT_EVENT, { detail: draft })); }
 export function readBriefDraft(): BriefDraft | null {
   try { return JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null") as BriefDraft | null; } catch { return null; }
 }

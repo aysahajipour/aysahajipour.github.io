@@ -445,29 +445,10 @@ html[data-theme=light] .brief-ideas button{border:1px dashed var(--ct-line);back
 html[data-theme=light] .brief-simple-again{border:0;background:transparent;color:var(--ct-lime)}
 /* capabilities-atlas.css */
 html[data-theme=light] .sr-only{border:0}
-html[data-theme=light] .capability-card-06{--cap-accent:#b27c00}
-html[data-theme=light] .cap-stats>div{border:1px solid #acb6c5;background:linear-gradient(135deg,#fbfbfc,#fbfbfc)}
-html[data-theme=light] .cap-stats b{color:#171717}
-html[data-theme=light] .cap-stats span{color:#404c5c}
 html[data-theme=light] .cap-stats>div:nth-child(1) b{color:#007ca3}
 html[data-theme=light] .cap-stats>div:nth-child(2) b{color:#007ca3}
 html[data-theme=light] .cap-stats>div:nth-child(3) b{color:#007ca3}
 html[data-theme=light] .cap-stats>div:nth-child(4) b{color:#3500a3}
-html[data-theme=light] .cap-hint{color:#546479}
-html[data-theme=light] .cap-explain{background:#f6f6f8;border-inline-start:3px solid var(--cap-accent);color:#046e9f}
-html[data-theme=light] .cap-explain-head strong,html[data-theme=light] .cap-g-head strong{color:var(--cap-accent)}
-html[data-theme=light] .cap-explain-head span,html[data-theme=light] .cap-g-head span{color:#485668;border:1px solid #9fa1bc}
-html[data-theme=light] .capabilities .cap-explain p,html[data-theme=light] .capabilities .cap-glossary-list p{color:inherit}
-html[data-theme=light] .capabilities .cap-explain-like{color:#1b2027}
-html[data-theme=light] .cap-explain-like svg{color:var(--cap-accent)}
-html[data-theme=light] .capabilities .cap-explain-used{color:#007ca3}
-html[data-theme=light] .cap-explain-used span{color:#5b6d84}
-html[data-theme=light] .cap-visual-bot{background:linear-gradient(130deg,#ffffff,#fbfbfc 70%)}
-html[data-theme=light] .cap-bot-flow{color:#383427}
-html[data-theme=light] .cap-bot-flow span{border:1px dashed #846a1f}
-html[data-theme=light] .cap-bot-flow strong{background:#ffd36e}
-html[data-theme=light] .cap-bot-flow i{background:#ffd36e}
-html[data-theme=light] .cap-visual-bot small{color:#846a1f}
 html[data-theme=light] .cap-glossary{border:1px solid #acb6c5;background:#fdfdfe}
 html[data-theme=light] .cap-glossary>summary{color:#046e9f}
 html[data-theme=light] .cap-glossary>summary b{color:#007ca3}
@@ -488,65 +469,12 @@ html[data-theme=light] .cap-g-03{--cap-accent:#3a00b2}
 html[data-theme=light] .cap-g-04{--cap-accent:#0087b2}
 html[data-theme=light] .cap-g-05{--cap-accent:#0478ae}
 html[data-theme=light] .cap-g-06{--cap-accent:#b27c00}
-html[data-theme=light] .cap-glossary-list .cap-explain-like{color:#1b2027}
-html[data-theme=light] .cap-glossary-list .cap-explain-used{color:#007ca3}
 html[data-theme=light] .cap-empty{color:#404c5c}
 @media(max-width:639px){html[data-theme=light] .cap-card-more{border:1px solid var(--cap-accent,#007ca3);background:transparent;color:#1a1e26}html[data-theme=light] .cap-card-more span{color:var(--cap-accent,#007ca3)}}
-/* capabilities-visual.css */
-html[data-theme=light] .capability-card-01{--cap-accent:#0087b2}
-html[data-theme=light] .capability-card-02{--cap-accent:#0087b2}
-html[data-theme=light] .capability-card-03{--cap-accent:#3a00b2}
-html[data-theme=light] .capability-card-04{--cap-accent:#0087b2}
-html[data-theme=light] .capability-card-05{--cap-accent:#0478ae}
-html[data-theme=light] .capabilities .capability-card-top svg{color:var(--cap-accent)}
-html[data-theme=light] .cap-visual{border:1px solid color-mix(in srgb,var(--cap-accent) 35%,#e8e8ef);background:#ffffff}
-html[data-theme=light] .cap-visual-ui{background:linear-gradient(135deg,#fafafb,#fbfbfc)}
-html[data-theme=light] .cap-browser{background:#171d21;box-shadow:0 18px 40px -22px #07070e2a;border:1px solid #007ca3}
-html[data-theme=light] .cap-dots{border-bottom:1px solid #3b4655;color:#3500a3}
-html[data-theme=light] .cap-browser-body>i{background:linear-gradient(135deg,#5ad7ff,#5ad7ff)}
-html[data-theme=light] .cap-browser-body b,html[data-theme=light] .cap-browser-body small{background:#3a4554}
-html[data-theme=light] .cap-browser-body b:first-child{background:#b7b9cd}
-html[data-theme=light] .cap-browser-body small{background:#b794ff}
-html[data-theme=light] .cap-visual-note{color:#007ca3}
-html[data-theme=light] .cap-visual-api{background:linear-gradient(120deg,#fcfcfd,#f6f6f8)}
-html[data-theme=light] .cap-flow span,html[data-theme=light] .cap-flow strong{border:1px solid #3f4b5b;color:#1c2229}
-html[data-theme=light] .cap-flow strong{background:#5ad7ff}
-html[data-theme=light] .cap-flow i{color:#007ca3}
-html[data-theme=light] .cap-api-line{color:#424e5f}
-html[data-theme=light] .cap-api-line b{color:#007ca3}
-html[data-theme=light] .cap-visual-ai{background:radial-gradient(circle at 75% 20%,#e3e4ec,#fcfcfd 70%)}
-html[data-theme=light] .cap-chat-question{background:#b3b6cb}
-html[data-theme=light] .cap-chat-answer{background:#f2f2f6}
-html[data-theme=light] .cap-chat-answer span{color:#3500a3}
-html[data-theme=light] .cap-chat-answer i{background:#b4e6fd}
-html[data-theme=light] .cap-visual-ai small{color:#445061}
-html[data-theme=light] .cap-visual-ops{background:linear-gradient(135deg,#fdfdfe,#fcfcfd)}
-html[data-theme=light] .cap-ops-bars i{background:#697c97}
-html[data-theme=light] .cap-ops-bars i:nth-child(3n){background:#5ad7ff}
-html[data-theme=light] .cap-ops-bars i:nth-child(4n){background:#96a4b6}
-html[data-theme=light] .cap-ops-status{color:#455264}
-html[data-theme=light] .cap-ops-status span:first-child{color:#007ca3}
-html[data-theme=light] .cap-visual-seo{background:linear-gradient(120deg,#fafafb,#f7f7fa)}
-html[data-theme=light] .cap-search-result{background:#1c2028;color:#f1f1f5;box-shadow:0 18px 40px -22px #07070e2a}
-html[data-theme=light] .cap-search-result span{color:#aab5c4}
-html[data-theme=light] .cap-search-result i{background:#404c5c}
-html[data-theme=light] .cap-score{border:2px solid #046d9f;color:#007ca3}
-html[data-theme=light] .capabilities .capability-tags button{border:1px solid #aab5c4;background:transparent;color:#046e9f}
-html[data-theme=light] .capabilities .capability-tags button:hover,html[data-theme=light] .capabilities .capability-tags button[aria-expanded="true"]{border-color:var(--cap-accent);background:#1717171d;color:#171717}
-html[data-theme=light] .capabilities .capability-tags button:focus-visible{outline:2px solid var(--cap-accent)}
-html[data-theme=light] .capability-tech-info{background:#f4f4f7;border-inline-start:3px solid var(--cap-accent);color:#046e9f}
-html[data-theme=light] .capability-tech-info strong{color:var(--cap-accent)}
 /* capabilities.css */
 html[data-theme=light] .capabilities{background:#f9f9fb;color:#171b21}
-html[data-theme=light] .capabilities-kicker{color:#007ca3}
 html[data-theme=light] .capabilities h2 em{color:#007ca3;text-shadow:0 0 22px #b794ff4f}
 html[data-theme=light] .capabilities-heading>p{color:#303945}
-html[data-theme=light] .capability-card{background:#fdfdfe;border:1px solid #acb6c5}
-html[data-theme=light] .capability-card:hover{border-color:#007ca3;background:#f9f9fb}
-html[data-theme=light] .capability-card-top{color:#046fa0}
-html[data-theme=light] .capability-card-top svg{color:#007ca3}
-html[data-theme=light] .capability-card p{color:#394351}
-html[data-theme=light] .capability-tags span{border:1px solid #aab5c4;color:#046e9f}
 html[data-theme=light] .capabilities-cta{border-bottom:1px solid #007ca3;color:#007ca3}
 html[data-theme=light] .capabilities-cta:hover{color:#171717}
 /* language-switcher.css */

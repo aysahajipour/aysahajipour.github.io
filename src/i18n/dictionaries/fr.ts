@@ -126,19 +126,10 @@ const fr: Dictionary = {
   },
   capabilities: {
     label: "— Compétences",
-    kicker: "De l’interface à l’infrastructure",
-    titleA: "De l’UI au serveur,",
-    titleB: "les mains dans le code.",
-    body: "J’ai utilisé ces outils dans des projets réels. Touchez un nom pour voir son rôle dans un produit.",
+    titleA: "Ce que je peux",
+    titleB: "faire pour vous.",
+    body: "Dites-moi ce dont vous avez besoin ; le choix des outils, je m’en charge.",
     cta: "Parlons de votre projet",
-    items: [
-      { title: "Interfaces et sites sur mesure", detail: "D’un site d’entreprise à une boutique ou un tableau de bord, une expérience qui fonctionne aussi très bien sur mobile." },
-      { title: "Logique produit et intégrations", detail: "Je relie formulaires, comptes, paiements et données dans un flux fiable." },
-      { title: "Fonctions d’IA concrètes", detail: "Un assistant ou une recherche qui s’appuie sur les vraies données de l’entreprise et remplit une tâche précise." },
-      { title: "Données, déploiement et maintenance", detail: "J’amène un produit à l’usage réel avec une base de données, un déploiement et une supervision." },
-      { title: "Vitesse, accessibilité et SEO", detail: "Je construis la base technique de la visibilité : structure saine, rapidité, accessibilité et analyse d’audience." },
-    ],
-    visual: { user: "Utilisateur", data: "Données", question: "Réponse tirée de mes fichiers ✦", searchLabel: "google / résultat de recherche", searchTitle: "Une page qui se fait trouver", score: "98", responsive: "RESPONSIVE / PRÊT", aiFlow: "DONNÉES → CONTEXTE → RÉPONSE", live: "● EN LIGNE", ops: "BDD / CACHE / DÉPLOIEMENT", perf: "PERFORMANCE", botFlow: "DÉCLENCHEUR → TÂCHE → FAIT" },
   },
   tech: {
     React: "Des interfaces interactives qui réagissent sans recharger la page.",

@@ -18,8 +18,8 @@ const LISTINGS = [
     extra: [["مساحت زمین", "۹۰۰ متر"], ["سند", "تک‌برگ، شش‌دانگ"]],
     features: ["استخر آینه‌ای", "آسانسور خصوصی", "سیستم هوشمند ساختمان", "شومینه‌ی گازی", "حیاط با درختان کهن", "منظره‌ی برج میلاد و البرز"],
     sky: "dusk",
-    photo: "../../demos/cartoon/realestate-hero.webp",
-    alt: "تصویرسازی ویلای مدرن با دیوارهای شیشه‌ای و استخر بی‌انتها در غروب"
+    photo: "../../demos/photo/realestate-hero.webp",
+    alt: "عکس ویلای مدرن با دیوارهای شیشه‌ای و استخر بی‌انتها در غروب"
   },
   {
     id: "l-zaferan",
@@ -36,8 +36,8 @@ const LISTINGS = [
     extra: [["مساحت زمین", "۱٬۱۰۰ متر"], ["سند", "تک‌برگ، شش‌دانگ"]],
     features: ["استخر بی‌انتها", "تراس شیشه‌ای رو به شهر", "سینمای خانگی", "سونا و جکوزی", "پارکینگ سرپوشیده", "نورپردازی باغ"],
     sky: "night",
-    photo: "../../demos/cartoon/realestate-3.webp",
-    alt: "تصویرسازی ساختمان آپارتمانی با بالکن و درختان در غروب"
+    photo: "../../demos/photo/realestate-3.webp",
+    alt: "عکس ساختمان آپارتمانی با بالکن و درختان در غروب"
   },
   {
     id: "l-nowshahr",
@@ -54,8 +54,8 @@ const LISTINGS = [
     extra: [["مساحت زمین", "۷۰۰ متر"], ["فاصله تا دریا", "۱۵۰ متر"]],
     features: ["استخر بی‌انتها رو به دریا", "نشیمن چوبی با سقف بلند", "باغچه‌ی زیتون", "آلاچیق و باربیکیو", "سند تک‌برگ"],
     sky: "night",
-    photo: "../../demos/cartoon/realestate-2.webp",
-    alt: "تصویرسازی نشیمن روشن با پنجره‌های بلند رو به شهر در نور غروب"
+    photo: "../../demos/photo/realestate-2.webp",
+    alt: "عکس نشیمن روشن با پنجره‌های بلند رو به شهر در نور غروب"
   },
   {
     id: "l-zaferan-apt",
@@ -372,12 +372,12 @@ const favs = loadFavs();
 /* ---------- painted photos: a few illustrations, each listing gets its own crop ---------- */
 
 const IMG = {
-  villa: "../../demos/cartoon/realestate-hero.webp",
-  block: "../../demos/cartoon/realestate-3.webp",
-  room: "../../demos/cartoon/realestate-2.webp",
-  living: "../../demos/cartoon/interior-hero.webp",
-  kitchen: "../../demos/cartoon/interior-3.webp",
-  office: "../../demos/cartoon/law-2.webp"
+  villa: "../../demos/photo/realestate-hero.webp",
+  block: "../../demos/photo/realestate-3.webp",
+  room: "../../demos/photo/realestate-2.webp",
+  living: "../../demos/photo/interior-hero.webp",
+  kitchen: "../../demos/photo/interior-3.webp",
+  office: "../../demos/photo/law-2.webp"
 };
 const IMG_W = { villa: 1600, living: 1600 };
 
@@ -402,12 +402,12 @@ const CROPS = {
 };
 
 const ALTS = {
-  villa: "تصویرسازی ویلای شیشه‌ای با استخر و منظره‌ی شهر در غروب",
-  block: "تصویرسازی ساختمان آپارتمانی با بالکن‌های روشن و درختان",
-  room: "تصویرسازی نشیمن گرم با پنجره‌ی بلند رو به شهر",
-  living: "تصویرسازی نشیمن روشن با کاناپه‌ی سفالی و درخت زیتون",
-  kitchen: "تصویرسازی آشپزخانه با جزیره‌ی مرمر و صندلی‌های مخمل",
-  office: "تصویرسازی اتاق جلسه با قفسه‌ی کتاب و صندلی‌های چرمی"
+  villa: "عکس ویلای شیشه‌ای با استخر و منظره‌ی شهر در غروب",
+  block: "عکس ساختمان آپارتمانی با بالکن‌های روشن و درختان",
+  room: "عکس نشیمن گرم با پنجره‌ی بلند رو به شهر",
+  living: "عکس نشیمن روشن با کاناپه‌ی سفالی و درخت زیتون",
+  kitchen: "عکس آشپزخانه با جزیره‌ی مرمر و صندلی‌های مخمل",
+  office: "عکس اتاق جلسه با قفسه‌ی کتاب و صندلی‌های چرمی"
 };
 
 function photoHtml(l, alt, eager) {

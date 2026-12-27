@@ -10,7 +10,6 @@ i18n-layout.css
 color-system.css
 brief-simple.css
 capabilities-atlas.css
-capabilities-visual.css
 capabilities.css
 language-switcher.css
 mobile-menu.css

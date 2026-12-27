@@ -125,32 +125,15 @@ export const pick = (x: Text, locale: Locale = "fa") => x[locale] || x.en || x.f
 
 /** UI labels of the skills section. */
 export const skillsUi = {
-  label: t("— توانایی‌ها", "— Skills", "— Compétences", "— المهارات"),
-  kicker: t("از رابط کاربری تا زیرساخت", "From interface to infrastructure", "De l’interface à l’infrastructure", "من الواجهة إلى البنية التحتية"),
-  titleA: t("از رابط تا سرور، ", "From interface to server, ", "De l’interface au serveur, ", "من الواجهة إلى الخادم، "),
-  titleB: t("دست‌به‌کد.", "hands on.", "les mains dans le code.", "والشيفرة بين يديّ."),
-  intro: t("در پروژه‌های واقعی با این ابزارها کار کرده‌ام. لازم نیست برنامه‌نویس باشی: روی هر نام بزن تا به زبان ساده بگویم چیست و به چه دردی می‌خورد.", "I have used these tools on real projects. No coding background needed: tap any name for a plain explanation of what it is and why it matters.", "J’ai utilisé ces outils sur de vrais projets. Pas besoin de savoir coder : touchez un nom pour une explication simple de ce que c’est et de son utilité.", "استخدمتُ هذه الأدوات في مشاريع حقيقية. لا تحتاج إلى خبرة في البرمجة: اضغط على أي اسم لترى شرحًا مبسّطًا لماهيته وفائدته."),
-  statsLabel: t("خلاصهٔ مهارت‌ها", "Skills at a glance", "Compétences en bref", "المهارات في لمحة"),
-  statSkills: t("مهارت و ابزار", "skills and tools", "compétences et outils", "مهارة وأداة"),
-  statAreas: t("حوزهٔ تخصصی", "areas", "domaines", "مجالات تخصص"),
-  statLive: t("محصول در حال اجرا", "live products", "produits en service", "منتجات قيد التشغيل"),
-  statLangs: t("زبان‌های همکاری", "working languages", "langues de travail", "لغات العمل"),
-  more: t("نمایش مهارت‌ها", "Show skills", "Voir les compétences", "عرض المهارات"),
-  less: t("بستن", "Hide skills", "Masquer", "إخفاء المهارات"),
-  hint: t("روی یکی از نام‌ها بزن ↑", "Tap a name above ↑", "Touchez un nom ci-dessus ↑", "اضغط على أحد الأسماء في الأعلى ↑"),
   usedIn: t("در کار واقعی:", "Used for real:", "En situation réelle :", "في العمل الفعلي:"),
-  glossaryTitle: t("راهنمای ساده", "Plain guide", "Guide simple", "دليل مبسّط"),
-  glossaryAll: t("همهٔ {n} مهارت، بدون اصطلاح فنی", "all {n} skills, no jargon", "les {n} compétences, sans jargon", "جميع المهارات ({n}) دون مصطلحات تقنية"),
+  glossaryTitle: t("برای آدم‌های فنی", "For technical readers", "Pour les lecteurs techniques", "للقرّاء التقنيين"),
+  glossaryAll: t("{n} زبان و ابزاری که با آن‌ها کار می‌کنم", "the {n} languages and tools I work with", "les {n} langages et outils que j’utilise", "{n} لغة وأداة أعمل بها"),
   search: t("جست‌وجوی مهارت", "Search skills", "Rechercher une compétence", "ابحث عن مهارة"),
   searchPlaceholder: t("مثلاً: پایگاه داده، PostgreSQL، پرداخت…", "e.g. database, PostgreSQL, payments…", "ex. : base de données, PostgreSQL, paiement…", "مثلًا: قاعدة بيانات، PostgreSQL، الدفع…"),
   filterLabel: t("فیلتر حوزه", "Filter by area", "Filtrer par domaine", "التصفية حسب المجال"),
   all: t("همه", "All", "Tout", "الكل"),
   empty: t("چیزی پیدا نشد. واژهٔ دیگری امتحان کن یا مستقیم بپرس.", "Nothing found. Try another word or just ask.", "Aucun résultat. Essayez un autre mot ou posez-moi directement la question.", "لم يُعثر على شيء. جرّب كلمة أخرى أو اسألني مباشرة."),
-  ctaProject: t("دربارهٔ پروژه‌ات صحبت کنیم", "Let's talk about your project", "Parlons de votre projet", "لنتحدث عن مشروعك"),
   ctaResume: t("دیدن رزومه", "See resume", "Voir le CV", "عرض السيرة الذاتية"),
-  botDaily: t("⏰ هر روز ۹ صبح", "⏰ Daily, 9 am", "⏰ Tous les jours, 9 h", "⏰ يوميًا، الساعة ٩ صباحًا"),
-  botCollect: t("جمع‌آوری داده", "Collect data", "Collecte des données", "جمع البيانات"),
-  botDone: t("گزارش در تلگرام ✓", "Report on Telegram ✓", "Rapport sur Telegram ✓", "التقرير على Telegram ✓"),
 };
 
 /** Format a number with the locale's digits. */

@@ -1,33 +1,9 @@
 /* Skills section: six cards, plain-language explainers and a searchable glossary. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.capability-card-06{--cap-accent:#ffd36e}
-.capabilities .capability-card,.capabilities .capability-card:nth-child(4),.capabilities .capability-card:nth-child(5){grid-column:span 2;min-height:430px}
-.capabilities .capability-card:hover{transform:none}
-.cap-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
-.cap-stats>div{border:1px solid #45556c;background:linear-gradient(135deg,#131525,#131424);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
-.cap-stats b{font-size:clamp(22px,2.4vw,32px);line-height:1.2;color:#ffffff;font-weight:800;letter-spacing:0}
-.cap-stats>div:last-child b{font:800 clamp(16px,1.6vw,21px)/1.6 Arial,sans-serif;letter-spacing:.06em;text-align:start}
-.cap-stats span{font-size:12px;color:#a7b4c7}
 .cap-stats>div:nth-child(1) b{color:#5ad7ff}.cap-stats>div:nth-child(2) b{color:#5ad7ff}.cap-stats>div:nth-child(3) b{color:#5ad7ff}.cap-stats>div:nth-child(4) b{color:#b794ff}
-.cap-hint{margin-top:12px;font-size:12px;color:#8396b0}
-.cap-explain{margin-top:12px;padding:13px 14px;background:#181a2d;border-inline-start:3px solid var(--cap-accent);font-size:12px;line-height:1.85;color:#b4e6fd;animation:capIn .22s ease-out}
 @keyframes capIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.cap-explain{animation:none}}
-.cap-explain-head,.cap-g-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px}
-.cap-explain-head strong,.cap-g-head strong{font:700 13px Arial,sans-serif;color:var(--cap-accent);direction:ltr}
-.cap-explain-head span,.cap-g-head span{font-size:12px;color:#99a9be;border:1px solid #44497e;padding:1px 7px;white-space:nowrap}
-.capabilities .cap-explain p,.capabilities .cap-glossary-list p{margin:0;font-size:12px;line-height:1.9;color:inherit;max-width:none}
-.capabilities .cap-explain-like{margin-top:6px;color:#edf0f4;display:flex;gap:6px;align-items:baseline}
-.cap-explain-like svg{color:var(--cap-accent);flex:none;transform:translateY(2px)}
-.capabilities .cap-explain-used{margin-top:6px;font-size:12px;color:#5ad7ff}
-.cap-explain-used span{color:#788da9}
 /* card 06 visual */
-.cap-visual-bot{flex-direction:column;gap:10px;background:linear-gradient(130deg,#10111f,#131525 70%)}
-.cap-bot-flow{display:flex;align-items:center;gap:6px;font-size:12px;color:#f8ebc4}
-.cap-bot-flow span{border:1px dashed #d8b85b;padding:6px 8px;white-space:nowrap}
-.cap-bot-flow strong{background:#ffd36e;color:#090a14;padding:6px 9px;white-space:nowrap}
-.cap-bot-flow i{width:14px;height:2px;background:#ffd36e}
-.cap-visual-bot small{color:#e5cf8f;font:8px Consolas,monospace;letter-spacing:.08em}
 /* glossary */
 .cap-glossary{margin-top:14px;border:1px solid #45556c;background:#111221}
 .cap-glossary>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;font-size:14px;color:#b4e6fd}
@@ -48,25 +24,15 @@
 .cap-glossary-list{list-style:none;margin:0;padding:18px 24px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .cap-glossary-list li{border:1px solid #32365d;border-top:3px solid var(--cap-accent);background:#141627;padding:13px 14px;color:#b4e6fd}
 .cap-g-01{--cap-accent:#5ad7ff}.cap-g-02{--cap-accent:#5ad7ff}.cap-g-03{--cap-accent:#b794ff}.cap-g-04{--cap-accent:#5ad7ff}.cap-g-05{--cap-accent:#aee4fd}.cap-g-06{--cap-accent:#ffd36e}
-.cap-glossary-list .cap-explain-like{margin-top:6px;color:#edf0f4;display:flex;gap:6px;align-items:baseline}
-.cap-glossary-list .cap-explain-used{margin-top:6px;font-size:12px;color:#5ad7ff}
 .cap-empty{padding:0 24px 24px;color:#a7b4c7;font-size:13px}
 .cap-actions{display:flex;gap:28px;flex-wrap:wrap}
 @media(max-width:1100px){.cap-glossary-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.capabilities .capability-card,.capabilities .capability-card:nth-child(4),.capabilities .capability-card:nth-child(5),.capabilities .capability-card:last-child{grid-column:auto;min-height:400px}.cap-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.capabilities .capability-card,.capabilities .capability-card:nth-child(4),.capabilities .capability-card:nth-child(5),.capabilities .capability-card:last-child{min-height:0}.cap-glossary-list{grid-template-columns:1fr;padding:14px}.cap-glossary>summary{padding:16px;font-size:13px}.cap-glossary-tools{padding:4px 14px 14px}.cap-bot-flow{font-size:12px;gap:4px}.cap-bot-flow i{width:8px}.cap-stats>div{padding:12px 14px}}
-.capabilities .capability-card,.capabilities .capability-card:nth-child(4),.capabilities .capability-card:nth-child(5),.capabilities .capability-card:last-child{min-height:0}
-.capabilities .capability-tags{margin-top:0}
-.capabilities .capability-card .cap-hint{margin-top:auto;padding-top:12px}
 /* Cards: chips + explanation live in .cap-card-body; on phones only the opened card shows them. */
-.cap-card-body{display:contents}
-.cap-card-more{display:none}
 @media(max-width:639px){
   .capability-card:not(.is-open) :is(.cap-visual,.capability-tags,.cap-hint,.cap-explain){display:none}
   .cap-card-more{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;min-height:44px;margin-top:14px;padding:8px 16px;border:1px solid var(--cap-accent,#5ad7ff);background:transparent;color:#eff1f5;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .cap-card-more span{font-size:18px;line-height:1;color:var(--cap-accent,#5ad7ff)}
 }
-.capabilities .capability-card-top span{font-size:12px;direction:auto;unicode-bidi:plaintext;letter-spacing:.04em}
 @media(max-width:639px){.capabilities .capability-card:not(.is-open){min-height:0}}
-.cap-card-head{display:contents}
-.cap-stats b.cap-stat-langs{font-size:clamp(15px,4.2vw,22px);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
