@@ -1,0 +1,16 @@
+/* Drawings of HeroArt.tsx. --a is the colour of the element that lights up. */
+.ha{display:block;width:100%;height:100%;overflow:hidden}
+.ha text{fill:var(--ct-text);font:600 12px var(--font-body);text-anchor:middle}
+.ha .ha-day{fill:var(--ct-muted);font-size:12px}
+.ha-table{fill:var(--ct-raised);stroke:color-mix(in srgb,var(--ct-muted) 55%,transparent);stroke-width:1.2}
+.ha-seat{fill:color-mix(in srgb,var(--ct-muted) 45%,var(--ct-panel))}
+.ha-busy .ha-table{fill:color-mix(in srgb,var(--ct-muted) 34%,var(--ct-panel));stroke:none}
+.ha-busy .ha-seat{fill:color-mix(in srgb,var(--ct-muted) 75%,var(--ct-panel))}
+.ha-busy text{opacity:.55;text-decoration:line-through}
+.ha-mine{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--a) 75%,transparent))}
+.ha .ha-mine :is(.ha-table,.ha-seat,.ha-dot){fill:var(--a);stroke:none}
+.ha .ha-mine text{fill:var(--ct-bg);font-weight:800}
+.ha-ring{fill:color-mix(in srgb,var(--a) 14%,transparent);stroke:var(--a);stroke-width:1.2;stroke-opacity:.6}
+.ha-tick{fill:none;stroke:var(--ct-bg);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.ha-grid{stroke:var(--ct-line);stroke-dasharray:3 5}
+.ha-line{fill:none;stroke:var(--a);stroke-width:3;stroke-linecap:round}

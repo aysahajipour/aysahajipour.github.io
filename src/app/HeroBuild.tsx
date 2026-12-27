@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CalendarCheck, Check, Clock, Lock, ShoppingBag, Star, Utensils } from "lucide-react";
 import type { Locale } from "@/i18n/config";
+import { Sales, SeatPlan, Week } from "./HeroArt";
 import "./hero-build.css";
 
 type Words = { tab: string; brand: string; title: string; items: [string, string][]; action: string; done: string };
@@ -28,11 +29,11 @@ const words: Record<Locale, { aria: string; pick: string; scenes: [Words, Words,
     { tab: "متجر", brand: "آبسنك", title: "بشرة أنعم", items: [["سيروم", "$24"], ["كريم", "$19"], ["عطر", "$42"]], action: "اشترِ الآن", done: "وصل طلب جديد" },
   ] },
 };
-/** What the code says, and the colours of the sample it builds. */
+/** What the code says, and the colour of the sample it builds. */
 const scenes = [
-  { file: "cafe.tsx", url: "toranj", photo: "restaurant", part: "Menu", tool: "Booking", bg: "#2a0f0c", ink: "#fff3e2", accent: "#ffb648", on: "#2a0f0c", Icon: Utensils },
-  { file: "clinic.tsx", url: "susan-clinic", photo: "clinic", part: "Doctors", tool: "Calendar", bg: "#f3f8f6", ink: "#12312c", accent: "#1f8f84", on: "#ffffff", Icon: CalendarCheck },
-  { file: "shop.tsx", url: "absang", photo: "beauty", part: "Products", tool: "Checkout", bg: "#fbf1ea", ink: "#3a211b", accent: "#d9654b", on: "#ffffff", Icon: ShoppingBag },
+  { file: "cafe.tsx", url: "toranj", art: "Tables", part: "Menu", tool: "Booking", color: "var(--sx-key)", Icon: Utensils },
+  { file: "clinic.tsx", url: "susan-clinic", art: "Week", part: "Doctors", tool: "Calendar", color: "var(--ct-lime)", Icon: CalendarCheck },
+  { file: "shop.tsx", url: "absang", art: "Orders", part: "Products", tool: "Checkout", color: "var(--ct-amber)", Icon: ShoppingBag },
 ];
 const LENGTH = 9000;
 
@@ -70,7 +71,7 @@ export default function HeroBuild({ lang }: { lang: Locale }) {
       </div>
       <div className="hb-code" key={round} aria-hidden="true">
         <p><span><i className="sx-tag">&lt;Site</i> <i className="sx-attr">name</i>=<i className="sx-str">&quot;{s.url}&quot;</i><i className="sx-tag">&gt;</i></span></p>
-        <p><span>{"  "}<i className="sx-tag">&lt;Photo</i> <i className="sx-attr">src</i>=<i className="sx-str">&quot;{s.photo}.webp&quot;</i> <i className="sx-tag">/&gt;</i></span></p>
+        <p><span>{"  "}<i className="sx-tag">&lt;{s.art}</i> <i className="sx-key">live</i> <i className="sx-tag">/&gt;</i></span></p>
         <p><span>{"  "}<i className="sx-tag">&lt;{s.part}</i> <i className="sx-attr">items</i>=<i className="sx-num">{"{3}"}</i> <i className="sx-tag">/&gt;</i></span></p>
         <p><span>{"  "}<i className="sx-tag">&lt;{s.tool}</i> <i className="sx-key">online</i> <i className="sx-tag">/&gt;</i></span></p>
         <p><span><i className="sx-tag">&lt;/Site&gt;</i></span></p>
@@ -78,12 +79,12 @@ export default function HeroBuild({ lang }: { lang: Locale }) {
         <p className="hb-ok"><Check size={14}/> {s.url}.ir is live</p>
       </div>
     </div>
-    <div className="hb-site" key={`s${round}`} aria-hidden="true" style={{ "--s-bg": s.bg, "--s-ink": s.ink, "--s-accent": s.accent, "--s-on": s.on } as CSSProperties}>
+    <div className="hb-site" key={`s${round}`} aria-hidden="true" style={{ "--a": s.color } as CSSProperties}>
       <div className="hb-bar" dir="ltr"><Lock size={11}/>{s.url}.ir</div>
       <div className="hb-page">
         <div className="hb-head"><b><s.Icon size={15}/>{w.brand}</b><span/><span/></div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className="hb-photo"><img src={`/demos/cartoon/${s.photo}-hero-800.webp`} alt="" width={800} height={600} decoding="async"/><strong>{w.title}</strong></div>
+        <strong className="hb-title">{w.title}</strong>
+        <div className="hb-art">{at === 0 ? <SeatPlan/> : at === 1 ? <Week lang={lang}/> : <Sales/>}</div>
         <ul>{w.items.map(([name, value]) => <li key={name}>{at === 1 ? <Clock size={13}/> : <Star size={13}/>}<b>{name}</b><small>{value}</small></li>)}</ul>
         <div className="hb-action">{w.action}</div>
       </div>
