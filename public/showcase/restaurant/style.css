@@ -42,7 +42,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .chip[aria-pressed=true]{background:#fff;color:#171930}
 .reel-wrap{position:relative;min-height:0;container-type:size}
 .reel-wrap::before{content:"";position:absolute;left:50%;top:50%;width:min(82vw,112cqh,470px);aspect-ratio:1;border-radius:50%;background:#ffffff1c;box-shadow:0 0 0 26px #ffffff0f;translate:-50% -50%}
-.reel{--w:min(70vw,98cqh,430px);position:relative;display:flex;align-items:center;height:100%;padding-inline:calc(50% - var(--w)/2);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel{--w:min(70vw,89cqh,430px);position:relative;display:flex;align-items:center;height:100%;padding-inline:calc(50% - var(--w)/2);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
 .plate{--p:1;flex:none;width:var(--w);aspect-ratio:1;padding:0;border:0;background:none;scroll-snap-align:center;-webkit-tap-highlight-color:transparent}
 /* translateY and scale take the distance from the middle without its sign. */
