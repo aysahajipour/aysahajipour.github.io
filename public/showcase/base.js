@@ -86,10 +86,10 @@
     if (location.protocol !== "file:" && (h === "localhost" || h === "127.0.0.1" || hostList.includes(h))) return false;
     const home = "https://" + (hostList.find((x) => x !== "aysahajipour.github.io" && !x.startsWith("www.")) || hostList[0]) + "/";
     document.documentElement.innerHTML = '<head><meta charset="utf-8"><title>LIMESTACK.DEV</title></head>' +
-      '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1530;color:#eef4ff;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center">' +
+      '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0e1a;color:#eef0ff;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center">' +
       '<main style="max-width:440px;padding:24px"><h1 style="font-size:22px">این طراحی متعلق به LIMESTACK.DEV است</h1>' +
-      '<p style="line-height:2;color:#c4d3ea">این صفحه فقط پیش‌نمایش است و خارج از سایت اصلی کار نمی‌کند. نسخهٔ واقعی آن را با برند خودت سفارش بده.</p>' +
-      '<a href="' + home + '#project-brief" style="display:inline-block;margin-top:8px;padding:12px 24px;border-radius:999px;background:#27e6f5;color:#081525;font-weight:800;text-decoration:none">سفارش سایت در ' + home.replace(/^https:\/\/|\/$/g, "") + '</a></main></body>';
+      '<p style="line-height:2;color:#b9bdd8">این صفحه فقط پیش‌نمایش است و خارج از سایت اصلی کار نمی‌کند. نسخهٔ واقعی آن را با برند خودت سفارش بده.</p>' +
+      '<a href="' + home + '#project-brief" style="display:inline-block;margin-top:8px;padding:12px 24px;border-radius:999px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font-weight:800;text-decoration:none">سفارش سایت در ' + home.replace(/^https:\/\/|\/$/g, "") + '</a></main></body>';
     return true;
   }
 
