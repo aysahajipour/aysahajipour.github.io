@@ -141,3 +141,4 @@ dialog{overscroll-behavior:contain}
 }
 /* Short screens (a phone on its side): long menus scroll inside themselves. */
 @media(max-height:600px){html body nav[data-open]{max-height:calc(100dvh - 134px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-height:480px){.demo-badge{inset-inline:8px auto}}
