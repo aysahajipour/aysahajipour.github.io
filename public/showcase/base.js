@@ -21,6 +21,49 @@
     timer = setTimeout(() => el.classList.remove("on"), 2600);
   };
 
+  /* Bring a block that just changed (next question, result, confirmation) under the sticky bars,
+     but only when its top is hidden, it is too far down to notice, or it is cut although it would fit. */
+  window.reveal = function (el) {
+    if (!el) return;
+    requestAnimationFrame(() => {
+      let edge = 0;
+      document.querySelectorAll(".demo-bar, .site-header").forEach((bar) => {
+        if (getComputedStyle(bar).position === "sticky") edge += bar.offsetHeight;
+      });
+      const { top, height } = el.getBoundingClientRect();
+      const cut = top + height > innerHeight && height < innerHeight - edge - 14;
+      if (top >= edge && top < innerHeight * 0.45 && !cut) return;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, scrollY + top - edge - 14), behavior: calm ? "auto" : "smooth" });
+    });
+  };
+
+  /* The phone's Back gesture closes an open dialog instead of leaving the page. Opening one adds a history
+     step; closing it with its own button takes that step away again, without moving the page. */
+  function backClosesDialogs() {
+    const dialogs = document.querySelectorAll("dialog");
+    if (!dialogs.length || window.top !== window.self) return;
+    let stepped = false;
+    const anyOpen = () => document.querySelector("dialog[open]");
+    const sync = () => {
+      if (anyOpen()) {
+        if (stepped) return;
+        stepped = true;
+        history.scrollRestoration = "manual";
+        history.pushState({ dialog: 1 }, "");
+      } else if (stepped) {
+        stepped = false;
+        if (history.state && history.state.dialog) history.back();
+      }
+    };
+    const watch = new MutationObserver(sync);
+    dialogs.forEach((d) => watch.observe(d, { attributes: true, attributeFilter: ["open"] }));
+    addEventListener("popstate", () => {
+      if (stepped) { stepped = false; const d = anyOpen(); if (d) d.close(); }
+      if (!anyOpen()) history.scrollRestoration = "auto";
+    });
+  }
+
 
   /* Demo protection: a small corner "preview" badge plus a faint tiled pattern that sits behind the
      content (never over text), no copy/drag/context menu, and the page hides itself while the tab
@@ -188,7 +231,7 @@
     const open = gate();
     if (open) document.documentElement.classList.add("demo-open");
     protect();
-    if (open) nudge();
+    if (open) { nudge(); backClosesDialogs(); }
     if (!document.querySelector(".demo-bar")) {
       const html = '<aside class="demo-bar" aria-label="نوار دمو"><a class="demo-bar-back" href="../../#work">همه‌ی نمونه‌ها</a><span>این یک سایت نمونه است؛ محتوا و اطلاعات تماس واقعی نیستند.</span><a class="demo-bar-order" href="../../#project-brief">مثل این را می‌خواهم</a></aside>';
       const skip = document.querySelector("body > .skip");

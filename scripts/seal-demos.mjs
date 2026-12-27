@@ -95,12 +95,12 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   // A new name for new content: visitors with the previous page open keep getting the previous demo.
   const file = `${entry.name}.${createHash("sha256").update(bundle).digest("hex").slice(0, 12)}.html`;
   const head = html.slice(0, html.indexOf("</head>"))
-    .replace(CSP_RE, stubCsp)
+    .replace(CSP_RE, () => `${stubCsp}<link rel="preconnect" href="${url}" crossorigin>`)
     .replace(STYLE_RE, "")
     .replace(BASE_JS_RE, "")
     .replace(APP_JS_RE, "")
     .replace(/<html([^>]*)>/i, `<html$1 data-demo="${entry.name}" data-demo-file="${file}" class="demo-loading">`);
-  const stub = `${head}<script src="../loader.js" defer></script></head><body>` +
+  const stub = `${head}<script src="../loader.js" async></script></head><body>` +
     `<div class="demo-poster" style="background-image:url('../previews/${entry.name}.webp')" aria-hidden="true"></div>` +
     `<div class="demo-spinner" role="status" aria-label="loading"></div></body></html>`;
   demos.push({ slug: entry.name, file, dir, bundle, stub });
@@ -113,8 +113,10 @@ if (!res.ok) {
   res = await api("PUT", `/storage/v1/bucket/${BUCKET}`, { body: JSON.stringify({ id: BUCKET, public: false }), headers: { "Content-Type": "application/json" } });
   if (!res.ok) stop(`could not create or update the "${BUCKET}" bucket (${res.status} ${await res.text()}); key: ${keyKind}`);
 }
+// The file name changes with its content, so the visitor's own browser may keep a copy (shared caches may not):
+// opening the same demo again then needs no download.
 for (const d of demos) {
-  res = await api("POST", `/storage/v1/object/${BUCKET}/${d.file}`, { body: d.bundle, headers: { "Content-Type": "text/html; charset=utf-8", "x-upsert": "true", "cache-control": "no-cache" } });
+  res = await api("POST", `/storage/v1/object/${BUCKET}/${d.file}`, { body: d.bundle, headers: { "Content-Type": "text/html; charset=utf-8", "x-upsert": "true", "cache-control": "private, max-age=86400" } });
   if (!res.ok) stop(`upload of ${d.slug} failed (${res.status} ${await res.text()})`);
 }
 console.log(`seal-demos: uploaded ${demos.length} demos to the private bucket`);

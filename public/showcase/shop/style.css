@@ -1675,3 +1675,18 @@ html.modal-open { overflow: hidden; }
     padding-inline-end: 24px;
   }
 }
+
+/* Phones: solid header, and fixes from the tap-through on small screens. */
+@media (max-width: 640px) {
+  .site-header { background: #f1ece4; }
+  .chips { scroll-padding-inline: 16px 72px; }
+  .qv__close { position: sticky; top: 14px; justify-self: end; margin: 14px; margin-bottom: -58px; }
+  .qv__img { aspect-ratio: 16 / 10; }
+  #nl-email { font-size: 1rem; }
+  /* The sign-up note takes its own line instead of running out of the card. */
+  .newsletter__form:has(.newsletter__msg:not(:empty)) { margin-bottom: 52px; }
+}
+/* A phone on its side: only the slim demo bar stays, the site header moves with the page. */
+@media (max-height: 480px) {
+  .site-header { position: relative; top: 0; }
+}

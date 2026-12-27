@@ -752,3 +752,19 @@ textarea.field-input { resize: vertical; min-height: 6rem; }
   .hero-facts { transform: none; margin-top: 1.5rem; }
   .process-media { aspect-ratio: 1 / 1; max-height: 360px; }
 }
+
+/* Phones: solid header, and fixes from the tap-through on small screens. */
+@media (max-width: 640px) {
+  .site-header { background: #f4eee5; }
+  /* The project photo scrolls away with the text; the close button stays on the card. */
+  .lb-inner { position: static; grid-template-rows: max-content max-content; }
+  .lb-info { overflow: visible; }
+  .seg-2 .seg-opt, .seg-2 .seg-opt > span { height: 100%; }
+  .quiz-nav { flex-wrap: wrap; }
+  .quiz-hint { order: -1; flex: 1 0 100%; text-align: start; }
+  .quiz-hint:empty { display: none; }
+}
+/* A phone on its side: only the slim demo bar stays, the site header moves with the page. */
+@media (max-height: 480px) {
+  .site-header { position: relative; top: 0; }
+}

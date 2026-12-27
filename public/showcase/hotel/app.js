@@ -510,6 +510,7 @@
     triggerIn.toggleAttribute("data-active", pick === "in");
     triggerOut.toggleAttribute("data-active", pick === "out");
     renderCalendar(toISO(anchor));
+    window.reveal(pop);
   }
 
   function closeCalendar(returnFocus) {
@@ -1041,7 +1042,8 @@
 
     guestForm.hidden = true;
     success.hidden = false;
-    success.focus();
+    success.focus({ preventScroll: true });
+    window.reveal(success);
     say("رزرو نمایشی ثبت شد. کد پیگیری: " + code);
   }
 

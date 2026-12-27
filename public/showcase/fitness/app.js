@@ -254,7 +254,8 @@
     $$(".route").forEach((r) => r.classList.toggle("is-match", r.dataset.route === program.id));
     $("#quiz-panel").hidden = true;
     result.hidden = false;
-    result.focus();
+    result.focus({ preventScroll: true });
+    window.reveal(result);
   }
 
   function resetQuiz() {
@@ -264,7 +265,8 @@
     $$(".route").forEach((r) => r.classList.remove("is-match"));
     $("#quiz-panel").hidden = false;
     renderQuestion();
-    $("#quiz-stage input").focus();
+    $("#quiz-stage input").focus({ preventScroll: true });
+    window.reveal($("#quiz-panel"));
   }
 
   function bindQuiz() {
@@ -282,7 +284,8 @@
       if (quiz.index < QUESTIONS.length - 1) {
         quiz.index++;
         renderQuestion();
-        $("#quiz-stage input").focus();
+        $("#quiz-stage input").focus({ preventScroll: true });
+        window.reveal($("#quiz-panel"));
       } else {
         showQuizResult();
       }
@@ -292,7 +295,8 @@
       if (checked) quiz.answers[quiz.index] = $$("#quiz-stage input").indexOf(checked);
       quiz.index = Math.max(0, quiz.index - 1);
       renderQuestion();
-      $("#quiz-stage input:checked, #quiz-stage input").focus();
+      $("#quiz-stage input:checked, #quiz-stage input").focus({ preventScroll: true });
+      window.reveal($("#quiz-panel"));
     });
   }
 
@@ -678,7 +682,8 @@
 
       form.hidden = true;
       success.hidden = false;
-      success.focus();
+      success.focus({ preventScroll: true });
+      window.reveal(success);
       if (window.toast) window.toast("درخواست نمایشی ثبت شد");
     });
   }

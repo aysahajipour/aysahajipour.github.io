@@ -324,7 +324,7 @@ export const businesses: Record<Business, BusinessContent> = {
   },
 };
 
-export const businessOrder: Business[] = ["restaurant", "clinic", "shop", "realestate", "hotel", "fitness", "beauty", "law", "interior", "education"];
+export const businessOrder: Business[] = ["clinic", "shop", "beauty", "restaurant", "realestate", "hotel", "fitness", "law", "interior", "education"];
 
 export const accentPresets = ["#e0a15a", "#1f8f84", "#8c6a4a", "#c8975a", "#d9825b", "#ff5a4e", "#6c5ce7", "#2f6fed", "#e84393", "#111827"];
 

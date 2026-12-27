@@ -64,6 +64,7 @@
     if (clone.tagName === "IMG") { clone.removeAttribute("loading"); clone.removeAttribute("srcset"); clone.removeAttribute("sizes"); clone.className = ""; clone.style.objectPosition = getComputedStyle(src).objectPosition; }
     media.className = "lb-media " + Array.from(item.querySelector(".work-media").classList).filter((c) => c.startsWith("tint-")).join(" ");
     media.append(clone);
+    const pane = $(".lb-inner", lb); if (pane) pane.scrollTop = 0;
     $("[data-lb-cat]", lb).textContent = item.querySelector(".work-cat").textContent + " · " + p.year;
     $("[data-lb-title]", lb).textContent = item.querySelector(".work-title").textContent;
     $("[data-lb-desc]", lb).textContent = p.desc;
@@ -232,7 +233,7 @@
     qHint.textContent = "";
     qBar.style.width = (qi / QUESTIONS.length) * 100 + "%";
     $$("li", qDots).forEach((d, i) => { d.classList.toggle("is-done", i < qi); d.classList.toggle("is-current", i === qi); });
-    if (focus) qQuestion.focus({ preventScroll: true });
+    if (focus) { qQuestion.focus({ preventScroll: true }); window.reveal(quiz); }
   }
 
   qOptions.addEventListener("change", (e) => {
@@ -280,6 +281,7 @@
     qBar.style.width = "100%";
     $$("li", qDots).forEach((d) => { d.classList.add("is-done"); d.classList.remove("is-current"); });
     $("[data-result-title]", quiz).focus({ preventScroll: true });
+    window.reveal(qResult);
     qResult.dataset.style = p.name;
   }
 
@@ -509,8 +511,8 @@
     const phone = toLatin(fd.get("phone")).replace(/\D/g, "").slice(-10);
     $("[data-done-text]").textContent = "هماهنگ‌کنندهٔ استودیو تا پایان همین روز کاری با شمارهٔ " + n(0) + phone.replace(/\d/g, (d) => n(Number(d))) + " تماس می‌گیرد تا وقت جلسه را قطعی کند.";
     form.hidden = true; done.hidden = false;
-    $("[data-done-title]").focus();
-    done.scrollIntoView({ block: "nearest", behavior: smooth() });
+    $("[data-done-title]").focus({ preventScroll: true });
+    window.reveal(done);
   });
 
   $("[data-reset]").addEventListener("click", () => {
@@ -520,6 +522,7 @@
     attachments.style = attachments.estimate = null;
     renderAttachments();
     done.hidden = true; form.hidden = false;
-    form.elements.name.focus();
+    form.elements.name.focus({ preventScroll: true });
+    window.reveal(form);
   });
 })();

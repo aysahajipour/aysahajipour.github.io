@@ -176,7 +176,7 @@
     qErr.textContent = "";
     qBack.disabled = qi === 0;
     qNext.textContent = qi === QUESTIONS.length - 1 ? "دیدن نتیجه" : "بعدی";
-    if (focus) qLegend.focus();
+    if (focus) { qLegend.focus({ preventScroll: true }); window.reveal(qRun); }
   }
 
   qOpts.addEventListener("change", () => { qErr.textContent = ""; });
@@ -215,7 +215,8 @@
       '<span class="rec-m">' + daysText(c) + " · " + timeText(c) + " · " + (c.mode === "online" ? "آنلاین" : "حضوری") + "</span></span>";
     qBar.style.width = "100%";
     qRun.hidden = true; qResult.hidden = false;
-    qResult.focus();
+    qResult.focus({ preventScroll: true });
+    window.reveal(qResult);
     updateLevelNote();
   }
 
@@ -468,7 +469,7 @@
     renderSummary();
     updateLevelNote();
   }
-  $("#new-enroll").addEventListener("click", () => { resetEnroll(); $("#f-name").focus(); });
+  $("#new-enroll").addEventListener("click", () => { resetEnroll(); $("#f-name").focus({ preventScroll: true }); window.reveal(form); });
 
   /* ---------- Init ---------- */
   renderCourses();
