@@ -561,7 +561,10 @@
         (time ? "، ساعت " + toFaDigits(time) : "؛ ساعت را انتخاب کنید");
     }
 
-    daysHost.addEventListener("change", () => {
+    daysHost.addEventListener("change", (event) => {
+      // A day picked at the edge slides clear of the fade.
+      const card = event.target.closest(".day");
+      if (card) card.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
       refreshDateHint();
       refreshSlots();
       if (!form.querySelector('[data-error="date"]').hidden) showError("date", validators.date());
@@ -670,7 +673,8 @@
         data.name.trim() + " عزیز، این فقط پیش‌نمایش روند رزرو است؛ میزی رزرو نشده و اطلاعاتی ارسال نمی‌شود.";
       form.hidden = true;
       done.hidden = false;
-      done.querySelector("[data-done-title]").focus();
+      done.querySelector("[data-done-title]").focus({ preventScroll: true });
+      window.reveal(done);
       window.toast("رزرو نمایشی ثبت شد");
     }
 
@@ -709,8 +713,10 @@
       resetAll();
       done.hidden = true;
       form.hidden = false;
+      daysHost.scrollLeft = 0;
       const first = form.querySelector('input[name="date"]:checked');
-      if (first) first.focus();
+      if (first) first.focus({ preventScroll: true });
+      window.reveal(form);
     });
 
     renderSlots();

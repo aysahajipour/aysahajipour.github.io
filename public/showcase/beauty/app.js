@@ -743,7 +743,8 @@
       form.hidden = true;
       const ok = $("#gift-success");
       ok.hidden = false;
-      ok.focus();
+      ok.focus({ preventScroll: true });
+      window.reveal(ok);
     });
 
     $("#gift-again").addEventListener("click", () => {

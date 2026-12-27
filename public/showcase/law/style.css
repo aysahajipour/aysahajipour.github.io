@@ -863,3 +863,17 @@ p { text-wrap: pretty; }
   .hero-shade { background: linear-gradient(270deg, rgba(21,32,58,.96) 0%, rgba(21,32,58,.9) 48%, rgba(21,32,58,.3) 66%, rgba(21,32,58,0) 80%), linear-gradient(0deg, rgba(21,32,58,.85) 0%, rgba(21,32,58,0) 32%); }
 }
 .article .art-hero-crop { object-position: 22% 55%; scale: 1.5; transform-origin: 20% 60%; }
+
+/* Phones: solid header, and fixes from the tap-through on small screens. */
+@media (max-width: 640px) {
+  .site-header { background: #f6f0e4; }
+}
+/* A phone on its side: only the slim demo bar stays, the site header moves with the page. */
+@media (max-height: 480px) {
+  .site-header { position: relative; top: 0; }
+}
+/* The narrowest phones: the last step's two buttons share the row or stack, never push the page wide. */
+@media (max-width: 400px) {
+  .wizard-nav { flex-wrap: wrap; }
+  .wizard-nav .btn { flex: 1 1 auto; padding-inline: 1rem; }
+}

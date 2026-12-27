@@ -424,7 +424,8 @@
     $("#steps").hidden = true;
     const s = $("#success");
     s.hidden = false;
-    s.focus();
+    s.focus({ preventScroll: true });
+    window.reveal(s);
     window.toast && window.toast("درخواست مشاوره ثبت شد (نمایشی)");
   });
 

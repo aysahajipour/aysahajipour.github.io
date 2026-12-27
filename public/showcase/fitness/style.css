@@ -2130,3 +2130,18 @@ main section {
   system: numeric;
   symbols: "۰" "۱" "۲" "۳" "۴" "۵" "۶" "۷" "۸" "۹";
 }
+
+/* Phones: solid header, and fixes from the tap-through on small screens. */
+@media (max-width: 640px) {
+  .site-header { background: #fbfaf7; }
+  #calc-form input[type="text"] { min-height: 44px; }
+}
+/* A phone on its side: only the slim demo bar stays, the site header moves with the page. */
+@media (max-height: 480px) {
+  .site-header { position: relative; top: 0; }
+}
+/* The narrowest phones: program names fit their three tiles. */
+@media (max-width: 360px) {
+  .program-choice { padding-inline: 10px; justify-items: center; }
+  .program-choice strong { font-size: 1.15rem; }
+}

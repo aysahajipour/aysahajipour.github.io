@@ -1588,3 +1588,12 @@ a[dir="ltr"] { display: inline-block; unicode-bidi: isolate; }
 }
 
 .reserve__aside a { padding-block: 2px; }
+
+/* Phones: solid header, and fixes from the tap-through on small screens. */
+@media (max-width: 640px) {
+  .site-header { background: #1f070c; }
+}
+/* A phone on its side: only the slim demo bar stays, the site header moves with the page. */
+@media (max-height: 480px) {
+  .site-header { position: relative; top: 0; }
+}

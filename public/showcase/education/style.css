@@ -997,7 +997,7 @@ a { text-underline-offset: 0.25em; }
   background: var(--paper);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.select-full select { border-radius: var(--r-md); background-position: left 16px center; font-weight: 600; }
+.select-full select { appearance: none; background: var(--paper) var(--chevron) no-repeat left 16px center; border-radius: var(--r-md); background-position: left 16px center; font-weight: 600; }
 .field input[dir="ltr"] { text-align: right; }
 .field input:hover, .field textarea:hover, .select-full select:hover { border-color: var(--ink); }
 .field input:focus, .field textarea:focus, .select-full select:focus { outline: none; border-color: var(--teal-700); box-shadow: 0 0 0 3px var(--teal-100); }
@@ -1009,13 +1009,13 @@ a { text-underline-offset: 0.25em; }
 .placement .field-error { color: var(--coral-700); }
 
 .level-note {
-  display: flex; align-items: center; gap: 10px;
+  display: block;
   padding: 10px 14px;
   border-radius: var(--r-md);
   background: var(--mustard-50);
   font-size: 0.9375rem;
 }
-.level-note b { direction: ltr; padding: 0 8px; border-radius: 6px; background: var(--mustard); }
+.level-note b { display: inline-block; direction: ltr; padding: 0 8px; border-radius: 6px; background: var(--mustard); }
 .level-note[hidden] { display: none; }
 
 .plan { border: 0; padding: 0; margin: 0; }
@@ -1244,3 +1244,16 @@ a { text-underline-offset: 0.25em; }
 /* Contrast: dark text on coral (white was ~3:1). */
 .sticker-coral { color: var(--ink); }
 .course[data-subject="ielts"] .course-top { color: var(--ink); }
+
+/* Phones: solid header, and fixes from the tap-through on small screens. */
+@media (max-width: 640px) {
+  .site-header { background: #fbf7ee; }
+  .select-wrap select { font-size: 1rem; }
+  .teacher { row-gap: 4px; }
+  .teacher h3 { align-self: end; }
+  .teacher-role { align-self: start; }
+}
+/* A phone on its side: only the slim demo bar stays, the site header moves with the page. */
+@media (max-height: 480px) {
+  .site-header { position: relative; top: 0; }
+}
