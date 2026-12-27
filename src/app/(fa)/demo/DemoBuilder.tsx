@@ -42,7 +42,7 @@ const textFields: { key: Exclude<keyof Texts, "brand">; label: string; max: numb
 
 export default function DemoBuilder() {
   const params = useSearchParams();
-  const [business, setBusiness] = useState<Business>(() => pick(params.get("business"), businessOrder, "restaurant"));
+  const [business, setBusiness] = useState<Business>(() => pick(params.get("business"), businessOrder, "clinic"));
   const content = businesses[business];
   const [texts, setTexts] = useState<Texts>(() => ({ brand: clip(params.get("name"), 30), headline: clip(params.get("headline"), 60), subline: clip(params.get("subline"), 160), cta: clip(params.get("cta"), 24), city: clip(params.get("city"), 30), phone: clip(params.get("phone"), 20) }));
   const [accent, setAccent] = useState<string | null>(() => { const value = params.get("accent"); return value && hex.test(value) ? value : null; });
