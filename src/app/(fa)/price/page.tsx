@@ -65,6 +65,11 @@ export default function PricePage() {
         <section className="site-faq"><h2>سؤال‌های رایج درباره‌ی هزینه</h2>{faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
         <nav aria-labelledby="price-by-business"><h2 id="price-by-business">راهنمای هر کسب‌وکار</h2><ul className="site-more">{businessPages.map(b => <li key={b.slug}><Link prefetch={false} href={`/website/${b.slug}/`}>{b.name}</Link></li>)}</ul></nav>
       </div>
+      <section className="free-cta">
+        <h2>قیمت قطعی می‌خواهی؟</h2>
+        <p>در چند خط بنویس چه سایتی لازم داری. نیازت را رایگان بررسی می‌کنم و ظرف ۲۴ ساعت قیمت قطعی می‌گیری.</p>
+        <div className="free-cta-row"><a className="free-btn" href="/#project-brief">ثبت درخواست</a><Link prefetch={false} className="free-btn free-btn-ghost" href="/demo/">اول دموی سایتت را ببین</Link></div>
+      </section>
     </main>
   );
 }

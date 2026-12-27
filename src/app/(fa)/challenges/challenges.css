@@ -23,3 +23,10 @@
 .chl-ans{margin-top:14px;border:1px solid var(--line);border-inline-start:3px solid var(--lime);background:var(--raised);border-radius:10px;padding:14px 16px}
 .chl-ans p{margin:6px 0 0;line-height:1.9}
 .chl-fix code{background:#0b0c16;color:#5ad7ff;border-radius:8px;padding:2px 8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9rem;unicode-bidi:isolate;font-variant-ligatures:none}
+/* The score follows only once there is a score; before that it is one line of help above the list. */
+.chl-score:not(.is-on){position:static;border-color:transparent;background:none;color:var(--muted);font-weight:600;padding:0}
+.chl-top{min-height:44px}.chl-top .free-tag{align-self:center}
+.chl-link{margin-inline-end:-12px;opacity:.75}.chl-link:hover{opacity:1;color:var(--lime)}
+.chl-opts button i{display:inline-grid}.chl-opts button.ok i{color:var(--lime)}.chl-opts button.no i{color:#f0645f}
+.chl-opts button.dim{opacity:.7}
+.chl-code{font-size:.9rem}

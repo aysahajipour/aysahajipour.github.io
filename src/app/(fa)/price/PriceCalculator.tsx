@@ -52,7 +52,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
 
   const done = kind && goal && speed;
   const answered = [kind, goal, speed].filter(Boolean).length;
-  const missing = !kind ? "نوع کسب‌وکار را بزن." : !goal ? "حالا بگو سایت چه کاری بکند." : !speed ? "فقط مانده بگویی کی آماده باشد." : "آماده است؛ قیمتت پایین همین صفحه است.";
+  const missing = !kind ? "نوع کسب‌وکار را بزن." : !goal ? "حالا بگو سایت چه کاری بکند." : !speed ? "فقط مانده بگویی کی آماده باشد." : "قیمتت آماده است.";
   const tier = goal ? tierFor(goal, picked) : null;
   const pkg = tier ? packages.fa.items.find(i => i.id === tier)! : null;
   const toggle = (e: Extra) => setPicked(p => (p.includes(e) ? p.filter(x => x !== e) : [...p, e]));
@@ -73,7 +73,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
     <div className="calc">
       <div className="calc-progress" role="status">
         <i style={{ transform: `scaleX(${answered / 3})` }} aria-hidden="true"/>
-        <span>{missing}</span>{done && <a href="#calc-result">دیدن قیمت ↓</a>}
+        <span>{missing}</span>{!done && <small>{answered.toLocaleString("fa-IR")} از ۳</small>}{done && <a href="#calc-result">دیدن قیمت ↓</a>}
       </div>
       <fieldset className="calc-step">
         <legend><span>۱</span> چه کسب‌وکاری داری؟</legend>
