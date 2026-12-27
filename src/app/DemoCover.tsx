@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { ToonName } from "@/lib/toons";
+import { toons, type ToonName } from "@/lib/toons";
 import ToonArt from "./ToonArt";
 
 /** Each sample site has its own pair of the site's colours behind its character, so neighbouring cards never look alike. */
@@ -23,7 +23,7 @@ export function DemoFace({ slug }: { slug: string }) {
   const name = cover(slug);
   const [a, b] = covers[name];
   // eslint-disable-next-line @next/next/no-img-element
-  return <span className={`dc-face dc-face-${name}`} aria-hidden="true" style={{ "--a": a, "--b": b } as CSSProperties}><img src={`/toons/${name}-0-s.webp`} alt="" loading="lazy" decoding="async"/></span>;
+  return <span className={`dc-face dc-face-${name}`} aria-hidden="true" style={{ "--a": a, "--b": b } as CSSProperties}><img src={`/toons/${name}-0-s.webp`} alt="" width={toons[name].layers[0].w} height={toons[name].layers[0].h} loading="lazy" decoding="async"/></span>;
 }
 
 /** The picture of a sample site everywhere outside the sample itself: a cartoon of the people the site is for. */

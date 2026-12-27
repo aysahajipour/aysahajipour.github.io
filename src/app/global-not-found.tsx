@@ -8,14 +8,17 @@ import "./i18n-layout.css";
 import "./neon-day.css";
 import "./one-look.css";
 import { themeScript } from "./theme";
-import { site } from "@/lib/site";
+import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, locales } from "@/i18n";
 
 export const metadata: Metadata = { metadataBase: new URL(site.url), title: "404 — صفحه پیدا نشد / Page not found" }; // Next adds <meta name="robots" content="noindex"> to the 404 itself (links are still followed by default).
 
 // One static 404 serves every language, so it shows the message in all four.
 export default function GlobalNotFound() {
-  return <html lang="fa" dir="rtl" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body>
+  return <html lang="fa" dir="rtl" suppressHydrationWarning><head>
+    <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+    <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
+  </head><body>
     <main className="studio-home not-found-page">
       <p dir="ltr" className="not-found-code">ERROR / 404</p>
       <div className="not-found-grid">

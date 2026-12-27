@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { breadcrumb, graph, personRef } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { challenges } from "@/lib/challenges";
 import ChallengeList from "./ChallengeList";
@@ -14,14 +15,14 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/challenges/" },
-  openGraph: { type: "website", locale: "fa_IR", url: "/challenges/", title, description },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { type: "website", locale: "fa_IR", url: "/challenges/", title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
   robots: { index: true, follow: true },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const jsonLd = graph({
   "@type": "Quiz",
+  author: personRef,
   name: title,
   description,
   inLanguage: "fa",
@@ -32,12 +33,12 @@ const jsonLd = {
     text: c.code,
     acceptedAnswer: { "@type": "Answer", text: `${c.options[c.answer]}: ${c.explain}` },
   })),
-};
+}, breadcrumb([title, "/challenges/"]));
 
 export default function ChallengesPage() {
   return (
     <main className="free chl" dir="rtl" lang="fa">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <FreeNav>
         <Link prefetch={false} href="/free/">چیت‌شیت‌های رایگان</Link>
         {site.instagram && <a className="free-nav-extra" href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}

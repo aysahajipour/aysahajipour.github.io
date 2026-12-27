@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { breadcrumb, graph, personRef } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { reelCodes, type ReelCode } from "@/lib/reelCodes";
 import CopyButton from "./CopyButton";
@@ -14,24 +15,23 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/code/" },
-  openGraph: { type: "website", locale: "fa_IR", url: "/code/", title, description },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { type: "website", locale: "fa_IR", url: "/code/", title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
   robots: { index: true, follow: true },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const jsonLd = graph({
   "@type": "CollectionPage",
   name: title,
   description,
   inLanguage: "fa-IR",
   url: `${site.url}/code/`,
-  author: { "@id": `${site.url}/#person` },
+  author: personRef,
   hasPart: reelCodes.map(r => ({
     "@type": "SoftwareSourceCode", name: r.title, description: r.summary, url: `${site.url}/code/#${r.id}`,
     programmingLanguage: r.preview ? "HTML" : "Python", isAccessibleForFree: true,
   })),
-};
+}, breadcrumb([title, "/code/"]));
 
 /** The HTML file with its stylesheet inlined, so the preview is exactly the code on the page. */
 const previewHtml = ({ files: [html, css] }: ReelCode) =>
@@ -44,7 +44,7 @@ const Code = ({ children }: { children: string }) =>
 export default function CodePage() {
   return (
     <main className="free code" dir="rtl" lang="fa">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <FreeNav>
         <Link prefetch={false} href="/free/">چیت‌شیت‌ها</Link>
         {site.instagram && <a className="free-nav-extra" href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}

@@ -79,3 +79,4 @@
 .order-packages+.order-more{margin-top:18px}
 .order-panel>.order-field-label{display:block;margin-bottom:10px}
 .order-sent{margin:0;padding:12px 14px;border:1px solid var(--ct-lime);border-radius:10px;color:var(--ct-text);font-size:14px;line-height:1.9}
+.order-chips button{min-height:44px}.order-swatch span,.order-tag{font-size:13px}.order-head h1{margin-top:0}

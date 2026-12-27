@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowUpLeft, BriefcaseBusiness, Cpu, FileText, LayoutGrid, Mail, Menu, MessageCircle, MonitorPlay, Route, UserRound, Wrench, X } from "lucide-react";
+import { ArrowUpLeft, BriefcaseBusiness, CircleHelp, Cpu, FileText, LayoutGrid, Mail, Menu, MessageCircle, MonitorPlay, Route, Tag, UserRound, Wrench, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { useBackClose } from "./useBackClose";
 import LanguageSwitcher from "./LanguageSwitcher";
 import "./mobile-menu.css";
 
-const icons = { projects: BriefcaseBusiness, demos: MonitorPlay, services: Wrench, capabilities: Cpu, resume: FileText, approach: Route, about: UserRound, contact: Mail, chat: MessageCircle, grid: LayoutGrid };
+const icons = { projects: BriefcaseBusiness, demos: MonitorPlay, services: Wrench, capabilities: Cpu, resume: FileText, approach: Route, about: UserRound, contact: Mail, chat: MessageCircle, grid: LayoutGrid, price: Tag, faq: CircleHelp };
 export type MenuIcon = keyof typeof icons;
 export type MenuGroup = { title: string; items: { href: string; label: string; icon: MenuIcon }[] };
 
@@ -61,7 +61,7 @@ export default function MobileMenu({ lang, groups, labels, orderHref, accountHre
     <div className="mm-backdrop" onClick={() => close()} />
     <div ref={panel} className="mm-panel" role="dialog" aria-modal="true" aria-label={labels.nav} id="mobile-menu-panel">
       <div className="mm-head">
-        <Link href={lang === "fa" ? "/" : `/${lang}/`} className="v2-logo mm-logo" onClick={onLink}><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span></Link>
+        <Link prefetch={false} href={lang === "fa" ? "/" : `/${lang}/`} className="v2-logo mm-logo" onClick={onLink}><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span></Link>
         <button ref={closeBtn} type="button" className="mm-close" onClick={() => close()} aria-label={labels.close}><X size={22} aria-hidden="true" /></button>
       </div>
       <nav className="mm-body" aria-label={labels.nav}>
@@ -74,7 +74,6 @@ export default function MobileMenu({ lang, groups, labels, orderHref, accountHre
               <a href={item.href} onClick={onLink}>
                 <span className="mm-icon" aria-hidden="true"><Icon size={19} strokeWidth={1.8} /></span>
                 <span className="mm-label">{item.label}</span>
-                <span className="mm-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               </a>
             </li>;
           })}</ul>

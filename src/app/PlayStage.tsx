@@ -1,0 +1,225 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { ArrowUpLeft, Bell, ChevronLeft, ChevronRight, Lock, Palette, RotateCcw, X } from "lucide-react";
+import { hasDemoSession } from "@/lib/demoAccess";
+import { demoSite } from "@/lib/demos";
+import { playBySlug, playDemos, playPic, tones, type PlayDemo, type PlayItem } from "@/lib/playDemos";
+import { num } from "@/lib/skills";
+import { toons, type ToonName } from "@/lib/toons";
+import { DemoFace } from "./DemoCover";
+import "./play-stage.css";
+
+const toman = (n: number) => `${num(n, "fa")} تومان`;
+const calm = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+/** When each step of the closing scene starts, in ms. */
+const STEP_AT = [0, 3400, 7000];
+
+/**
+ * The first look at a sample site: flick through what the business offers, choose, and watch what happens next.
+ * Everything stays in the page. The real sample site opens from the button below it.
+ */
+function Stage({ demo, name }: { demo: PlayDemo; name: string }) {
+  const { slug, items } = demo;
+  const reel = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState(0);
+  const [picked, setPicked] = useState<PlayItem[]>([]);
+  const [line, setLine] = useState("");
+  const [hops, setHops] = useState(0);
+  const [step, setStep] = useState(-1);
+  const item = items[at];
+  const total = picked.reduce((sum, i) => sum + (i.price ?? 0), 0);
+  const figure = toons[slug as ToonName].layers[0];
+
+  /** Places each thing by its distance from the middle and reports which one is nearest. */
+  const paint = useCallback(() => {
+    const box = reel.current;
+    if (!box) return;
+    const middle = box.getBoundingClientRect().left + box.clientWidth / 2;
+    const cards = Array.from(box.children) as HTMLElement[];
+    const far = cards.map(c => (c.getBoundingClientRect().left + c.offsetWidth / 2 - middle) / (c.offsetWidth || 1));
+    let best = 0;
+    far.forEach((f, i) => {
+      if (Math.abs(f) < Math.abs(far[best])) best = i;
+      cards[i].style.setProperty("--p", Math.max(-1.6, Math.min(1.6, f)).toFixed(3));
+    });
+    setAt(old => { if (old !== best) setLine(""); return best; });
+  }, []);
+
+  useEffect(() => {
+    const box = reel.current;
+    if (!box) return;
+    let frame = 0;
+    const ask = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(paint); };
+    const size = new ResizeObserver(ask);
+    size.observe(box);
+    box.addEventListener("scroll", ask, { passive: true });
+    return () => { cancelAnimationFrame(frame); size.disconnect(); box.removeEventListener("scroll", ask); };
+  }, [paint]);
+
+  useEffect(() => {
+    if (step < 0 || step >= demo.steps.length - 1) return;
+    const timer = setTimeout(() => setStep(step + 1), STEP_AT[step + 1] - STEP_AT[step]);
+    return () => clearTimeout(timer);
+  }, [step, demo.steps.length]);
+
+  function go(i: number) {
+    const box = reel.current;
+    const card = box?.children[Math.max(0, Math.min(items.length - 1, i))] as HTMLElement | undefined;
+    if (!box || !card) return;
+    const from = box.getBoundingClientRect().left + box.clientWidth / 2;
+    const to = card.getBoundingClientRect().left + card.offsetWidth / 2;
+    box.scrollBy({ left: to - from, behavior: calm() ? "auto" : "smooth" });
+  }
+
+  function choose(i: number) {
+    const chosen = items[i];
+    setLine(demo.cheers[picked.length % 2]);
+    setHops(h => h + 1);
+    fly(i);
+    setPicked(old => (demo.many ? [...old, chosen] : [chosen]));
+  }
+
+  /** The chosen thing jumps into the bar at the bottom of the stage. */
+  function fly(i: number) {
+    const picture = reel.current?.children[i]?.querySelector("img"), box = root.current, end = bar.current;
+    if (!picture || !box || !end || calm()) return;
+    const a = picture.getBoundingClientRect(), b = end.getBoundingClientRect(), c = box.getBoundingClientRect();
+    const ghost = picture.cloneNode() as HTMLImageElement;
+    ghost.className = "ps-ghost";
+    ghost.style.cssText = `left:${a.left - c.left}px;top:${a.top - c.top}px;width:${a.width}px`;
+    box.append(ghost);
+    const x = b.right - 40 - (a.left + a.width / 2), y = b.top + b.height / 2 - (a.top + a.height / 2);
+    ghost.animate([
+      { transform: "none" },
+      { transform: `translate(${x * 0.25}px,-46px) scale(.8) rotate(-18deg)`, offset: 0.32 },
+      { transform: `translate(${x}px,${y}px) scale(.12) rotate(-190deg)` },
+    ], { duration: 640, easing: "cubic-bezier(.5,0,.8,.6)" }).onfinish = () => ghost.remove();
+  }
+
+  function onKey(event: KeyboardEvent) {
+    if (step >= 0) return;
+    if (event.key === "ArrowLeft") go(at + 1);
+    else if (event.key === "ArrowRight") go(at - 1);
+    else return;
+    event.preventDefault();
+  }
+
+  // The bottom menu of a phone must not cover the button that comes next.
+  useEffect(() => {
+    if (!picked.length) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = setTimeout(() => {
+      const menu = document.querySelector(".pn")?.getBoundingClientRect();
+      const floor = menu?.height ? menu.top : innerHeight;
+      const hidden = (bar.current?.getBoundingClientRect().bottom ?? 0) + 12 - floor;
+      if (hidden > 0) scrollBy({ top: hidden, behavior: calm ? "auto" : "smooth" });
+    }, 650);
+    return () => clearTimeout(wait);
+  }, [picked.length]);
+
+  function restart() { setStep(-1); setPicked([]); setLine(""); }
+
+  const [a, b] = tones[item.tone];
+  const done = step === demo.steps.length - 1;
+  const summary = demo.many ? `${num(picked.length, "fa")} ${demo.unit}${total ? `، ${toman(total)}` : ""}` : picked[0]?.name;
+
+  return <div ref={root} className="ps-stage" style={{ "--a": a, "--b": b } as CSSProperties} onKeyDown={onKey}>
+    <div className="ps-main" inert={step >= 0}>
+      <p className="ps-sign" dir="auto">{name || demo.brand}</p>
+      <div className="ps-reel-box">
+        <div className="ps-reel" ref={reel} tabIndex={-1}>
+          {items.map((x, i) => <button key={x.id} type="button" className="ps-thing" tabIndex={-1} aria-label={x.name} onClick={() => (i === at ? choose(i) : go(i))}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={playPic(slug, x.id)} alt="" width={560} height={560} decoding="async" loading="lazy" draggable={false}/>
+          </button>)}
+        </div>
+        <button type="button" className="ps-nav ps-prev" aria-label="قبلی" disabled={at === 0} onClick={() => go(at - 1)}><ChevronRight size={24} aria-hidden="true"/></button>
+        <button type="button" className="ps-nav ps-next" aria-label="بعدی" disabled={at === items.length - 1} onClick={() => go(at + 1)}><ChevronLeft size={24} aria-hidden="true"/></button>
+      </div>
+      <div className="ps-say" key={item.id} aria-live="polite">
+        <h3>{item.name}</h3>
+        <p>{item.desc}</p>
+      </div>
+      <div className="ps-buy">
+        {item.price && <strong>{toman(item.price)}</strong>}
+        <button type="button" onClick={() => choose(at)}>{demo.add}</button>
+      </div>
+      <div className="ps-who">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img key={hops} className={hops ? "is-hop" : ""} src={`/toons/${slug}-0.webp`} alt="" width={figure.w} height={figure.h} loading="lazy" decoding="async"/>
+        <p className="ps-bubble" key={line || item.id}>{line || item.line}</p>
+      </div>
+      <div className={`ps-bar${picked.length ? " is-on" : ""}`} ref={bar}>
+        {picked.length ? <>
+          <span className="ps-bar-pics" aria-hidden="true">{Array.from(new Set(picked)).slice(-3).map(x =>
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={x.id} src={playPic(slug, x.id)} alt=""/>)}</span>
+          <span className="ps-bar-text" role="status">{summary}</span>
+          <button type="button" className="ps-clear" aria-label="پاک کردن انتخاب" onClick={() => { setPicked([]); setLine(""); }}><X size={18} aria-hidden="true"/></button>
+          <button type="button" className="ps-send" onClick={() => setStep(0)}>{demo.send}</button>
+        </> : <span className="ps-hint">ورق بزن و هر کدام را خواستی لمس کن</span>}
+      </div>
+    </div>
+
+    {step >= 0 && <div className={`ps-scene ps-scene-${step}`} role="group" aria-label="بعد از انتخاب چه می‌شود">
+      <button type="button" className="ps-close" autoFocus aria-label="برگشتن" onClick={restart}><X size={22} aria-hidden="true"/></button>
+      <div className="ps-show" aria-hidden="true">
+        {demo.steps[step].art === "go" && <span className="ps-road"><i/><i/><i/></span>}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img key={step} src={playPic(slug, demo.steps[step].art)} alt="" className={demo.steps[step].art === "go" ? "is-go" : done ? "is-done" : "is-busy"}/>
+        {/* The next picture is fetched before its turn. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {!done && <img className="ps-ahead" src={playPic(slug, demo.steps[step + 1].art)} alt=""/>}
+      </div>
+      <div className="ps-tell">
+        <div aria-live="polite"><h3>{demo.steps[step].title}</h3><p>{demo.steps[step].text}</p></div>
+        <ol>{demo.steps.map((s, i) => <li key={s.label} className={i < step || done ? "is-past" : i === step ? "is-now" : ""}>{s.label}</li>)}</ol>
+        <p className="ps-phone"><Bell size={20} aria-hidden="true"/><span><b>{demo.owner}</b><small>هم‌زمان روی گوشی صاحب کار: {summary}</small></span></p>
+        <button type="button" className="ps-again" disabled={!done} onClick={restart}><RotateCcw size={17} aria-hidden="true"/> دوباره ببین</button>
+      </div>
+    </div>}
+  </div>;
+}
+
+/** One business (with `only`) or all ten with a row of faces to choose from. */
+export default function PlayStage({ only }: { only?: string }) {
+  const [slug, setSlug] = useState(only ?? playDemos[0].slug);
+  const [brand, setBrand] = useState("");
+  const [locked, setLocked] = useState(false);
+  useEffect(() => { setLocked(!hasDemoSession()); }, []);
+  const demo = playBySlug(only ?? slug);
+  const name = brand.trim();
+
+  function onTab(event: KeyboardEvent<HTMLButtonElement>) {
+    const i = playDemos.indexOf(demo), last = playDemos.length - 1;
+    const next = { ArrowLeft: i + 1, ArrowDown: i + 1, ArrowRight: i - 1, ArrowUp: i - 1, Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const to = (next + playDemos.length) % playDemos.length;
+    setSlug(playDemos[to].slug);
+    (event.currentTarget.parentElement?.children[to] as HTMLElement | undefined)?.focus();
+  }
+
+  if (only) return <div className="ps ps-one"><Stage key={demo.slug} demo={demo} name=""/></div>;
+  return <div className="ps">
+    <div className="ps-tabs" role="tablist" aria-label="کسب‌وکار">
+      {playDemos.map(d => <button key={d.slug} id={`ps-tab-${d.slug}`} type="button" role="tab" aria-selected={d === demo} aria-controls="ps-panel" tabIndex={d === demo ? 0 : -1} onKeyDown={onTab}
+        onClick={e => { setSlug(d.slug); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" }); }}><DemoFace slug={d.slug}/><span>{d.tab}</span></button>)}
+    </div>
+    <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name}/></div>
+    <div className="ps-foot">
+      <label className="ps-name"><span>اسم کسب‌وکارت را بنویس تا روی تابلو برود</span>
+        <input value={brand} onChange={e => setBrand(e.target.value)} maxLength={24} placeholder={`مثلاً ${demo.brand}`} autoComplete="organization" enterKeyHint="done" onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}/>
+      </label>
+      <div className="ps-links">
+        <a href={demoSite(demo.slug)} className="ps-open">دیدن سایت واقعی {demo.tab} <ArrowUpLeft size={18} aria-hidden="true"/></a>
+        <Link prefetch={false} href={`/demo/?business=${demo.slug}${name ? `&name=${encodeURIComponent(name)}` : ""}`} className="ps-own"><Palette size={17} aria-hidden="true"/> با اسم و رنگ خودم</Link>
+      </div>
+      {locked && <p className="ps-lock"><Lock size={15} aria-hidden="true"/> برای باز کردن سایت کامل یک ثبت‌نام رایگان لازم است؛ کمتر از یک دقیقه.</p>}
+    </div>
+  </div>;
+}

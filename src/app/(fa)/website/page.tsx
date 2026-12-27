@@ -40,14 +40,13 @@ export default function WebsiteIndex() {
       <ul className="site-cards">{businessPages.map(b => (
         <li key={b.slug}><Link prefetch={false} href={`${path}${b.slug}/`}>
           <span className="site-cover"><DemoCover slug={b.slug}/></span>
-          <h2>{b.h1.join(" ")}</h2><p>{b.description}</p>
+          <h2>{b.h1.join(" ")}</h2><p>{b.short}</p>
         </Link></li>
-      ))}</ul>
-      <section className="free-cta">
+      ))}<li className="site-other"><section>
         <h2>کارت در این فهرست نیست؟</h2>
         <p>چند خط درباره‌اش بنویس. نیازت را رایگان بررسی می‌کنم و ظرف ۲۴ ساعت قیمت قطعی می‌گیری.</p>
         <div className="free-cta-row"><a className="free-btn" href="/#project-brief">نوشتن درباره‌ی پروژه</a><Link prefetch={false} className="free-btn free-btn-ghost" href="/price/">محاسبه‌ی هزینه</Link></div>
-      </section>
+      </section></li></ul>
     </main>
   );
 }

@@ -54,9 +54,9 @@ export default function SignupPrompt() {
     <div ref={dialog} className="sp-dialog" role="dialog" aria-modal="true" aria-labelledby="sp-title" aria-describedby="sp-body">
       <div className="sp-bar" dir="ltr"><i/><i/><i/><span>signup<b>.sh</b></span><button type="button" onClick={close} aria-label="بستن"><X size={16}/></button></div>
       <div className="sp-content">
-        <p className="sp-comment" dir="ltr">{"// free account · 30 seconds"}</p>
+        <p className="sp-comment">رایگان · کمتر از یک دقیقه</p>
         <h2 id="sp-title">یک حساب رایگان، <em>دسترسی کامل.</em></h2>
-        <p id="sp-body">با ثبت‌نام، همهٔ دموهای زنده را کامل می‌بینی، سبک دلخواهت را در دموساز می‌سازی و سفارشت را از پنل خودت پیگیری می‌کنی.</p>
+        <p id="sp-body">با ثبت‌نام، همه‌ی دموهای زنده را کامل می‌بینی، سبک دلخواهت را در دموساز می‌سازی و سفارشت را از پنل خودت پیگیری می‌کنی.</p>
         <div className="sp-actions">
           <a ref={first} href="/account/?signup=1" className="sp-primary" onClick={close}><UserPlus size={17}/> ثبت‌نام رایگان</a>
           <a href="/account/" className="sp-ghost" onClick={close}><LogIn size={17}/> ورود</a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check, X } from "lucide-react";
 import type { Challenge } from "@/lib/challenges";
 
 const fa = (n: number) => n.toLocaleString("fa-IR");
@@ -13,9 +14,9 @@ export default function ChallengeList({ challenges }: { challenges: Challenge[] 
 
   return (
     <>
-      <div className="chl-score" aria-live="polite">
-        {done === 0 ? "هنوز جوابی ندادی" : `${fa(right)} درست از ${fa(done)} جواب`}
-        {done === challenges.length && <b> · {right === done ? "همه رو درست گفتی! 🏆" : "تموم شد 😎"}</b>}
+      <div className={`chl-score${done ? " is-on" : ""}`} aria-live="polite">
+        {done === 0 ? "روی گزینه‌ای که فکر می‌کنی درست است بزن." : `${fa(right)} درست از ${fa(done)} جواب`}
+        {done === challenges.length && <b> · {right === done ? "همه را درست گفتی!" : "تمام شد"}</b>}
       </div>
       <ol className="chl-list">
         {challenges.map((c, i) => {
@@ -38,21 +39,21 @@ export default function ChallengeList({ challenges }: { challenges: Challenge[] 
                       onClick={() => setPicked(s => ({ ...s, [c.id]: j }))}>
                       <b>{"ABC"[j]}</b>
                       <span dir={isFa(o) ? "rtl" : "ltr"}>{o}</span>
-                      {shown && j === c.answer && <i aria-label="درست">✅</i>}
-                      {shown && j === p && j !== c.answer && <i aria-label="غلط">❌</i>}
+                      {shown && j === c.answer && <i role="img" aria-label="درست"><Check size={20}/></i>}
+                      {shown && j === p && j !== c.answer && <i role="img" aria-label="غلط"><X size={20}/></i>}
                     </button>
                   );
                 })}
               </div>
               {shown ? (
                 <div className="chl-ans">
-                  <strong>{p === c.answer ? "درست گفتی! 🎉" : `جواب درست: ${"ABC"[c.answer]}`}</strong>
+                  <strong>{p === c.answer ? "درست گفتی!" : `جواب درست: ${"ABC"[c.answer]}`}</strong>
                   <p>{c.explain}</p>
                   {c.fix && <p className="chl-fix">راه درست: <code dir="ltr">{c.fix}</code></p>}
                 </div>
               ) : (
                 <button type="button" className="chl-reveal" onClick={() => setPicked(s => ({ ...s, [c.id]: -1 }))}>
-                  نمی‌دونم، جواب رو نشون بده
+                  نمی‌دانم، جواب را نشان بده
                 </button>
               )}
             </li>

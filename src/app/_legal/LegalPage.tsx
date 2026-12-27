@@ -24,9 +24,9 @@ export default function LegalPage({ kind, lang = "fa" }: { kind: LegalKind; lang
     <main className="legal" dir={localeMeta[lang].dir} lang={localeMeta[lang].bcp47}>
       <div className="legal-top"><Link prefetch={false} href={localePath(lang, "/")} className="legal-brand" aria-label="limestack.dev"><i aria-hidden="true">&lt;/&gt;</i><span>limestack<b>.dev</b></span></Link><ThemeToggle lang={lang}/></div>
       <nav aria-label={ui.home}>
-        <Link href={localePath(lang, "/")}>{ui.home}</Link>
-        <Link href={localePath(lang, "/privacy/")} aria-current={kind === "privacy" ? "page" : undefined}>{ui.privacy}</Link>
-        <Link href={localePath(lang, "/terms/")} aria-current={kind === "terms" ? "page" : undefined}>{ui.terms}</Link>
+        <Link prefetch={false} href={localePath(lang, "/")}>{ui.home}</Link>
+        <Link prefetch={false} href={localePath(lang, "/privacy/")} aria-current={kind === "privacy" ? "page" : undefined}>{ui.privacy}</Link>
+        <Link prefetch={false} href={localePath(lang, "/terms/")} aria-current={kind === "terms" ? "page" : undefined}>{ui.terms}</Link>
       </nav>
       <h1>{doc.title}</h1>
       <p className="legal-meta">{ui.updated}</p>

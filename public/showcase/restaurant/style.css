@@ -845,6 +845,7 @@ a { text-underline-offset: 0.25em; }
 .hours__row--today td { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 
 .hours__today {
+  display: inline-block;
   margin-inline-start: 0.5rem;
   padding: 0 0.5rem;
   border-radius: var(--radius-pill);

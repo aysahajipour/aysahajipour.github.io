@@ -68,10 +68,10 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
     e.preventDefault();
     setError(""); setErrorField(null); setNotice("");
     if (mode === "register" && name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ نویسه).");
-    if (mode === "register" && !phoneOk(normalizeDigits(phone.trim()))) return invalid("phone", "شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
+    if (mode === "register" && !phoneOk(normalizeDigits(phone.trim()))) return invalid("phone", "شماره‌ی موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
     const byPhone = mode === "login" && looksLikePhone(email);
-    if (byPhone && !phoneOk(normalizeDigits(email.trim()))) return invalid("email", "شمارهٔ موبایل درست نیست؛ مثل 09121234567 بنویس.");
-    if (!byPhone && !emailOk(email)) return invalid("email", mode === "login" ? "ایمیل یا شمارهٔ موبایل معتبر وارد کن." : "ایمیل معتبر وارد کن.");
+    if (byPhone && !phoneOk(normalizeDigits(email.trim()))) return invalid("email", "شماره‌ی موبایل درست نیست؛ مثل 09121234567 بنویس.");
+    if (!byPhone && !emailOk(email)) return invalid("email", mode === "login" ? "ایمیل یا شماره‌ی موبایل معتبر وارد کن." : "ایمیل معتبر وارد کن.");
     if (mode !== "forgot" && password.length < 8) return invalid("password", "رمز عبور باید دست‌کم ۸ نویسه باشد.");
     if (mode === "register" && password.trim().toLowerCase() === email.trim().toLowerCase()) return invalid("password", "رمز عبور نباید با ایمیلت یکی باشد؛ رمز دیگری انتخاب کن.");
     if (needsCaptcha()) return;
@@ -107,7 +107,7 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
     setBusy(true);
     try {
       await api.resendConfirmation(resendTo, token);
-      setNotice(`ایمیل تأیید دوباره به ${resendTo} فرستاده شد. پوشهٔ اسپم را هم نگاه کن.`);
+      setNotice(`ایمیل تأیید دوباره به ${resendTo} فرستاده شد. پوشه‌ی اسپم را هم نگاه کن.`);
       setCooldown(RESEND_COOLDOWN);
     } catch (err) { setError(errorMessage(err)); }
     if (turnstileSiteKey) setCaptchaRound(r => r + 1);
@@ -132,16 +132,16 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
   };
 
   return <main id="main-content" className="p-page p-auth-page">
-    <header className="p-auth-head"><Link prefetch={false} href="/" className="p-logo p-auth-logo" ><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحهٔ اصلی</span></Link></header>
+    <header className="p-auth-head"><Link prefetch={false} href="/" className="p-logo p-auth-logo" ><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحه‌ی اصلی</span></Link></header>
     <div className="p-auth">
       <aside className="p-auth-side">
         {intro ?? <>
           <small>{admin ? "پنل مدیریت" : "پنل مشتری"}</small>
-          <h1>{admin ? <>همهٔ سفارش‌ها <em>در یک نگاه.</em></> : <>سفارش بده، <em>قدم‌به‌قدم پیگیری کن.</em></>}</h1>
+          <h1>{admin ? <>همه‌ی سفارش‌ها <em>در یک نگاه.</em></> : <>سفارش بده، <em>قدم‌به‌قدم پیگیری کن.</em></>}</h1>
           <ul>
             <li><ShieldCheck size={18} /> ثبت سفارش در چند دقیقه، بدون تماس تلفنی</li>
             <li><ShieldCheck size={18} /> دیدن وضعیت هر سفارش و برآورد زمان و هزینه</li>
-            <li><ShieldCheck size={18} /> گفت‌وگوی مستقیم دربارهٔ جزئیات هر پروژه</li>
+            <li><ShieldCheck size={18} /> گفت‌وگوی مستقیم درباره‌ی جزئیات هر پروژه</li>
           </ul>
         </>}
       </aside>
@@ -162,7 +162,7 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
           <label className="p-field"><span>نام و نام خانوادگی *</span><input {...fieldProps("name")} value={name} onChange={edit(setName)} autoComplete="name" maxLength={80} required dir="auto" /></label>
           <label className="p-field"><span>شماره موبایل <small>برای ورود با شماره</small></span><input {...fieldProps("phone")} value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="09xxxxxxxxx" /></label>
         </>}
-        <label className="p-field"><span>{mode === "login" ? "ایمیل یا شمارهٔ موبایل *" : "ایمیل *"}</span><input {...fieldProps("email")} type={mode === "login" ? "text" : "email"} inputMode={mode === "login" ? "email" : undefined} value={email} onChange={edit(setEmail)} autoComplete={mode === "login" ? "username" : "email"} dir="ltr" maxLength={120} required placeholder={mode === "login" ? "09121234567" : undefined} /></label>
+        <label className="p-field"><span>{mode === "login" ? "ایمیل یا شماره‌ی موبایل *" : "ایمیل *"}</span><input {...fieldProps("email")} type={mode === "login" ? "text" : "email"} inputMode={mode === "login" ? "email" : undefined} value={email} onChange={edit(setEmail)} autoComplete={mode === "login" ? "username" : "email"} dir="ltr" maxLength={120} required placeholder={mode === "login" ? "09121234567" : undefined} /></label>
         {mode !== "forgot" && <label className="p-field"><span>رمز عبور *</span>
           <span className="p-pass"><input {...fieldProps("password", mode === "register" ? "auth-pass-help" : undefined)} type={show ? "text" : "password"} value={password} onChange={edit(setPassword)} autoComplete={mode === "register" ? "new-password" : "current-password"} dir="ltr" minLength={8} maxLength={72} required />
             <button type="button" onClick={() => setShow(s => !s)} aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"}>{show ? <EyeOff size={17} /> : <Eye size={17} />}</button></span>
@@ -174,17 +174,17 @@ export default function AuthForm({ api, admin = false, intro, initialMode = "log
         {resendTo && api.resendConfirmation && mode === "login" && <div className="p-resend">
           <span>ایمیل تأیید نرسید؟</span>
           <button type="button" className="p-link" onClick={() => void resend()} disabled={busy || cooldown > 0}>
-            <RefreshCw size={14} /> {cooldown > 0 ? `ارسال دوباره تا ${cooldown.toLocaleString("fa-IR")} ثانیهٔ دیگر` : "ارسال دوبارهٔ ایمیل تأیید"}
+            <RefreshCw size={14} /> {cooldown > 0 ? `ارسال دوباره تا ${cooldown.toLocaleString("fa-IR")} ثانیه‌ی دیگر` : "ارسال دوباره‌ی ایمیل تأیید"}
           </button>
         </div>}
         <button type="submit" className="p-btn p-btn-primary p-btn-block" disabled={busy}>
           {busy ? "لطفاً صبر کن…" : mode === "login" ? "ورود" : mode === "register" ? "ساخت حساب" : "ارسال لینک بازیابی"} <ArrowUpLeft size={17} />
         </button>
-        {mode === "register" && <p className="p-terms">با ساخت حساب، <Link href="/terms/">شرایط</Link> و <Link href="/privacy/">حریم خصوصی</Link> را می‌پذیری.</p>}
+        {mode === "register" && <p className="p-terms">با ساخت حساب، <Link prefetch={false} href="/terms/">شرایط</Link> و <Link prefetch={false} href="/privacy/">حریم خصوصی</Link> را می‌پذیری.</p>}
         <div className="p-auth-links">
           {mode === "login" && panelMode === "supabase" && <button type="button" onClick={() => switchMode("forgot")}><KeyRound size={15} /> رمز را فراموش کرده‌ای؟</button>}
           {mode === "forgot" && <button type="button" onClick={() => switchMode("login")}>بازگشت به ورود</button>}
-          {admin ? <Link href="/account/">ورود مشتری‌ها</Link> : <Link href="/">بازگشت به سایت</Link>}
+          {admin ? <Link prefetch={false} href="/account/">ورود مشتری‌ها</Link> : <Link prefetch={false} href="/">بازگشت به سایت</Link>}
         </div>
         {admin && panelMode === "local" && <button type="button" className="p-btn p-btn-ghost p-btn-block" onClick={demoAdmin} disabled={busy}>ورود سریع با حساب ادمین نمایشی</button>}
         <DemoBanner admin={admin} />

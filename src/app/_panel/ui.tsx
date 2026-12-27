@@ -132,7 +132,7 @@ export function DemoBanner({ admin = false }: { admin?: boolean }) {
   if (panelMode !== "local") return null;
   return <div className="p-demo" role="note">
     <Info size={18} aria-hidden="true" />
-    <p><strong>حالت نمایشی:</strong> همهٔ اطلاعات فقط در همین مرورگر ذخیره می‌شود و برای کسی ارسال نمی‌شود.
+    <p><strong>حالت نمایشی:</strong> همه‌ی اطلاعات فقط در همین مرورگر ذخیره می‌شود و برای کسی ارسال نمی‌شود.
       {admin ? <> برای دیدن پنل ادمین با <code dir="ltr">{DEMO_ADMIN.email}</code> و رمز <code dir="ltr">{DEMO_ADMIN.password}</code> وارد شو.</> : <> برای سفارش قطعی، بعد از ثبت، از واتساپ هم خبر بده.</>}
     </p>
   </div>;
@@ -157,7 +157,7 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
   }, []);
   return <div className="p-page">
     <header className="p-top">
-      <Link prefetch={false} href="/" className="p-logo" ><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحهٔ اصلی</span></Link>
+      <Link prefetch={false} href="/" className="p-logo" ><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحه‌ی اصلی</span></Link>
       <div className="p-top-user"><ThemeToggle lang="fa"/><span className="p-avatar" aria-hidden="true">{(profile.full_name || profile.email).slice(0, 1)}</span><span><strong>{profile.full_name || "کاربر"}</strong><small dir="ltr">{profile.email}</small></span>
         <button type="button" className="p-top-signout" onClick={onSignOut} aria-label="خروج از حساب" title="خروج"><LogOut size={18} /></button></div>
     </header>

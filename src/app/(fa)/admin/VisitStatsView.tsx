@@ -19,7 +19,7 @@ export function fmtDuration(total: number): string {
 
 const langNames: Record<string, string> = { fa: "فارسی", en: "انگلیسی", fr: "فرانسوی", ar: "عربی" };
 const deviceNames: Record<string, string> = { mobile: "موبایل", tablet: "تبلت", desktop: "کامپیوتر" };
-const pageNames: Record<string, string> = { "": "صفحهٔ اصلی", "demo": "دموساز", "privacy": "حریم خصوصی", "terms": "شرایط استفاده" };
+const pageNames: Record<string, string> = { "": "صفحه‌ی اصلی", "demo": "دموساز", "privacy": "حریم خصوصی", "terms": "شرایط استفاده" };
 
 /** "/en/work/shop/" → «نمونه‌کار: shop (انگلیسی)». */
 export function pageLabel(path: string): string {
@@ -67,7 +67,7 @@ export default function VisitStatsView({ api }: { api: Backend }) {
   return <>
     {head}
     <div className="p-toolbar">
-      <div className="p-chips" role="group" aria-label="بازهٔ زمانی">
+      <div className="p-chips" role="group" aria-label="بازه‌ی زمانی">
         {ranges.map(r => <button key={r.days} type="button" className={days === r.days ? "on" : ""} aria-pressed={days === r.days} onClick={() => setDays(r.days)}>{r.label}</button>)}
       </div>
       {stats && <span className="p-live" role="status"><i aria-hidden="true" /> الان {fa(stats.online_now)} نفر در سایت</span>}
