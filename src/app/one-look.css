@@ -98,7 +98,7 @@ html:root .work-page .work-cta{background:none;border-top:1px solid var(--ct-lin
   html:root .work-page .work-body{padding:48px 0 56px}html:root .work-page .work-grid{gap:40px}
   html:root .work-page .work-cta{padding:56px 0 64px}
   html:root .work-page .work-hero{padding-top:36px}
-  html:root .work-page .work-meta{gap:20px;margin-top:32px}html:root .work-page .work-meta div{padding-top:0}html:root .work-page .work-meta div:first-child{padding-top:20px}
+  html:root .work-page .work-meta{gap:20px;margin-top:32px}html:root .work-page .work-meta div{padding-top:0}html:root .work-page .work-meta{padding-top:20px}
 }
 @media(max-width:1023px){
   html:root .studio-home :is(.v2-header,.work-top) .v2-logo{min-height:44px}
@@ -107,3 +107,5 @@ html:root .work-page .work-cta{background:none;border-top:1px solid var(--ct-lin
   html:root .studio-home .brief-chips button{min-height:44px}
 }
 @media(max-width:640px){html:root .studio-home :is(.resume-meta,.resume-job-head time,.resume-card span,.resume-card b){font-size:13.5px}}
+/* The current language: the day blue was just under AA on its own tint. */
+html:root[data-theme=light] :is(.lang-menu,.lang-inline) a[aria-current]{color:#006a8c}
