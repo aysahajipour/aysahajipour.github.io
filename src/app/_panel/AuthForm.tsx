@@ -222,14 +222,14 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
         </>}
         {second
           ? <div className="au-chip"><input type="email" value={email} readOnly tabIndex={-1} autoComplete="username" aria-label="ایمیل" dir="ltr" /><button type="button" onClick={() => { setStep(1); setError(""); setErrorField(null); }}><PencilLine size={16} aria-hidden="true" /> تغییر</button></div>
-          : <label className="au-field"><span>{byEmailOnly ? "ایمیل" : "ایمیل یا شماره‌ی موبایل"}</span>
-            <span className="au-input"><input {...fieldProps("email", admin && mode === "login" ? "auth-admin-help" : undefined)} type={byEmailOnly ? "email" : "text"} inputMode="email" value={email} onChange={edit(setEmail)} autoComplete={mode === "login" ? "username" : "email"} autoCapitalize="none" spellCheck={false} dir="ltr" maxLength={120} required placeholder="name@gmail.com" /></span>
+          : <div className="au-field"><label htmlFor="auth-email">{byEmailOnly ? "ایمیل" : "ایمیل یا شماره‌ی موبایل"}</label>
+            <span className="au-input"><input id="auth-email" {...fieldProps("email", admin && mode === "login" ? "auth-admin-help" : undefined)} type={byEmailOnly ? "email" : "text"} inputMode="email" value={email} onChange={edit(setEmail)} autoComplete={mode === "login" ? "username" : "email"} autoCapitalize="none" spellCheck={false} dir="ltr" maxLength={120} required placeholder="name@gmail.com" /></span>
             {fieldError("email")}
             {admin && mode === "login" && <small id="auth-admin-help">برای امنیت، این پنل با شماره‌ی موبایل باز نمی‌شود.</small>}
-          </label>}
+          </div>}
         {second && <>
-          <label className="au-field"><span>نام</span><span className="au-input"><input {...fieldProps("name")} value={name} onChange={edit(setName)} autoComplete="name" maxLength={80} required dir="auto" /></span>{fieldError("name")}</label>
-          <label className="au-field"><span>موبایل <small>اگر خواستی</small></span><span className="au-input"><input {...fieldProps("phone")} type="tel" value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="0912 123 4567" /></span>{fieldError("phone")}</label>
+          <div className="au-field"><label htmlFor="auth-name">نام</label><span className="au-input"><input id="auth-name" {...fieldProps("name")} value={name} onChange={edit(setName)} autoComplete="name" maxLength={80} required dir="auto" /></span>{fieldError("name")}</div>
+          <div className="au-field"><label htmlFor="auth-phone">موبایل <small>اگر خواستی</small></label><span className="au-input"><input id="auth-phone" {...fieldProps("phone")} type="tel" value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="0912 123 4567" /></span>{fieldError("phone")}</div>
         </>}
         {(mode === "login" || second) && <div className="au-field"><label htmlFor="auth-pass">رمز عبور</label>
           <span className="au-input"><input id="auth-pass" {...fieldProps("password", second ? "auth-pass-help" : undefined)} type={show ? "text" : "password"} value={password} onChange={edit(setPassword)} autoComplete={second ? "new-password" : "current-password"} dir="ltr" minLength={8} maxLength={72} required />

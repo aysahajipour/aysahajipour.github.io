@@ -19,7 +19,7 @@
 .au-field small{color:var(--p-muted);font-size:14px;font-weight:500}
 .au-input{position:relative;display:block}
 .au-input::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(100deg,#d13a8e,#7c4dff);transform:scaleX(0);transform-origin:right;transition:transform .3s cubic-bezier(.3,.9,.3,1)}
-.au-input:focus-within::after{transform:none}
+.au-input:focus-within::after{transform:none}.au-input:has([aria-invalid=true])::after{background:var(--p-pink)}
 html:root .au-input input{width:100%;min-height:52px;padding:8px 2px;border:0;border-bottom:2px solid color-mix(in srgb,var(--p-muted) 46%,transparent);border-radius:0;background:none;color:var(--p-ink);font:inherit;font-size:18px;outline:0;box-shadow:none}
 html:root .au-input input[aria-invalid=true]{border-color:var(--p-pink)}
 .au-input input::placeholder{color:var(--p-muted);opacity:.5}

@@ -67,3 +67,4 @@ body { background: #fff; }
 .newsletter { background: #7a3f9d; border-radius: 40px; }
 .newsletter .btn { background: #f0d9c8; color: #34204a; }
 .routines { padding-block-start: var(--section-y); }
+.product .rating .num { color: #4f3e66; }
