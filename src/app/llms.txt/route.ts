@@ -51,6 +51,7 @@ ${starter}
 
 - [AsllMarket](${u("/en/work/asllmarket/")}): B2B export marketplace connecting foreign buyers with Iranian suppliers; escrow payments, AI translation with validation, product and supplier search. Sites: https://asllmarket.com/ (international) and https://asllmarket.ir/ (Persian). Stack: Go, PostgreSQL, LLM, Docker.
 - [VitMeet](${u("/en/work/vitmeet/")}): ChatGPT-style AI assistant that runs fully on-premises (self-hosted models with vLLM), with an admin panel and a monitoring panel. https://vitmeet.ir/
+- Woodzy Home: online shop for wooden furniture, with made-to-order pieces (Persian). https://woodzyhome.ir/
 - AI inference gateway: OpenAI-compatible gateway in front of a vLLM GPU cluster, with routing, circuit breakers, Redis rate limiting and Prometheus metrics. https://github.com/aysahajipour/datapd-gateway
 
 ## Skills
