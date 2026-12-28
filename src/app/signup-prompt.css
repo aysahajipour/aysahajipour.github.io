@@ -1,9 +1,9 @@
 /* The window that invites visitors to sign up or in (SignupPrompt.tsx); the card itself is styled in _panel/auth.css. */
 .sp-backdrop{position:fixed;inset:0;z-index:200;display:grid;overflow:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:#07070ecc;animation:sp-fade .25s ease-out}
 html[data-theme=light] .sp-backdrop{background:#2a2350a6}
-html:root .sp-dialog.p-page{position:relative;width:min(900px,100%);min-height:0;margin:auto;border-radius:28px;outline:0;background:none;animation:sp-rise .38s cubic-bezier(.2,.9,.25,1)}
-.sp-close{position:absolute;z-index:3;top:10px;left:10px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--p-muted)}
-.sp-close:hover{background:var(--p-card-2);color:var(--p-ink)}
-@media(max-width:820px){html:root .sp-dialog.p-page{width:min(480px,100%);border-radius:24px}.sp-close{top:6px;left:6px;color:#fff}.sp-close:hover{background:#ffffff2b;color:#fff}.sp-dialog .au-says{margin-inline-end:26px}}
+html:root .sp-dialog.p-page{position:relative;width:min(1060px,100%);min-height:0;margin:auto;border-radius:28px;outline:0;background:none;animation:sp-rise .38s cubic-bezier(.2,.9,.25,1)}
+.sp-close{position:absolute;z-index:3;top:10px;left:10px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#0d0e1ad9;color:#fff}
+.sp-close:hover{background:#0d0e1a}
+@media(max-width:820px){html:root .sp-dialog.p-page{width:min(480px,100%);border-radius:24px}}
 @keyframes sp-fade{from{opacity:0}}@keyframes sp-rise{from{opacity:0;translate:0 24px;scale:.97}}
 @media(prefers-reduced-motion:reduce){.sp-backdrop,html:root .sp-dialog.p-page{animation:none}}
