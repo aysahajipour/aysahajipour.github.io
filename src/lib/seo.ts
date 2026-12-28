@@ -1,5 +1,8 @@
+import { getDictionary, localePath, type Locale } from "@/i18n";
 import { packages, tierPrices, type PackageId } from "./packages";
+import { projects } from "./projects";
 import { site } from "./site";
+import { woodzy } from "./woodzy";
 
 /** JSON-LD helpers shared by the Persian content pages. */
 export const personRef = { "@id": `${site.url}/#person` };
@@ -21,11 +24,23 @@ export const packageOffer = (id: PackageId, path: string) => ({
 });
 
 /** When the price and business guides were last read through. Shown on the page too: change both here. */
-const guidesRead = { iso: "2026-12-28", shown: "۷ دی ۱۴۰۵" };
+export const guidesRead = { iso: "2026-12-28", shown: "۷ دی ۱۴۰۵" };
 export const guideByline = `نوشته‌ی ${site.name}، به‌روزرسانی ${guidesRead.shown}`;
 export const guidePage = (path: string, name: string, description: string, image = "/opengraph-image.png") => ({
   "@type": "WebPage", "@id": `${site.url}${path}#page`, url: `${site.url}${path}`, name, description, inLanguage: "fa-IR", author: personRef, publisher: personRef,
   dateModified: guidesRead.iso, primaryImageOfPage: `${site.url}${image}`, isPartOf: { "@id": `${site.url}/#website` },
 });
+
+/** The sites that are online today, so a search or AI engine that only reads the home page knows what has been built. */
+export const liveSites = (lang: Locale) => {
+  const all = [
+    ...projects.map(p => {
+      const page = `${site.url}${localePath(lang, `/work/${p.slug}/`)}`;
+      return { "@type": "CreativeWork", "@id": `${page}#work`, name: p.name, description: getDictionary(lang).projects[p.slug]?.summary ?? p.summary, url: page, sameAs: p.url, creator: personRef };
+    }),
+    { "@type": "WebSite", "@id": `${woodzy.url}#website`, name: woodzy.name, description: woodzy.kind[lang], url: woodzy.url, inLanguage: "fa-IR", creator: personRef },
+  ];
+  return { "@type": "ItemList", "@id": `${site.url}${localePath(lang, "/")}#live-sites`, numberOfItems: all.length, itemListElement: all.map((item, i) => ({ "@type": "ListItem", position: i + 1, item })) };
+};
 
 export const graph = (...nodes: object[]) => JSON.stringify({ "@context": "https://schema.org", "@graph": nodes });
