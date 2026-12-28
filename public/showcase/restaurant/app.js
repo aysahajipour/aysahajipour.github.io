@@ -124,7 +124,7 @@
   /* ---------- Helpers ---------- */
 
   function toFaDigits(text) {
-    return String(text).replace(/\d/g, (d) => FA_DIGITS[d]);
+    return String(text).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
   }
 
   function toLatinDigits(text) {
@@ -223,7 +223,7 @@
 
   function renderFeatured(dish) {
     const card = el("article", "feature");
-    const media = el("div", "feature__media");
+    const media = el("div", "feature__media"); media.dataset.mirror = "";
     media.style.setProperty("--img", 'url("' + IMG + dish.img + '")');
     media.style.setProperty("--pos", dish.pos);
     media.style.setProperty("--zoom", dish.zoom);
@@ -322,7 +322,7 @@
       row.lastChild.scope = "row";
       const cell = el("td", "num");
       entry.shifts.forEach(([open, close]) => {
-        cell.append(el("span", "shift", formatMinutes(open) + " تا " + formatMinutes(close)));
+        cell.append(el("span", "shift", `${formatMinutes(open)} تا ${formatMinutes(close)}`));
       });
       row.append(cell);
       body.append(row);
@@ -347,18 +347,18 @@
     const today = HOURS[now.weekday].shifts;
     const openShift = today.find(([open, close]) => now.minutes >= open && now.minutes < close);
     if (openShift) {
-      return { state: "open", label: "اکنون باز است", detail: "تا ساعت " + formatMinutes(openShift[1]) };
+      return { state: "open", label: "اکنون باز است", detail: `تا ساعت ${formatMinutes(openShift[1])}` };
     }
 
     const laterToday = today.find(([open]) => open > now.minutes);
     if (laterToday) {
-      return { state: "closed", label: "اکنون بسته است", detail: "امروز ساعت " + formatMinutes(laterToday[0]) + " باز می‌شود" };
+      return { state: "closed", label: "اکنون بسته است", detail: `امروز ساعت ${formatMinutes(laterToday[0])} باز می‌شود` };
     }
 
     for (let offset = 1; offset <= 7; offset += 1) {
       const next = HOURS[(now.weekday + offset) % 7];
       const when = offset === 1 ? "فردا" : next.day;
-      return { state: "closed", label: "اکنون بسته است", detail: when + " ساعت " + formatMinutes(next.shifts[0][0]) + " باز می‌شود" };
+      return { state: "closed", label: "اکنون بسته است", detail: `${when} ساعت ${formatMinutes(next.shifts[0][0])} باز می‌شود` };
     }
     return { state: "closed", label: "اکنون بسته است", detail: "" };
   }
@@ -537,7 +537,7 @@
         row.classList.toggle("slots__row--closed", openCount === 0);
         row.querySelector(".slots__empty").textContent = openCount
           ? ""
-          : (isToday ? row.dataset.group + "ِ امروز تمام شده؛ روز دیگری را امتحان کنید." : "در این روز سرو نمی‌شود.");
+          : (isToday ? `${row.dataset.group}ِ امروز تمام شده؛ روز دیگری را امتحان کنید.` : "در این روز سرو نمی‌شود.");
       });
       updateLiveSummary();
     }
@@ -558,7 +558,7 @@
       const parts = jalaliParts(key);
       liveSummary.textContent =
         parts.weekday + " " + parts.day + " " + parts.month + "، " + toFaDigits(guests) + " نفر" +
-        (time ? "، ساعت " + toFaDigits(time) : "؛ ساعت را انتخاب کنید");
+        (time ? `، ساعت ${toFaDigits(time)}` : "؛ ساعت را انتخاب کنید");
     }
 
     daysHost.addEventListener("change", (event) => {
@@ -670,7 +670,7 @@
     function showSuccess(data) {
       fillSummary(data);
       done.querySelector("[data-done-text]").textContent =
-        data.name.trim() + " عزیز، این فقط پیش‌نمایش روند رزرو است؛ میزی رزرو نشده و اطلاعاتی ارسال نمی‌شود.";
+        `${data.name.trim()} عزیز، این فقط پیش‌نمایش روند رزرو است؛ میزی رزرو نشده و اطلاعاتی ارسال نمی‌شود.`;
       form.hidden = true;
       done.hidden = false;
       done.querySelector("[data-done-title]").focus({ preventScroll: true });
@@ -794,7 +794,7 @@
     const again = () => { if (!asked) { asked = true; requestAnimationFrame(step); } };
     new ResizeObserver(fit).observe(hero);
     if (still) return;
-    hero.addEventListener("pointermove", (e) => { toX = e.clientX / innerWidth; toY = 1; }, { passive: true });
+    hero.addEventListener("pointermove", (e) => { toX = document.documentElement.dir === "ltr" ? 1 - e.clientX / innerWidth : e.clientX / innerWidth; toY = 1; }, { passive: true });
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) again(); }).observe(hero);
     document.addEventListener("visibilitychange", again);
   }

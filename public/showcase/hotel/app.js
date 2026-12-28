@@ -10,7 +10,7 @@
   const MAX_GUESTS = 6;
 
   const num = (n) => (window.fa ? window.fa.num(n) : String(n));
-  const toman = (n) => (window.fa ? window.fa.toman(n) : n + " تومان");
+  const toman = (n) => (window.fa ? window.fa.toman(n) : `${n} تومان`);
   const say = (msg) => {
     if (typeof window.toast === "function") window.toast(msg);
   };
@@ -245,11 +245,11 @@
 
   function statusText(room, info) {
     if (info.reason === "dates") return "برای دیدن موجودی، تاریخ را انتخاب کنید";
-    if (info.reason === "capacity") return "ظرفیت این اتاق " + num(room.capacity) + " نفر است";
+    if (info.reason === "capacity") return `ظرفیت این اتاق ${num(room.capacity)} نفر است`;
     if (info.reason === "busy") return "برای این تاریخ‌ها پر است";
-    if (info.remaining <= 2 && room.units > 1) return "فقط " + num(info.remaining) + " اتاق مانده";
+    if (info.remaining <= 2 && room.units > 1) return `فقط ${num(info.remaining)} اتاق مانده`;
     if (room.units === 1) return "آخرین اتاق خالی";
-    return num(info.remaining) + " اتاق خالی";
+    return `${num(info.remaining)} اتاق خالی`;
   }
 
   /* ---------- DOM helper ---------- */
@@ -352,25 +352,25 @@
     const nights = nightsBetween(start, end);
     if (nights < 1) return { ok: false, field: triggerOut, message: "خروج باید دست‌کم یک شب بعد از ورود باشد." };
     if (nights > MAX_NIGHTS) {
-      return { ok: false, field: triggerOut, message: "حداکثر " + num(MAX_NIGHTS) + " شب پشت‌سرهم می‌توانید رزرو کنید." };
+      return { ok: false, field: triggerOut, message: `حداکثر ${num(MAX_NIGHTS)} شب پشت‌سرهم می‌توانید رزرو کنید.` };
     }
 
     return { ok: true, start, end, nights };
   }
 
   function stayLine(start, end, nights) {
-    return formatShort(start) + " ← " + formatShort(end) + "، " + num(nights) + " شب";
+    return `${formatShort(start)} ← ${formatShort(end)}، ${num(nights)} شب`;
   }
 
   function paintTriggers() {
     const start = parseISO(checkIn.value);
     const end = parseISO(checkOut.value);
     $("in-value").textContent = start ? formatDayMonth(start) : "انتخاب کنید";
-    $("in-sub").textContent = start ? weekdayName(start) + "، از ساعت ۱۴" : "از ساعت ۱۴";
+    $("in-sub").textContent = start ? `${weekdayName(start)}، از ساعت ۱۴` : "از ساعت ۱۴";
     $("out-value").textContent = end ? formatDayMonth(end) : "انتخاب کنید";
-    $("out-sub").textContent = end ? weekdayName(end) + "، تا ساعت ۱۲" : "تا ساعت ۱۲";
-    triggerIn.setAttribute("aria-label", "تاریخ ورود: " + (start ? formatDate(start) : "انتخاب نشده"));
-    triggerOut.setAttribute("aria-label", "تاریخ خروج: " + (end ? formatDate(end) : "انتخاب نشده"));
+    $("out-sub").textContent = end ? `${weekdayName(end)}، تا ساعت ۱۲` : "تا ساعت ۱۲";
+    triggerIn.setAttribute("aria-label", `تاریخ ورود: ${start ? formatDate(start) : "انتخاب نشده"}`);
+    triggerOut.setAttribute("aria-label", `تاریخ خروج: ${end ? formatDate(end) : "انتخاب نشده"}`);
   }
 
   function refresh(quiet) {
@@ -384,7 +384,7 @@
     } else if (result.ok) {
       state.stay = { start: result.start, end: result.end, nights: result.nights };
       state.nights = result.nights;
-      setMessage(stayLine(result.start, result.end, result.nights) + "، " + num(state.guests) + " مهمان", false);
+      setMessage(`${stayLine(result.start, result.end, result.nights)}، ${num(state.guests)} مهمان`, false);
     } else {
       state.stay = null;
       result.field.setAttribute("aria-invalid", "true");
@@ -420,7 +420,7 @@
     return monthStart(addDays(first, -1));
   }
 
-  const WEEK_HEAD = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
+  /* 1 August 2026 is a Saturday. */ const WEEK_HEAD = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat("fa-IR", { weekday: "narrow" }).format(new Date(2026, 7, 1 + i)));
 
   function renderMonth(first) {
     const box = el("div", "cal-month");
@@ -478,11 +478,11 @@
     const start = parseISO(checkIn.value);
     calHint.textContent = cal.pick === "in" ? "روز ورود را انتخاب کنید" : "روز خروج را انتخاب کنید";
     if (cal.pick === "out" && start && cal.hover && cal.hover > start) {
-      calSummary.textContent = formatShort(start) + " ← " + formatShort(cal.hover) + "، " + num(nightsBetween(start, cal.hover)) + " شب";
+      calSummary.textContent = `${formatShort(start)} ← ${formatShort(cal.hover)}، ${num(nightsBetween(start, cal.hover))} شب`;
     } else if (state.stay) {
       calSummary.textContent = stayLine(state.stay.start, state.stay.end, state.stay.nights);
     } else if (start) {
-      calSummary.textContent = "ورود: " + formatShort(start);
+      calSummary.textContent = `ورود: ${formatShort(start)}`;
     } else {
       calSummary.textContent = "";
     }
@@ -538,7 +538,7 @@
       return;
     }
     if (nightsBetween(start, date) > MAX_NIGHTS) {
-      calSummary.textContent = "حداکثر " + num(MAX_NIGHTS) + " شب پشت‌سرهم.";
+      calSummary.textContent = `حداکثر ${num(MAX_NIGHTS)} شب پشت‌سرهم.`;
       return;
     }
     checkOut.value = iso;
@@ -669,18 +669,18 @@
       const name = el("h3", "room-name", room.name);
       const tagline = el("p", "room-tagline", room.tagline);
       const meta = el("ul", "room-meta");
-      [num(room.size) + " متر", "تا " + num(room.capacity) + " نفر", room.bed].forEach((t) => meta.append(el("li", "", t)));
+      [`${num(room.size)} متر`, `تا ${num(room.capacity)} نفر`, room.bed].forEach((t) => meta.append(el("li", "", t)));
       body.append(name, tagline, meta);
 
       const side = el("div", "room-side");
       const price = el("div", "room-price num");
       if (state.stay) {
         price.append(el("span", "room-total", toman(info.total)));
-        let note = num(state.stay.nights) + " شب، هر شب حدود " + toman(info.average);
-        if (info.weekendNights > 0) note += "، با " + num(info.weekendNights) + " شب آخر هفته";
+        let note = `${num(state.stay.nights)} شب، هر شب حدود ${toman(info.average)}`;
+        if (info.weekendNights > 0) note += `، با ${num(info.weekendNights)} شب آخر هفته`;
         price.append(el("span", "room-per-night", note));
       } else {
-        price.append(el("span", "room-total", "از " + toman(room.price)));
+        price.append(el("span", "room-total", `از ${toman(room.price)}`));
         price.append(el("span", "room-per-night", "برای هر شب"));
       }
 
@@ -692,16 +692,16 @@
         const select = el("button", "btn btn-primary", state.selectedId === room.id ? "انتخاب شده" : "انتخاب اتاق");
         select.type = "button";
         select.dataset.select = room.id;
-        select.setAttribute("aria-label", "انتخاب " + room.name);
+        select.setAttribute("aria-label", `انتخاب ${room.name}`);
         actions.append(select);
       } else {
-        const pill = el("span", "room-full", info.reason === "capacity" ? "ظرفیت " + num(room.capacity) + " نفر" : info.reason === "dates" ? "تاریخ را انتخاب کنید" : "پر است");
+        const pill = el("span", "room-full", info.reason === "capacity" ? `ظرفیت ${num(room.capacity)} نفر` : info.reason === "dates" ? "تاریخ را انتخاب کنید" : "پر است");
         actions.append(pill);
       }
       const details = el("button", "link-btn", "جزئیات اتاق");
       details.type = "button";
       details.dataset.details = room.id;
-      details.setAttribute("aria-label", "جزئیات " + room.name);
+      details.setAttribute("aria-label", `جزئیات ${room.name}`);
       actions.append(details);
 
       side.append(price, actions);
@@ -716,7 +716,7 @@
       roomsCount.textContent = "برای این تاریخ‌ها و این تعداد مهمان اتاقی خالی نیست؛ تاریخ دیگری را امتحان کنید.";
     } else {
       roomsCount.textContent =
-        num(freeKinds) + " گونه اتاق از " + num(ROOMS.length) + " گونه برای " + num(state.stay.nights) + " شب و " + num(state.guests) + " مهمان خالی است.";
+        `${num(freeKinds)} گونه اتاق از ${num(ROOMS.length)} گونه برای ${num(state.stay.nights)} شب و ${num(state.guests)} مهمان خالی است.`;
     }
   }
 
@@ -758,8 +758,8 @@
     const facts = $("dialog-facts");
     facts.textContent = "";
     [
-      ["مساحت", num(room.size) + " متر"],
-      ["ظرفیت", "تا " + num(room.capacity) + " نفر"],
+      ["مساحت", `${num(room.size)} متر`],
+      ["ظرفیت", `تا ${num(room.capacity)} نفر`],
       ["تخت", room.bed],
       ["چشم‌انداز", room.view],
     ].forEach((pair) => {
@@ -774,16 +774,16 @@
 
     const quote = $("dialog-quote");
     if (!state.stay) {
-      quote.textContent = "از " + toman(room.price) + " برای هر شب. برای قیمت دقیق، تاریخ را انتخاب کنید.";
+      quote.textContent = `از ${toman(room.price)} برای هر شب. برای قیمت دقیق، تاریخ را انتخاب کنید.`;
       quote.dataset.state = "unknown";
     } else if (info.reason === "capacity") {
-      quote.textContent = "ظرفیت این اتاق " + num(room.capacity) + " نفر است و شما " + num(state.guests) + " مهمان انتخاب کرده‌اید.";
+      quote.textContent = `ظرفیت این اتاق ${num(room.capacity)} نفر است و شما ${num(state.guests)} مهمان انتخاب کرده‌اید.`;
       quote.dataset.state = "busy";
     } else if (info.reason === "busy") {
-      quote.textContent = "این اتاق برای " + num(state.stay.nights) + " شب انتخابی شما پر است.";
+      quote.textContent = `این اتاق برای ${num(state.stay.nights)} شب انتخابی شما پر است.`;
       quote.dataset.state = "busy";
     } else {
-      quote.textContent = num(state.stay.nights) + " شب، جمع " + toman(info.total);
+      quote.textContent = `${num(state.stay.nights)} شب، جمع ${toman(info.total)}`;
       quote.dataset.state = "free";
     }
 
@@ -861,7 +861,7 @@
       list.append(
         listRow("ورود", formatDate(state.stay.start)),
         listRow("خروج", formatDate(state.stay.end)),
-        listRow("مدت و مهمان", num(state.stay.nights) + " شب، " + num(state.guests) + " مهمان")
+        listRow("مدت و مهمان", `${num(state.stay.nights)} شب، ${num(state.guests)} مهمان`)
       );
     } else {
       list.append(listRow("تاریخ", "انتخاب نشده"));
@@ -877,7 +877,7 @@
 
     let warning = "";
     if (info.reason === "dates") warning = "تاریخ اقامت معتبر نیست. آن را در بالای صفحه اصلاح کنید.";
-    if (info.reason === "capacity") warning = "این اتاق برای " + num(state.guests) + " مهمان جا ندارد. اتاق دیگری انتخاب کنید یا تعداد مهمان را کم کنید.";
+    if (info.reason === "capacity") warning = `این اتاق برای ${num(state.guests)} مهمان جا ندارد. اتاق دیگری انتخاب کنید یا تعداد مهمان را کم کنید.`;
     if (info.reason === "busy") warning = "این اتاق برای تاریخ‌های تازه پر است. تاریخ یا اتاق را عوض کنید.";
     if (warning) {
       const note = el("p", "ticket-warning", warning);
@@ -906,7 +906,7 @@
     $("reserve").hidden = false;
     renderTicket();
     renderRooms();
-    say("«" + room.name + "» انتخاب شد.");
+    say(`«${room.name}» انتخاب شد.`);
 
     const heading = $("reserve-title");
     $("reserve").scrollIntoView();
@@ -1037,14 +1037,14 @@
     $("success-room").textContent = room.name;
     $("success-in").textContent = formatDate(state.stay.start);
     $("success-out").textContent = formatDate(state.stay.end);
-    $("success-meta").textContent = num(state.stay.nights) + " شب، " + num(state.guests) + " مهمان";
+    $("success-meta").textContent = `${num(state.stay.nights)} شب، ${num(state.guests)} مهمان`;
     $("success-total").textContent = toman(selection.info.total);
 
     guestForm.hidden = true;
     success.hidden = false;
     success.focus({ preventScroll: true });
     window.reveal(success);
-    say("رزرو نمایشی ثبت شد. کد پیگیری: " + code);
+    say(`رزرو نمایشی ثبت شد. کد پیگیری: ${code}`);
   }
 
   function resetBooking() {
@@ -1085,7 +1085,7 @@
     lightboxImg.height = Number(btn.dataset.h) || 900;
     lightboxImg.alt = thumb ? thumb.alt : "";
     $("lightbox-text").textContent = btn.dataset.caption || "";
-    $("lightbox-count").textContent = num(lightboxIndex + 1) + " از " + num(buttons.length);
+    $("lightbox-count").textContent = `${num(lightboxIndex + 1)} از ${num(buttons.length)}`;
   }
 
   function openLightbox(btn) {
@@ -1170,7 +1170,7 @@
     const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
     const say = () => {
       const h = +slider.value / 100, minutes = Math.round((18.5 + h * 11) * 4) * 15 % 1440;
-      label.textContent = "ساعت " + num(Math.floor(minutes / 60)) + ":" + num(minutes % 60).padStart(2, num(0));
+      label.textContent = `ساعت ${num(Math.floor(minutes / 60))}:${num(minutes % 60).padStart(2, num(0))}`;
       hero.style.setProperty("--dark", Math.min(1, Math.sin(Math.PI * Math.min(1, Math.max(0, h * 1.04))) * 1.5).toFixed(3));
     };
     say();
@@ -1246,14 +1246,14 @@
     };
     const all = ROOMS.map((room, i) => {
       const item = el("div", "door"), open = el("button", "door-way");
-      open.type = "button"; open.setAttribute("aria-label", "باز کردن در " + room.name);
+      open.type = "button"; open.setAttribute("aria-label", `باز کردن در ${room.name}`);
       const photo = roomImage(room, "door-photo"); photo.loading = "eager";
       const right = el("span", "leaf leaf-r"), left = el("span", "leaf leaf-l");
       right.innerHTML = leaf(GLASS[i], 0); left.innerHTML = leaf(GLASS[i], 1);
       open.append(photo, right, left);
       const more = el("button", "door-more", "دیدن اتاق");
       more.type = "button"; more.addEventListener("click", () => openRoomDialog(room.id));
-      item.append(open, el("strong", "door-name", room.name), el("span", "door-price num", "شبی " + toman(room.price)), more);
+      item.append(open, el("strong", "door-name", room.name), el("span", "door-price num", `شبی ${toman(room.price)}`), more);
       open.addEventListener("click", () => { clearInterval(tour); if (item.classList.contains("is-open")) openRoomDialog(room.id); else show(i); });
       open.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { clearInterval(tour); show(i); } });
       box.append(item);

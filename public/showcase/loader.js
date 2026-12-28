@@ -15,14 +15,14 @@
 
   const TEXT = {
     fa: ["برای باز کردنش رایگان ثبت‌نام کن", "کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.", "ثبت‌نام رایگان", "حساب دارم", "بازگشت به سایت", "rtl", "دمو باز نشد", "اتصال به سرور برقرار نشد یا نشستت تمام شده است. دوباره امتحان کن یا یک بار دیگر وارد شو.", "دوباره امتحان کن"],
-    en: ["This demo is for registered users", "Create a free account (takes under a minute) to open every demo. You will come straight back to this page afterwards. The sign-up form is in Persian.", "Sign up & view demo", "I have an account", "Back to the site", "ltr", "The demo did not open", "The server could not be reached or your session ended. Try again or sign in once more.", "Try again"],
-    fr: ["Cette démo est réservée aux membres", "Créez un compte gratuit (moins d’une minute) pour ouvrir toutes les démos ; vous reviendrez ensuite directement ici. Le formulaire est en persan.", "S’inscrire et voir la démo", "J’ai déjà un compte", "Retour au site", "ltr", "La démo ne s’est pas ouverte", "Le serveur est injoignable ou votre session a expiré. Réessayez ou reconnectez-vous.", "Réessayer"],
-    ar: ["هذا العرض متاح للمستخدمين المسجّلين فقط", "أنشئ حسابًا مجانيًا (أقل من دقيقة) لفتح جميع العروض، وستعود بعدها مباشرة إلى هذه الصفحة. نموذج التسجيل بالفارسية.", "سجّل وشاهد العرض", "لدي حساب", "العودة إلى الموقع", "rtl", "لم يُفتح العرض", "تعذّر الاتصال بالخادم أو انتهت جلستك. حاول مرة أخرى أو سجّل الدخول من جديد.", "حاول مرة أخرى"],
+    en: ["This demo is for registered users", "Create a free account (takes under a minute) to open every demo. You will come straight back to this page afterwards.", "Sign up & view demo", "I have an account", "Back to the site", "ltr", "The demo did not open", "The server could not be reached or your session ended. Try again or sign in once more.", "Try again"],
+    fr: ["Cette démo est réservée aux membres", "Créez un compte gratuit (moins d’une minute) pour ouvrir toutes les démos ; vous reviendrez ensuite directement ici.", "S’inscrire et voir la démo", "J’ai déjà un compte", "Retour au site", "ltr", "La démo ne s’est pas ouverte", "Le serveur est injoignable ou votre session a expiré. Réessayez ou reconnectez-vous.", "Réessayer"],
+    ar: ["هذا العرض متاح للمستخدمين المسجّلين فقط", "أنشئ حسابًا مجانيًا (أقل من دقيقة) لفتح جميع العروض، وستعود بعدها مباشرة إلى هذه الصفحة.", "سجّل وشاهد العرض", "لدي حساب", "العودة إلى الموقع", "rtl", "لم يُفتح العرض", "تعذّر الاتصال بالخادم أو انتهت جلستك. حاول مرة أخرى أو سجّل الدخول من جديد.", "حاول مرة أخرى"],
   };
-  let lang = "";
-  try { const r = new URL(document.referrer); const m = r.pathname.match(/^\/(en|fr|ar)\//); if (m && r.host === location.host) lang = m[1]; } catch (e) { /* no referrer */ }
-  if (!lang) try { lang = localStorage.getItem("site-lang") || ""; } catch (e) { /* storage blocked */ }
+  // Each language has its own copy of a sample (clinic, clinic-en, ...), so the page itself says which one to speak.
+  let lang = document.documentElement.lang;
   if (!TEXT[lang]) lang = "fa";
+  const HOME = lang === "fa" ? "/" : "/" + lang + "/";
   const t = TEXT[lang];
 
   function readSession() {
@@ -78,7 +78,7 @@
       row.append(a);
     });
     const back = document.createElement("a");
-    back.className = "demo-gate-back"; back.href = (lang === "fa" ? "/" : "/" + lang + "/") + "#work"; back.textContent = t[4];
+    back.className = "demo-gate-back"; back.href = HOME + "#work"; back.textContent = t[4];
     box.querySelector(".demo-gate-card").append(back);
     document.body.append(box);
     const main = row.querySelector("a");
@@ -94,12 +94,12 @@
 
   function locked() {
     if (inFrame) return tell("aisa-locked");
-    card(t[0], t[1], [[t[2], "/account/?signup=1&next=" + next, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
+    card(t[0], t[1], [[t[2], HOME + "account/?signup=1&next=" + next, "demo-gate-main"], [t[3], HOME + "account/?next=" + next, "demo-gate-alt"]]);
   }
 
   function failed() {
     if (inFrame) return tell("aisa-failed");
-    card(t[6], t[7], [[t[8], location.pathname + location.search, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
+    card(t[6], t[7], [[t[8], location.pathname + location.search, "demo-gate-main"], [t[3], HOME + "account/?next=" + next, "demo-gate-alt"]]);
   }
 
   /* Only a refused session means "sign in again"; a dropped connection means "try again". */

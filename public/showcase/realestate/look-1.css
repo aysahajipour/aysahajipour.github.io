@@ -30,3 +30,5 @@ h2 { font-size: clamp(2rem, 1.2rem + 3.4vw, 4.4rem); font-weight: 900; line-heig
 .seg-opt input:checked + span { color: #0c1c2a; }
 @media (max-width: 760px) { .hero .btn-quiet { background: #14263f; border-color: #ffffff80; color: #fff; } }
 @media (min-width: 1180px) { .cards { grid-template-columns: repeat(6, 1fr); } .cards > * { grid-column: span 2; } .cards > :nth-child(3n+1):nth-last-child(2), .cards > :nth-child(3n+2):last-child { grid-column: span 3; } }
+/* Latin words run longer than Persian ones. */
+@media (min-width: 900px) { :is(:lang(en), :lang(fr)) .hero-lead { max-width: 24em; } :is(:lang(en), :lang(fr)) .hero-copy { max-width: 32rem; } }

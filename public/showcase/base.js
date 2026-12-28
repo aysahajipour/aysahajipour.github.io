@@ -1,9 +1,64 @@
-/* Shared helpers: Persian numbers, toast, nav toggle, demo bar. No dependencies. */
+/* Shared helpers: numbers in the page's language, toast, nav toggle, demo bar. No dependencies. */
 (function () {
-  const fa = new Intl.NumberFormat("fa-IR");
+  /* The same file serves every language of a sample (scripts/translate-demos.mjs writes clinic-en next to clinic),
+     so its own words are here, by the page's <html lang>. {0} is filled in by say(). */
+  const WORDS = {
+    fa: {
+      locale: "fa-IR", years: 0, toman: "{0} تومان",
+      hidden: "پیش‌نمایش موقتاً پنهان شد", hiddenText: "این صفحه پیش‌نمایش طراحی LIMESTACK.DEV است و برای ذخیره یا ثبت تصویر در نظر گرفته نشده.", similar: "سفارش سایت مشابه", noSave: "ذخیره و چاپ دمو در دسترس نیست.",
+      copied: "این طراحی متعلق به LIMESTACK.DEV است", copiedText: "این صفحه فقط پیش‌نمایش است و خارج از سایت اصلی کار نمی‌کند. نسخهٔ واقعی آن را با برند خودت سفارش بده.", orderAt: "سفارش سایت در {0}",
+      order: "سفارش همین طراحی", close: "بستن", want: "این طراحی را برای کسب‌وکار خودت می‌خواهی؟", wantText: "نسخهٔ واقعی با برند، محتوا و دامنهٔ خودت ساخته می‌شود؛ سریع، امن و آمادهٔ گوگل. شروع قیمت از ۴۰ میلیون تومان.", place: "ثبت سفارش", mine: "اول شخصی‌سازی کن",
+      chosen: "نمونه‌ی انتخابی: {0}", chosenStyle: "، سبک {0}", goal: "سایتی شبیه نمونه‌ی «{0}» می‌خواهم.",
+      count: "{0} از {1}", all: "نمایش هر {0} مورد", styles: "سبک طراحی", style: "سبک", styleName: "سبک {0}، {1}",
+      others: "طراحی‌های دیگر همین سایت", othersTitle: "همین سایت، دو طراحی دیگر", own: "اسم خودم را روی همین طراحی ببینم",
+      bar: "نوار دمو", back: "همه‌ی نمونه‌ها", note: "این یک سایت نمونه است؛ محتوا و اطلاعات تماس واقعی نیستند.", like: "مثل این را می‌خواهم",
+    },
+    en: {
+      locale: "en-US", years: 621, toman: "{0} Toman",
+      hidden: "The preview is hidden for a moment", hiddenText: "This page is a design preview by LIMESTACK.DEV and is not meant to be saved or captured.", similar: "Order a similar site", noSave: "This demo can’t be saved or printed.",
+      copied: "This design belongs to LIMESTACK.DEV", copiedText: "This page is only a preview and does not work outside the original site. Order the real one with your own brand.", orderAt: "Order a site at {0}",
+      order: "Order this design", close: "Close", want: "Want this design for your own business?", wantText: "The real version is built with your brand, content and domain: fast, secure and ready for Google. From $135.", place: "Order now", mine: "Personalise it first",
+      chosen: "Chosen sample: {0}", chosenStyle: ", style {0}", goal: "I want a site like the “{0}” sample.",
+      count: "{0} of {1}", all: "Show all {0}", styles: "Design style", style: "Style", styleName: "Style {0}, {1}",
+      others: "Other designs of this site", othersTitle: "Same site, two more designs", own: "See my own name on this design",
+      bar: "Demo bar", back: "All samples", note: "This is a sample site; its content and contact details are not real.", like: "I want one like this",
+    },
+    fr: {
+      locale: "fr-FR", years: 621, toman: "{0} tomans",
+      hidden: "Aperçu masqué un instant", hiddenText: "Cette page est un aperçu de design LIMESTACK.DEV, elle n’est pas faite pour être enregistrée ou capturée.", similar: "Commander un site similaire", noSave: "Cette démo ne peut être ni enregistrée ni imprimée.",
+      copied: "Ce design appartient à LIMESTACK.DEV", copiedText: "Cette page n’est qu’un aperçu et ne fonctionne pas hors du site d’origine. Commandez la vraie version à votre marque.", orderAt: "Commander un site sur {0}",
+      order: "Commander ce design", close: "Fermer", want: "Vous voulez ce design pour votre activité ?", wantText: "La vraie version est créée avec votre marque, vos contenus et votre domaine : rapide, sûre et prête pour Google. À partir de 135 $.", place: "Commander", mine: "Personnaliser d’abord",
+      chosen: "Exemple choisi : {0}", chosenStyle: ", style {0}", goal: "Je veux un site comme l’exemple « {0} ».",
+      count: "{0} sur {1}", all: "Tout afficher ({0})", styles: "Style de design", style: "Style", styleName: "Style {0}, {1}",
+      others: "Autres designs de ce site", othersTitle: "Le même site, deux autres designs", own: "Voir mon nom sur ce design",
+      bar: "Barre de démo", back: "Tous les exemples", note: "Ceci est un site d’exemple ; contenus et coordonnées sont fictifs.", like: "Je veux le même",
+    },
+    ar: {
+      locale: "ar-EG", years: 621, toman: "{0} تومان",
+      hidden: "أُخفيت المعاينة مؤقتًا", hiddenText: "هذه الصفحة معاينة تصميم من LIMESTACK.DEV وليست للحفظ أو التصوير.", similar: "اطلب موقعًا مشابهًا", noSave: "لا يمكن حفظ العرض أو طباعته.",
+      copied: "هذا التصميم ملك LIMESTACK.DEV", copiedText: "هذه الصفحة معاينة فقط ولا تعمل خارج الموقع الأصلي. اطلب النسخة الحقيقية بعلامتك التجارية.", orderAt: "اطلب موقعك من {0}",
+      order: "اطلب هذا التصميم", close: "إغلاق", want: "هل تريد هذا التصميم لعملك؟", wantText: "تُبنى النسخة الحقيقية بعلامتك ومحتواك ونطاقك؛ سريعة وآمنة وجاهزة لغوغل. ابتداءً من ١٣٥ دولارًا.", place: "اطلب الآن", mine: "خصّصه أولًا",
+      chosen: "النموذج المختار: {0}", chosenStyle: "، النمط {0}", goal: "أريد موقعًا مثل نموذج «{0}».",
+      count: "{0} من {1}", all: "عرض الكل ({0})", styles: "نمط التصميم", style: "النمط", styleName: "النمط {0}، {1}",
+      others: "تصاميم أخرى لهذا الموقع", othersTitle: "الموقع نفسه بتصميمين آخرين", own: "شاهد اسمي على هذا التصميم",
+      bar: "شريط العرض", back: "كل النماذج", note: "هذا موقع نموذجي؛ المحتوى وبيانات الاتصال غير حقيقية.", like: "أريد مثل هذا",
+    },
+  };
+  const LANG = WORDS[document.documentElement.lang] ? document.documentElement.lang : "fa";
+  const W = WORDS[LANG];
+  const say = (text, ...parts) => text.replace(/\{(\d)\}/g, (_, i) => parts[i]);
+  /** The site's own pages in this language, seen from a sample. */
+  const SITE = LANG === "fa" ? "../../" : "../../" + LANG + "/";
+  /** "clinic-en" is the folder, "clinic" the sample that the site's own pages know. */
+  const FOLDER = (location.pathname.match(/showcase\/([a-z-]+)/) || [])[1] || "";
+  const SAMPLE = FOLDER.replace(/-(en|fr|ar)$/, "");
+
+  const fa = new Intl.NumberFormat(W.locale);
   window.fa = {
     num: (n) => fa.format(n),
-    toman: (n) => fa.format(n) + " تومان",
+    toman: (n) => say(W.toman, fa.format(n)),
+    /** A Persian calendar year, as this language counts it. */
+    year: (y) => (y + W.years).toLocaleString(W.locale, { useGrouping: false }),
   };
 
   let timer;
@@ -79,7 +134,7 @@
     const shield = document.createElement("div");
     shield.className = "demo-shield";
     shield.setAttribute("role", "alert");
-    shield.innerHTML = '<strong>پیش‌نمایش موقتاً پنهان شد</strong><p>این صفحه پیش‌نمایش طراحی LIMESTACK.DEV است و برای ذخیره یا ثبت تصویر در نظر گرفته نشده.</p><a href="../../demo/">سفارش سایت مشابه</a>';
+    shield.innerHTML = "<strong>" + W.hidden + "</strong><p>" + W.hiddenText + '</p><a href="' + SITE + 'demo/">' + W.similar + "</a>";
     document.body.append(mark, badge, shield);
 
     const paint = () => {
@@ -111,7 +166,7 @@
     window.addEventListener("afterprint", show);
     window.addEventListener("keydown", (e) => {
       const k = (e.key || "").toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && (k === "p" || k === "s")) { e.preventDefault(); window.toast("ذخیره و چاپ دمو در دسترس نیست."); }
+      if ((e.ctrlKey || e.metaKey) && (k === "p" || k === "s")) { e.preventDefault(); window.toast(W.noSave); }
       if (k === "printscreen" || (e.metaKey && e.shiftKey && ["3", "4", "5", "s"].includes(k))) { hide(); setTimeout(show, 3000); }
     }, true);
     setInterval(() => {
@@ -129,10 +184,10 @@
     if (location.protocol !== "file:" && (h === "localhost" || h === "127.0.0.1" || hostList.includes(h))) return false;
     const home = "https://" + (hostList.find((x) => x !== "aysahajipour.github.io" && !x.startsWith("www.")) || hostList[0]) + "/";
     document.documentElement.innerHTML = '<head><meta charset="utf-8"><title>LIMESTACK.DEV</title></head>' +
-      '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0e1a;color:#eef0ff;font-family:Estedad,Tahoma,sans-serif;direction:rtl;text-align:center">' +
-      '<main style="max-width:440px;padding:24px"><h1 style="font-size:22px">این طراحی متعلق به LIMESTACK.DEV است</h1>' +
-      '<p style="line-height:2;color:#b9bdd8">این صفحه فقط پیش‌نمایش است و خارج از سایت اصلی کار نمی‌کند. نسخهٔ واقعی آن را با برند خودت سفارش بده.</p>' +
-      '<a href="' + home + '#project-brief" style="display:inline-block;margin-top:8px;padding:12px 24px;border-radius:999px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font-weight:800;text-decoration:none">سفارش سایت در ' + home.replace(/^https:\/\/|\/$/g, "") + '</a></main></body>';
+      '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0e1a;color:#eef0ff;font-family:Estedad,Tahoma,sans-serif;direction:' + document.documentElement.dir + ';text-align:center">' +
+      '<main style="max-width:440px;padding:24px"><h1 style="font-size:22px">' + W.copied + '</h1>' +
+      '<p style="line-height:2;color:#b9bdd8">' + W.copiedText + '</p>' +
+      '<a href="' + home + SITE.slice(6) + '#project-brief" style="display:inline-block;margin-top:8px;padding:12px 24px;border-radius:999px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font-weight:800;text-decoration:none">' + say(W.orderAt, home.replace(/^https:\/\/|\/$/g, "")) + '</a></main></body>';
     return true;
   }
 
@@ -152,7 +207,7 @@
   }
   function gate() {
     if (signedIn()) return true;
-    if (window.top === window.self) location.replace("/account/?signup=1&next=" + encodeURIComponent(location.pathname + location.search));
+    if (window.top === window.self) location.replace(SITE.slice(5) + "account/?signup=1&next=" + encodeURIComponent(location.pathname + location.search));
     return false;
   }
 
@@ -161,8 +216,6 @@
     if (window.top !== window.self) return;
     try { if (sessionStorage.getItem("aisa-nudge")) return; } catch (e) { /* storage blocked */ }
     const wanted = root.dataset.look ? "&look=" + root.dataset.look : "";
-    const parts = location.pathname.split("/");
-    const slug = parts[parts.indexOf("showcase") + 1] || "";
     let shown = false, late = false;
     const show = () => {
       if (shown) return;
@@ -180,11 +233,9 @@
       const card = document.createElement("aside");
       card.className = "demo-nudge";
       card.setAttribute("role", "dialog");
-      card.setAttribute("aria-label", "سفارش همین طراحی");
-      card.innerHTML = '<button type="button" class="demo-nudge-close" aria-label="بستن">×</button>' +
-        "<strong>این طراحی را برای کسب‌وکار خودت می‌خواهی؟</strong>" +
-        "<p>نسخهٔ واقعی با برند، محتوا و دامنهٔ خودت ساخته می‌شود؛ سریع، امن و آمادهٔ گوگل. شروع قیمت از ۴۰ میلیون تومان.</p>" +
-        '<div><a class="demo-nudge-main" href="../../#project-brief">ثبت سفارش</a><a href="../../demo/?business=' + encodeURIComponent(slug) + wanted + '">اول شخصی‌سازی کن</a></div>';
+      card.setAttribute("aria-label", W.order);
+      card.innerHTML = '<button type="button" class="demo-nudge-close" aria-label="' + W.close + '">×</button><strong>' + W.want + "</strong><p>" + W.wantText + "</p>" +
+        '<div><a class="demo-nudge-main" href="' + SITE + '#project-brief">' + W.place + '</a><a href="' + SITE + "demo/?business=" + SAMPLE + wanted + '">' + W.mine + "</a></div>";
       document.body.append(card);
       requestAnimationFrame(() => card.classList.add("on"));
       card.querySelector(".demo-nudge-close").addEventListener("click", () => card.remove());
@@ -207,9 +258,9 @@
   document.addEventListener("click", (e) => {
     const link = e.target.closest && e.target.closest('a[href$="#project-brief"]');
     if (!link) return;
-    const name = document.title.split(/[|·—–-]/)[0].trim();
+    const name = document.title.split("|")[0].trim();
     try {
-      sessionStorage.setItem("aysa-brief-draft", JSON.stringify({ pkg: "", notes: "نمونه‌ی انتخابی: " + name + (looks.length ? "، سبک " + looks[root.dataset.look - 1] : "") + " (" + location.pathname + (looks.length ? "?look=" + root.dataset.look : "") + ")", goal: "سایتی شبیه نمونه‌ی «" + name + "» می‌خواهم." }));
+      sessionStorage.setItem("aysa-brief-draft", JSON.stringify({ pkg: "", notes: say(W.chosen, name) + (looks.length ? say(W.chosenStyle, looks[root.dataset.look - 1]) : "") + " (" + location.pathname + (looks.length ? "?look=" + root.dataset.look : "") + ")", goal: say(W.goal, name) }));
     } catch (err) { /* storage blocked */ }
   });
 
@@ -217,7 +268,7 @@
      (data-look-sheet). ?look=2 opens the second; the choice is remembered for this sample. */
   const root = document.documentElement;
   const looks = (root.dataset.looks || "").split("|").filter(Boolean);
-  const lookKey = "aisa-look-" + ((location.pathname.match(/showcase\/([a-z]+)/) || [])[1] || "");
+  const lookKey = "aisa-look-" + SAMPLE;
   function lookNow() {
     let n = Number(new URLSearchParams(location.search).get("look"));
     if (!n) try { n = Number(sessionStorage.getItem(lookKey)); } catch (e) { /* storage blocked */ }
@@ -274,11 +325,12 @@
       const cards = [...row.children].filter((card) => card.offsetWidth);
       note.hidden = cards.length < 2 || row.scrollWidth <= row.clientWidth + 4;
       if (note.hidden) return;
-      const edge = row.getBoundingClientRect().right, start = parseFloat(getComputedStyle(row).paddingInlineStart) || 0;
+      // Cards leave at the side where reading starts: the right in Persian and Arabic, the left otherwise.
+      const ltr = root.dir === "ltr", box = row.getBoundingClientRect(), start = parseFloat(getComputedStyle(row).paddingInlineStart) || 0;
       const atEnd = Math.abs(row.scrollLeft) >= row.scrollWidth - row.clientWidth - 4;
-      const passed = cards.filter((card) => card.getBoundingClientRect().right > edge - start + card.offsetWidth / 2).length;
+      const passed = cards.map((card) => card.getBoundingClientRect()).filter((card) => (ltr ? box.left + start - card.left : card.right - box.right + start) > card.width / 2).length;
       const now = atEnd ? cards.length : Math.min(passed + 1, cards.length);
-      const text = now.toLocaleString("fa-IR") + " از " + cards.length.toLocaleString("fa-IR");
+      const text = say(W.count, fa.format(now), fa.format(cards.length));
       if (note.textContent !== text) note.textContent = text;
     };
     let waiting = 0;
@@ -299,7 +351,7 @@
         [...list.children].forEach((item, i) => item.classList.toggle("is-more", i >= first));
         button.hidden = list.hasAttribute("data-all") || list.children.length <= first + 1;
         list.toggleAttribute("data-short", !button.hidden);
-        button.textContent = "نمایش هر " + list.children.length.toLocaleString("fa-IR") + " مورد";
+        button.textContent = say(W.all, fa.format(list.children.length));
       };
       button.addEventListener("click", () => {
         list.setAttribute("data-all", "");
@@ -326,15 +378,15 @@
     const box = document.createElement("div");
     box.className = "look-bar";
     box.setAttribute("role", "group");
-    box.setAttribute("aria-label", "سبک طراحی");
-    box.innerHTML = "<b>سبک</b>";
+    box.setAttribute("aria-label", W.styles);
+    box.innerHTML = "<b>" + W.style + "</b>";
     looks.forEach((name, i) => {
       const a = document.createElement("a");
       a.href = lookHref(i + 1);
-      a.innerHTML = "<i>" + "۱۲۳۴"[i] + "</i>";
+      a.innerHTML = "<i>" + fa.format(i + 1) + "</i>";
       a.append(document.createElement("em"));
       a.lastChild.textContent = name;
-      a.setAttribute("aria-label", "سبک " + "۱۲۳۴"[i] + "، " + name);
+      a.setAttribute("aria-label", say(W.styleName, fa.format(i + 1), name));
       if (String(i + 1) === root.dataset.look) a.setAttribute("aria-current", "true");
       a.addEventListener("click", (e) => {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -354,25 +406,25 @@
 
   /* Before the footer: the other designs of this same site, as pictures. */
   function otherLooks() {
-    const slug = (location.pathname.match(/showcase\/([a-z]+)/) || [])[1], foot = document.querySelector(".site-footer");
-    if (!looks.length || framed || !slug || !foot) return;
+    const foot = document.querySelector(".site-footer");
+    if (!looks.length || framed || !FOLDER || !foot) return;
     const band = document.createElement("section");
     band.className = "look-more";
-    band.setAttribute("aria-label", "طراحی‌های دیگر همین سایت");
-    band.innerHTML = "<h2>همین سایت، دو طراحی دیگر</h2><div></div>";
+    band.setAttribute("aria-label", W.others);
+    band.innerHTML = "<h2>" + W.othersTitle + "</h2><div></div>";
     looks.forEach((name, i) => {
       if (String(i + 1) === root.dataset.look) return;
       const a = document.createElement("a"), shot = document.createElement("img"), label = document.createElement("strong");
       a.href = lookHref(i + 1);
-      shot.src = "../previews/" + slug + "-design-" + (i + 1) + ".webp"; shot.alt = ""; shot.loading = "lazy"; shot.width = 800; shot.height = 480;
-      label.textContent = "سبک " + "۱۲۳۴"[i] + "، " + name;
+      shot.src = "../previews/" + FOLDER + "-design-" + (i + 1) + ".webp"; shot.alt = ""; shot.loading = "lazy"; shot.width = 800; shot.height = 480;
+      label.textContent = say(W.styleName, fa.format(i + 1), name);
       a.append(shot, label);
       a.addEventListener("click", () => { try { sessionStorage.setItem(lookKey, i + 1); } catch (e) { /* storage blocked */ } });
       band.lastChild.append(a);
     });
     const own = document.createElement("a");
-    own.className = "look-more-own"; own.href = "../../demo/?business=" + slug + "&look=" + root.dataset.look;
-    own.textContent = "اسم خودم را روی همین طراحی ببینم";
+    own.className = "look-more-own"; own.href = SITE + "demo/?business=" + SAMPLE + "&look=" + root.dataset.look;
+    own.textContent = W.own;
     band.append(own);
     foot.before(band);
     // The order card would cover these pictures.
@@ -455,7 +507,7 @@
     protect();
     if (open) { nudge(); backClosesDialogs(); }
     if (!document.querySelector(".demo-bar")) {
-      const html = '<aside class="demo-bar" aria-label="نوار دمو"><a class="demo-bar-back" href="../../#work">همه‌ی نمونه‌ها</a><span>این یک سایت نمونه است؛ محتوا و اطلاعات تماس واقعی نیستند.</span><a class="demo-bar-order" href="../../#project-brief">مثل این را می‌خواهم</a></aside>';
+      const html = '<aside class="demo-bar" aria-label="' + W.bar + '"><a class="demo-bar-back" href="' + SITE + '#work">' + W.back + "</a><span>" + W.note + '</span><a class="demo-bar-order" href="' + SITE + '#project-brief">' + W.like + "</a></aside>";
       const skip = document.querySelector("body > .skip");
       if (skip) skip.insertAdjacentHTML("afterend", html);
       else document.body.insertAdjacentHTML("afterbegin", html);

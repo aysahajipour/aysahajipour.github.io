@@ -544,7 +544,7 @@
     e.preventDefault();
     if (!validateCheckout()) return;
     const total = subtotal() + shippingFee();
-    const code = "آب-" + fmt(Math.floor(10000 + Math.random() * 90000)).replace(/٬/g, "");
+    const code = "آب-" + fmt(Math.floor(10000 + Math.random() * 90000)).replace(/[٬,\s]/g, "");
     $("#done-text").textContent =
       `${$("#f-name").value.trim()} عزیز، سفارش ${code} به مبلغ ${toman(total)} ثبت شد. ` +
       "این یک فروشگاه نمایشی است؛ کالایی ارسال نمی‌شود.";
@@ -708,9 +708,10 @@
     // It drifts by itself until someone touches it.
     if (reducedMotion()) return;
     let going = true, seen = true, at = 0;
+    const pace = getComputedStyle(rail).direction === "rtl" ? -0.6 : 0.6;
     for (const n of ["pointerdown", "pointerenter", "touchstart", "focusin", "wheel"]) rail.addEventListener(n, () => { going = false; }, { passive: true });
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && going) requestAnimationFrame(drift); }).observe(rail);
-    function drift() { if (!going || !seen) return; at -= 0.6; rail.scrollLeft = at; requestAnimationFrame(drift); }
+    function drift() { if (!going || !seen) return; at += pace; rail.scrollLeft = at; requestAnimationFrame(drift); }
   }
 
   /* ---------- Init ---------- */

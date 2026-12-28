@@ -336,7 +336,7 @@
         const days = el("ul", "doctor-days");
         days.setAttribute("aria-label", "روزهای حضور");
         WEEK.forEach((name, i) => {
-          const on = d.days.includes(i), day = el("li", on ? "is-on" : null, name === "پنجشنبه" ? "پ" : name[0]);
+          const on = d.days.includes(i), day = el("li", on ? "is-on" : null, name === "پنجشنبه" ? "پ" : name.replace(/^ال/, "")[0]);
           if (on) day.setAttribute("aria-label", name); else day.setAttribute("aria-hidden", "true");
           days.append(day);
         });

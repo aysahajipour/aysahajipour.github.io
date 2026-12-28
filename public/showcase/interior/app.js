@@ -76,7 +76,7 @@
     const mats = $("[data-lb-mats]", lb);
     mats.textContent = "";
     p.mats.forEach((m) => mats.append(el("li", null, m)));
-    $("[data-lb-count]", lb).textContent = n(lbIndex + 1) + " از " + n(list.length);
+    $("[data-lb-count]", lb).textContent = `${n(lbIndex + 1)} از ${n(list.length)}`;
   }
 
   items.forEach((it) => {
@@ -211,7 +211,7 @@
 
   function renderQuestion(focus) {
     const Q = QUESTIONS[qi];
-    qCount.textContent = "پرسش " + n(qi + 1) + " از " + n(QUESTIONS.length);
+    qCount.textContent = `پرسش ${n(qi + 1)} از ${n(QUESTIONS.length)}`;
     qQuestion.textContent = Q.q;
     qOptions.textContent = "";
     Q.opts.forEach((o, i) => {
@@ -275,7 +275,7 @@
     p.palette.forEach(([hex, name]) => { const li = el("li"); const sw = el("span", "sw"); sw.style.background = hex; li.append(sw, el("span", null, name)); pal.append(li); });
     const mats = $("[data-result-materials]", quiz); mats.textContent = "";
     p.mats.forEach((m) => mats.append(el("li", null, m)));
-    $("[data-result-match]", quiz).textContent = "هم‌خوانی با این سبک: " + n(Math.min(pct, 100)) + "٪ · سبک نزدیک بعدی: " + STYLES[second].name;
+    $("[data-result-match]", quiz).textContent = `هم‌خوانی با این سبک: ${n(Math.min(pct, 100))}٪ · سبک نزدیک بعدی: ${STYLES[second].name}`;
     qForm.hidden = true;
     qResult.hidden = false;
     qBar.style.width = "100%";
@@ -289,7 +289,7 @@
     answers.fill(null); qi = 0; qResult.hidden = true; qForm.hidden = false; renderQuestion(true);
   });
   $("[data-result-use]", quiz).addEventListener("click", () => {
-    attachments.style = "سبک‌یاب: " + qResult.dataset.style;
+    attachments.style = `سبک‌یاب: ${qResult.dataset.style}`;
     renderAttachments();
     toast("نتیجهٔ سبک‌یاب به فرم مشاوره پیوست شد.");
   });
@@ -314,8 +314,8 @@
   }
   function rangeText(lo, hi) {
     const a = money(lo), b = money(hi);
-    if (a.unit === b.unit) return { big: a.num + " تا " + b.num, small: a.unit + " تومان" };
-    return { big: a.num + " " + a.unit + " تا " + b.num, small: b.unit + " تومان" };
+    if (a.unit === b.unit) return { big: `${a.num} تا ${b.num}`, small: `${a.unit} تومان` };
+    return { big: `${a.num} ${a.unit} تا ${b.num}`, small: `${b.unit} تومان` };
   }
 
   let lastEstimate = "";
@@ -333,13 +333,13 @@
     const rangeEl = $("[data-est-range]");
     rangeEl.textContent = r.big;
     rangeEl.append(el("small", null, r.small));
-    $("[data-est-per]").textContent = "حدود " + n(Math.round(total / m2 / 1e5) / 10) + " میلیون تومان برای هر متر مربع";
+    $("[data-est-per]").textContent = `حدود ${n(Math.round(total / m2 / 1e5) / 10)} میلیون تومان برای هر متر مربع`;
 
     const dW = 3 + Math.ceil(m2 / 40) + (finish === "lux" ? 2 : 0);
-    $("[data-est-design]").textContent = n(dW) + " تا " + n(dW + 2) + " هفته";
+    $("[data-est-design]").textContent = `${n(dW)} تا ${n(dW + 2)} هفته`;
     if (scope === "build") {
       const bW = Math.round(6 + (m2 / 12) * { eco: 0.8, std: 1, lux: 1.3 }[finish]);
-      $("[data-est-build]").textContent = n(bW) + " تا " + n(Math.round(bW * 1.25)) + " هفته";
+      $("[data-est-build]").textContent = `${n(bW)} تا ${n(Math.round(bW * 1.25))} هفته`;
     } else {
       $("[data-est-build]").textContent = "با پیمانکار شما";
     }
@@ -350,16 +350,16 @@
     parts.forEach(([name, v], i) => {
       const s = el("span"); s.style.width = (v / total) * 100 + "%"; s.style.background = PART_COLORS[i]; bar.append(s);
       const li = el("li"); const dot = el("i"); dot.style.background = PART_COLORS[i];
-      li.append(dot, document.createTextNode(name + " " + n(Math.round((v / total) * 100)) + "٪")); legend.append(li);
+      li.append(dot, document.createTextNode(`${name} ${n(Math.round((v / total) * 100))}٪`)); legend.append(li);
     });
 
     const pct = ((m2 - area.min) / (area.max - area.min)) * 100;
     area.style.setProperty("--p", pct + "%");
-    const areaTxt = n(m2) + " متر مربع";
+    const areaTxt = `${n(m2)} متر مربع`;
     $("[data-area-out]").textContent = areaTxt;
     area.setAttribute("aria-valuetext", areaTxt);
 
-    lastEstimate = { type, m2, text: "برآورد: " + TYPE_LABEL[type] + "، " + n(m2) + " متر، " + (scope === "build" ? "طراحی و اجرا" : "فقط طراحی") + "، سطح " + FINISH_LABEL[finish] + " (" + r.big + " " + r.small + ")" };
+    lastEstimate = { type, m2, text: `برآورد: ${TYPE_LABEL[type]}، ${n(m2)} متر، ${scope === "build" ? "طراحی و اجرا" : "فقط طراحی"}، سطح ${FINISH_LABEL[finish]} (${r.big} ${r.small})` };
   }
   estForm.addEventListener("input", estimate);
   estForm.addEventListener("change", estimate);
@@ -380,9 +380,10 @@
   const prev = $('[data-strip="prev"]'), next = $('[data-strip="next"]');
   const stepPx = () => { const card = $(".mat", track); return card ? (card.offsetWidth + 20) * 2 : 400; };
   const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
-  // RTL: scrollLeft goes from 0 to negative values as we move forward.
-  next.addEventListener("click", () => track.scrollBy({ left: -stepPx(), behavior: smooth() }));
-  prev.addEventListener("click", () => track.scrollBy({ left: stepPx(), behavior: smooth() }));
+  // Right to left, scrollLeft goes from 0 to negative values as we move forward.
+  const ahead = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+  next.addEventListener("click", () => track.scrollBy({ left: ahead * stepPx(), behavior: smooth() }));
+  prev.addEventListener("click", () => track.scrollBy({ left: -ahead * stepPx(), behavior: smooth() }));
   function updateStrip() {
     const max = track.scrollWidth - track.clientWidth;
     const pos = Math.abs(track.scrollLeft);
@@ -392,8 +393,8 @@
   track.addEventListener("scroll", updateStrip, { passive: true });
   window.addEventListener("resize", updateStrip);
   track.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: -stepPx() / 2, behavior: smooth() }); }
-    if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: stepPx() / 2, behavior: smooth() }); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: ahead * stepPx() / 2, behavior: smooth() }); }
+    if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: -ahead * stepPx() / 2, behavior: smooth() }); }
   });
   updateStrip();
 
@@ -437,7 +438,7 @@
     Object.keys(attachments).forEach((k) => {
       if (!attachments[k]) return;
       const li = el("li"); li.append(el("span", null, attachments[k]));
-      const rm = el("button", null, "حذف"); rm.type = "button"; rm.setAttribute("aria-label", "حذف پیوست " + (k === "style" ? "سبک‌یاب" : "برآورد"));
+      const rm = el("button", null, "حذف"); rm.type = "button"; rm.setAttribute("aria-label", `حذف پیوست ${k === "style" ? "سبک‌یاب" : "برآورد"}`);
       rm.addEventListener("click", () => { attachments[k] = null; renderAttachments(); });
       li.append(rm); list.append(li);
     });
@@ -509,7 +510,7 @@
     const dl = $("[data-done-summary]"); dl.textContent = "";
     summary.forEach(([k, v]) => { const d = el("div"); d.append(el("dt", null, k), el("dd", null, v)); dl.append(d); });
     const phone = toLatin(fd.get("phone")).replace(/\D/g, "").slice(-10);
-    $("[data-done-text]").textContent = "هماهنگ‌کنندهٔ استودیو تا پایان همین روز کاری با شمارهٔ " + n(0) + phone.replace(/\d/g, (d) => n(Number(d))) + " تماس می‌گیرد تا وقت جلسه را قطعی کند.";
+    $("[data-done-text]").textContent = `هماهنگ‌کنندهٔ استودیو تا پایان همین روز کاری با شمارهٔ ${n(0)}${phone.replace(/\d/g, (d) => n(Number(d)))} تماس می‌گیرد تا وقت جلسه را قطعی کند.`;
     form.hidden = true; done.hidden = false;
     $("[data-done-title]").focus({ preventScroll: true });
     window.reveal(done);
@@ -591,7 +592,7 @@
     const draw = () => { if (stage && stage.still) stage.draw(); };
     const hero = $(".hero"), note = el("p", "paint-note"); note.setAttribute("aria-live", "polite");
     let w = 0, c = 0, day = true;
-    const say = () => { note.textContent = `دیوار ${WALLS[w][0]}، مبل ${SOFAS[c][0]}، ${day ? "نور روز" : "نور شب"}`; attachments.mix = "اتاق من: " + note.textContent; renderAttachments(); };
+    const say = () => { note.textContent = `دیوار ${WALLS[w][0]}، مبل ${SOFAS[c][0]}، ${day ? "نور روز" : "نور شب"}`; attachments.mix = `اتاق من: ${note.textContent}`; renderAttachments(); };
     const row = (label, list, pick) => {
       const g = el("div", "paint-row"), keys = list.map(([name, hex], i) => { const b = el("button"); b.type = "button"; b.style.setProperty("--c", hex); b.setAttribute("aria-label", label + " " + name); b.addEventListener("click", () => { clearInterval(tour); set(i); }); return b; });
       const set = (i) => { keys.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); pick(i); say(); draw(); };
@@ -633,7 +634,7 @@
       out.innerHTML = `<img src="../../demos/photo/${shot}-800.webp" width="800" height="600" alt=""><p><strong>${name}</strong>${why}</p>`;
       const go = el("a", "btn btn-primary", "با همین سه نمونه وقت بگیر"), mix = el("button", "btn btn-line", "قاطی کن"); go.href = "#consult"; mix.type = "button";
       mix.addEventListener("click", () => { clearInterval(tour); SET.forEach((s, i) => setTimeout(() => turn(i, at[i] + 1 + Math.floor(Math.random() * (s.list.length - 1))), calm ? 0 : i * 130)); });
-      out.append(go, mix); attachments.mix = "نمونه‌ها: " + list; renderAttachments();
+      out.append(go, mix); attachments.mix = `نمونه‌ها: ${list}`; renderAttachments();
     }
     box.append(wrap, out); SET.forEach((s, i) => turn(i, 0));
     let k = 0; const tour = calm ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight / 2 || box.contains(document.activeElement)) return; turn(k % 3, at[k % 3] + 1); k++; }, 2300);

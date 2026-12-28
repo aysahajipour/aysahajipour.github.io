@@ -352,17 +352,17 @@
     });
   }
 
-  /* Numbers of the opening count up, in Persian figures. */
+  /* Numbers of the opening count up, in the figures of the page. */
   function counts(hero) {
     hero.querySelectorAll('[class*="fact"] strong,[class*="fact"] .big,[class*="fact"] .num,[class*="stat"] dd').forEach((el) => {
       const text = el.textContent.trim();
       // Prices stay as they are: a half-counted amount would be a wrong one.
-      if (!/^\+?[۰-۹]+[+٪]?$/.test(text)) return;
-      const end = Number(text.replace(/[^۰-۹]/g, "").replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
-      const begin = performance.now() + 700, show = new Intl.NumberFormat("fa-IR", { useGrouping: false });
+      if (!/^\+?\p{Nd}+\s?[+٪%]?$/u.test(text)) return;
+      const end = Number(text.replace(/\P{Nd}/gu, "").replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+      const begin = performance.now() + 700, show = new Intl.NumberFormat({ fa: "fa-IR", ar: "ar-EG" }[document.documentElement.lang] || "en-US", { useGrouping: false });
       (function step(t) {
         const p = 1 - Math.pow(1 - clamp((t - begin) / 1500), 4);
-        el.textContent = p === 1 ? text : text.replace(/[۰-۹]+/, show.format(Math.round(end * p)));
+        el.textContent = p === 1 ? text : text.replace(/\p{Nd}+/u, show.format(Math.round(end * p)));
         if (p < 1) requestAnimationFrame(step);
       })(performance.now());
     });

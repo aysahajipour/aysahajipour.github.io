@@ -7,3 +7,7 @@ node_modules
 out
 .playwright-cli
 *.tsbuildinfo
+# Written by scripts/translate-demos.mjs from the Persian samples
+public/showcase/*-en/
+public/showcase/*-fr/
+public/showcase/*-ar/
