@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-looks="هزار ستاره|پنج در|دیوار گلی" data-look="1">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
@@ -20,12 +20,14 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/markazi-text-arabic-500.woff2" crossorigin>
-  <link rel="preload" as="image" href="../../demos/photo/hotel-hero-m.webp" media="(max-width: 600px)" fetchpriority="high">
-  <link rel="preload" as="image" href="../../demos/photo/hotel-hero.webp" imagesrcset="../../demos/photo/hotel-hero-800.webp 800w, ../../demos/photo/hotel-hero-1100.webp 1100w, ../../demos/photo/hotel-hero.webp 1600w" imagesizes="1600px" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/markazi-text.css">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../fonts/lalezar.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="look-1.css" data-look-sheet="1">
+  <link rel="stylesheet" href="look-2.css" data-look-sheet="2" media="not all">
+  <link rel="stylesheet" href="look-3.css" data-look-sheet="3" media="not all">
   <script src="../base.js" defer></script>
   <script src="app.js" defer></script>
   <script src="../motion.js" defer></script>
@@ -63,8 +65,15 @@
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title" data-sky="dusk">
-        <div class="hero-media">
-          <picture><source media="(max-width: 600px)" srcset="../../demos/photo/hotel-hero-m.webp" width="720" height="900"><img fetchpriority="high" class="hero-img" data-sky="dusk" data-active
+          <div class="hero-stage">
+            <canvas class="night only-1" id="night" aria-hidden="true"></canvas>
+            <svg class="village only-1" viewBox="0 0 900 360" aria-hidden="true" focusable="false">
+              <path class="wall" d="M0 360V262H96V214Q134 176 172 214V240H236V96L252 82H338L354 96V240H420V200Q474 148 528 200V246H640V284H900V360Z"/>
+              <path class="slot-line" d="M260 104V186M276 104V186M295 104V186M314 104V186M330 104V186"/>
+              <path class="lit" d="M116 300V262Q134 240 152 262V300ZM200 306V276Q212 262 224 276V306ZM276 320V262Q295 238 314 262V320ZM446 316V268Q474 236 502 268V316ZM560 312V284Q572 270 584 284V312ZM608 312V284Q620 270 632 284V312ZM700 330V310Q710 300 720 310V330ZM770 330V310Q780 300 790 310V330Z"/>
+            </svg>
+            <div class="hero-media only-3">
+          <picture><source media="(max-width: 600px)" srcset="../../demos/photo/hotel-hero-m.webp" width="720" height="900"><img loading="lazy" fetchpriority="high" class="hero-img" data-sky="dusk" data-active
                src="../../demos/photo/hotel-hero.webp" srcset="../../demos/photo/hotel-hero-800.webp 800w, ../../demos/photo/hotel-hero-1100.webp 1100w, ../../demos/photo/hotel-hero.webp 1600w" sizes="1600px" width="1600" height="900"
                alt="عکس اقامتگاه خشتی با بادگیر و استخر فانوس‌دار در غروب کویر"></picture>
           <img class="hero-img" data-sky="blue"
@@ -74,13 +83,11 @@
                src="../../demos/photo/hotel-2.webp" srcset="../../demos/photo/hotel-2-800.webp 800w, ../../demos/photo/hotel-2.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw" width="1200" height="900" loading="lazy"
                alt="عکس سوئیت خشتی با طاقچه‌ها، تخت کتان، فرش ایرانی و نور فانوس">
         </div>
-
-        <div class="hero-copy">
-          <p class="hero-place">لبهٔ کویر مرکزی، ۴۵ دقیقه تا یزد</p>
-          <h1 class="hero-title" id="hero-title">بادگیر</h1>
-          <p class="hero-lead">یازده اتاق خشتی دور یک حیاط و یک استخر. اینجا شب‌ها باد از برج می‌گذرد و صدای شهر نمی‌رسد.</p>
-
-          <fieldset class="sky-switch">
+            <div class="hero-copy">
+              <h1 class="hero-title" id="hero-title">بادگیر</h1>
+              <p class="hero-lead">یازده اتاق خشتی دور یک حیاط و یک استخر، ۴۵ دقیقه تا یزد. اینجا شب‌ها باد از برج می‌گذرد و صدای شهر نمی‌رسد.</p>
+              <label class="clock only-1"><span class="clock-now num" id="clock-now">ساعت ۲۳</span><input type="range" id="clock" min="0" max="100" value="46" aria-label="ساعت شب"><span class="clock-ends"><span>غروب</span><span>نیمه‌شب</span><span>سپیده</span></span></label>
+              <div class="only-3 sky-box"><fieldset class="sky-switch">
             <legend class="sr-only">ساعتی از روز را برای تصویر انتخاب کنید</legend>
             <label class="sky-option">
               <input type="radio" name="sky" value="dusk" checked>
@@ -94,10 +101,11 @@
               <input type="radio" name="sky" value="night">
               <span>سوئیت</span>
             </label>
-          </fieldset>
-          <p class="sky-caption" id="sky-caption">غروب: ایوان رو به کوه و آب ساکن استخر</p>
-        </div>
-      </section>
+          </fieldset><p class="sky-caption" id="sky-caption">غروب: ایوان رو به کوه و آب ساکن استخر</p></div>
+            </div>
+            <div class="doors only-2" id="doors" role="group" aria-label="پنج اتاق پشت پنج در"></div>
+          </div>
+        </section>
 
       <section class="stay-bar-wrap" id="stay" aria-labelledby="stay-title">
         <form class="stay-bar" id="stay-form" novalidate>
@@ -201,7 +209,6 @@
       <section class="reserve" id="reserve" aria-labelledby="reserve-title" hidden>
         <div class="wrap">
           <div class="reserve-head">
-            <p class="eyebrow">مرحلهٔ آخر</p>
             <h2 class="section-title" id="reserve-title" tabindex="-1">اطلاعات مهمان</h2>
           </div>
 
