@@ -50,7 +50,7 @@
 
   const lb = $("#lightbox");
   let lbIndex = 0;
-  const visibleItems = () => items.filter((i) => !i.hidden);
+  const visibleItems = () => items.filter((i) => i.getClientRects().length);
 
   function fillLightbox(item) {
     const list = visibleItems();
@@ -602,8 +602,8 @@
     lamp.addEventListener("click", () => { clearInterval(tour); day = !day; sun.goal = day ? 1 : 0; hero.classList.toggle("is-night", !day); lamp.textContent = day ? "چراغ را روشن کن" : "پرده را کنار بزن"; lamp.setAttribute("aria-pressed", String(!day)); say(); draw(); });
     const foot = el("div", "paint-foot"); foot.append(lamp, note); panel.append(foot);
     let step = 0;
-    const tour = calm ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight / 2) return; step++; if (step % 2) setWall(((step + 1) / 2) % 5); else setSofa((step / 2) % 5); }, 3000);
-    setWall(0); setSofa(0);
+    const tour = calm ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight / 2) return; step++; if (step % 2) setWall(((step + 3) / 2) % 5); else setSofa((step / 2) % 5); }, 3000);
+    setWall(1); setSofa(0);
   }
 
   /* جعبه‌ی نمونه: three tall samples side by side; every tap changes one, and the box says what the room becomes. */

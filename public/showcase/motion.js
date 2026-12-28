@@ -372,6 +372,9 @@
   function story(box) {
     // Each design of a sample opens the pictures in its own way (the first keeps the one in its page).
     if (site.open) box.dataset.open = site.open;
+    // The second design shows the same pictures as a calm row; the third leaves them out (data-flow).
+    if (root.dataset.look === "2") return;
+    box.classList.add("mx-scene");
     const shots = [...box.querySelectorAll(".mx-shot")], dots = [...box.querySelectorAll(".mx-dots li")];
     const n = shots.length;
     let was = -1;

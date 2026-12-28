@@ -59,7 +59,7 @@
 
   // While it downloads, the blurred picture is of the look that was asked for.
   const look = (location.search.match(/[?&]look=([123])(?!\d)/) || [])[1];
-  if (look) parsed.then(() => { const p = document.querySelector(".demo-poster"); if (p) p.style.backgroundImage = 'url("../previews/' + slug + "-look-" + look + '.webp")'; });
+  if (look) parsed.then(() => { const p = document.querySelector(".demo-poster"); if (p) p.style.backgroundImage = 'url("../previews/' + slug + "-design-" + look + '.webp")'; });
 
   async function card(title, body, actions) {
     await parsed;

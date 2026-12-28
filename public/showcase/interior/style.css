@@ -649,3 +649,4 @@ textarea.field-input { resize: vertical; min-height: 6rem; }
 .process-media { overflow: visible; }
 @media (max-width: 760px) { .process { margin-top: 40px; gap: 24px; } .steps { --swipe-gap: 24px; } .step { grid-template-columns: 44px 1fr; border-top: 0; } .trust { grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 26px; } .trust li { flex-direction: column; gap: 4px; } .seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .seg-3 > .seg-opt > span { justify-content: center; height: 100%; padding: 6px; font-size: .85rem; } }
 .process-media .crop-swatches { transform: none; }
+.filter-count { opacity: 1; font-size: .95rem; }

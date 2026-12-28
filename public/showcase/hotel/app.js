@@ -207,9 +207,9 @@
     const seed = date.getFullYear() * 400 + (date.getMonth() + 1) * 32 + date.getDate();
     const hash = Math.imul(seed ^ (room.n * 7919), 2654435761) >>> 0;
     const v = ((hash >>> 8) % 100) + (isWeekendNight(date) ? 12 : 0);
-    if (v < 40) return 0;
-    if (v < 70) return 1;
-    if (v < 90) return 2;
+    if (v < 62) return 0;
+    if (v < 88) return 1;
+    if (v < 106) return 2;
     return room.units;
   }
 

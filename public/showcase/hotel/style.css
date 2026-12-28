@@ -1547,3 +1547,4 @@ body:has(dialog[open]) {
 .around-list li { display: grid; } .around-dist { display: flex; align-items: center; gap: 6px; font-size: .92rem; } .around-text { display: grid; }
 .filter { color: var(--ink); } .filter[aria-pressed="true"] { background: var(--ink); color: var(--sand); }
 @media (max-width: 860px) { .site-nav { background: var(--paper); } .site-nav a { color: var(--ink); } } .nav-toggle { border-color: currentColor; background: none; color: inherit; }
+main dd { margin-inline-start: 0; }

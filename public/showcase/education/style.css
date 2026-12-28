@@ -848,3 +848,4 @@ a { text-underline-offset: 0.25em; }
 .online-req { display: flex; flex-wrap: wrap; gap: 12px 34px; margin-top: 28px; } .online-req dd { font-weight: 800; font-size: 1.15rem; }
 .step-icon svg { width: 34px; height: 34px; }
 .subject-strip > li, .subject-tile { height: 100%; }
+main dd { margin-inline-start: 0; }

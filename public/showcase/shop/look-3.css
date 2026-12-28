@@ -76,3 +76,4 @@ body { background: #f4f1f2; }
 .section-title { font-family: var(--font-display); }
 .newsletter { padding-inline: 0; border-width: 1px 0; border-color: #ffffff40; background: none; }
 .newsletter__title { font-size: clamp(1.8rem, 3vw, 2.8rem); }
+.routines { padding-block-start: var(--section-y); }

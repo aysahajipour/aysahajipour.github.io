@@ -81,7 +81,7 @@ body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;backgrou
 
 /* Members-only demos (see base.js gate()): until the visitor's account is confirmed the page stays
    blurred; signed-out visitors keep the blurred teaser with a sign-up card on top. */
-html:not(.demo-open) body>*:not(.demo-gate):not(.demo-shield):not(.demo-spinner){filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
+html:not(.demo-open) body>*:not(.demo-gate):not(.demo-shield):not(.demo-spinner):not(noscript){filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
 body>*{transition:filter .25s ease}
 .demo-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0d0e1a80;font-family:Estedad,Tahoma,sans-serif}
 .demo-gate-card{width:min(100%,480px);padding:28px 24px;border-radius:20px;background:#151728f7;color:#eef4ff;text-align:center;box-shadow:0 30px 80px #0009;border:1px solid #2b2e4a}
