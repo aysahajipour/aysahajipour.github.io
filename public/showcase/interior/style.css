@@ -395,7 +395,7 @@ a { text-underline-offset: 0.25em; }
 .est-range small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.9375rem; opacity: 0.85; margin-top: 0.35rem; }
 .est-per { font-size: 0.875rem; opacity: 0.8; margin-top: 0.25rem; }
 .est-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid rgb(255 246 239 / 0.25); }
-.est-facts dt { font-size: 0.8125rem; opacity: 0.8; }
+.est-facts dt { font-size: 0.8125rem; opacity: 0.94; }
 .est-facts dd { margin: 0; font-family: var(--font-accent); font-weight: 700; font-size: 1.5rem; line-height: 1.3; }
 .est-bar { display: flex; height: 10px; border-radius: 10px; overflow: hidden; background: rgb(255 246 239 / 0.2); margin-top: 0.5rem; }
 .est-bar span { display: block; height: 100%; transition: width 0.4s var(--ease); }

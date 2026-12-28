@@ -71,3 +71,4 @@ body { background: #fffef9; color: #3d0a16; }
 .hero .status *, .hours .status * { color: inherit; }
 .hero__name { color: #8c1c39; } .hero .btn--primary { background: #8c1c39; color: #fff; }
 .site-header .brand { color: #8c1c39; }
+.status[data-state="open"] .status__label { color: #17652b; } .status[data-state="open"] .status__dot { background: #17652b; }

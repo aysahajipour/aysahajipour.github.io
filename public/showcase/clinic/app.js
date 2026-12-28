@@ -750,17 +750,31 @@
   };
 
   // Drops points in a box and lets them slide onto the surface. Position and normal, six numbers a point.
+  // Thousands of points take a slow phone a second or more, so they are made in short slices; `done` gets them all.
   const clouds = {};
-  function cloud(kind, count) {
+  function cloud(kind, count, done) {
     const key = kind + count;
-    if (clouds[key]) return clouds[key];
+    if (clouds[key]) return clouds[key].then(done);
+    clouds[key] = new Promise((ready) => slice(kind, count, ready));
+    return clouds[key].then(done);
+  }
+  function slice(kind, count, ready) {
     const f = SHAPE[kind], out = new Float32Array(count * 6), e = 0.004;
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let i = 0, tries = 0; i < count && tries < count * 40; tries++) {
+    let i = 0, tries = 0;
+    const work = () => {
+      const end = performance.now() + 7;
+      while (i < count && tries < count * 40) {
+        if (!(++tries % 20) && performance.now() > end) return void setTimeout(work, 0);
+        point();
+      }
+      ready(out);
+    };
+    const point = () => {
       const p = [rnd() * 2.6 - 1.3, rnd() * 2.8 - 1.3, rnd() * 1.6 - 0.8];
       let d = f(p);
-      if (Math.abs(d) > 0.2) continue;
+      if (Math.abs(d) > 0.2) return;
       let n;
       for (let k = 0; k < 4; k++) {
         n = [f([p[0] + e, p[1], p[2]]) - d, f([p[0], p[1] + e, p[2]]) - d, f([p[0], p[1], p[2] + e]) - d];
@@ -769,10 +783,10 @@
         for (let j = 0; j < 3; j++) p[j] -= n[j] * d;
         d = f(p);
       }
-      if (Math.abs(d) > 0.02) continue;
+      if (Math.abs(d) > 0.02) return;
       out.set([p[0], p[1] - 0.08, p[2], ...n], i++ * 6);
-    }
-    return (clouds[key] = out);
+    };
+    work();
   }
 
   const VERT = `attribute vec3 pa,na,pb,nb;attribute float r;uniform float k,t,size,wide,turn,tip,up;uniform mediump float beat;uniform vec3 lamp;varying float light,face,seed;
@@ -825,9 +839,9 @@
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    let from = "heart", to = "heart", began = -1e9, on = false, busy = false, dots = count;
+    let from = "heart", to = "heart", wanted = "heart", began = -1e9, on = false, busy = false, dots = count, full = false;
     let spin = 0, drag = null, extra = 0, speed = 0, lean = 0, tipTo = 0, frames = 0, sum = 0, last = 0;
-    fill(A, cloud(from, count), 3); fill(B, cloud(to, count), 3);
+    cloud(from, count, (first) => { fill(A, first, 3); fill(B, first, 3); full = true; fit(); wake(); });
 
     const fit = () => {
       const sharp = Math.min(devicePixelRatio || 1, 2), w = Math.round(box.clientWidth * sharp), h = Math.round(box.clientHeight * sharp);
@@ -841,6 +855,7 @@
     };
 
     function draw(now) {
+      if (!full) return;
       const t = now / 1000, k = calm ? 1 : Math.min(1, (now - began) / 1500), e = 1 - Math.pow(1 - k, 2.2);
       const c0 = ORGAN[from], c1 = ORGAN[to];
       gl.uniform1f(u.k, e);
@@ -856,7 +871,7 @@
       gl.drawArrays(gl.POINTS, 0, dots);
     }
     function loop(now) {
-      if (!on || document.hidden) { busy = false; last = 0; return; }
+      if (!on || !full || document.hidden) { busy = false; last = 0; return; }
       if (last && now - last < 400) { sum += now - last; frames++; }
       last = now;
       // A slow device draws half the points, then a quarter.
@@ -881,10 +896,13 @@
     }
     return {
       show(kind) {
-        if (kind === to) return;
-        from = to; to = kind; began = performance.now();
-        fill(A, cloud(from, count), 3); fill(B, cloud(to, count), 3);
-        if (calm) draw(began);
+        wanted = kind;
+        cloud(to, count, (a) => cloud(kind, count, (b) => {
+          if (kind === to || kind !== wanted) return;
+          from = to; to = kind; began = performance.now();
+          fill(A, a, 3); fill(B, b, 3);
+          if (calm) draw(began);
+        }));
       },
     };
   }

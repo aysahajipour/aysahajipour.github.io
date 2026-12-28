@@ -16,7 +16,7 @@ h2 { font-size: clamp(2.8rem, 1.6rem + 4.6vw, 6rem); }
 .hero-photo, .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
 .hero-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(270deg, #14271cd9 4%, #14271c99 36%, #14271c00 66%), linear-gradient(0deg, #14271c80, transparent 40%); }
 .hero-grid { position: relative; z-index: 2; display: grid; align-items: end; padding-block: 40px clamp(36px, 8vh, 90px); }
-.hero h1 { max-width: 8.4em; font-size: clamp(3.5rem, min(1.6rem + 8vw, 17svh), 9rem); line-height: 1; letter-spacing: -.01em; }
+.hero h1 { max-width: 8.4em; font-size: clamp(3.5rem, min(1rem + 6.3vw, 15svh), 7.6rem); line-height: 1; letter-spacing: -.01em; }
 .hero-lead { max-width: 30em; margin-top: 22px; font-size: 1.1rem; line-height: 2; }
 .hero-actions { margin-top: 28px; }
 .hero .btn-primary { background: #f3f6ef; color: #1d3127; }

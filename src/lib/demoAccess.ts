@@ -1,4 +1,7 @@
 import { panelEnabled, supabaseUrl } from "./panel/backend";
+import { safeDemoPath } from "./safePath";
+
+export { safeDemoPath };
 
 /**
  * Demos (the /demo/ studio and the /showcase/ sites) are for signed-in visitors only.
@@ -6,21 +9,13 @@ import { panelEnabled, supabaseUrl } from "./panel/backend";
  * The gate is on only when the Supabase panel is configured; in local/demo mode everything stays open.
  *
  * GitHub Pages serves static files, so this is a front-end gate: it stops ordinary visitors,
- * not someone who reads the page source. public/showcase/base.js has a vanilla copy of hasDemoSession().
+ * not someone who reads the page source. public/showcase/loader.js guards the published samples.
  */
 export const demoGateEnabled = panelEnabled;
 
 /** Where the page to return to after sign-up is kept (localStorage, so it survives the e-mail confirmation tab). */
 export const DEMO_RETURN_KEY = "aysa-demo-return";
 const RETURN_TTL = 3 * 24 * 3600 * 1000;
-
-/** Only same-site demo pages may be returned to (no open redirect). */
-export function safeDemoPath(value: string | null | undefined): string | null {
-  if (!value || value.length > 1500) return null;
-  if (!/^\/(demo\/|demo\?|demo$|showcase\/[a-z-]+\/)/.test(value)) return null;
-  if (value.includes("//") || value.includes("\\") || /[\u0000-\u001f]/.test(value)) return null;
-  return value;
-}
 
 /** Key supabase-js keeps the session under: sb-<project ref>-auth-token. */
 export const supabaseSessionKey = (() => {

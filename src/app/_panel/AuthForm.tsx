@@ -97,6 +97,8 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
     setError(text); setErrorField(field);
     refs[field].current?.focus();
   }
+  /** The message under its own field; a message about no single field stands above the button. */
+  const fieldError = (field: Field) => errorField === field && error ? <small className="au-wrong" id="auth-error" role="alert">{error}</small> : null;
   const fieldProps = (field: Field, help?: string) => ({
     ref: refs[field],
     "aria-invalid": errorField === field ? true : undefined,
@@ -222,20 +224,22 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
           ? <div className="au-chip"><input type="email" value={email} readOnly tabIndex={-1} autoComplete="username" aria-label="ایمیل" dir="ltr" /><button type="button" onClick={() => { setStep(1); setError(""); setErrorField(null); }}><PencilLine size={16} aria-hidden="true" /> تغییر</button></div>
           : <label className="au-field"><span>{byEmailOnly ? "ایمیل" : "ایمیل یا شماره‌ی موبایل"}</span>
             <span className="au-input"><input {...fieldProps("email", admin && mode === "login" ? "auth-admin-help" : undefined)} type={byEmailOnly ? "email" : "text"} inputMode="email" value={email} onChange={edit(setEmail)} autoComplete={mode === "login" ? "username" : "email"} autoCapitalize="none" spellCheck={false} dir="ltr" maxLength={120} required placeholder="name@gmail.com" /></span>
+            {fieldError("email")}
             {admin && mode === "login" && <small id="auth-admin-help">برای امنیت، این پنل با شماره‌ی موبایل باز نمی‌شود.</small>}
           </label>}
         {second && <>
-          <label className="au-field"><span>نام</span><span className="au-input"><input {...fieldProps("name")} value={name} onChange={edit(setName)} autoComplete="name" maxLength={80} required dir="auto" /></span></label>
-          <label className="au-field"><span>موبایل <small>اگر خواستی</small></span><span className="au-input"><input {...fieldProps("phone")} type="tel" value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="0912 123 4567" /></span></label>
+          <label className="au-field"><span>نام</span><span className="au-input"><input {...fieldProps("name")} value={name} onChange={edit(setName)} autoComplete="name" maxLength={80} required dir="auto" /></span>{fieldError("name")}</label>
+          <label className="au-field"><span>موبایل <small>اگر خواستی</small></span><span className="au-input"><input {...fieldProps("phone")} type="tel" value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="0912 123 4567" /></span>{fieldError("phone")}</label>
         </>}
         {(mode === "login" || second) && <div className="au-field"><label htmlFor="auth-pass">رمز عبور</label>
           <span className="au-input"><input id="auth-pass" {...fieldProps("password", second ? "auth-pass-help" : undefined)} type={show ? "text" : "password"} value={password} onChange={edit(setPassword)} autoComplete={second ? "new-password" : "current-password"} dir="ltr" minLength={8} maxLength={72} required />
             <button type="button" onClick={() => setShow(s => !s)} aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"}>{show ? <EyeOff size={20} /> : <Eye size={20} />}</button></span>
+          {fieldError("password")}
           {second && <small className="au-strength" id="auth-pass-help" data-level={level}><i /><i /><i /><span>{strengthText[level]}</span></small>}
           {mode === "login" && panelMode === "supabase" && <button type="button" className="au-forgot" onClick={() => switchMode("forgot")}>رمز را فراموش کرده‌ای؟</button>}
         </div>}
         {turnstileSiteKey && !(mode === "register" && step === 1) && <Turnstile siteKey={turnstileSiteKey} round={captchaRound} onToken={setCaptchaToken} />}
-        {error && <p className="p-error" id="auth-error" role="alert">{error}</p>}
+        {error && !errorField && <p className="p-error" id="auth-error" role="alert">{error}</p>}
         {notice && <p className="p-notice" role="status"><MailCheck size={17} /> {notice}</p>}
         {resendTo && mode === "login" && <div className="p-resend">
           <span>ایمیل تأیید نرسید؟</span>

@@ -66,6 +66,8 @@ jobs:
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name built --dir "$RUNNER_TEMP/built"
           mkdir out
           tar -xf "$RUNNER_TEMP/built/artifact.tar" -C out
+          # Plain files only: a link inside could make the script below read something else than the site.
+          test -z "$(find out ! -type f ! -type d)"
           test -f out/index.html
       - run: node scripts/seal-demos.mjs
         env:

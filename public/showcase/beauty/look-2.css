@@ -1,14 +1,14 @@
 /* Look 2, پالت: a nail bar. The visitor picks a polish and the whole site wears the colour. */
-:root { --tone: #d31f3f; --pale: #ffd9dc; --on-tone: #fff; --cream: #fff; --paper: #fff; --blush: var(--pale); --blush-deep: var(--pale); --rose: var(--tone); --rose-deep: var(--tone); --rose-darker: #201417; --gold: var(--tone); --gold-soft: var(--pale); --gold-ink: #201417; --euca-soft: var(--pale); --euca-deep: #201417; --euca-night: #201417; --ink: #201417; --ink-soft: #5e4e52; --line: #ece3e4; --line-strong: #cdbfc2; --focus: #201417; --font-display: "Lalezar", "Estedad", sans-serif; --font-mark: "Lalezar", "Estedad", sans-serif; }
+:root { --tone: #d31f3f; --tone-ink: #c01836; --pale: #ffd9dc; --on-tone: #fff; --cream: #fff; --paper: #fff; --blush: var(--pale); --blush-deep: var(--pale); --rose: var(--tone-ink); --rose-deep: var(--tone-ink); --rose-darker: #201417; --gold: var(--tone-ink); --gold-soft: var(--pale); --gold-ink: #201417; --euca-soft: var(--pale); --euca-deep: #201417; --euca-night: #201417; --ink: #201417; --ink-soft: #5e4e52; --line: #ece3e4; --line-strong: #cdbfc2; --focus: #201417; --font-display: "Lalezar", "Estedad", sans-serif; --font-mark: "Lalezar", "Estedad", sans-serif; }
 .btn { border-radius: 16px; }
 .btn-primary { background: var(--tone); color: var(--on-tone); transition: background-color .7s; }
 .btn-primary:hover { background: #201417; color: #fff; }
 .nav-cta { color: var(--on-tone) !important; }
-.site-header { background: #fff; } .brand { color: var(--ink); } .brand-name { font-size: 1.9rem; line-height: 1.1; } .brand svg { color: var(--tone); }
+.site-header { background: #fff; } .brand { color: var(--ink); } .brand-name { font-size: 1.9rem; line-height: 1.1; } .brand svg { color: var(--tone-ink); }
 .hero { background: var(--pale); }
 .spill { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; }
 .hero-inner { padding-block: clamp(26px, 6vh, 64px) 0; }
-.hero-title { font: 400 clamp(3.4rem, 1.2rem + 9.2vw, 10.6rem)/1.06 var(--font-display); color: var(--tone); transition: color .7s; }
+.hero-title { font: 400 clamp(3.4rem, 1.2rem + 9.2vw, 10.6rem)/1.06 var(--font-display); color: var(--tone-ink); transition: color .7s; }
 .hero-lead { max-width: 40em; margin-top: 16px; font-size: 1.08rem; font-weight: 500; }
 @media (min-width: 960px) { .hero-text { display: grid; grid-template-columns: 1fr auto; gap: 0 40px; align-items: end; } .hero-title { grid-column: 1 / -1; } }
 .shades { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(6px, 1.6vw, 26px); align-items: end; margin-top: clamp(26px, 6vh, 60px); }
@@ -40,7 +40,7 @@
 .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
 .member { overflow: hidden; border-radius: 40px; background: var(--pale); transition: background-color .7s; } .member-frame { aspect-ratio: 1.1; margin: 10px 10px 0; border-radius: 32px; } .member-body { display: grid; gap: 8px; padding: 16px 22px 24px; justify-items: start; } .member-name { font: 400 1.7rem/1.3 var(--font-display); } .member-role { font-weight: 700; } .member-tags li { background: #fff; } .member-book { border: 0; border-radius: 16px; background: #201417; color: #fff; }
 .standards { padding-block: var(--section-y); }
-.std-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; } .std { padding: 26px; border-radius: 34px; border: 2px solid var(--pale); transition: border-color .7s; } .std-icon { color: var(--tone); } .std h3 { margin: 8px 0 2px; font: 400 1.45rem/1.5 var(--font-display); } .std p { color: var(--ink-soft); }
+.std-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; } .std { padding: 26px; border-radius: 34px; border: 2px solid var(--pale); transition: border-color .7s; } .std-icon { color: var(--tone-ink); } .std h3 { margin: 8px 0 2px; font: 400 1.45rem/1.5 var(--font-display); } .std p { color: var(--ink-soft); }
 .promise { display: grid; overflow: hidden; margin-top: 14px; border-radius: 44px; background: #201417; color: #fff; } .promise-figure { min-height: 280px; } .promise-text { align-self: center; padding: clamp(24px, 4vw, 56px); } .promise h3 { font: 400 2.6rem/1.3 var(--font-display); }
 @media (min-width: 900px) { .promise { grid-template-columns: 1fr 1fr; } }
 .mx-story { --mx-ground: #201417 !important; --mx-tone: var(--tone) !important; }

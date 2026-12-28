@@ -32,7 +32,10 @@ const fr: Dictionary = {
     introAfterName: "Développeuse full-stack. Je conçois, développe et fais tourner des produits web de bout en bout : interface, API, base de données, IA et déploiement, pour que votre site fonctionne sans accroc et serve votre activité.",
     primary: "Créer une démo de votre activité",
     availability: "Disponible pour de nouveaux projets",
-    proof: "2 produits en service · AsllMarket et VitMeet · Réponse en moins de 24 h",
+    live: "En ligne",
+    liveMarket: "place de marché export",
+    liveAssistant: "assistant IA privé",
+    reply: "Réponse en moins de 24 h",
   },
   intro: {
     label: "— La philosophie",

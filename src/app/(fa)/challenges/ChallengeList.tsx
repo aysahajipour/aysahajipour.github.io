@@ -30,7 +30,7 @@ export default function ChallengeList({ challenges }: { challenges: Challenge[] 
                 <a className="chl-link" href={`#${c.id}`} aria-label="لینک این چالش">#</a>
               </div>
               <h2>{c.title}</h2>
-              <pre className="chl-code" dir="ltr"><code>{c.code}</code></pre>
+              <pre className="chl-code" dir="ltr" tabIndex={0} aria-label={`کد چالش ${fa(i + 1)}`}><code>{c.code}</code></pre>
               <div className="chl-opts" role="group" aria-label="گزینه‌ها">
                 {c.options.map((o, j) => {
                   const state = !shown ? "" : j === c.answer ? "ok" : j === p ? "no" : "dim";

@@ -65,7 +65,7 @@
   }
 
 
-  /* Demo protection: a small corner "preview" badge plus a faint tiled pattern that sits behind the
+  /* Demo protection: a small "preview" mark in the margin at the edge plus a faint tiled pattern that sits behind the
      content (never over text), no copy/drag/context menu, and the page hides itself while the tab
      is in the background or about to be printed. Browsers cannot fully block OS screenshots. */
   function protect() {

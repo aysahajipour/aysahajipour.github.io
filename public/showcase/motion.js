@@ -117,7 +117,7 @@
     };
     let now = null, next = null, fade = 0, started = 0;
     const box = first.offsetParent || hero;
-    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    box.classList.add("mx-holder");
 
     function fit() {
       const img = (next || now).img, css = getComputedStyle(img);
@@ -179,7 +179,7 @@
     canvas.setAttribute("aria-hidden", "true");
     // Over the photo, under everything that is read or pressed.
     for (const box of hero.children) if (!box.matches("picture,[class*=media],[class*=shade]") && box.offsetHeight) {
-      if (getComputedStyle(box).position === "static") box.style.position = "relative";
+      box.classList.add("mx-holder");
       if (!(getComputedStyle(box).zIndex > 1)) box.style.zIndex = 2;
     }
     hero.append(canvas);
@@ -253,8 +253,8 @@
   const FROM = {
     rise: { opacity: 0, transform: "translateY(.7em) rotate(3deg)" },
     drop: { opacity: 0, transform: "translateY(-.6em) scale(.92)" },
-    blur: { opacity: 0, filter: "blur(14px)", transform: "translateY(.25em) scale(1.06)" },
-    glow: { opacity: 0, filter: "blur(10px) brightness(2.4)", transform: "scale(1.12)" },
+    blur: { opacity: 0, transform: "translateY(.25em) scale(1.06)" },
+    glow: { opacity: 0, filter: "brightness(2.4)", transform: "scale(1.12)" },
     pop: { opacity: 0, transform: "scale(.4) rotate(-8deg)" },
     slam: { opacity: 0, transform: "translateX(-1.2em) skewX(22deg)" },
   };
@@ -274,13 +274,13 @@
       }
     }
     title.querySelectorAll(".mx-word").forEach((w, i) => w.animate([FROM[site.words], { opacity: 1, transform: "none", filter: "none" }],
-      { duration: 900, delay: delay + i * 85, easing: site.words === "pop" ? "cubic-bezier(.2,1.7,.4,1)" : EASE, fill: "backwards" }));
+      { duration: 620, delay: delay + Math.min(i * 60, 360), easing: site.words === "pop" ? "cubic-bezier(.2,1.7,.4,1)" : EASE, fill: "backwards" }));
   }
   const CARDS = {
     pop: [[{ opacity: 0, transform: "translateY(90px) scale(.7) rotate(-3deg)" }, { opacity: 1, offset: 0.3 }, { opacity: 1, transform: "none" }], 900, "cubic-bezier(.2,1.5,.4,1)"],
     calm: [[{ opacity: 0, clipPath: "inset(0 0 100% 0)", transform: "translateY(40px)" }, { opacity: 1, clipPath: "inset(0 0 -10% 0)", transform: "none" }], 1500, EASE],
     slide: [[{ opacity: 0, transform: "translateX(-120px)" }, { opacity: 1, transform: "none" }], 1000, EASE],
-    zoom: [[{ opacity: 0, transform: "scale(1.18)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "none" }], 1100, EASE],
+    zoom: [[{ opacity: 0, transform: "scale(1.18)" }, { opacity: 1, transform: "none" }], 1100, EASE],
     turn: [[{ opacity: 0, transform: "perspective(1100px) rotateY(55deg) translateX(-60px)" }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: "perspective(1100px) rotateY(0) translateX(0)" }], 1200, EASE],
   };
   const enter = (el, delay, from) => !from && CARDS[site.cards] ? el.animate(CARDS[site.cards][0], { duration: CARDS[site.cards][1], delay, easing: CARDS[site.cards][2], fill: "backwards" }) : el.animate(from ? [from, { opacity: 1, transform: "none" }] : mouse

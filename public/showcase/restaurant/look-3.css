@@ -69,3 +69,5 @@ body { background: #fdfdfb; color: #3b0710; }
 .hero__lede { margin-top: 0; }
 .hero__name { margin-bottom: .42em; }
 @media (min-width: 960px) { .hero__name { font-size: min(32vw, 47svh); } }
+.status[data-state="open"] .status__label { color: #17652b; } .status[data-state="open"] .status__dot { background: #17652b; }
+@media (max-width: 959px) { .hero__inner { padding-top: 28px; } .hero__name { font-size: clamp(9.4rem, 3.4rem + 32vw, 40rem); } }

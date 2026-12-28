@@ -157,11 +157,11 @@ select option, select optgroup { background: #fff; color: #111; }
 .summary-progress span { position: absolute; top: -4px; right: 0; width: 0; height: 6px; border-radius: 9px; background: var(--slip-tone, var(--brand)); transition: width .5s cubic-bezier(.2, .9, .3, 1); }
 .summary-list { display: grid; margin: 0; }
 .summary-list > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; }
-.summary-list dt { flex: none; opacity: .72; }
+.summary-list dt { flex: none; opacity: .9; }
 .summary-list dd { margin: 0; font-weight: 800; text-align: end; }
-.summary-list dd[data-empty] { font-weight: 400; opacity: .65; }
+.summary-list dd[data-empty] { font-weight: 400; opacity: .9; }
 .summary-price { margin-top: 6px; border-top: 1.5px solid; font-size: 1.1rem; }
-.summary-notes { display: grid; gap: 6px; margin-top: 16px; font-size: .88rem; opacity: .85; }
+.summary-notes { display: grid; gap: 6px; margin-top: 16px; font-size: .88rem; opacity: .95; }
 .summary-notes li::before { content: "✓"; margin-inline-end: 8px; font-weight: 800; }
 .booking-success { grid-area: form; display: grid; justify-items: start; gap: 12px; align-content: start; padding: clamp(24px, 4vw, 44px); border-radius: 26px; background: var(--slip); color: var(--slip-ink); }
 .success-icon { color: var(--ok); }

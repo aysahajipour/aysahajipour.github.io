@@ -32,7 +32,10 @@ const en: Dictionary = {
     introAfterName: "Full-stack and AI engineer. I design, build and run web products and private LLM systems, from the first sketch to production. Fixed quote before we start, launch in as little as 7 days.",
     primary: "Build a demo of your business",
     availability: "Available for new projects",
-    proof: "Built and runs AsllMarket (B2B export marketplace) and VitMeet (private AI assistant) · Replies within 24 hours",
+    live: "Live",
+    liveMarket: "export marketplace",
+    liveAssistant: "private AI assistant",
+    reply: "Replies within 24 hours",
   },
   intro: {
     label: "— The philosophy",
