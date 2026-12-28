@@ -44,8 +44,9 @@
     .studio-home .real-projects-grid{timeline-scope:--sm-next}
     .studio-home .real-project-card:nth-child(1){position:sticky;top:max(24px,50vh - 280px);animation:sm-up linear both,sm-under linear both;animation-timeline:view(),--sm-next;animation-range:entry 0% entry 80%,entry 20% cover 58%}
     .studio-home .real-project-card:nth-child(2){position:sticky;top:max(44px,50vh - 260px);z-index:1;view-timeline:--sm-next;animation:sm-up linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+    html[data-theme=light]{--sm-dim:.86}
     @keyframes sm-up{from{translate:0 90px;rotate:x 12deg;scale:.9}}
-    @keyframes sm-under{to{filter:brightness(.45);scale:.88}}
+    @keyframes sm-under{to{filter:brightness(var(--sm-dim,.45));scale:.88}}
     .studio-home .rp-window{animation:sm-window linear both;animation-timeline:view();animation-range:cover}
     @keyframes sm-window{from{translate:0 70px}to{translate:0 -36px}}
   }
