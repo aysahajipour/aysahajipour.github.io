@@ -4,7 +4,7 @@ html:has(.legal),body:has(.legal){background:#0d0e1a}
 .legal nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 
 .legal h1{font-size:1.9rem;margin:0 0 6px}
-.legal h2{font-size:1.15rem;margin:28px 0 6px}
-.legal .legal-meta{opacity:.7;font-size:.9rem;margin-bottom:24px}
-.legal nav{display:flex;gap:16px;margin-bottom:28px;font-size:.95rem}
+.legal h2{font-size:1.125rem;margin:28px 0 6px}
+.legal .legal-meta{opacity:.7;font-size:.875rem;margin-bottom:24px}
+.legal nav{display:flex;gap:16px;margin-bottom:28px;font-size:.9375rem}
 .legal ul{padding-inline-start:22px}

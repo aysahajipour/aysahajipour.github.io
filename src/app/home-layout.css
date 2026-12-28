@@ -42,7 +42,7 @@ html body .studio-home .real-project-card h3{margin:0;font-size:clamp(28px,2.6vw
   html .studio-home .rp-window ol{min-height:400px;gap:14px}
   .rp-toon{height:80%}
   html body .studio-home .real-project-card h3{font-size:clamp(40px,4vw,60px)!important}
-  html .studio-home .real-project-card>p{font-size:17px;line-height:2}
+  html .studio-home .real-project-card>p{font-size:18px;line-height:2}
 }
 
 /* Skills: rounded, as tall as their text. */
@@ -56,7 +56,7 @@ html .studio-home .cap-stats span{font-size:14px;color:var(--ct-muted)}
 
 /* The recommended package carries the main action. */
 html .studio-home .v2-package-featured .v2-package-cta{border-color:transparent!important;background:linear-gradient(100deg,#d13a8e,#7c4dff 75%)!important;color:#fff!important}
-html .studio-home .v2-package :is(li,.v2-package-summary){font-size:14.5px}
+html .studio-home .v2-package :is(li,.v2-package-summary){font-size:15px}
 
 /* Contact links as one tidy row. */
 @media(min-width:761px){
@@ -67,7 +67,7 @@ html .studio-home .v2-package :is(li,.v2-package-summary){font-size:14.5px}
 @media(max-width:900px){.rp-pic{margin-inline:-22px}.rp-window{inset-inline:22px}}
 @media(max-width:760px){
   .rp-pic{height:190px}.rp-window{inset:20px 18px auto}
-  html .studio-home .rp-window ol{gap:9px;min-height:140px;padding:14px 12px}html .studio-home .rp-window li{min-height:36px;padding:0 11px;font-size:12.5px}
+  html .studio-home .rp-window ol{gap:9px;min-height:140px;padding:14px 12px}html .studio-home .rp-window li{min-height:36px;padding:0 11px;font-size:13px}
 }
 /* The robot stands in front of the VitMeet window, the parts of the system beside it. */
 .rp-toon{position:absolute;inset:auto auto -4px 26px;width:44%;height:88%}

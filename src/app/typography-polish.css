@@ -1,5 +1,5 @@
 /* Clear scale: a few headlines, restrained section titles, smaller explanatory copy. */
-.studio-home h1,.studio-home h2,.studio-home h3{letter-spacing:0;font-weight:650}
+.studio-home h1,.studio-home h2,.studio-home h3{letter-spacing:0;font-weight:600}
 .studio-home .v2-hero h1{font-size:clamp(48px,4.8vw,70px);line-height:1.38;margin:29px 0 20px;font-weight:720}
 .studio-home .v2-hero-copy>p{font-size:15px;line-height:2.05;max-width:520px}
 .studio-home :is(.v2-work-heading h2,.v2-services-heading h2,.v2-tech h2,.v2-approach h2,.v2-about h2,.v2-contact h2){font-size:clamp(35px,3.7vw,52px);line-height:1.45}

@@ -1,12 +1,12 @@
 /* From request to finished site (OrderPath.tsx). */
 .op{margin-top:30px;max-width:440px;text-align:start}
-html .studio-home .op h3{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--ct-text)}
+html .studio-home .op h3{margin:0 0 14px;font-size:18px;line-height:1.6;color:var(--ct-text)}
 .op-body{position:relative}
 .op ol{position:relative;display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .op li{display:flex;align-items:center;gap:14px;min-height:34px;color:var(--ct-text);font-size:15px;line-height:1.6}
 .op-line{position:absolute;inset-block:17px;inset-inline-start:16px;width:2px;overflow:hidden;border-radius:2px;background:var(--ct-line)}
 .op-line i{display:block;height:100%;background:var(--ct-lime);opacity:.55;transform-origin:top}
-.op-dot{display:grid;flex:none;place-items:center;width:34px;height:34px;border:2px solid var(--ct-lime);border-radius:50%;background:var(--ct-bg);color:var(--ct-lime);font-size:14px;font-weight:800;line-height:1}
+.op-dot{display:grid;flex:none;place-items:center;width:34px;height:34px;border:2px solid var(--ct-lime);border-radius:50%;background:var(--ct-bg);color:var(--ct-lime);font-size:14px;font-weight:700;line-height:1}
 .op li.is-done .op-dot{background:#5ad7ff;color:#0d0e1a}
 .op li:last-child .op-dot{box-shadow:0 0 0 5px #5ad7ff26}
 html .studio-home .op>p{margin:16px 0 0;color:var(--ct-muted);font-size:14px;line-height:1.9}

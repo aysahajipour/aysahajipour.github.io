@@ -35,7 +35,7 @@ html:root .p-hello{border-color:color-mix(in srgb,var(--p-purple) 45%,transparen
 html:root .not-found-page{min-height:100vh;padding:56px 24px;background:var(--look-ground),var(--ct-bg);color:var(--ct-text)}
 html:root .not-found-grid section{border-color:var(--ct-line);border-radius:18px;background:var(--ct-panel)}
 html:root .not-found-page :is(p,small){color:var(--ct-muted)}html:root .not-found-page h1,html:root .not-found-page h2{color:var(--ct-text)}
-html:root .not-found-page :is(.v2-primary,.v2-ghost){display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:800;text-decoration:none}
+html:root .not-found-page :is(.v2-primary,.v2-ghost){display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none}
 html:root .not-found-page .v2-ghost{gap:6px;border:1px solid var(--ct-line);background:none;color:var(--ct-text)}
 /* Project pages */
 html:root .work-page{background:var(--look-ground),var(--ct-bg)}
@@ -63,7 +63,7 @@ html[data-theme=light]:root .ct-lang-hint a{background:var(--ct-lime)!important;
 html:root .work-page .work-hero h1{margin:18px 0 22px;font-size:clamp(46px,9vw,112px);line-height:1.1}
 html:root .work-page .work-meta div{padding-inline:0 24px}
 html:root .work-page .work-meta dt{font-size:14px;color:var(--ct-muted)}
-html:root .work-page .work-meta dd{margin:0;font-size:15.5px}
+html:root .work-page .work-meta dd{margin:0;font-size:16px}
 html:root .work-page .work-links small{font-size:14px;color:var(--ct-muted)}
 html:root .work-page .work-links a{min-height:44px;justify-self:start;border-bottom:0;font-size:16px;text-decoration:underline;text-underline-offset:6px;color:var(--ct-lime)}
 html:root .work-page .work-browser{border-color:var(--ct-line);background:var(--ct-panel)}
@@ -87,6 +87,6 @@ html:root .work-page .work-cta{background:none;border-top:1px solid var(--ct-lin
   html:root .studio-home .v2-footer .v2-wrap>a:not(.v2-logo){min-height:44px;min-width:44px}
   html:root .studio-home .brief-chips button{min-height:44px}
 }
-@media(max-width:640px){html:root .studio-home :is(.resume-meta,.resume-job-head time,.resume-card span,.resume-card b){font-size:13.5px}}
+@media(max-width:640px){html:root .studio-home :is(.resume-meta,.resume-job-head time,.resume-card span,.resume-card b){font-size:14px}}
 /* The current language: the day blue was just under AA on its own tint. */
 html:root[data-theme=light] :is(.lang-menu,.lang-inline) a[aria-current]{color:#006a8c}

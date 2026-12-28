@@ -2,7 +2,7 @@
 .order{padding:32px 0 70px}
 .order-wrap{width:min(100% - 40px,1240px);margin:auto}
 .order-head{max-width:720px;margin-bottom:30px}
-.order-head h1{margin:12px 0 8px;font-size:clamp(28px,3.4vw,42px);line-height:1.35;font-weight:850;color:#f4f8ff}
+.order-head h1{margin:12px 0 8px;font-size:clamp(28px,3.4vw,42px);line-height:1.35;font-weight:700;color:#f4f8ff}
 .order-head p{margin:0;color:#b5c0d0;font-size:16px;line-height:1.9}
 
 .order-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
@@ -23,13 +23,13 @@
 .order-packages label.selected{border-color:#5ad7ff;background:#0f111e;box-shadow:0 0 0 3px #5ad7ff22}
 /* The radio covers the whole card, so the full card is its hit area. */
 .order-packages input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.order-packages strong{font-size:17px;color:#f4f8ff}
+.order-packages strong{font-size:18px;color:#f4f8ff}
 .order-packages p{margin:0;font-size:14px;line-height:1.85;color:#a6b4c6}
 .order-tag{align-self:flex-start;padding:2px 10px;border-radius:999px;background:#5ad7ff26;color:#5ad7ff;font-size:12px;font-weight:700}
 .order-check{position:absolute;top:16px;left:16px;color:#1f223b}
 .order-packages .selected .order-check{color:#5ad7ff}
 .order-packages label:focus-within{outline:3px solid #5ad7ff;outline-offset:2px}
-.order-field-label{font-size:15px;font-weight:800;color:#e8ebf0}
+.order-field-label{font-size:15px;font-weight:700;color:#e8ebf0}
 .order-field-label small{font-weight:400;color:#6f84a3;font-size:12px;margin-inline-start:6px}
 .order-chips{display:flex;flex-wrap:wrap;gap:8px}
 .order-chips button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 15px;border:1px solid #1f223b;border-radius:999px;background:#0a0b14;color:#b4e6fd;font-size:14px;font-weight:600}
@@ -42,7 +42,7 @@
 .order-field em{font-style:normal;color:#b794ff;font-size:13px}
 .order-field textarea::placeholder{color:#4f617b}
 
-.order-primary,.order-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:800}
+.order-primary,.order-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:700}
 .order-primary{border:0;background:#5ad7ff;color:#0d0e1a}
 .order-ghost{border:1px solid #1f223b;background:none;color:#b4e6fd}
 .order-ghost:hover{border-color:#495b73}
@@ -62,7 +62,7 @@
   .order-wrap{width:calc(100% - 32px)}
   .order-swatch{min-height:110px}
   .order-actions>*{flex:1 1 100%}
-  .order-head h1{font-size:25px}
+  .order-head h1{font-size:24px}
   .order-packages p{line-height:1.8}
   .order-packages label{padding:14px 16px}
   .order-form{padding:16px}

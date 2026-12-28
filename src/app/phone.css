@@ -33,17 +33,17 @@
   /* Contact: even buttons instead of a loose row of words. */
   html .studio-home .v2-contact.v2-contact-slim{padding-bottom:32px}
   html .studio-home .v2-contact-slim .v2-contact-info{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
-  html .studio-home .v2-contact-slim .v2-contact-info a{justify-content:center;gap:8px;min-height:46px;border:1px solid var(--ct-line);border-radius:var(--r-sm);font-size:13.5px}
+  html .studio-home .v2-contact-slim .v2-contact-info a{justify-content:center;gap:8px;min-height:46px;border:1px solid var(--ct-line);border-radius:var(--r-sm);font-size:14px}
   html .studio-home .v2-contact-slim .v2-contact-info a:first-child{grid-column:1/-1}
 
   /* Sample sites: small tiles, two in a row. The picture opens the sample; the second button is for trying your own name. */
   .dg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .dg-card{border-radius:12px}
   .dg-text{padding:10px 10px 12px}
-  html .studio-home .dg-text h3{font-size:15.5px}
+  html .studio-home .dg-text h3{font-size:16px}
   html .studio-home .dg-text p{display:none}
   .dg-actions{flex-direction:column;gap:6px;padding-top:8px}
-  .dg-actions a{flex:none;width:100%;min-height:44px;padding:0 6px;font-size:13.5px}
+  .dg-actions a{flex:none;width:100%;min-height:44px;padding:0 6px;font-size:14px}
   .dg-more{margin-top:14px}
 
   /* Projects lead straight to the case study; the order button is in the bottom menu. */
@@ -54,7 +54,7 @@
   html .studio-home .capabilities-grid{gap:8px!important}
   html .studio-home .capability-card{position:relative;padding:14px 16px!important}
   html .studio-home .capability-card .capability-card-top{display:none!important}
-  html .studio-home .capability-card h3{margin:0!important;padding-inline-end:36px;font-size:16.5px!important;line-height:1.6!important}
+  html .studio-home .capability-card h3{margin:0!important;padding-inline-end:36px;font-size:16px!important;line-height:1.6!important}
   html .studio-home .capability-card:not(.is-open) p{display:none!important}
   html .studio-home .cap-card-more{position:absolute;inset:0 0 auto;width:100%;min-height:54px;margin:0;padding:0 16px;justify-content:flex-end;font-size:0;background:transparent!important}
   html .studio-home .cap-card-more span{font-size:22px}
@@ -64,7 +64,7 @@
   html .studio-home .v2-package{gap:6px;padding:16px!important}
   html .studio-home .v2-package-n{position:absolute;inset-block-start:16px;inset-inline-end:16px;min-height:0;font-size:0}
   html .studio-home .v2-package{position:relative}
-  html .studio-home .v2-package h3{font-size:19px!important;margin:0!important}
+  html .studio-home .v2-package h3{font-size:18px!important;margin:0!important}
   html .studio-home .v2-package-featured h3{padding-inline-end:108px}
   html .studio-home .v2-package-price{margin:0!important}
   html .studio-home .v2-package-price strong{font-size:22px!important}
@@ -96,13 +96,13 @@
   html .studio-home .real-project-card>p{display:block;overflow:visible}
   .rp-rest{display:none}.rp-first-stop{display:inline}
   html .studio-home .real-project-card :is(li,.real-project-live){font-size:13px}
-  html .studio-home :is(.v2-all-demos,.capabilities-cta){min-height:44px;font-size:14.5px}
+  html .studio-home :is(.v2-all-demos,.capabilities-cta){min-height:44px;font-size:15px}
   html .studio-home .v2-cur-toggle button{min-height:44px}
   html .studio-home :is(.v2-packages-calc a,.v2-footer .v2-wrap>a){min-height:44px}
   /* Guides per business: chips, as on the price page, instead of a loose cloud of underlined words. */
   html .studio-home .v2-business-links{gap:8px}
   html .studio-home .v2-business-links>span{flex-basis:100%;margin-bottom:2px}
-  html .studio-home .v2-business-links a{min-height:44px;padding:0 14px;border:1px solid var(--ct-line);border-radius:10px;background:var(--ct-panel);color:var(--ct-text);font-size:14.5px;text-decoration:none}
+  html .studio-home .v2-business-links a{min-height:44px;padding:0 14px;border:1px solid var(--ct-line);border-radius:10px;background:var(--ct-panel);color:var(--ct-text);font-size:15px;text-decoration:none}
 }
 /* One outline shape for second buttons. */
 html .studio-home .v2-hero .v2-ghost{min-height:52px;padding:0 20px;border:1px solid var(--ct-line);border-radius:12px;background:color-mix(in srgb,var(--ct-panel) 60%,transparent)}
