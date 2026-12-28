@@ -25,12 +25,13 @@ const jsonLd = graph(
 
 /**
  * The builder reads its settings from the URL, so it renders only in the browser.
- * The fallback is the static HTML: the first step with real links, so the page has content without JavaScript.
+ * The static HTML is the gate with the first step and its real links, so the page has content without JavaScript;
+ * where the gate is off, this fallback takes that place.
  */
 function DemoIntro() {
   return <StudioFrame step="pick" busy><section className="studio-page"><PickIntro /><TemplateGrid /></section></StudioFrame>;
 }
 
 export default function DemoPage() {
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /><Suspense fallback={<DemoIntro />}><DemoGate><DemoBuilder /></DemoGate></Suspense></>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /><DemoGate><Suspense fallback={<DemoIntro />}><DemoBuilder /></Suspense></DemoGate></>;
 }

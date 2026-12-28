@@ -4,10 +4,11 @@ import { useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode }
 import { Check, LogIn, UserPlus } from "lucide-react";
 import { getBackend } from "@/lib/panel/backend";
 import { demoGateEnabled, demoSignupHref, hasDemoSession } from "@/lib/demoAccess";
+import Pic from "../../Pic";
 import PlayStage from "../../PlayStage";
 import SignupPrompt from "../../SignupPrompt";
 import { ACCOUNT_READY, askAccount } from "@/lib/askAccount";
-import { demoBySlug, demos } from "@/lib/demos";
+import { demoBySlug, demos, lookShot } from "@/lib/demos";
 import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
 import "./studio.css";
 import "./demo-gate.css";
@@ -63,7 +64,12 @@ function DemoTeaser({ checking }: { checking: boolean }) {
       <h1>سایت {chosen.name}</h1>
       <p>{chosen.does}</p>
     </header>
-    <PlayStage only={chosen.slug} />
+    <ul className="lock-looks" aria-label="سه طراحی این سایت">
+      {chosen.looks.map((l, i) => <li key={l.name}><a href={signup} onClick={ask}>
+        <span className="look-shot"><Pic src={lookShot(chosen.slug, i + 1, true)} alt="" width={390} height={700} /></span>
+        <strong>{l.name}</strong>
+      </a></li>)}
+    </ul>
     {!checking && <div className="demo-lock-card">
       <h2>برای باز کردنش رایگان ثبت‌نام کن</h2>
       <p>کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.</p>
@@ -75,6 +81,7 @@ function DemoTeaser({ checking }: { checking: boolean }) {
       <a href={signup} onClick={ask} className="studio-main"><UserPlus size={18} aria-hidden="true" /> ثبت‌نام رایگان</a>
       <a href={login} onClick={ask} className="studio-alt"><LogIn size={18} aria-hidden="true" /> حساب دارم</a>
     </div>}
+    <PlayStage only={chosen.slug} />
     {!checking && <SignupPrompt wanted={wanted} />}
     <a href="/demo/" className="studio-textlink">دیدن نمونه‌های دیگر</a>
   </section></StudioFrame>;
