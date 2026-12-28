@@ -16,3 +16,6 @@
 .lock-looks a:focus-visible{outline:3px solid var(--ct-lime);outline-offset:4px;border-radius:14px}
 .demo-lock-card+*{margin-top:18px}
 @media(hover:hover){.lock-looks a:hover img{transform:scale(1.04)}}
+/* /demo/?business=…: the general list is not shown for a moment first (theme.ts sets the mark, DemoGate.tsx removes it). */
+html[data-chosen] .studio-page{visibility:hidden}
+@media(min-width:900px){.demo-lock{max-width:1080px}.demo-lock>:not(.ps){max-width:640px;margin-inline:auto}}

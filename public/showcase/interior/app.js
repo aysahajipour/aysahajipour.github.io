@@ -614,7 +614,7 @@
       { t: "دیوار", list: [["plaster", "گچ زیتونی", 2], ["tile", "کاشی سفالی", 3], ["linen", "پارچه‌ی کتان", 1], ["micro", "میکروسمنت", 0]] },
       { t: "جزئیات", list: [["brass", "برنج مات", 3], ["rattan", "حصیر", 2], ["linen", "کتان طبیعی", 1], ["walnut", "گردو", 3]] },
     ];
-    const MOOD = [["ساده و خنک", "برای خانه‌ای کم‌وسیله و پر از نور", "minimal"], ["روشن و آرام", "برای خانه‌ی کوچک یا کم‌نور", "earth"], ["گرم و خانگی", "برای نشیمنی که همه در آن جمع می‌شوند", "classic"], ["پررنگ و اصیل", "برای کسی که خانه‌ی ایرانی را دوست دارد", "persian"]];
+    const MOOD = [["ساده و خنک", "برای خانه‌ای کم‌وسیله و پر از نور", "interior-3"], ["روشن و آرام", "برای خانه‌ی کوچک یا کم‌نور", "interior-hero"], ["گرم و خانگی", "برای نشیمنی که همه در آن جمع می‌شوند", "interior-2"], ["پررنگ و اصیل", "برای کسی که خانه‌ی ایرانی را دوست دارد", "interior-hero"]];
     const wrap = el("div", "mix-tiles"), out = el("div", "mix-out"), at = [0, 0, 0]; out.setAttribute("aria-live", "polite");
     const tiles = SET.map((s, i) => {
       const b = el("button", "mix-tile"); b.type = "button"; b.addEventListener("click", () => { clearInterval(tour); turn(i, at[i] + 1); });
@@ -628,8 +628,8 @@
       say();
     }
     function say() {
-      const mean = Math.round(SET.reduce((a, s, i) => a + s.list[at[i]][2], 0) / 3), [name, why, toon] = MOOD[mean], list = SET.map((s, i) => s.list[at[i]][1]).join("، ");
-      out.innerHTML = `<img src="../../toons/play/interior/${toon}.webp" width="400" height="300" alt=""><p><strong>${name}</strong>${why}</p>`;
+      const mean = Math.round(SET.reduce((a, s, i) => a + s.list[at[i]][2], 0) / 3), [name, why, shot] = MOOD[mean], list = SET.map((s, i) => s.list[at[i]][1]).join("، ");
+      out.innerHTML = `<img src="../../demos/photo/${shot}-800.webp" width="800" height="600" alt=""><p><strong>${name}</strong>${why}</p>`;
       const go = el("a", "btn btn-primary", "با همین سه نمونه وقت بگیر"), mix = el("button", "btn btn-line", "قاطی کن"); go.href = "#consult"; mix.type = "button";
       mix.addEventListener("click", () => { clearInterval(tour); SET.forEach((s, i) => setTimeout(() => turn(i, at[i] + 1 + Math.floor(Math.random() * (s.list.length - 1))), calm ? 0 : i * 130)); });
       out.append(go, mix); attachments.mix = "نمونه‌ها: " + list; renderAttachments();

@@ -41,6 +41,9 @@ export default function DemoGate({ children }: { children: ReactNode }) {
     return () => { off(); window.removeEventListener(ACCOUNT_READY, onReady); };
   }, []);
 
+  // The right page is in place now: lift the cover that the script in the head put on (theme.ts).
+  useEffect(() => { delete document.documentElement.dataset.chosen; }, []);
+
   if (state === "open") return <>{children}</>;
   return <DemoTeaser checking={state === "checking"} />;
 }
@@ -49,7 +52,7 @@ export default function DemoGate({ children }: { children: ReactNode }) {
 function DemoTeaser({ checking }: { checking: boolean }) {
   const [here, setHere] = useState("/demo/");
   const [chosen, setChosen] = useState<(typeof demos)[number] | undefined>();
-  useEffect(() => {
+  useLayoutEffect(() => {
     setHere(window.location.pathname + window.location.search);
     setChosen(demoBySlug(new URLSearchParams(window.location.search).get("business") ?? ""));
   }, []);
@@ -70,7 +73,7 @@ function DemoTeaser({ checking }: { checking: boolean }) {
         <strong>{l.name}</strong>
       </a></li>)}
     </ul>
-    {!checking && <div className="demo-lock-card">
+    <div className="demo-lock-card" inert={checking} style={checking ? { visibility: "hidden" } : undefined}>
       <h2>برای باز کردنش رایگان ثبت‌نام کن</h2>
       <p>کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.</p>
       <ul>
@@ -80,7 +83,7 @@ function DemoTeaser({ checking }: { checking: boolean }) {
       </ul>
       <a href={signup} onClick={ask} className="studio-main"><UserPlus size={18} aria-hidden="true" /> ثبت‌نام رایگان</a>
       <a href={login} onClick={ask} className="studio-alt"><LogIn size={18} aria-hidden="true" /> حساب دارم</a>
-    </div>}
+    </div>
     <PlayStage only={chosen.slug} />
     {!checking && <SignupPrompt wanted={wanted} />}
     <a href="/demo/" className="studio-textlink">دیدن نمونه‌های دیگر</a>

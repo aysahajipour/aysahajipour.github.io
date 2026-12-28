@@ -1,5 +1,7 @@
 -- Security and reliability update, 2026-12-27.
--- Run once in Supabase: SQL Editor → New query → paste → Run. Safe to run again; it deletes no orders, users or designs.
+-- Run once in Supabase: SQL Editor → New query → paste → Run. It deletes no orders, users or designs.
+-- After supabase/2026-12-27b-phone-login-limit.sql do not run this one again: it would bring back email_for_phone_login
+-- without the limit per visitor.
 -- For a database that already has leads.sql, phone-login-and-designs.sql and visit-stats.sql. Those files contain the
 -- same changes, so a new database does not need this one.
 

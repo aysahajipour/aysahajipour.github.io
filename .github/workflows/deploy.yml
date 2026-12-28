@@ -44,10 +44,12 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_PlpcrslLbA-Um3dulTHo0w_lEd7UyKv' }}
           # Server-side demo lock (scripts/seal-demos.mjs): uploads the demos to the private Storage bucket
           # "demos" and publishes only a loader. A repository *secret*, used only during this step and
-          # never written into the site. Without it the demos keep the front-end sign-up gate.
+          # never written into the site. Without it the release stops here.
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       # A broken build stops here and the live site stays as it was.
       - run: npm run smoke
+        env:
+          SEALED: 'true'
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: out

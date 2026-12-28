@@ -112,7 +112,10 @@ export default function DemoBuilder() {
   }
   // Keep the address bar in step with the settings, so a reload or a shared link shows the same design.
   const settingsKey = JSON.stringify([business, name, look]);
+  // Nothing picked yet: "clinic" is only where the builder starts, not a choice to write down or save.
+  const unpicked = step === "pick" && !params.get("business");
   useEffect(() => {
+    if (unpicked) return;
     const id = window.setTimeout(() => {
       const url = settingsUrl();
       url.hash = window.location.hash;
@@ -120,7 +123,7 @@ export default function DemoBuilder() {
     }, 400);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settingsKey]);
+  }, [settingsKey, unpicked]);
   const [orderLink, setOrderLink] = useState("");
   useEffect(() => { setOrderLink(settingsUrl().toString()); }, [settingsKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // Signed-in users: keep this design in their account (one per business type), so it is never lost
@@ -130,6 +133,7 @@ export default function DemoBuilder() {
   const openedWith = useRef(settingsKey);
   const edited = useRef(false);
   useEffect(() => {
+    if (unpicked) { firstSave.current = false; return; }
     if (firstSave.current && !window.location.search) { firstSave.current = false; return; }
     firstSave.current = false;
     if (settingsKey !== openedWith.current) edited.current = true;
@@ -150,7 +154,7 @@ export default function DemoBuilder() {
     }, 1500);
     return () => { cancelled = true; window.clearTimeout(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settingsKey]);
+  }, [settingsKey, unpicked]);
 
   return <StudioFrame step={step} onStep={go}>
     {step === "pick" && <section className="studio-page">

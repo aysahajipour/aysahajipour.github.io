@@ -42,7 +42,7 @@ ul,ol{padding:0;list-style:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none;pointer-events:none}
-.demo-mark{position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat;background-size:360px 200px;opacity:.08}
+.demo-mark{position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat;background-size:360px 200px;opacity:.045}
 .demo-badge{position:fixed;bottom:12px;inset-inline:12px auto;z-index:85;pointer-events:none;padding:4px 10px;border-radius:999px;background:#0d0e1acc;color:#fff;font:600 12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;direction:ltr;opacity:.85;box-shadow:0 2px 8px #0003}
 @media (max-width:520px){.demo-badge{bottom:8px;inset-inline:8px auto;padding:2px 8px}.demo-badge span{display:none}}
 .demo-shield{position:fixed;inset:0;z-index:95;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#0d0e1acc;color:#f1f7ff;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}

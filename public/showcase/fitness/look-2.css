@@ -19,3 +19,4 @@ body { background: #fff; }
 .section--coral .section-lead { color: #14170f; } .calc__label { color: #dcf78e; }
 .quiz, .section--dark { background: #14170f; } .section--tint { background: #f1f5e4; }
 .quiz__box { background: #2b3022; } .calc__result { background: #14170f; } .section--dark .section-lead { color: #d5dbc6; } .route__thumb { background: #c9f24a; }
+.timer__art { object-fit: cover; border-radius: 50%; }
