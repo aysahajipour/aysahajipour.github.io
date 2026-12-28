@@ -22,7 +22,7 @@
         name: "سینی انار و گردو",
         desc: "دانه‌ی انار ساوه، گردوی تازه‌ی تویسرکان، گلپر و نمک دریا؛ پیش‌درآمد سفره برای دو نفر.",
         price: 265000,
-        img: "restaurant-3.webp", pos: "8% 88%", zoom: 2.4,
+        img: "restaurant-pomegranate.webp", pos: "45% 50%", zoom: 1,
         tags: ["veg"]
       },
       dishes: [
@@ -42,7 +42,7 @@
         name: "چلوکباب ترنج",
         desc: "یک سیخ کوبیده و یک سیخ برگ روی زغال بلوط، پلوی زعفرانی با زرشک، گوجه‌ی کبابی و ریحان تازه.",
         price: 920000,
-        img: "restaurant-hero.webp", pos: "36% 70%", zoom: 1.9,
+        img: "restaurant-kebab.webp", pos: "55% 55%", zoom: 1,
         tags: ["chef"]
       },
       dishes: [
@@ -63,7 +63,7 @@
         name: "انار دون‌شده با گلاب",
         desc: "انار ترش و شیرین، چند قطره گلاب قمصر، گلپر و پودر پسته؛ سبک و خنک، بعد از کباب.",
         price: 155000,
-        img: "restaurant-3.webp", pos: "6% 6%", zoom: 2.6,
+        img: "restaurant-dessert.webp", pos: "55% 50%", zoom: 1,
         tags: ["veg"]
       },
       dishes: [
@@ -82,7 +82,7 @@
         name: "چای ذغالی ترنج",
         desc: "چای لاهیجان دم‌کشیده در سماور مسی کنار زغال، با نبات زعفرانی و یک تکه‌ی گز.",
         price: 85000,
-        img: "restaurant-hero.webp", pos: "8% 50%", zoom: 2.4,
+        img: "restaurant-tea.webp", pos: "55% 60%", zoom: 1,
         tags: []
       },
       dishes: [

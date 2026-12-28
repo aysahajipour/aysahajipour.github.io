@@ -43,14 +43,6 @@
       desc: "بررسی لبخند، طرح پیشنهادی و برآورد هزینه پیش از هر اقدام." },
   ];
 
-  /* Portrait palettes for the illustrated doctor avatars. */
-  const LOOKS = {
-    "d-rahimi": { kind: "f", skin: "#f1c9a8", skinShade: "#dca587", cover: "#efe5d3", coverShade: "#d4c6ad", hair: "#4a2f22", shirt: "#7f9f86", bg1: "#e3ece2", bg2: "#bcd3c2" },
-    "d-karimi": { kind: "m", skin: "#e2b08e", skinShade: "#c48d6c", hair: "#2b211c", beard: true, shirt: "#5d86a6", bg1: "#e4ecf1", bg2: "#b8ccd9" },
-    "d-sadeghi": { kind: "f", skin: "#f3d0b4", skinShade: "#ddae8f", cover: "#c98e80", coverShade: "#a9695b", hair: "#3a2419", shirt: "#3f7d78", bg1: "#f7e6dc", bg2: "#efc6b3" },
-    "d-moradi": { kind: "m", skin: "#eec19f", skinShade: "#d29d7c", hair: "#5a3a28", glasses: true, shirt: "#9cb89f", bg1: "#f3ecdc", bg2: "#dcd0b4" },
-  };
-
   const DOCTORS = [
     { id: "d-rahimi", name: "دکتر مریم رحیمی", role: "پزشک داخلی",
       bio: "فارغ‌التحصیل پزشکی عمومی و دوره‌ی تخصصی داخلی؛ علاقه‌مند به پیگیری بیماری‌های مزمن.",
@@ -270,7 +262,7 @@
         row.style.setProperty("--n", n);
         const face = el("span", "quick-face");
         face.setAttribute("aria-hidden", "true");
-        face.innerHTML = portraitSVG(d.id, "q");
+        face.append(portrait(d.id));
         const who = el("div", "quick-who");
         who.append(el("strong", null, d.name), el("small", null, d.role));
         const times = el("div", "quick-times");
@@ -317,57 +309,15 @@
     return null;
   }
 
-  // Illustrated portrait, drawn in the same soft flat-painted style as the clinic artwork.
-  function portraitSVG(id, mark = "p") {
-    const c = LOOKS[id];
-    const u = id.replace("d-", mark);
-    const eyes = `
-      <path d="M41.6 49.6q3-2.2 6 0M52.4 49.6q3-2.2 6 0" fill="none" stroke="${c.hair}" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
-      <ellipse cx="44.8" cy="54.2" rx="1.6" ry="2" fill="#2a1d17"/><ellipse cx="55.2" cy="54.2" rx="1.6" ry="2" fill="#2a1d17"/>
-      <circle cx="45.3" cy="53.5" r=".5" fill="#fff"/><circle cx="55.7" cy="53.5" r=".5" fill="#fff"/>
-      <path d="M50 56.5q-1.6 4.2.9 4.8" fill="none" stroke="${c.skinShade}" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M45.6 64.2q4.4 3.4 8.8 0" fill="none" stroke="#a24d3c" stroke-width="1.5" stroke-linecap="round"/>
-      <ellipse cx="41.5" cy="60.5" rx="3.2" ry="2" fill="#e8907b" opacity=".32"/><ellipse cx="58.5" cy="60.5" rx="3.2" ry="2" fill="#e8907b" opacity=".32"/>`;
-    const glasses = c.glasses ? `<g fill="none" stroke="#3b3a36" stroke-width="1.2"><rect x="39.6" y="50.4" width="10" height="7.6" rx="3.4"/><rect x="50.4" y="50.4" width="10" height="7.6" rx="3.4"/><path d="M49.6 53.4h.8"/></g>` : "";
-    const coat = `
-      <path d="M8 124c2-20 12-33 28-37l14 8 14-8c16 4 26 17 28 37z" fill="url(#${u}-coat)"/>
-      <path d="M36 87l14 22 14-22-6-2-8 8-8-8z" fill="${c.shirt}"/>
-      <path d="M36 87l8 34-12-8 2-14-8-6zM64 87l-8 34 12-8-2-14 8-6z" fill="#fff" opacity=".9"/>
-      <path d="M40 90c-4 10-2 20 6 22M60 90c4 10 2 20-6 22" fill="none" stroke="#28504c" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="46" cy="113" r="3" fill="url(#${u}-steel)" stroke="#28504c" stroke-width="1"/>`;
-    let head;
-    if (c.kind === "f") {
-      head = `
-        <path d="M50 26c-15 0-21 12-21 25 0 9-4 17-11 25 8 8 20 12 32 12s24-4 32-12c-7-8-11-16-11-25 0-13-6-25-21-25z" fill="url(#${u}-cover)"/>
-        <ellipse cx="50" cy="56" rx="13.2" ry="16" fill="url(#${u}-skin)"/>
-        <path d="M37 50c2-9 8-13 13-13s11 4 13 13c-3-5-8-8-13-8s-10 3-13 8z" fill="${c.hair}"/>
-        <path d="M36 52c0-12 6-20 14-20s14 8 14 20" fill="none" stroke="${c.coverShade}" stroke-width="2.4" opacity=".7"/>
-        <path d="M22 78c8 7 18 10 28 10s20-3 28-10" fill="none" stroke="${c.coverShade}" stroke-width="2" opacity=".55"/>`;
-    } else {
-      head = `
-        <path d="M44 66h12v16q-6 5-12 0z" fill="${c.skinShade}"/>
-        <ellipse cx="35.6" cy="56" rx="2.6" ry="4" fill="${c.skinShade}"/><ellipse cx="64.4" cy="56" rx="2.6" ry="4" fill="${c.skinShade}"/>
-        <ellipse cx="50" cy="54" rx="14" ry="17" fill="url(#${u}-skin)"/>
-        ${c.beard ? `<path d="M36.5 56c.5 12 6.5 17.5 13.5 17.5S63 68 63.5 56c-2 6-3.5 7-6.5 7.4-2.4-1.6-4.6-2-7-2s-4.6.4-7 2c-3-.4-4.5-1.4-6.5-7.4z" fill="${c.hair}" opacity=".85"/>` : ""}
-        <path d="M35.5 52c-1.5-13 5-20 14.5-20 9 0 16 6 14.5 20-1.6-6-3.5-9.5-6-11-4 2.4-10 3.2-17 1.2-3 1.6-5 4.8-6 9.8z" fill="${c.hair}"/>`;
-    }
-    return `<svg viewBox="18 24 64 80" width="320" height="400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="${u}-bg" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c.bg1}"/><stop offset="1" stop-color="${c.bg2}"/></radialGradient>
-        <linearGradient id="${u}-coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6e2"/></linearGradient>
-        <radialGradient id="${u}-skin" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="${c.skin}"/><stop offset=".75" stop-color="${c.skin}"/><stop offset="1" stop-color="${c.skinShade}"/></radialGradient>
-        <linearGradient id="${u}-cover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.cover || c.hair}"/><stop offset="1" stop-color="${c.coverShade || c.hair}"/></linearGradient>
-        <linearGradient id="${u}-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f5"/><stop offset="1" stop-color="#9fb0ab"/></linearGradient>
-      </defs>
-      <rect width="100" height="120" fill="url(#${u}-bg)"/>
-      <path d="M66 20h20v56H66z" fill="#fff" opacity=".22"/>
-      <path d="M70 20v56M66 46h20" stroke="#fff" stroke-width="1.2" opacity=".35"/>
-      <ellipse cx="50" cy="104" rx="42" ry="10" fill="#0b3a38" opacity=".08"/>
-      ${coat}
-      ${head}
-      ${eyes}
-      ${glasses}
-    </svg>`;
+  function portrait(id) {
+    const img = el("img");
+    img.src = "../../demos/photo/clinic-" + id.replace("d-", "") + ".webp";
+    img.alt = "";
+    img.width = 600;
+    img.height = 750;
+    img.loading = "lazy";
+    img.decoding = "async";
+    return img;
   }
 
   function renderDoctors() {
@@ -377,7 +327,7 @@
         const card = el("li", "doctor-card");
         const photo = el("div", "doctor-photo");
         photo.setAttribute("aria-hidden", "true");
-        photo.innerHTML = portraitSVG(d.id);
+        photo.append(portrait(d.id));
         const titles = el("div", "doctor-titles");
         titles.append(el("h3", null, d.name), el("p", "doctor-role", d.role));
         photo.append(titles);
