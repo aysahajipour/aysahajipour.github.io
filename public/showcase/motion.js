@@ -230,7 +230,7 @@
         } else if (kind === "signs") {
           t.y -= (12 + 24 * n) * s;
           ctx.save(); ctx.translate(x + Math.sin(t.age + t.turn) * 14, y); ctx.rotate(Math.sin(t.age * 0.8 + t.turn) * 0.3);
-          ctx.font = `800 ${Math.round(16 + 24 * n)}px Vazirmatn, sans-serif`; ctx.fillStyle = `rgba(${tint},${0.12 + 0.26 * n})`; ctx.fillText(t.sign, 0, 0); ctx.restore();
+          ctx.font = `800 ${Math.round(16 + 24 * n)}px Estedad, sans-serif`; ctx.fillStyle = `rgba(${tint},${0.12 + 0.26 * n})`; ctx.fillText(t.sign, 0, 0); ctx.restore();
         } else if (kind === "speed") {
           t.x -= (500 + 900 * n) * s; const len = 70 + 190 * n, g = ctx.createLinearGradient(x, 0, x + len, 0);
           g.addColorStop(0, `rgba(${tint},${0.5 * n})`); g.addColorStop(1, `rgba(${tint},0)`);

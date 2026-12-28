@@ -20,8 +20,8 @@
   --danger: #a4361f;
   --focus: #1f6a70;
 
-  --font-display: "Lalezar", "Vazirmatn", Tahoma, sans-serif;
-  --font-body: "Vazirmatn", Tahoma, sans-serif;
+  --font-display: "Lalezar", "Estedad", Tahoma, sans-serif;
+  --font-body: "Estedad", Tahoma, sans-serif;
 
   --gutter: clamp(16px, 4vw, 32px);
   --section-y: clamp(72px, 8vw, 120px);

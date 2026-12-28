@@ -1,5 +1,5 @@
 /* Look 2, پنج در: five doors of coloured glass, a room behind each; white plaster, glass red, turquoise, saffron. */
-:root { --sand: #fff; --sand-deep: #dff3f1; --paper: #fff; --ink: #2a0f14; --ink-soft: #69474d; --clay: #d3231f; --clay-dark: #a81713; --teal: #087c78; --dusk: #2a0f14; --dusk-soft: #4a1f27; --line: #ecd8d3; --focus: #2a0f14; --font-display: "Lalezar", "Vazirmatn", sans-serif; --radius: 26px; --radius-lg: 40px; }
+:root { --sand: #fff; --sand-deep: #dff3f1; --paper: #fff; --ink: #2a0f14; --ink-soft: #69474d; --clay: #d3231f; --clay-dark: #a81713; --teal: #087c78; --dusk: #2a0f14; --dusk-soft: #4a1f27; --line: #ecd8d3; --focus: #2a0f14; --font-display: "Lalezar", "Estedad", sans-serif; --radius: 26px; --radius-lg: 40px; }
 body { background: #fff; }
 .btn { border-radius: 16px; } .btn-primary { background: #d3231f; color: #fff; } .btn-primary:hover { background: #2a0f14; }
 .site-header { background: #14a39d; color: #04201f; } .brand-name { font-weight: 400; }

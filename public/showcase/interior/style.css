@@ -22,8 +22,8 @@
   --error: #a6331b;
   --focus: var(--terra);
 
-  --font-body: "Vazirmatn", Tahoma, system-ui, sans-serif;
-  --font-accent: "Markazi Text", "Vazirmatn", Georgia, serif;
+  --font-body: "Estedad", Tahoma, system-ui, sans-serif;
+  --font-accent: "Markazi Text", "Estedad", Georgia, serif;
   --fs-small: 0.875rem;
   --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
   --fs-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.875rem);

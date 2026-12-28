@@ -1,5 +1,5 @@
 /* Look 1, اتاق من: the opening is a room to paint; the page keeps a cool white with pine and pumpkin. */
-:root { --bone: #eff4f0; --paper: #f7faf8; --linen: #e3ece5; --sand: #cddbd1; --oak: #8fb39b; --oak-deep: #2c5a48; --terra: #c94d14; --terra-deep: #b04210; --terra-soft: #f6cdb7; --olive: #2c5a48; --olive-deep: #1c3f33; --olive-soft: #d3e3d8; --ink: #14291f; --ink-soft: #46594f; --ink-mute: #58695f; --focus: #c94d14; --font-accent: "Vazirmatn", Tahoma, sans-serif; --radius: 22px; --radius-lg: 30px; --foot-mark: #ff9b66; }
+:root { --bone: #eff4f0; --paper: #f7faf8; --linen: #e3ece5; --sand: #cddbd1; --oak: #8fb39b; --oak-deep: #2c5a48; --terra: #c94d14; --terra-deep: #b04210; --terra-soft: #f6cdb7; --olive: #2c5a48; --olive-deep: #1c3f33; --olive-soft: #d3e3d8; --ink: #14291f; --ink-soft: #46594f; --ink-mute: #58695f; --focus: #c94d14; --font-accent: "Estedad", Tahoma, sans-serif; --radius: 22px; --radius-lg: 30px; --foot-mark: #ff9b66; }
 body { background: var(--paper); } .site-header { background: #f7faf8; }
 .section-title { font-size: clamp(1.9rem, 1.1rem + 2.8vw, 3.7rem); font-weight: 800; line-height: 1.36; letter-spacing: -.015em; }
 .hero { --wall: #a9c3ae; background: color-mix(in srgb, var(--wall) 46%, #fff); transition: background 1s; } .hero.is-night { background: #2a2130; color: #fff; }

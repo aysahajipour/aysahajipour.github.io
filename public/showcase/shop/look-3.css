@@ -1,5 +1,5 @@
 /* Look 3, مجله: a beauty magazine. Full-page photograph, a book face, products in uneven columns. */
-:root { --stone: #f4f1f2; --paper: #fff; --bark: #1c1518; --water: #7d2a45; --focus: #7d2a45; --line: #dcd2d6; --line-strong: #a8979d; --muted: #63545a; --font-display: "Noto Naskh Arabic", "Vazirmatn", serif; --r-pill: 0px; --r: 0px; --r-lg: 0px; --r-sm: 0px; }
+:root { --stone: #f4f1f2; --paper: #fff; --bark: #1c1518; --water: #7d2a45; --focus: #7d2a45; --line: #dcd2d6; --line-strong: #a8979d; --muted: #63545a; --font-display: "Noto Naskh Arabic", "Estedad", serif; --r-pill: 0px; --r: 0px; --r-lg: 0px; --r-sm: 0px; }
 body { background: #f4f1f2; }
 .section-title { font-size: clamp(2.2rem, 1.2rem + 4.4vw, 5.4rem); font-weight: 600; line-height: 1.5; }
 .site-header { position: absolute; top: 44px; inset-inline: 0; z-index: 80; color: #1c1518; }

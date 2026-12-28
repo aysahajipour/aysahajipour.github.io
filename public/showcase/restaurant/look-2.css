@@ -1,5 +1,5 @@
 /* Look 2, دور سفره: turquoise cloth, painted dishes and a round table that turns. */
-:root { --wine-950: #04484a; --wine-900: #065356; --wine-800: #075c5f; --wine-700: #0a6a6c; --wine-600: #0e7c7d; --wine-500: #d8372a; --saffron: #ffcf3d; --saffron-hi: #ffdd72; --copper: #ffcf3d; --tone: #d8372a; --on-tone: #fff; --ink: #08383a; --font-display: "Lalezar", "Vazirmatn", sans-serif; --muted: #a9d6d3; }
+:root { --wine-950: #04484a; --wine-900: #065356; --wine-800: #075c5f; --wine-700: #0a6a6c; --wine-600: #0e7c7d; --wine-500: #d8372a; --saffron: #ffcf3d; --saffron-hi: #ffdd72; --copper: #ffcf3d; --tone: #d8372a; --on-tone: #fff; --ink: #08383a; --font-display: "Lalezar", "Estedad", sans-serif; --muted: #a9d6d3; }
 body { background: #fffef9; color: #08383a; }
 .brand { color: #d8372a; font-size: 2.3rem; line-height: 1.2; }
 .site-header { background: #14a79d; color: #04302f; }

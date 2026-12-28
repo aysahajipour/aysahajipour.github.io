@@ -1,5 +1,5 @@
 /* پویش: language school. Petrol teal, mustard, coral on off-white notebook paper.
-   Identity: heavy Vazirmatn headings, Lalezar numerals and stickers, ink outlines with hard offset shadows. */
+   Identity: heavy Estedad headings, Lalezar numerals and stickers, ink outlines with hard offset shadows. */
 
 :root {
   --teal-900: #0b3a45;
@@ -24,8 +24,8 @@
   --error: #b9432f;
   --focus: #0f5563;
 
-  --font-body: "Vazirmatn", Tahoma, system-ui, sans-serif;
-  --font-accent: "Lalezar", "Vazirmatn", Tahoma, sans-serif;
+  --font-body: "Estedad", Tahoma, system-ui, sans-serif;
+  --font-accent: "Lalezar", "Estedad", Tahoma, sans-serif;
 
   --fs-h1: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
   --fs-h2: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);

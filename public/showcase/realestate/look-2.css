@@ -1,5 +1,5 @@
 /* Look 2, نقشه‌ی شهر: the opening is a map with prices on it; cobalt, sky and sunflower. */
-:root { --blue: #1746d1; --ink: #101a3c; --slate: #1746d1; --slate-deep: #101a3c; --slate-night: #101a3c; --stone: #fff; --paper: #fff; --card: #fff; --line: #d9e2f7; --line-strong: #a9bce8; --muted: #4a5679; --amber: #1746d1; --amber-soft: #dce7ff; --amber-deep: #1746d1; --focus: #101a3c; --font-display: "Lalezar", "Vazirmatn", sans-serif; }
+:root { --blue: #1746d1; --ink: #101a3c; --slate: #1746d1; --slate-deep: #101a3c; --slate-night: #101a3c; --stone: #fff; --paper: #fff; --card: #fff; --line: #d9e2f7; --line-strong: #a9bce8; --muted: #4a5679; --amber: #1746d1; --amber-soft: #dce7ff; --amber-deep: #1746d1; --focus: #101a3c; --font-display: "Lalezar", "Estedad", sans-serif; }
 body { background: #fff; }
 h2 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.6rem); font-weight: 400; line-height: 1.22; }
 .btn { border-radius: 14px; } .btn-primary { background: #1746d1; color: #fff; box-shadow: none; } .btn-primary:hover { background: #101a3c; box-shadow: none; } .btn-quiet { border-color: #101a3c; color: #101a3c; } .btn-quiet:hover { background: #101a3c; color: #fff; }

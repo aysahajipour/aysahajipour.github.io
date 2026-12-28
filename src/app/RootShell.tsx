@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "./vazirmatn.css";
+import "./estedad.css";
 import "./manrope.css";
 import "./jetbrains.css";
 import "./globals.css";
@@ -60,8 +60,8 @@ export function rootMetadata(lang: Locale): Metadata {
 export const rootViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: THEME_BAR.light }, { media: "(prefers-color-scheme: dark)", color: THEME_BAR.dark }], colorScheme: "light dark" };
 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
-  // Persian and Arabic pages need the Vazirmatn Arabic-script file for their first paint; React emits one <link rel=preload>.
-  if (localeMeta[lang].dir === "rtl") preload("/fonts/vazirmatn-arabic-2.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  // Persian and Arabic pages need the Estedad Arabic-script file for their first paint; React emits one <link rel=preload>.
+  if (localeMeta[lang].dir === "rtl") preload("/fonts/estedad-arabic.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   // English and French text is set in Manrope; preloading its Latin file avoids a late swap that reflows the text.
   else preload("/fonts/manrope-latin-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (

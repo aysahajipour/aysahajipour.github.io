@@ -497,7 +497,7 @@
       sprites = SETS[i].glyphs.map((g, k) => {
         const c = document.createElement("canvas"), x = c.getContext("2d");
         c.width = c.height = 96;
-        x.font = `800 ${g.length > 1 ? 40 : 60}px Vazirmatn, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = k % 5 === 0 ? "#ffb08f" : k % 7 === 0 ? "#ffe38a" : "#f3fff8";
+        x.font = `800 ${g.length > 1 ? 40 : 60}px Estedad, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = k % 5 === 0 ? "#ffb08f" : k % 7 === 0 ? "#ffe38a" : "#f3fff8";
         x.fillText(g, 48, 52);
         return c;
       });
@@ -537,7 +537,7 @@
     document.addEventListener("visibilitychange", again);
     const tour = still ? 0 : setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2) show((set + 1) % SETS.length); }, 4600);
     paint(0);
-    (document.fonts ? document.fonts.load("800 60px Vazirmatn") : Promise.resolve()).finally(() => show(0));
+    (document.fonts ? document.fonts.load("800 60px Estedad") : Promise.resolve()).finally(() => show(0));
   }
 
   /* ---------- Look 2: flash cards to play with, right in the opening ---------- */

@@ -16,8 +16,8 @@
   --error: #a3231b;
   --focus: #1b1f3d;
 
-  --font-body: "Vazirmatn", Tahoma, system-ui, sans-serif;
-  --font-display: "Markazi Text", "Vazirmatn", Tahoma, serif;
+  --font-body: "Estedad", Tahoma, system-ui, sans-serif;
+  --font-display: "Markazi Text", "Estedad", Tahoma, serif;
 
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --wrap: 74rem;

@@ -9,6 +9,9 @@ html:root:root body .work-page .work-hero h1{font-size:clamp(40px,5vw,68px)!impo
 html:root body :is(.price .free-head,.studio-title,.order-head,.legal,.p-page .p-hello) h1{font-size:var(--t-tool)!important;line-height:1.45!important}
 @media(max-width:370px){html:root body .price .free-head h1{font-size:7.4vw!important}}
 
+/* Persian and Arabic titles are set extra bold; Estedad stays open and readable at that weight. */
+html:root:root:is([lang=fa],[lang=ar]) body :is(h1,h2):not(.mm-group h2){font-weight:800!important}
+
 /* Section title */
 html:root:root body .studio-home :is(#work,#projects,#capabilities,#pricing,#project-brief,#faq) h2,
 html:root body .work-page .work-cta h2{font-size:var(--t-section)!important;line-height:1.35!important}

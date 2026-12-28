@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./vazirmatn.css";
+import "./estedad.css";
 import "./manrope.css";
 import "./globals.css";
 import "./home-v2.css";

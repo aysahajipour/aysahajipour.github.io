@@ -1,5 +1,5 @@
 /* Look 1, سنگ و آب: a warm product studio. One product at a time stands on a stone, in 3D. */
-:root { --stone: #f7dcc6; --paper: #fbe9da; --water: #a8412e; --focus: #7a2417; --bark: #35140d; --font-display: "Vazirmatn", sans-serif; --line: #e8c3a6; --line-strong: #d6a684; --muted: #6f4534; }
+:root { --stone: #f7dcc6; --paper: #fbe9da; --water: #a8412e; --focus: #7a2417; --bark: #35140d; --font-display: "Estedad", sans-serif; --line: #e8c3a6; --line-strong: #d6a684; --muted: #6f4534; }
 body { background: #f7dcc6; }
 .section-title { font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.6rem); font-weight: 900; line-height: 1.25; }
 .site-header { position: sticky; top: 44px; z-index: 80; background: #f3c9aaf2; }

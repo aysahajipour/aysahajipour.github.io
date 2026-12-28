@@ -3,7 +3,7 @@
   --bg: #e6ebe1; --surface: #f3f6ef; --ink: #1d3127; --muted: #4b5d50; --line: #b9c5b6;
   --brand: #1f3b2d; --brand-hover: #2e5441; --on-brand: #f3f6ef;
   --deep: #1f3b2d; --on-deep: #eaf0e4; --slip: #f3f6ef; --slip-ink: #1d3127;
-  --focus: #b4551f; --head-w: 500; --font-head: "Markazi Text", Vazirmatn, serif; --font-display: var(--font-head); --card-r: 4px; --btn-r: 2px;
+  --focus: #b4551f; --head-w: 500; --font-head: "Markazi Text", Estedad, serif; --font-display: var(--font-head); --card-r: 4px; --btn-r: 2px;
   --field: #f3f6ef; --field-ink: #1d3127; --closed: #9a4a26;
 }
 h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; }

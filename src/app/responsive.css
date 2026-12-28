@@ -73,8 +73,8 @@ html[data-theme=light] .mm-backdrop{background:rgba(13,17,23,.35)!important}
 /* Panel/account: back link tap target; solid lime primary button in light mode. */
 .p-page a[href="/"],.p-page a[href="/en/"]{display:inline-flex;align-items:center;min-height:44px}
 html .studio-home .work-cta .v2-ghost{border:1px solid var(--ct-line)!important;border-radius:var(--r-sm);padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
-/* Persian/Arabic text set in the mono font falls back without shaping: use Vazirmatn first there. */
-html:is([lang=fa],[lang=ar]) :is(.v2-kicker,.brief-option-marker){font-family:"Vazirmatn Variable",Vazirmatn,"JetBrains Mono Variable","JetBrains Mono",monospace!important;word-spacing:normal!important}
+/* Persian/Arabic text set in the mono font falls back without shaping: use Estedad first there. */
+html:is([lang=fa],[lang=ar]) :is(.v2-kicker,.brief-option-marker){font-family:"Estedad Variable",Estedad,"JetBrains Mono Variable","JetBrains Mono",monospace!important;word-spacing:normal!important}
 
 /* Site-wide scrollbars in the theme: thin graphite track, lime on hover. */
 html{scrollbar-width:thin;scrollbar-color:#2f3257 #0d0e1a}

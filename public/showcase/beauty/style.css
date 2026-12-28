@@ -1,6 +1,6 @@
 /* Māhbānu: beauty salon & spa in a quiet Tehran street.
    Palette: cream paper, dusty rose, soft gold, eucalyptus green, plum ink.
-   Type: Noto Naskh Arabic for headings, Aref Ruqaa for the wordmark, Vazirmatn for text. */
+   Type: Noto Naskh Arabic for headings, Aref Ruqaa for the wordmark, Estedad for text. */
 
 :root {
   --cream: #f6eee6;
@@ -24,8 +24,8 @@
   --error: #a3231b;
   --focus: #8c4a53;
 
-  --font-body: "Vazirmatn", Tahoma, system-ui, sans-serif;
-  --font-display: "Noto Naskh Arabic", "Vazirmatn", Tahoma, serif;
+  --font-body: "Estedad", Tahoma, system-ui, sans-serif;
+  --font-display: "Noto Naskh Arabic", "Estedad", Tahoma, serif;
   --font-mark: "Aref Ruqaa", "Noto Naskh Arabic", serif;
 
   --bar-h: 44px;

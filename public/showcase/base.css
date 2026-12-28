@@ -1,11 +1,11 @@
 /* Shared foundation for the showcase demos.
    Only neutral rules live here: reset, RTL, focus, motion, demo bar, toast.
    Every demo owns its own palette, type and layout in its own style.css. */
-@font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-arabic-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0000-001F,U+0021-009F,U+00A1-05FF}
+@font-face{font-family:"Estedad";src:url("fonts/estedad-arabic.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Estedad";src:url("fonts/estedad-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0000-001F,U+0021-009F,U+00A1-05FF}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;min-height:100dvh;font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;line-height:1.7;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100dvh;font-family:"Estedad",Tahoma,system-ui,sans-serif;line-height:1.7;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 img,svg,video{display:block;max-width:100%}
 img{height:auto}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -60,7 +60,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 /* Reserve the demo bar's height until base.js inserts it, so the page does not jump */
 body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;background:#0d0e1a}
 /* Order invitation card (base.js nudge). */
-.demo-nudge{position:fixed;z-index:90;bottom:44px;left:18px;width:min(360px,calc(100vw - 36px));padding:18px 18px 16px;border-radius:16px;background:#151728f5;color:#eef4ff;box-shadow:0 18px 50px #0007;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:right;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.demo-nudge{position:fixed;z-index:90;bottom:44px;left:18px;width:min(360px,calc(100vw - 36px));padding:18px 18px 16px;border-radius:16px;background:#151728f5;color:#eef4ff;box-shadow:0 18px 50px #0007;font-family:Estedad,Tahoma,sans-serif;direction:rtl;text-align:right;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
 .demo-nudge.on{opacity:1;transform:none}
 .demo-nudge strong{display:block;font-size:1.05rem;margin-left:24px}
 .demo-nudge p{margin:8px 0 14px;font-size:.88rem;line-height:1.9;color:#b9bdd8}
@@ -77,7 +77,7 @@ body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;backgrou
    blurred; signed-out visitors keep the blurred teaser with a sign-up card on top. */
 html:not(.demo-open) body>*:not(.demo-gate):not(.demo-shield):not(.demo-spinner){filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
 body>*{transition:filter .25s ease}
-.demo-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0d0e1a80;font-family:Vazirmatn,Tahoma,sans-serif}
+.demo-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0d0e1a80;font-family:Estedad,Tahoma,sans-serif}
 .demo-gate-card{width:min(100%,480px);padding:28px 24px;border-radius:20px;background:#151728f7;color:#eef4ff;text-align:center;box-shadow:0 30px 80px #0009;border:1px solid #2b2e4a}
 .demo-gate-card strong{display:block;font-size:1.3rem;line-height:1.6;margin-bottom:8px}
 .demo-gate-card p{margin:0 0 18px;color:#b9bdd8;line-height:1.9;font-size:.95rem}
@@ -151,7 +151,7 @@ dialog{overscroll-behavior:contain}
 .demo-bar .look-bar a[aria-current]{background-color:#fff;color:#0d0e1a}
 .look-bar i,.look-bar em{font-style:normal}
 .look-bar i{opacity:.7}
-.look-wipe{position:fixed;inset:0;z-index:130;display:grid;place-items:center;background:#0d0e1a;color:#fff;font:800 clamp(2rem,7vw,5rem) Vazirmatn,sans-serif;animation:look-wipe .5s cubic-bezier(.7,0,.2,1) both}
+.look-wipe{position:fixed;inset:0;z-index:130;display:grid;place-items:center;background:#0d0e1a;color:#fff;font:800 clamp(2rem,7vw,5rem) Estedad,sans-serif;animation:look-wipe .5s cubic-bezier(.7,0,.2,1) both}
 @keyframes look-wipe{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
 @media(max-width:820px){.look-bar em{display:none}.look-bar i{opacity:1;font-size:.95rem}}
 @media(max-width:640px){.demo-bar:has(.look-bar){gap:6px;padding:0 8px}.demo-bar:has(.look-bar) .demo-bar-back{font-size:0;min-width:36px}.demo-bar:has(.look-bar) .demo-bar-back::before{font-size:1.1rem;margin:0}.demo-bar:has(.look-bar) .demo-bar-order{padding:0 10px;font-size:.78rem}}
