@@ -34,6 +34,7 @@ html[data-theme=light] .studio-home :is(.v2-primary,.v2-header .v2-header-order,
 /* Cards: each takes one colour, as at night. */
 html[data-theme=light] .studio-home :is(.real-project-card,.v2-package,.capability-card){--c:var(--ct-lime)}
 html[data-theme=light] .studio-home :is(.real-project-card:nth-child(2),.v2-package:nth-child(3),.capability-card:nth-child(4n+2)){--c:var(--sx-key)}
+html[data-theme=light] .studio-home .real-project-card:nth-child(3){--c:#7c4dff}
 html[data-theme=light] .studio-home :is(.v2-package:nth-child(1),.capability-card:nth-child(4n+3)){--c:var(--sx-str)}
 html[data-theme=light] .studio-home :is(.v2-package:nth-child(4),.capability-card:nth-child(4n+4)){--c:var(--sx-fn)}
 html[data-theme=light] .studio-home :is(.real-project-card,.v2-package,.capability-card):not(#x){border-color:color-mix(in srgb,var(--c) 34%,transparent)!important;background:radial-gradient(100% 60% at 100% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent),#fff!important;box-shadow:0 22px 44px -32px color-mix(in srgb,var(--c) 70%,transparent)!important}

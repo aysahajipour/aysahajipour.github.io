@@ -25,6 +25,10 @@ html[data-theme=light] .rp-window{box-shadow:0 26px 50px -24px #2b1c6b80}
 .rp-window:has(img)::after{content:"";position:absolute;inset:32px 0 0;pointer-events:none;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,#7c4dff 34%,transparent) 55%,color-mix(in srgb,var(--ct-panel) 80%,transparent));mix-blend-mode:multiply}
 html:not([data-theme=light]) .rp-window img{filter:brightness(.72) contrast(1.05)}
 html[data-theme=light] .rp-window:has(img)::after{opacity:.35}
+/* The furniture shop is a photo in warm tones, not a white page: it keeps its own colours. */
+html:not([data-theme=light]) .real-project-card:nth-child(3) .rp-window img{filter:brightness(.88)}
+html .real-project-card:nth-child(3) .rp-window::after{opacity:.18}
+.studio-home[dir=rtl] .real-project-card ul:not([dir]),[dir=rtl] .studio-home .real-project-card ul:not([dir]){justify-content:flex-start}
 html .studio-home .rp-window ol{background:radial-gradient(60% 80% at 50% 45%,color-mix(in srgb,var(--c) 26%,transparent),transparent);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px;min-height:240px;margin:0;padding:20px 26px;list-style:none}
 html .studio-home .rp-window li{position:relative;display:flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--ct-panel));color:var(--ct-text);font:600 14px var(--font-body)}
 @media(hover:hover){.real-project-card:hover .rp-window{transform:translateY(-10px)}}

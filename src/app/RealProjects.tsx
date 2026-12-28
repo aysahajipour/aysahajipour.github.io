@@ -4,18 +4,21 @@ import { ArrowUpLeft } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { getDictionary, localePath, type Locale } from "@/i18n";
 import { homeUi, pad2 } from "@/lib/sections";
+import { woodzy } from "@/lib/woodzy";
 import Pic from "./Pic";
 import ToonArt from "./ToonArt";
 import "./work.css";
 
-/** A real screenshot where there is one; otherwise the parts of the system, one after another. */
-function ProjectPicture({ slug, host, parts }: { slug: string; host?: string; parts: string[] }) {
+const shots: Record<string, string> = { asllmarket: "/work/asllmarket-1000.webp", woodzyhome: "/work/woodzyhome-1000.webp" };
+
+/** A picture of the site where there is one; otherwise the parts of the system, one after another. */
+function ProjectPicture({ slug, host, parts }: { slug: string; host?: string; parts?: string[] }) {
   return <div className="rp-pic" aria-hidden="true">
     <div className="rp-window">
       <div className="rp-bar" dir="ltr"><i/><i/><i/><span>{host}</span></div>
-      {slug === "asllmarket"
-        ? <Pic src="/work/asllmarket-1000.webp" alt="" width={1000} height={625} loading="lazy" decoding="async"/>
-        : <ol>{parts.map(part => <li key={part}>{part}</li>)}</ol>}
+      {shots[slug]
+        ? <Pic src={shots[slug]} alt="" width={1000} height={625} loading="lazy" decoding="async"/>
+        : <ol>{parts?.map(part => <li key={part}>{part}</li>)}</ol>}
     </div>
     {slug === "vitmeet" && <div className="rp-toon"><ToonArt name="robot" sizes="(max-width:760px) 50vw, 340px"/></div>}
   </div>;
@@ -39,7 +42,17 @@ export default function RealProjects({ lang, kicker, after }: { lang: Locale; ki
       <Summary text={t.projects[p.slug]?.summary ?? p.summary}/>
       <ul dir="ltr">{p.stack.slice(0, 5).map(t => <li key={t}>{t}</li>)}</ul>
       <span className="real-project-more">{t.projectsSection.more} <ArrowUpLeft size={17}/></span>
-    </Link>)}</div>
+    </Link>)}
+      {/* Her own shop: no case study, the card opens the shop itself. "noopener" only, so the shop sees where visitors come from. */}
+      <a href={woodzy.url} target="_blank" rel="noopener" className="real-project-card">
+        <ProjectPicture slug="woodzyhome" host={woodzy.host}/>
+        <div className="real-project-top"><span aria-hidden="true">{pad2(projects.length + 1, lang)} / {woodzy.note[lang]}</span><span className="real-project-live"><i/> {homeUi.live[lang]}</span></div>
+        <h3 dir="ltr">{woodzy.name}</h3>
+        <Summary text={woodzy.card[lang].text}/>
+        <ul>{woodzy.card[lang].offers.map(o => <li key={o}>{o}</li>)}</ul>
+        <span className="real-project-more">{woodzy.card[lang].cta} <ArrowUpLeft size={17}/></span>
+      </a>
+    </div>
     {after}
   </div></section>;
 }
