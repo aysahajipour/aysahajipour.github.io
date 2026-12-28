@@ -6,7 +6,7 @@ import { getBackend } from "@/lib/panel/backend";
 import { demoGateEnabled, demoSignupHref, hasDemoSession } from "@/lib/demoAccess";
 import PlayStage from "../../PlayStage";
 import SignupPrompt from "../../SignupPrompt";
-import { askAccount } from "@/lib/askAccount";
+import { ACCOUNT_READY, askAccount } from "@/lib/askAccount";
 import { demoBySlug, demos } from "@/lib/demos";
 import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
 import "./studio.css";
@@ -25,15 +25,17 @@ export default function DemoGate({ children }: { children: ReactNode }) {
     if (!demoGateEnabled) return;
     let off = () => {};
     const check = async () => {
-      const api = await getBackend();
       let ok = false;
       // No answer from the server is not a sign-out: a visitor who has a session here keeps working.
-      try { ok = Boolean(await api.getProfile()); } catch { ok = hasDemoSession(); }
+      try { ok = Boolean(await (await getBackend()).getProfile()); } catch { ok = hasDemoSession(); }
       setState(ok ? "open" : "locked");
     };
     void check();
-    void getBackend().then(api => { off = api.onAuthChange(() => void check()); });
-    return () => off();
+    void getBackend().then(api => { off = api.onAuthChange(() => void check()); }).catch(() => { /* the window below tells us */ });
+    // Signed in through the window on this page, also when the line above could not start listening.
+    const onReady = () => void check();
+    window.addEventListener(ACCOUNT_READY, onReady);
+    return () => { off(); window.removeEventListener(ACCOUNT_READY, onReady); };
   }, []);
 
   if (state === "open") return <>{children}</>;

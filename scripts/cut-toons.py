@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Cuts each cartoon (a transparent PNG holding a character and a few floating things) into layers, so the site can move
 them separately. Writes public/toons/*.webp and src/lib/toons.ts. Needs pillow, numpy and scipy.
-Usage: python3 scripts/cut-toons.py <folder with the original PNG files>"""
+Usage: python3 scripts/cut-toons.py <folder with the original PNG files> [names, to redo only those]"""
 import json, pathlib, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-NAMES = "restaurant clinic shop beauty realestate education hotel fitness law interior robot coder".split()
+NAMES = "restaurant clinic shop beauty realestate education hotel fitness law interior robot girl".split()
 root = pathlib.Path(__file__).resolve().parent.parent
 source, out = pathlib.Path(sys.argv[1]), root / "public" / "toons"
 out.mkdir(parents=True, exist_ok=True)
 toons = {}
-for name in NAMES:
+for name in sys.argv[2:] or NAMES:
     image = Image.open(source / f"{name}.png").convert("RGBA")
     pixels = np.array(image)
     alpha = pixels[..., 3]

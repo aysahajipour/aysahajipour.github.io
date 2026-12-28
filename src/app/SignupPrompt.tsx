@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { ACCOUNT_READY, ASK_ACCOUNT, type AccountRequest } from "@/lib/askAccount";
-import { hasDemoSession, rememberDemoReturn } from "@/lib/demoAccess";
+import { hasDemoSession, rememberDemoReturn, takeDemoReturn } from "@/lib/demoAccess";
 import type { AuthCardProps } from "./_panel/AuthForm";
+import { stylesReady } from "@/lib/stylesReady";
 import { useBackClose } from "./useBackClose";
 import "./signup-prompt.css";
 
@@ -40,7 +41,7 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
     if (hasDemoSession()) { try { localStorage.setItem(MEMBER_KEY, "1"); } catch { /* storage blocked */ } return; }
     let id = 0, gone = false;
     try { setMember(Boolean(localStorage.getItem(MEMBER_KEY))); } catch { /* storage blocked */ }
-    const show = (asked: AccountRequest | null) => load().then(p => { if (!gone) { setParts(p); setRequest(asked); setOpen(true); } });
+    const show = (asked: AccountRequest | null) => Promise.all([load(), stylesReady()]).then(([p]) => { if (!gone) { setParts(p); setRequest(asked); setOpen(true); } });
     const onAsk = (e: Event) => {
       if (hasDemoSession()) return;
       e.preventDefault();
@@ -67,8 +68,12 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
 
   useEffect(() => {
     if (!open) return;
-    // The larger sign-in client follows while the visitor reads and types.
-    void import("@/lib/panel/backend").then(m => m.getBackend()).catch(() => { /* asked again on submit */ });
+    // The larger sign-in client follows at the first touch or a little later, so the window's own pictures come first.
+    let asked = false;
+    const fetchClient = () => { if (!asked) { asked = true; void import("@/lib/panel/backend").then(m => m.getBackend()).catch(() => { /* asked again on submit */ }); } };
+    const later = window.setTimeout(fetchClient, 3500), box = dialog.current;
+    box?.addEventListener("pointerdown", fetchClient);
+    box?.addEventListener("keydown", fetchClient);
     before.current = document.activeElement as HTMLElement | null;
     // The window itself, not its first field: on a phone that would bring up the keyboard at once.
     dialog.current?.focus({ preventScroll: true });
@@ -84,13 +89,15 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
       else if (!e.shiftKey && at === end) { e.preventDefault(); start.focus(); }
     };
     window.addEventListener("keydown", onKey);
-    return () => { root.classList.remove("mm-locked"); window.removeEventListener("keydown", onKey); before.current?.focus({ preventScroll: true }); };
+    return () => { window.clearTimeout(later); box?.removeEventListener("pointerdown", fetchClient); box?.removeEventListener("keydown", fetchClient); root.classList.remove("mm-locked"); window.removeEventListener("keydown", onKey); before.current?.focus({ preventScroll: true }); };
   }, [open]);
   useBackClose(open, close);
 
   function close() { setOpen(false); try { sessionStorage.setItem(KEY, "1"); } catch { /* storage blocked */ } }
   function done() {
     try { localStorage.setItem(MEMBER_KEY, "1"); } catch { /* storage blocked */ }
+    // The visitor goes there right now; left in place, it would later pull them out of their own panel.
+    takeDemoReturn();
     window.dispatchEvent(new Event(ACCOUNT_READY));
     // replace, so that Back from the sample returns to this page and not to the window over it.
     if (request && request.next !== window.location.pathname + window.location.search) window.location.replace(request.next);

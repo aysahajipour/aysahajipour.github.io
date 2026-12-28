@@ -1,12 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 
 export type BriefOption = {
   value: string;
   label: string;
   detail?: string;
-  marker?: string;
+  marker?: ReactNode;
 };
 
 type BriefOptionPickerProps = {

@@ -56,7 +56,7 @@
 /* Price table: rounded like every other panel, the price is what the eye finds. */
 .site-table{border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden}
 .site-table tbody tr:last-child>*{border-bottom:0}
-.site-table td:nth-child(3){color:var(--lime);font-weight:800}
+.site-table td:nth-child(3){color:var(--good);font-weight:800}
 .site-table td:nth-child(4){color:var(--muted)}
 /* The last place in the list belongs to businesses that are not in it. */
 .site-other{grid-column:span 2;display:flex}
@@ -72,4 +72,29 @@
   .site-other h2{align-self:auto;font-size:1.35rem}
   .site-other p{display:block;margin:0;font-size:1rem;line-height:1.9}
   .site-other .free-cta-row{width:100%}
+}
+
+/* Short explanations are cards in the colours of the home page, not one more column of text. */
+.site-needs{gap:12px}
+.site-needs>div,.site-list>div{--c:var(--lime);padding:16px 18px 18px;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:16px;background:radial-gradient(90% 90% at 100% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent 70%),var(--panel)}
+.site-needs>div:nth-child(4n+2){--c:#ff7ac3}.site-needs>div:nth-child(4n+3){--c:#b794ff}.site-needs>div:nth-child(4n){--c:#8ea2ff}
+.site-list{gap:12px}.site-list>div{--c:#ff7ac3}
+/* What to have ready is a list to tick off. */
+.site-prepare{gap:0;padding:4px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);list-style:none}
+.site-prepare li{display:flex;align-items:baseline;gap:12px;padding:11px 0}
+.site-prepare li+li{border-top:1px solid var(--line)}
+.site-prepare li::before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good);font-size:13px;font-weight:900;line-height:1}
+.site-faq summary{min-height:56px;padding-block:8px;line-height:1.8}
+.site-faq details[open] summary{color:var(--lime)}
+@media(prefers-reduced-motion:no-preference){
+  .site-faq details[open] p{animation:site-in .3s ease-out}
+  @keyframes site-in{from{transform:translateY(-8px);opacity:0}}
+  .site-more a,.site-cards li:not(.site-other) a{transition:transform .2s cubic-bezier(.2,.9,.25,1),border-color .2s}
+  .site-more a:active,.site-cards li:not(.site-other) a:active{transform:scale(.97)}
+  @media(hover:hover){.site-cards li:not(.site-other) a:hover{transform:translateY(-4px)}}
+  /* Cards settle as they enter the screen; they are readable from the first pixel. */
+  @supports (animation-timeline:view()){
+    html:not([data-lite]) :is(.site-cards li,.site-needs>div,.site-list>div){animation:site-rise linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    @keyframes site-rise{from{transform:translateY(28px) scale(.98)}}
+  }
 }

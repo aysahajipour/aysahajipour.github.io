@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, CheckCircle2, Mail, MessageCircle, Phone, Send, Sparkles, X } from "lucide-react";
+import { AppWindow, Bot, Check, Globe, Lightbulb, Mail, MessageCircle, Phone, RefreshCw, Send, ShoppingBag, Sparkles, X } from "lucide-react";
 import { site } from "@/lib/site";
 import { clearBriefDraft, DRAFT_EVENT, type BriefDraft, readBriefDraft, submitLead } from "@/lib/leads";
 import { contactOk } from "@/lib/contact";
@@ -13,18 +13,30 @@ import type { Dictionary, Locale } from "@/i18n";
 import { localeMeta } from "@/i18n/config";
 import "./brief-simple.css";
 
-const projectMarkers = ["WWW", "BAG", "AI", "APP", "R2", "?"];
+const projectIcons = [Globe, ShoppingBag, Bot, AppWindow, RefreshCw, Lightbulb];
 const pageMarkers = ["?", "01", "04", "08+"];
 const timelineMarkers = ["?", "NOW", "1M", "3M", "..."];
 const contactMarkers = ["WA", "TEL", "@", "TG"];
 const toOptions = (labels: readonly string[], markers: readonly string[]): BriefOption[] => labels.map((label, i) => ({ value: label, label, marker: markers[i] }));
 const emptyTech: string[] = [];
+/** What the line above the form says while the three required answers come in, by how many are still missing (0 to 3). */
+const leftWords: Record<Locale, [string, string, string, string]> = {
+  fa: ["همه‌چیز آماده است، بفرستش", "فقط یک جواب دیگر مانده", "دو جواب دیگر مانده", "سه جواب کوتاه لازم است"],
+  en: ["All set, ready to send", "One answer left", "Two answers left", "Three short answers needed"],
+  fr: ["Tout est prêt à envoyer", "Encore une réponse", "Encore deux réponses", "Trois réponses courtes suffisent"],
+  ar: ["كل شيء جاهز للإرسال", "بقي جواب واحد", "بقي جوابان", "ثلاثة أجوبة قصيرة تكفي"],
+};
+
+function projectIcon(i: number) {
+  const Icon = projectIcons[i];
+  return Icon ? <Icon size={18}/> : undefined;
+}
 
 type FieldId = "brief-goal" | "brief-name" | "brief-contact" | "brief-url";
 const fieldOrder: FieldId[] = ["brief-goal", "brief-name", "brief-contact", "brief-url"];
 
 export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyTech, t, lang, kicker }: { demoSummary?: string; initialSelectedTech?: string[]; t: Dictionary["brief"]; lang: Locale; kicker?: string }) {
-  const projectOptions: BriefOption[] = t.projectTypes.map((o, i) => ({ value: o.label, label: o.label, detail: o.detail, marker: projectMarkers[i] }));
+  const projectOptions: BriefOption[] = t.projectTypes.map((o, i) => ({ value: o.label, label: o.label, detail: o.detail, marker: projectIcon(i) }));
   const pageOptions = toOptions(t.pages, pageMarkers);
   const timelineOptions = toOptions(t.timelines, timelineMarkers);
   const budgetOptions = toOptions(t.budgets, t.budgetMarkers);
@@ -56,8 +68,8 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
   // script is ready, and whatever was typed before that is picked up here.
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const typed = (id: FieldId) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
-    const early: [FieldId, (v: string) => void][] = [["brief-goal", setGoal], ["brief-name", setName], ["brief-contact", setContact]];
+    const typed = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
+    const early: [string, (v: string) => void][] = [["brief-goal", setGoal], ["brief-name", setName], ["brief-contact", setContact], ["brief-business", setBusiness], ["brief-url", setExistingUrl], ["brief-notes", setNotes]];
     for (const [id, set] of early) { const v = typed(id); if (v) set(v); }
     const type = formRef.current?.querySelector<HTMLInputElement>('input[name="project-type"]:checked')?.value;
     if (type) setProjectType(type);
@@ -161,6 +173,9 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [goal, name, contact, existingUrl]);
   const fieldProps = (id: FieldId) => ({ id, "aria-invalid": errors[id] ? true : undefined, "aria-describedby": errors[id] ? `${id}-error` : undefined });
+  const answered = (["brief-goal", "brief-name", "brief-contact"] as const).map(id => !checks[id]());
+  const left = answered.filter(ok => !ok).length;
+  const tick = (i: number) => answered[i] ? <Check className="brief-tick" size={14} strokeWidth={3} aria-hidden="true"/> : null;
   const fieldError = (id: FieldId) => errors[id] ? <p className="brief-simple-error" id={`${id}-error`}>{errors[id]}</p> : null;
 
   /** Main action: the request goes straight to the admin panel. "Sent" is shown only once the server confirmed it. */
@@ -197,10 +212,10 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
         <p>{t.intro}</p>
         <ol className="brief-simple-how">{t.stepNames.map((step, i) => <li key={step}><b aria-hidden="true">{(i + 1).toLocaleString(lang === "fa" ? "fa-IR" : lang === "ar" ? "ar-EG" : "en-US")}</b><span>{step}</span></li>)}</ol>
         <p className="brief-simple-privacy"><Sparkles size={15} aria-hidden="true"/> {demoSummary ? t.demoSideNote : t.privacy}</p>
-        <div className="brief-toon"><ToonArt name="coder" sizes="(max-width:900px) 70vw, 400px"/></div>
+        <div className="brief-toon"><ToonArt name="girl" sizes="(max-width:900px) 70vw, 400px"/></div>
       </div>
       {direct === "sent" ? <div className="brief-simple-form brief-simple-done" role="status" tabIndex={-1} ref={doneRef}>
-        <CheckCircle2 size={44} aria-hidden="true"/>
+        <span className="brief-sent" aria-hidden="true"><Check size={34} strokeWidth={3}/></span>
         <h3>{t.sentTitle}</h3>
         <p>{t.sentBody}</p>
         <p className="brief-simple-done-contact" dir="auto">{contact.trim()}</p>
@@ -208,17 +223,18 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
         <button type="button" className="brief-simple-email" onClick={sendWhatsapp}>{t.sentWhatsapp} <MessageCircle size={16} aria-hidden="true"/></button>
         <button type="button" className="brief-simple-again" onClick={() => { setGoal(""); setNotes(""); setPkg(""); setDirect("idle"); }}>{t.sentAgain}</button>
       </div> : <form ref={formRef} className="brief-simple-form" onSubmit={send} noValidate>
+        <div className={left ? "brief-left" : "brief-left is-full"}><p>{leftWords[lang][left]}</p><span aria-hidden="true">{answered.map((_, i) => <i key={i} className={i < answered.length - left ? "on" : undefined}/>)}</span></div>
         {pkg && <p className="brief-simple-package"><span>{t.packageLabel}{colon}<strong>{pkg}</strong></span><button type="button" onClick={() => { setPkg(""); clearBriefDraft(); }} aria-label={t.packageClear}><X size={16} aria-hidden="true"/></button></p>}
         <BriefOptionPicker name="project-type" title={t.projectTypeTitle} value={projectType} options={projectOptions} onChange={setProjectType} variant="project" pickOne={t.pickOne}/>
         <div className="brief-simple-field">
-          <label htmlFor="brief-goal">{t.goal}</label>
+          <label htmlFor="brief-goal">{t.goal}{tick(0)}</label>
           <textarea {...fieldProps("brief-goal")} required minLength={10} maxLength={500} rows={3} value={goal} onChange={e => setGoal(e.target.value)} placeholder={t.goalPlaceholder}/>
           {goal.trim().length < 10 && <div className="brief-ideas"><span>{t.goalIdeasLead}</span>{t.goalIdeas.map(idea => <button key={idea} type="button" onClick={() => setGoal(idea)}>{idea}</button>)}</div>}
           {fieldError("brief-goal")}
         </div>
         <div className="brief-simple-two">
-          <div className="brief-simple-field"><label htmlFor="brief-name">{t.name}</label><input {...fieldProps("brief-name")} required minLength={2} maxLength={70} value={name} onChange={e => setName(e.target.value)} placeholder={t.namePlaceholder} autoComplete="name"/>{fieldError("brief-name")}</div>
-          <div className="brief-simple-field"><label htmlFor="brief-contact">{t.contact}</label><input {...fieldProps("brief-contact")} required minLength={5} maxLength={100} value={contact} onChange={e => setContact(e.target.value)} placeholder={t.contactPlaceholder} autoComplete="tel" dir="auto"/>{fieldError("brief-contact")}</div>
+          <div className="brief-simple-field"><label htmlFor="brief-name">{t.name}{tick(1)}</label><input {...fieldProps("brief-name")} required minLength={2} maxLength={70} value={name} onChange={e => setName(e.target.value)} placeholder={t.namePlaceholder} autoComplete="name"/>{fieldError("brief-name")}</div>
+          <div className="brief-simple-field"><label htmlFor="brief-contact">{t.contact}{tick(2)}</label><input {...fieldProps("brief-contact")} required minLength={5} maxLength={100} value={contact} onChange={e => setContact(e.target.value)} placeholder={t.contactPlaceholder} autoComplete="tel" dir="auto"/>{fieldError("brief-contact")}</div>
         </div>
         <details className="brief-simple-more">
           <summary><span>{t.extras}</span> <small>{extrasCount ? `✓ ${extrasCount}` : t.extrasHint}</small></summary>
@@ -237,7 +253,7 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
           </div>
         </details>
         <div className="brief-simple-actions">
-          <button type="submit" className="brief-simple-send" disabled={!ready || direct === "busy"}>{direct === "busy" ? t.sending : t.sendDirect} <Send size={18} aria-hidden="true"/></button>
+          <button type="submit" className={direct === "busy" ? "brief-simple-send is-busy" : left ? "brief-simple-send" : "brief-simple-send is-ready"} aria-busy={direct === "busy" || undefined} disabled={!ready || direct === "busy"}>{direct === "busy" ? t.sending : t.sendDirect} <Send size={18} aria-hidden="true"/></button>
           <button type="button" className="brief-simple-email" disabled={!ready} onClick={sendWhatsapp}>{t.sendWhatsapp} <MessageCircle size={16} aria-hidden="true"/></button>
           <button type="button" className="brief-simple-email" disabled={!ready} onClick={sendEmail}>{t.sendEmail} <Mail size={16} aria-hidden="true"/></button>
         </div>

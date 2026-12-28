@@ -23,6 +23,12 @@
   .studio-home[dir=rtl] :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2{--sm-dir:270deg}
   @keyframes sm-light{from{--sm-sweep:-22%;translate:0 26px}to{--sm-sweep:100%;translate:0 0}}
 
+  /* On phones and tablets they only settle into place: the moving mask repaints the text on every frame of a scroll. */
+  @media(max-width:1023px){
+    .studio-home :is(.v2-work-heading,.real-projects-head,.capabilities-heading,.v2-packages-heading,.brief-simple-copy,.v2-faq-grid>div:first-child) h2{-webkit-mask:none;mask:none;animation-name:sm-settle}
+    @keyframes sm-settle{from{translate:0 22px}}
+  }
+
   /* Windows stand up from the page: the projects and the needs builder. */
   .studio-home :is(.rp-window,.nb-scene){transform-origin:50% 100%;animation:sm-stand linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
   .studio-home .nb-scene{animation-name:sm-stand-wide}
@@ -43,13 +49,13 @@
   @keyframes sm-deal{from{opacity:0;translate:calc(var(--sm-x)*var(--sm-flip,1)) 130px;rotate:calc(var(--sm-r)*var(--sm-flip,1))}}
 
   /* Phones: the second project slides over the first, which steps back. */
-  @media(max-width:760px) and (min-height:600px){
+  @media(max-width:760px) and (min-height:700px){
     .studio-home .real-projects-grid{timeline-scope:--sm-next}
     .studio-home .real-project-card:nth-child(1){position:sticky;top:76px;animation:sm-rise linear both,sm-back linear both;animation-timeline:view(),--sm-next;animation-range:entry 0% entry 55%,cover 25% cover 62%}
     .studio-home .real-project-card:nth-child(2){view-timeline:--sm-next;z-index:1;animation-name:sm-over}
     /* It covers the first card, so it stays solid: a see-through card would mix the two texts. */
     @keyframes sm-over{from{translate:0 56px;scale:.96}}
-    @keyframes sm-back{from{transform:none;filter:none}to{transform:scale(.92);filter:brightness(.6)}}
+    @keyframes sm-back{to{transform:scale(.92);opacity:.5}}
   }
 }
 }

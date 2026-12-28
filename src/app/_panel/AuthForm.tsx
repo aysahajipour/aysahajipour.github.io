@@ -102,6 +102,15 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
     "aria-invalid": errorField === field ? true : undefined,
     "aria-describedby": [errorField === field ? "auth-error" : "", help ?? ""].filter(Boolean).join(" ") || undefined,
   });
+  // The pressed button leaves with the old form. Focus goes on to the new one, but not into a field: on a phone that
+  // would bring up the keyboard. A field that already asked for it (step two, an error) keeps it.
+  const top = useRef<HTMLDivElement>(null);
+  const shown = useRef(`${mode}${step}`);
+  useEffect(() => {
+    if (shown.current === `${mode}${step}`) return;
+    shown.current = `${mode}${step}`;
+    if (document.activeElement === document.body) top.current?.focus({ preventScroll: true });
+  }, [mode, step]);
   function switchMode(next: Mode) { setMode(next); setStep(1); setError(""); setErrorField(null); setNotice(""); }
   /** Typing again clears the last error, so it never points at a field that was already fixed. */
   const edit = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -198,7 +207,7 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
   return <div className="au-card">
     <form className="au-form" onSubmit={submit} noValidate>
       <div className="au-inner" key={`${mode}${step}`}>
-        <div className="au-top">
+        <div className="au-top" ref={top} tabIndex={-1} style={{ outline: "none" }}>
           <Heading id={headingId} className="au-title">{mode === "forgot" ? titles.forgot : second ? "فقط یک قدم مانده" : title ?? titles[mode]}</Heading>
           {lead && <p>{lead}</p>}
         </div>

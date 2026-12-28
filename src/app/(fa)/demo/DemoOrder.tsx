@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, CheckCircle2, LayoutDashboard, Mail, MessageCircle, Pencil, Send } from "lucide-react";
 import { getBackend } from "@/lib/panel/backend";
-import type { Profile } from "@/lib/panel/types";
+import { PanelError, type Profile } from "@/lib/panel/types";
 import { site } from "@/lib/site";
 import { businesses, cornerLabels, layoutLabels, surfaceLabels, type Business } from "./demoContent";
 import type { PreviewConfig } from "./SitePreview";
@@ -99,10 +99,13 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit,
 
   /** Saves the order straight into the customer's panel: no extra form. */
   async function submit() {
-    if (!profile) return send("whatsapp");
     setBusy(true); setError("");
     try {
       const api = await getBackend();
+      // The account may not have loaded yet (slow connection): ask again before leaving for WhatsApp.
+      const me = profile ?? await api.getProfile();
+      if (!me) { setBusy(false); return send("whatsapp"); }
+      setProfile(me);
       await api.createOrder({
         title: (config.brand ? `${content.label}: ${config.brand}` : content.label).slice(0, 120),
         project_type: pkg === "platform" ? platformType[config.business] ?? "سایت رزرو یا نوبت‌دهی" : "سایت معرفی کسب‌وکار",
@@ -112,19 +115,18 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit,
         budget: "پس از بررسی مشخص شود",
         timeline: "با هم تعیین کنیم",
         details: designLines.join("\n").slice(0, 4000),
-        contact_method: profile.phone ? "تماس تلفنی" : "پیام در همین پنل",
+        contact_method: me.phone ? "تماس تلفنی" : "پیام در همین پنل",
       });
       setDone("panel");
-    } catch (err) { setError(err instanceof Error ? err.message : "ثبت نشد؛ دوباره امتحان کن یا از واتساپ بفرست."); }
+    } catch (err) { setError(err instanceof PanelError ? err.message : "ثبت نشد؛ دوباره امتحان کن یا از واتساپ بفرست."); }
     setBusy(false);
   }
   function send(kind: "whatsapp" | "email") {
     const who = profile ? [profile.full_name, profile.phone || profile.email].filter(Boolean).join(" · ") : "";
     const message = ["سلام، این طرح را در دموساز ساختم و می‌خواهم سفارش بدهم.", "", ...designLines, ...(who ? ["", `از طرف: ${who}`] : [])].join("\n");
     if (kind === "whatsapp") {
-      const url = new URL(site.whatsapp);
-      url.searchParams.set("text", message);
-      window.open(url.toString(), "_blank", "noopener,noreferrer");
+      // encodeURIComponent keeps spaces as %20: WhatsApp shows a literal "+" for form-style encoding.
+      window.open(`${site.whatsapp}${site.whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     } else {
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`سفارش طرح ${content.label}: ${config.brand}`)}&body=${encodeURIComponent(message)}`;
     }

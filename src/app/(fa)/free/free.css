@@ -4,7 +4,6 @@ html:has(.free),body:has(.free){background:#0d0e1a}
 html[data-theme=light]:has(.free),html[data-theme=light] body:has(.free){background:radial-gradient(70% 420px at 85% 0,#5ad7ff47,transparent),radial-gradient(70% 460px at 10% 120px,#ff7ac336,transparent),#fbfaff}
 .free{--ink:#eef0ff;--muted:#aeb4d6;--line:#30345a;--bg:#0d0e1a;--panel:#151728;--raised:#1e2138;--lime:#5ad7ff;--amber:#b794ff;--fill:#5ad7ff;--on:#0d0e1a;
   max-width:1120px;margin:0 auto;padding:22px 20px 80px;color:var(--ink);font-family:"Vazirmatn Variable",Vazirmatn,system-ui,sans-serif;line-height:1.9}
-html[data-theme=light] .free{--ink:#1e252b;--muted:#57606a;--line:#d0d7de;--bg:#fff;--panel:#f7f8fa;--raised:#eef1f4;--lime:#0f627c;--amber:#6b3fd4}
 .free a{color:inherit}
 .free-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .free-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
@@ -88,3 +87,12 @@ html:not([data-theme=light]) body:has(.free){background:radial-gradient(70% 420p
 .free-tag{font-size:.84rem}.free-meta{font-size:.86rem}
 .free-nav-links a{min-width:44px;justify-content:center}
 @media(max-width:480px){.free-nav-links{gap:8px}}
+/* The last word of every simple page: the two lights of the opening, and a tap that answers. Prices and right answers are mint. */
+.free{--good:#6ff2c0;--bad:#ff7ac3}html[data-theme=light] .free{--good:#07775a;--bad:#bd1f78}
+.free-cta{border-color:color-mix(in srgb,var(--amber) 45%,var(--line));background:radial-gradient(70% 130% at 100% 0,color-mix(in srgb,#7c4dff 26%,transparent),transparent),radial-gradient(60% 120% at 0 100%,color-mix(in srgb,#d13a8e 20%,transparent),transparent),var(--panel)}
+.free-cta .free-btn-ghost{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+@media(hover:hover){.free-card{transition:border-color .2s}.free-card:hover{border-color:var(--lime)}}
+@media(prefers-reduced-motion:no-preference){
+  .free-btn,.free-tile{transition:transform .18s cubic-bezier(.2,.9,.25,1)}
+  .free :is(.free-btn,.free-tile):active{transform:scale(.97)}
+}

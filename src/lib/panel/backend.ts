@@ -1,5 +1,5 @@
 import { createLocalBackend } from "./local";
-import type { Backend } from "./types";
+import { PanelError, type Backend } from "./types";
 
 /**
  * With NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY set at build
@@ -24,6 +24,8 @@ export function getBackend(): Promise<Backend> {
     instance = panelMode === "supabase"
       ? import("./supabase").then(m => m.createSupabaseBackend(supabaseUrl, supabaseAnonKey, `${window.location.origin}/account/`))
       : Promise.resolve(createLocalBackend());
+    // A failed download (weak connection, or a new version of the site) must not be remembered: the next call tries again.
+    instance = instance.catch(() => { instance = null; throw new PanelError("اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن."); });
   }
   return instance;
 }
