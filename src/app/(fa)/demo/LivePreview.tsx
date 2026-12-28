@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { demoSite, lookShot } from "@/lib/demos";
+import { to } from "@/i18n/edition";
 
 /** What the page in the frame is laid out for; the frame is then scaled to the room there is. */
 const WIDE = 1366, PHONE = 390;
@@ -69,7 +70,7 @@ export default function LivePreview({ slug, look, brand, title, phone, full, onE
     {problem && <div className="live-trouble" role="alert">
       {problem === "failed"
         ? <><p>نمونه باز نشد. شاید اینترنت قطع شده باشد.</p><button type="button" className="studio-main" onClick={() => { setTrouble(null); setTries(n => n + 1); }}>دوباره امتحان کن</button></>
-        : <><p>برای دیدن زنده‌اش دوباره وارد حسابت شو.</p><a className="studio-main" href={`/account/?next=${encodeURIComponent(window.location.pathname + window.location.search)}`}>ورود به حساب</a></>}
+        : <><p>برای دیدن زنده‌اش دوباره وارد حسابت شو.</p><a className="studio-main" href={to(`/account/?next=${encodeURIComponent(window.location.pathname + window.location.search)}`)}>ورود به حساب</a></>}
     </div>}
   </div>;
 }

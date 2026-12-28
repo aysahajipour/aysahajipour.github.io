@@ -25,3 +25,5 @@ h2 { font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.8rem); font-weight: 600; line-he
 .site-nav a, .nav-toggle { color: var(--ink); } .nav-toggle { border-color: var(--line-strong); }
 @media (max-width: 860px) { .site-nav { background: var(--card); } }
 .result-label { color: #ecc9bf; } @media (max-width: 700px) { .hero { height: 800px; } .hero-grid { bottom: 176px; } }
+@media (max-width: 700px) { :is(:lang(en), :lang(fr)) .hero h1 { font-size: 2.3rem; line-height: 1.35; } :is(:lang(en), :lang(fr)) .hero-lead { line-height: 1.7; } :is(:lang(en), :lang(fr)) .hero-grid { bottom: 196px; } }
+@media (min-width: 900px) { :is(:lang(en), :lang(fr)) .hero h1 { max-width: 13em; font-size: clamp(2.5rem, min(1rem + 3.6vw, 9svh), 4.8rem); line-height: 1.3; } }

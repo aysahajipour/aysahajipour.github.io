@@ -20,3 +20,4 @@ body { background: #f0ddd2; }
 .around-grid { display: grid; gap: 50px; } .around-list { margin-top: 34px; } .around-list li { padding: 18px 0; border-top: 1px solid var(--line); grid-template-columns: 1fr auto; gap: 14px; align-items: center; } .pin-no { display: none; } .around-name { font: 500 1.7rem/1.4 var(--font-display); } .around-note, .around-dist { color: var(--ink-soft); } @media (max-width: 480px) { .around-list li { grid-template-columns: 1fr; gap: 2px; } }
 @media (min-width: 960px) { .around-grid { grid-template-columns: 1.2fr .8fr; gap: 90px; align-items: center; } }
 .mx-story { --mx-ground: #43180f !important; --mx-tone: #f2b699 !important; }
+@media (max-width: 860px) { :is(:lang(en), :lang(fr)) .hero-lead { font-size: 1rem; line-height: 1.7; } }

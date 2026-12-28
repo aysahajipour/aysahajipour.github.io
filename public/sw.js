@@ -58,7 +58,7 @@ self.addEventListener("fetch", event => {
   const { request } = event, url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== location.origin || request.headers.has("range")) return;
   if (request.mode === "navigate") {
-    if (!/^\/(account|admin|showcase)\//.test(url.pathname)) event.respondWith(page(event));
+    if (!/^\/((\w\w\/)?(account|admin)|showcase)\//.test(url.pathname)) event.respondWith(page(event));
     return;
   }
   if (url.pathname.startsWith("/_next/static/")) event.respondWith(file(event, true));

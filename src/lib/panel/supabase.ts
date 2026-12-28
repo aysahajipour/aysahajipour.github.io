@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { AFTER_LOGIN_KEY, RECOVERY_KEY } from "./keys";
+import { LANG, to } from "@/i18n/edition";
+import { AFTER_LOGIN_KEY, AUTH_LANG_KEY, RECOVERY_KEY } from "./keys";
 import { looksLikePhone, PanelError, type Backend, type DemoDesign, type VisitStats, type Lead, type Message, type Order, type Profile, type ProfileWithCount } from "./types";
 
 const errorText: Record<string, string> = {
@@ -86,6 +87,8 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
   const sb: SupabaseClient = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }, global: { fetch: patientFetch } });
   // Subscribe now, before the client finishes exchanging ?code=, so a PASSWORD_RECOVERY event is never missed.
   let recovery = false;
+  /** Called before the visitor leaves for their mailbox or Google. */
+  const comeBack = () => { try { localStorage.setItem(AUTH_LANG_KEY, LANG); } catch { /* storage blocked: back to the Persian page */ } };
   try { recovery = sessionStorage.getItem(RECOVERY_KEY) === "1"; } catch { /* storage blocked */ }
   sb.auth.onAuthStateChange(event => {
     if (event === "PASSWORD_RECOVERY") { recovery = true; try { sessionStorage.setItem(RECOVERY_KEY, "1"); } catch { /* ignore */ } }
@@ -127,6 +130,7 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       return () => data.subscription.unsubscribe();
     },
     async signUp({ email, password, full_name, phone, captchaToken }) {
+      comeBack();
       const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, phone }, emailRedirectTo: accountUrl, ...captcha(captchaToken) } });
       fail(error);
       // With "Confirm email" on, Supabase answers an existing address with a fake user that has no
@@ -146,13 +150,14 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       }
       fail((await sb.auth.signInWithPassword({ email, password, options: captcha(captchaToken) })).error);
     },
-    async resendConfirmation(email, captchaToken) { fail((await sb.auth.resend({ type: "signup", email, options: { emailRedirectTo: accountUrl, ...captcha(captchaToken) } })).error); },
+    async resendConfirmation(email, captchaToken) { comeBack(); fail((await sb.auth.resend({ type: "signup", email, options: { emailRedirectTo: accountUrl, ...captcha(captchaToken) } })).error); },
     isRecovery: () => recovery,
     endRecovery() { recovery = false; try { sessionStorage.removeItem(RECOVERY_KEY); } catch { /* ignore */ } },
     async signInWithGoogle() {
+      comeBack();
       // Always come back to /account/ (the one redirect URL that must be allow-listed in Supabase);
       // the account panel then forwards admins who started on /admin/ back there.
-      try { if (window.location.pathname.startsWith("/admin")) sessionStorage.setItem(AFTER_LOGIN_KEY, "/admin/"); } catch { /* ignore */ }
+      try { if (window.location.pathname.startsWith(to("/admin"))) sessionStorage.setItem(AFTER_LOGIN_KEY, to("/admin/")); } catch { /* ignore */ }
       fail((await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: accountUrl, queryParams: { prompt: "select_account" } } })).error);
     },
     async signOut() {
@@ -162,7 +167,7 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       // If the server can't be reached, still forget the session on this device.
       if (error) await sb.auth.signOut({ scope: "local" });
     },
-    async requestPasswordReset(email, captchaToken) { fail((await sb.auth.resetPasswordForEmail(email, { redirectTo: accountUrl, ...captcha(captchaToken) })).error); },
+    async requestPasswordReset(email, captchaToken) { comeBack(); fail((await sb.auth.resetPasswordForEmail(email, { redirectTo: accountUrl, ...captcha(captchaToken) })).error); },
     async updatePassword(password) { fail((await sb.auth.updateUser({ password })).error); },
     async updateProfile(patch) { fail((await sb.from("profiles").update(patch).eq("id", await uid())).error); },
 

@@ -1,3 +1,5 @@
+import { LANG } from "@/i18n/edition";
+
 /** The sample sites in public/showcase: what each one is for, in one plain sentence. The slug is also the id in the demo builder.
  *  `looks`: the three designs each one comes in (the same order as data-looks in its own page). */
 export const demos = [
@@ -13,7 +15,10 @@ export const demos = [
   { slug: "realestate", name: "املاک", does: "خریدار ملک‌ها را می‌گردد و وقت بازدید می‌گیرد.", looks: [{ name: "برج شب", feel: "برج سه‌بعدی با آسانسور" }, { name: "نقشه‌ی شهر", feel: "ملک‌ها روی نقشه با قیمت" }, { name: "آلبوم", feel: "عکس تمام‌صفحه، از صبح تا شب" }] },
 ] as const;
 
+export type Business = (typeof demos)[number]["slug"];
 export const demoBySlug = (slug: string) => demos.find(d => d.slug === slug);
-export const demoSite = (slug: string, look?: number) => `/showcase/${slug}/index.html${look ? `?look=${look}` : ""}`;
+/** The folder of a sample in this language (scripts/translate-demos.mjs writes the others from the Persian one). */
+export const sampleFolder = (slug: string) => (LANG === "fa" ? slug : `${slug}-${LANG}`);
+export const demoSite = (slug: string, look?: number) => `/showcase/${sampleFolder(slug)}/index.html${look ? `?look=${look}` : ""}`;
 /** A picture of one design: wide, or as a phone shows it (each also as .avif). */
-export const lookShot = (slug: string, look: number, phone = false) => `/showcase/previews/${slug}-design-${look}${phone ? "-m" : ""}.webp`;
+export const lookShot = (slug: string, look: number, phone = false) => `/showcase/previews/${sampleFolder(slug)}-design-${look}${phone ? "-m" : ""}.webp`;

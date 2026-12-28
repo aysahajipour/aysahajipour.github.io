@@ -58,3 +58,4 @@
 .receipt-inner { background: #3b1424; }
 .staff-opt:has(input:checked) { background: #5c2338; }
 .footer-title { color: #ff9ba2; }
+:is(:lang(en), :lang(fr)) .hero-title { padding-bottom: .18em; font-size: clamp(3.2rem, min(1.2rem + 7.6vw, 19svh), 8.8rem); }

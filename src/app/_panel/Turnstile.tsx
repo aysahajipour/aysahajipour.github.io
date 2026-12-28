@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LANG } from "@/i18n/edition";
 
 type TurnstileApi = {
   render(el: HTMLElement, options: Record<string, unknown>): string;
@@ -41,7 +42,7 @@ export default function Turnstile({ siteKey, round, onToken }: { siteKey: string
     loadTurnstile().then(api => {
       if (!alive || !box.current) return;
       widget.current = api.render(box.current, {
-        sitekey: siteKey, theme: "dark", language: "fa", action: "auth",
+        sitekey: siteKey, theme: "dark", language: LANG, action: "auth",
         callback: (token: string) => report.current(token),
         "expired-callback": () => report.current(""),
         "error-callback": () => report.current(""),

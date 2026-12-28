@@ -1,6 +1,7 @@
 "use client";
 
-import { orderPackages } from "@/lib/panel/orderOptions";
+import { commonFeatures, contactMethods, featureSets, orderBudgets, orderTimelines, packageValue, shown } from "@/lib/panel/orderOptions";
+import { startingPrice, type PackageId } from "@/lib/packages";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, CheckCircle2, LayoutDashboard, Mail, MessageCircle, Pencil, Send } from "lucide-react";
@@ -11,8 +12,8 @@ import Pic from "../../Pic";
 import { demoBySlug, demos, lookShot } from "@/lib/demos";
 import { businesses, type Business } from "./demoContent";
 import "./demo-order.css";
+import { LANG, listed, to } from "@/i18n/edition";
 
-/* All visible strings live here so the section can be translated in one place. */
 const t = {
   title: "همین طرح را برایم بساز",
   lead: "نوع سایت را انتخاب کن و ثبت بزن. ظرف ۲۴ ساعت برای جزئیات و قیمت دقیق تماس می‌گیرم.",
@@ -34,34 +35,25 @@ const t = {
   sentText: "اگر پنجره‌ی واتساپ یا ایمیل باز شد، دکمه‌ی ارسال را آنجا بزن تا درخواستت برسد.",
 };
 
-const packages = [
-  { id: "landing", title: "صفحه‌ی معرفی", text: "یک صفحه‌ی کامل مثل همین دمو، با فرم تماس و نقشه. از ۴۰ میلیون تومان.", tag: "شروع سریع" },
-  { id: "business", title: "سایت کامل کسب‌وکار", text: "چند صفحه: خدمات، درباره، گالری، تماس و پنل ویرایش محتوا. از ۸۰ میلیون تومان.", tag: "پیشنهادی" },
-  { id: "platform", title: "سایت + سیستم آنلاین", text: "رزرو، نوبت‌دهی یا فروشگاه با پرداخت آنلاین و پنل مدیریت. از ۱۲۰ میلیون تومان.", tag: "کامل‌ترین" },
-] as const;
+const packages: { id: PackageId; title: string; text: string; tag: string }[] = [
+  { id: "landing", title: "صفحه‌ی معرفی", text: `یک صفحه‌ی کامل مثل همین دمو، با فرم تماس و نقشه. از ${startingPrice("landing", LANG)}.`, tag: "شروع سریع" },
+  { id: "business", title: "سایت کامل کسب‌وکار", text: `چند صفحه: خدمات، درباره، گالری، تماس و پنل ویرایش محتوا. از ${startingPrice("business", LANG)}.`, tag: "پیشنهادی" },
+  { id: "platform", title: "سایت + سیستم آنلاین", text: `رزرو، نوبت‌دهی یا فروشگاه با پرداخت آنلاین و پنل مدیریت. از ${startingPrice("platform", LANG)}.`, tag: "کامل‌ترین" },
+];
 
-const featureSets: Record<Business, string[]> = {
-  restaurant: ["منوی آنلاین با عکس", "رزرو میز", "سفارش آنلاین غذا", "گالری فضا", "نقشه و مسیر", "باشگاه مشتریان"],
-  clinic: ["نوبت‌دهی آنلاین", "معرفی پزشکان", "یادآور پیامکی", "پرونده‌ی بیمار", "مقالات سلامت", "پرداخت آنلاین"],
-  shop: ["سبد خرید و پرداخت", "مدیریت موجودی", "کد تخفیف", "پیگیری سفارش", "حساب کاربری", "اتصال به اینستاگرام"],
-  realestate: ["جست‌وجوی پیشرفته فایل", "ثبت ملک توسط مالک", "نقشه‌ی فایل‌ها", "معرفی مشاوران", "درخواست بازدید", "پنل مشاور"],
-  hotel: ["رزرو آنلاین اتاق", "تقویم ظرفیت", "پرداخت آنلاین", "گالری و تور مجازی", "نظرات مسافران", "چندزبانه"],
-  fitness: ["ثبت‌نام در پلن‌ها", "پرداخت اشتراک", "پنل شاگرد", "برنامه‌ی تمرین آنلاین", "رزرو جلسه", "وبلاگ و ویدیو"],
-  beauty: ["نوبت‌دهی آنلاین", "منوی خدمات و قیمت", "انتخاب متخصص", "کارت هدیه", "یادآور پیامکی", "پرداخت بیعانه"],
-  law: ["فرم درخواست مشاوره", "تعیین وقت آنلاین", "معرفی وکلا", "مقالات حقوقی", "برآورد هزینه", "پرداخت آنلاین مشاوره"],
-  interior: ["گالری پروژه‌ها", "برآورد هزینه", "تست سبک", "فرم درخواست بازدید", "معرفی متریال", "وبلاگ طراحی"],
-  education: ["کاتالوگ دوره‌ها", "تعیین سطح آنلاین", "ثبت‌نام و پرداخت قسطی", "برنامه‌ی کلاس", "پنل زبان‌آموز", "کلاس آنلاین"],
-};
-const commonFeatures = ["چندزبانه", "سئو و سرعت", "چت‌بات هوش مصنوعی"];
-/** The panel's project type for each business on the "website + online system" package. */
+/** The panel's project type for each business on the "website + online system" package.
+ *  Everything an order stores keeps its Persian value (orderOptions.ts). keep-persian */
 const platformType: Partial<Record<Business, string>> = { shop: "فروشگاه آنلاین", realestate: "وب‌اپلیکیشن یا پنل اختصاصی", education: "وب‌اپلیکیشن یا پنل اختصاصی" };
+
+/* keep-persian */
+const STORED = { site: "سایت معرفی کسب‌وکار", booking: "سایت رزرو یا نوبت‌دهی" };
 
 type Props = { business: Business; /** Which of the three designs, from 1. */ look: number; /** The visitor's own business name, if they wrote one. */ name: string; /** Shareable link to this design. */ settings?: string; onEdit: () => void; onAnother: () => void };
 
 export default function DemoOrder({ business, look, name, settings, onEdit, onAnother }: Props) {
   const content = businesses[business];
   const style = (demoBySlug(business) ?? demos[0]).looks[look - 1].name;
-  const [pkg, setPkg] = useState<(typeof packages)[number]["id"]>("business");
+  const [pkg, setPkg] = useState<PackageId>("business");
   const [features, setFeatures] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -87,7 +79,7 @@ export default function DemoOrder({ business, look, name, settings, onEdit, onAn
     `• کسب‌وکار: ${content.label}${name ? ` — ${name}` : ""}`,
     `• سبک: ${look}، ${style}`,
     `• پکیج: ${pkgTitle}`,
-    chosen.length ? `• امکانات: ${chosen.join("، ")}` : "",
+    chosen.length ? `• امکانات: ${listed(chosen.map(shown))}` : "",
     notes.trim() ? `• توضیح: ${notes.trim()}` : "",
     settings ? `لینک طرح: ${settings}` : "",
   ].filter(Boolean), [content, name, look, style, pkgTitle, chosen, notes, settings]);
@@ -105,14 +97,14 @@ export default function DemoOrder({ business, look, name, settings, onEdit, onAn
       setProfile(me);
       await api.createOrder({
         title: (name ? `${content.label}: ${name}` : content.label).slice(0, 120),
-        project_type: pkg === "platform" ? platformType[business] ?? "سایت رزرو یا نوبت‌دهی" : "سایت معرفی کسب‌وکار",
+        project_type: pkg === "platform" ? platformType[business] ?? STORED.booking : STORED.site,
         // The stored value has to match the panel's own list, whatever the label here says.
-        package: orderPackages[packages.findIndex(p => p.id === pkg)]?.id ?? pkgTitle,
+        package: packageValue(pkg),
         features: chosen,
-        budget: "پس از بررسی مشخص شود",
-        timeline: "با هم تعیین کنیم",
+        budget: orderBudgets[0],
+        timeline: orderTimelines[0],
         details: designLines.join("\n").slice(0, 4000),
-        contact_method: me.phone ? "تماس تلفنی" : "پیام در همین پنل",
+        contact_method: contactMethods[me.phone ? 2 : 0],
       });
       setDone("panel");
     } catch (err) { setError(err instanceof PanelError ? err.message : "ثبت نشد؛ دوباره امتحان کن یا از واتساپ بفرست."); }
@@ -152,7 +144,7 @@ export default function DemoOrder({ business, look, name, settings, onEdit, onAn
           {done === "panel" ? <div className="order-done" role="status"><Send size={18} /><div>
             <strong>{t.doneTitle}</strong>
             <p>{t.doneText}</p>
-            <Link prefetch={false} href="/account/" className="order-primary order-done-link"><LayoutDashboard size={17} /> {t.doneLink}</Link>
+            <Link prefetch={false} href={to("/account/")} className="order-primary order-done-link"><LayoutDashboard size={17} /> {t.doneLink}</Link>
             <button type="button" className="order-edit" onClick={() => { setDone(null); onAnother(); }}>{t.another}</button>
           </div></div> : <div className="order-panel">
             <span className="order-field-label">{t.size}</span>
@@ -167,7 +159,7 @@ export default function DemoOrder({ business, look, name, settings, onEdit, onAn
             </div>
             <details className="order-more">
               <summary>{t.featuresHint}</summary>
-              <div className="order-chips order-features">{allFeatures.map(f => <button key={f} type="button" aria-pressed={chosen.includes(f)} className={chosen.includes(f) ? "on" : ""} onClick={() => toggle(f)}>{chosen.includes(f) && <Check size={14} />}{f}</button>)}</div>
+              <div className="order-chips order-features">{allFeatures.map(f => <button key={f} type="button" aria-pressed={chosen.includes(f)} className={chosen.includes(f) ? "on" : ""} onClick={() => toggle(f)}>{chosen.includes(f) && <Check size={14} />}{shown(f)}</button>)}</div>
               <label className="order-field"><span className="order-field-label">{t.notes} <small>اختیاری</small></span><textarea rows={3} maxLength={600} value={notes} onChange={e => setNotes(e.target.value)} placeholder={t.notesPlaceholder} /></label>
             </details>
             {error && <p className="order-error" role="alert">{error}</p>}

@@ -11,3 +11,8 @@ out
 public/showcase/*-en/
 public/showcase/*-fr/
 public/showcase/*-ar/
+# Written by scripts/translate-app.mjs from the Persian pages
+src/app/en/
+src/app/fr/
+src/app/ar/
+src/editions/

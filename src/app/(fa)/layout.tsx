@@ -1,8 +1,9 @@
+import { LANG } from "@/i18n/edition";
 import RootShell, { rootMetadata, rootViewport } from "../RootShell";
 
-export const metadata = rootMetadata("fa");
+export const metadata = rootMetadata(LANG);
 export const viewport = rootViewport;
 
-export default function PersianLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <RootShell lang="fa">{children}</RootShell>;
+export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <RootShell lang={LANG}>{children}</RootShell>;
 }

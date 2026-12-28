@@ -42,14 +42,13 @@ for (const page of pages) {
 }
 for (const address of indexed) problems.push(`${address} is in the sitemap but no page has it as its address`);
 for (const [address, page] of missing) problems.push(`${page}: ${address} does not exist`);
-for (const must of ["index.html", "demo/index.html", "account/index.html", "admin/index.html", "sitemap.xml", "robots.txt", "llms.txt", "sw.js"]) if (!files.includes(must)) problems.push(`${must} is missing`);
+for (const must of ["index.html", "demo/index.html", "account/index.html", "admin/index.html", "en/demo/index.html", "fr/account/index.html", "ar/admin/index.html", "sitemap.xml", "robots.txt", "llms.txt", "sw.js"]) if (!files.includes(must)) problems.push(`${must} is missing`);
 
-const samples = (await readdir("public/showcase", { withFileTypes: true })).filter(e => e.isDirectory() && existsSync(`public/showcase/${e.name}/index.html`)).map(e => e.name);
+const samples = (await readdir("scripts/demo-words")).map(f => f.replace(".json", "")).flatMap(slug => ["", "-en", "-fr", "-ar"].map(lang => slug + lang));
 for (const slug of samples) {
-  for (const n of [1, 2, 3]) for (const kind of ["", "-m"]) for (const type of ["webp", "avif"]) {
-    const shot = `showcase/previews/${slug}-design-${n}${kind}.${type}`;
-    if (!files.includes(shot)) problems.push(`${shot} is missing`);
-  }
+  if (!files.includes(`showcase/${slug}/index.html`)) { problems.push(`showcase/${slug}/ is missing`); continue; }
+  const shots = ["design-1", "design-2", "design-3", "design-1-m", "design-2-m", "design-3-m", "front", "front-s"].map(name => `showcase/previews/${slug}-${name}`).concat(`demos/wall/${slug}-site`, `demos/wall/${slug}-site-s`);
+  for (const shot of [...shots.flatMap(s => [`${s}.webp`, `${s}.avif`]), `demos/og/${slug}.jpg`]) if (!files.includes(shot)) problems.push(`${shot} is missing`);
   // Sealed only for a release (deploy.yml); a build without the secret key keeps the sample itself.
   if (!process.env.SEALED) continue;
   const open = files.filter(f => f.startsWith(`showcase/${slug}/`) && /\.(js|css)$/.test(f));

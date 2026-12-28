@@ -6,11 +6,13 @@ import { Eye, EyeOff, MailCheck, PencilLine, RefreshCw } from "lucide-react";
 import { getBackend, panelMode, turnstileSiteKey } from "@/lib/panel/backend";
 import { DEMO_ADMIN } from "@/lib/panel/local";
 import { looksLikePhone, PanelError, type Backend } from "@/lib/panel/types";
+import LanguageSwitcher from "../LanguageSwitcher";
 import Pic from "../Pic";
-import { demos } from "@/lib/demos";
+import { demos, sampleFolder } from "@/lib/demos";
 import { clearUrlAuthError, DemoBanner, errorMessage, normalizeDigits, phoneOk, urlAuthError } from "./ui";
 import Turnstile from "./Turnstile";
 import "./auth.css";
+import { LANG, NUMBERS, to } from "@/i18n/edition";
 
 type Mode = "login" | "register" | "forgot";
 type Field = "name" | "phone" | "email" | "password";
@@ -23,7 +25,7 @@ const columns = [0, 3, 6].map(from => Array.from({ length: 6 }, (_, i) => demos[
 /** What the account opens: the sample sites themselves, drifting slowly behind the form. */
 function SiteWall({ admin }: { admin: boolean }) {
   return <div className="au-wall">
-    <div className="au-sites" aria-hidden="true">{columns.map((slugs, k) => <div key={k}>{slugs.map(slug => <Pic key={slug} src={`/demos/wall/${slug}-site.webp`} srcSet={`/demos/wall/${slug}-site-s.webp 360w, /demos/wall/${slug}-site.webp 640w`} sizes="(max-width:820px) 120px, 330px" alt="" width={640} height={400} decoding="async" />)}</div>)}</div>
+    <div className="au-sites" aria-hidden="true">{columns.map((slugs, k) => <div key={k}>{slugs.map(slug => <Pic key={slug} src={`/demos/wall/${sampleFolder(slug)}-site.webp`} srcSet={`/demos/wall/${sampleFolder(slug)}-site-s.webp 360w, /demos/wall/${sampleFolder(slug)}-site.webp 640w`} sizes="(max-width:820px) 120px, 330px" alt="" width={640} height={400} decoding="async" />)}</div>)}</div>
     <p>{admin ? "سفارش‌ها، پیام‌ها و آمار سایت" : "۱۰ سایت نمونه، آماده‌ی گشتن"}</p>
   </div>;
 }
@@ -53,8 +55,8 @@ export type AuthCardProps = {
 /** The whole sign-in page: the form on one side, the wall of sample sites on the other. */
 export default function AuthForm({ admin = false, ...card }: Omit<AuthCardProps, "heading" | "headingId" | "aside" | "onStart" | "onDone">) {
   return <main id="main-content" className="p-page au-page">
-    <header className="au-head"><Link prefetch={false} href="/" className="p-logo au-logo"><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحه‌ی اصلی</span></Link></header>
-    <AuthCard {...card} admin={admin} heading="h1" aside={admin ? <Link prefetch={false} href="/account/">ورود مشتری‌ها</Link> : <Link prefetch={false} href="/">بازگشت به سایت</Link>} />
+    <header className="au-head"><Link prefetch={false} href={to("/")} className="p-logo au-logo"><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحه‌ی اصلی</span></Link><LanguageSwitcher lang={LANG} label="زبان سایت"/></header>
+    <AuthCard {...card} admin={admin} heading="h1" aside={admin ? <Link prefetch={false} href={to("/account/")}>ورود مشتری‌ها</Link> : <Link prefetch={false} href={to("/")}>بازگشت به سایت</Link>} />
   </main>;
 }
 
@@ -244,13 +246,13 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
         {resendTo && mode === "login" && <div className="p-resend">
           <span>ایمیل تأیید نرسید؟</span>
           <button type="button" className="p-link" onClick={() => void resend()} disabled={busy || cooldown > 0}>
-            <RefreshCw size={14} /> {cooldown > 0 ? `ارسال دوباره تا ${cooldown.toLocaleString("fa-IR")} ثانیه‌ی دیگر` : "ارسال دوباره‌ی ایمیل تأیید"}
+            <RefreshCw size={14} /> {cooldown > 0 ? `ارسال دوباره تا ${cooldown.toLocaleString(NUMBERS)} ثانیه‌ی دیگر` : "ارسال دوباره‌ی ایمیل تأیید"}
           </button>
         </div>}
         <button type="submit" className="p-btn p-btn-primary au-submit" disabled={busy || done}>
           {done ? "خوش آمدی!" : busy ? "یک لحظه…" : mode === "login" ? "ورود" : second ? "ساخت حساب رایگان" : mode === "register" ? "ادامه" : "ارسال لینک"}
         </button>
-        {second && <p className="au-terms">با ساخت حساب، <Link prefetch={false} href="/terms/">شرایط</Link> و <Link prefetch={false} href="/privacy/">حریم خصوصی</Link> را می‌پذیری.</p>}
+        {second && <p className="au-terms">با ساخت حساب، <Link prefetch={false} href={to("/terms/")}>شرایط</Link> و <Link prefetch={false} href={to("/privacy/")}>حریم خصوصی</Link> را می‌پذیری.</p>}
         <div className="au-links">
           {!admin && !second && mode !== "forgot" && <p>{mode === "register" ? "حساب داری؟" : "حساب نداری؟"} <button type="button" className="au-switch" onClick={() => switchMode(mode === "register" ? "login" : "register")}>{mode === "register" ? "وارد شو" : "رایگان عضو شو"}</button></p>}
           {mode === "forgot" && <button type="button" onClick={() => switchMode("login")}>بازگشت به ورود</button>}

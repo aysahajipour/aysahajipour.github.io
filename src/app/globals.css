@@ -9,3 +9,5 @@ html:is([lang=en],[lang=fr]) body{line-height:1.65}a{color:inherit;text-decorati
 .pic{display:contents}
 /* Weak phones (theme.ts): decoration jumps to its last frame, so scrolling stays smooth. */
 html[data-lite] :is(.toon img,.studio-home *,.studio-home *::before,.studio-home *::after){animation-timeline:auto!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+/* Arrows are drawn for right-to-left reading; mirror them for English and French. */
+[dir=ltr] :is(.lucide-arrow-up-left,.lucide-arrow-down-left,.lucide-arrow-left,.lucide-arrow-right,.lucide-chevron-left,.lucide-chevron-right){transform:scaleX(-1)}

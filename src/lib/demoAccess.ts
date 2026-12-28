@@ -1,5 +1,6 @@
 import { panelEnabled, supabaseUrl } from "./panel/backend";
 import { safeDemoPath } from "./safePath";
+import { to } from "@/i18n/edition";
 
 export { safeDemoPath };
 
@@ -48,4 +49,4 @@ export function takeDemoReturn(): string | null {
 }
 
 /** Link to the sign-up form that comes back to `path` afterwards. */
-export const demoSignupHref = (path: string) => `/account/?signup=1&next=${encodeURIComponent(path)}`;
+export const demoSignupHref = (path: string) => to(`/account/?signup=1&next=${encodeURIComponent(path)}`);

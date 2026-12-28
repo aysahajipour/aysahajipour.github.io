@@ -174,6 +174,9 @@ export async function texts(slug) {
   return [...keys];
 }
 
+/** French puts a space before ? ! : ; and the sign may not fall onto a line of its own. */
+export const spaced = (text, lang) => (lang === "fr" ? text.replace(/ (?=[?!:;»])/g, "\u00a0") : text);
+
 export const words = async slug => {
   try { return JSON.parse(await readFile(path.join(wordsDir, `${slug}.json`), "utf8")); } catch (e) { if (e.code === "ENOENT") return {}; throw e; }
 };
@@ -182,7 +185,7 @@ async function write(slug, files) {
   const book = await words(slug), missing = new Set();
   for (const [n, lang] of LANGS.entries()) {
     const say = key => {
-      if (book[key]) return book[key][n];
+      if (book[key]) return spaced(book[key][n], lang);
       if (/^۱[۳۴][۰-۹]{2}$/.test(key)) return year(key, lang);
       if (!LETTER.test(key)) return digits(key, lang);
       missing.add(key);

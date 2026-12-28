@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Pic from "../../Pic";
 import { site } from "@/lib/site";
@@ -6,39 +5,38 @@ import { cheatSheets } from "@/lib/cheatsheets";
 import SheetLinks from "./SheetLinks";
 import FreeNav from "./FreeNav";
 import "./free.css";
+import { address, pageMetadata } from "@/lib/seo";
+import { BCP47, DIR, LANG, LTR, to } from "@/i18n/edition";
+
+/** Where the pictures of the sheets in this language are. */
+const shelf = LANG === "fa" ? "/free" : `/free/${LANG}`;
+const sheet = (id: string) => `${shelf}/${id}.jpg`;
 
 const title = "چیت‌شیت‌های رایگان برنامه‌نویسی";
 const description = "چیت‌شیت‌های رایگان فارسی برای ترمینال، Git، پایتون، Regex، Docker، HTTP، SQL، API و سؤال‌های مصاحبه‌ی فرانت‌اند؛ با متن کامل و دانلود.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/free/" },
-  openGraph: { type: "website", locale: "fa_IR", url: "/free/", title, description, images: [{ url: "/free/git.jpg", width: 1080, height: 1350 }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/free/git.jpg"] },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata({ path: "/free/", title, description, image: sheet("git"), size: [1080, 1350] });
 
-const pageUrl = `${site.url}/free/`;
+const pageUrl = address("/free/");
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "CollectionPage", "@id": `${pageUrl}#page`, url: pageUrl, name: title, description, inLanguage: "fa-IR",
-      isPartOf: { "@type": "WebSite", name: site.shortName, url: `${site.url}/` },
+      "@type": "CollectionPage", "@id": `${pageUrl}#page`, url: pageUrl, name: title, description, inLanguage: BCP47,
+      isPartOf: { "@type": "WebSite", name: site.shortName, url: address("/") },
       author: { "@id": `${site.url}/#person` },
       mainEntity: {
         "@type": "ItemList", numberOfItems: cheatSheets.length,
         itemListElement: cheatSheets.map((c, i) => ({
           "@type": "ListItem", position: i + 1, url: `${pageUrl}#${c.id}`,
-          item: { "@type": "CreativeWork", name: c.title, description: c.summary, inLanguage: "fa-IR", isAccessibleForFree: true, image: `${site.url}/free/${c.id}.jpg`, keywords: c.tags },
+          item: { "@type": "CreativeWork", name: c.title, description: c.summary, inLanguage: BCP47, isAccessibleForFree: true, image: `${site.url}${sheet(c.id)}`, keywords: c.tags },
         })),
       },
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: site.shortName, item: `${site.url}/` },
+        { "@type": "ListItem", position: 1, name: site.shortName, item: address("/") },
         { "@type": "ListItem", position: 2, name: title, item: pageUrl },
       ],
     },
@@ -49,16 +47,17 @@ const dirOf = (text: string) => (/[\u0600-\u06FF]/.test(text) ? "rtl" : "ltr");
 
 /** Isolates each Latin run, so lists like "CSS، JavaScript، Git" keep their right-to-left order. */
 function Mixed({ text }: { text: string }) {
+  if (LTR) return text;
   return text.split(/([A-Za-z](?:[\w.+#/:()-]| (?=[A-Za-z\d+]))*)/).map((part, i) => (i % 2 ? <bdi key={i}>{part}</bdi> : part));
 }
 
 export default function FreePage() {
   return (
-    <main className="free" dir="rtl" lang="fa">
+    <main className="free" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <FreeNav>
-        <Link prefetch={false} href="/challenges/">چالش‌ها</Link>
-        <Link prefetch={false} href="/code/">کدها</Link>
+        <Link prefetch={false} href={to("/challenges/")}>چالش‌ها</Link>
+        <Link prefetch={false} href={to("/code/")}>کدها</Link>
         {site.instagram && <a className="free-nav-extra" href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
       </FreeNav>
       <header className="free-head">
@@ -74,7 +73,7 @@ export default function FreePage() {
             <article key={c.id} id={c.id} className="free-card">
               {/* Phones: a small tile first; tapping it opens this same card at full width (:target in free.css). */}
               <a href={`#${c.id}`} className="free-tile">
-                <Pic src={`/free/thumb/${c.id}.webp`} alt="" width={540} height={675} loading="lazy" decoding="async"/>
+                <Pic src={`${shelf}/thumb/${c.id}.webp`} alt="" width={540} height={675} loading="lazy" decoding="async"/>
                 <b><Mixed text={c.title}/></b>
               </a>
               <div className="free-top">
@@ -85,12 +84,12 @@ export default function FreePage() {
                 <h2><Mixed text={c.title}/></h2>
                 <p><Mixed text={c.summary}/></p>
               </div>
-              <a href={`/free/${c.id}.jpg`} target="_blank" rel="noopener" className="free-img">
-                <Pic src={`/free/view/${c.id}.webp`} alt={c.title} width={1000} height={1250} loading="lazy" decoding="async"/>
+              <a href={sheet(c.id)} target="_blank" rel="noopener" className="free-img">
+                <Pic src={`${shelf}/view/${c.id}.webp`} alt={c.title} width={1000} height={1250} loading="lazy" decoding="async"/>
               </a>
               <div className="free-body">
                 <div className="free-actions">
-                  <a className="free-btn" href={`/free/${c.id}.jpg`} download={`limestack-${c.id}.jpg`}>دانلود عکس</a>
+                  <a className="free-btn" href={sheet(c.id)} download={`limestack-${c.id}.jpg`}>دانلود عکس</a>
                   <span className="free-meta">{c.tags}</span>
                 </div>
                 <details className="free-text" suppressHydrationWarning>
@@ -115,8 +114,8 @@ export default function FreePage() {
         <h2>برای کسب‌وکارت سایت می‌خواهی؟</h2>
         <p>طراحی سایت اختصاصی، فروشگاه آنلاین، نوبت‌دهی و چت‌بات هوش مصنوعی. قبل از سفارش، دموی سایتت را همین حالا ببین.</p>
         <div className="free-cta-row">
-          <Link prefetch={false} className="free-btn" href="/demo/">ساخت دموی رایگان</Link>
-          <Link prefetch={false} className="free-btn free-btn-ghost" href="/price/">هزینه‌ی سایتت را حساب کن</Link>
+          <Link prefetch={false} className="free-btn" href={to("/demo/")}>ساخت دموی رایگان</Link>
+          <Link prefetch={false} className="free-btn free-btn-ghost" href={to("/price/")}>هزینه‌ی سایتت را حساب کن</Link>
           <a className="free-btn free-btn-ghost" href={site.whatsapp} target="_blank" rel="noopener noreferrer">واتساپ</a>
         </div>
       </section>

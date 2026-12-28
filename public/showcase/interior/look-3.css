@@ -21,3 +21,4 @@
 .not-3 { display: none; }
 .svc-grid { --swipe-gap: 28px; }
 @media (max-width: 899px) { .svc-badge { order: -1; margin: 0 0 14px; } }
+:is(:lang(en), :lang(fr)) .hero-title { font-size: clamp(2.8rem, 1.4rem + 3.4vw, 5.6rem); line-height: 1.12; } @media (max-width: 760px) { :is(:lang(en), :lang(fr)) .hero-title { font-size: 2.6rem; } :is(:lang(en), :lang(fr)) .draft { top: 356px; } }

@@ -15,6 +15,8 @@ import { OrderFacts } from "@/app/_panel/OrderDetails";
 import ProfileForm from "./ProfileForm";
 import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDay, Loading, Offline, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 import type { Backend } from "@/lib/panel/types";
+import { shown } from "@/lib/panel/orderOptions";
+import { nr, to } from "@/i18n/edition";
 
 const views = ["home", "new", "orders", "order", "designs", "profile"] as const;
 type View = (typeof views)[number];
@@ -54,7 +56,7 @@ export default function AccountApp() {
     try { sessionStorage.removeItem(AFTER_LOGIN_KEY); } catch { /* ignore */ }
     const back = takeDemoReturn();
     if (back) window.location.replace(back);
-    else if (profile.role === "admin") window.location.replace("/admin/");
+    else if (profile.role === "admin") window.location.replace(to("/admin/"));
   }, [profile, hasDraft]);
 
   const loadOrders = useCallback(async () => {
@@ -137,16 +139,16 @@ export default function AccountApp() {
       {orders?.length === 0 && designs?.length === 0 && <section className="p-card p-start" aria-labelledby="start-title">
         <h2 id="start-title">حسابت آماده است 🎉 حالا سه قدم داری:</h2>
         <ol>
-          <li><b>۱</b><div><strong>یک سایت نمونه ببین</strong><p>سایت کسب‌وکاری شبیه خودت را باز کن و در آن بگرد.</p></div><a className="p-btn p-btn-primary" href="/#work">دیدن نمونه‌ها</a></li>
-          <li><b>۲</b><div><strong>یکی از سه طراحی را انتخاب کن</strong><p>همان لحظه می‌بینی سایت تو چه شکلی می‌شود. خودکار ذخیره می‌شود.</p></div><a className="p-btn p-btn-ghost" href="/demo/">ساختن سایت خودم</a></li>
+          <li><b>۱</b><div><strong>یک سایت نمونه ببین</strong><p>سایت کسب‌وکاری شبیه خودت را باز کن و در آن بگرد.</p></div><a className="p-btn p-btn-primary" href={to("/#work")}>دیدن نمونه‌ها</a></li>
+          <li><b>۲</b><div><strong>یکی از سه طراحی را انتخاب کن</strong><p>همان لحظه می‌بینی سایت تو چه شکلی می‌شود. خودکار ذخیره می‌شود.</p></div><a className="p-btn p-btn-ghost" href={to("/demo/")}>ساختن سایت خودم</a></li>
           <li><b>۳</b><div><strong>اگر پسندیدی، همان را سفارش بده</strong><p>ظرف ۲۴ ساعت قیمت و زمان را همین‌جا می‌بینی.</p></div><button type="button" className="p-btn p-btn-ghost" onClick={() => go("new")}>ثبت سفارش</button></li>
         </ol>
       </section>}
       {(orders?.length ?? 0) > 0 && <div className="p-stats">
-        <div><small>همه‌ی سفارش‌ها</small><strong>{(orders?.length ?? 0).toLocaleString("fa-IR")}</strong></div>
-        <div><small>در جریان</small><strong>{open.length.toLocaleString("fa-IR")}</strong></div>
-        <div><small>منتظر تأیید تو</small><strong>{(orders?.filter(o => o.status === "quoted").length ?? 0).toLocaleString("fa-IR")}</strong></div>
-        <div><small>تحویل‌شده</small><strong>{(orders?.filter(o => o.status === "delivered").length ?? 0).toLocaleString("fa-IR")}</strong></div>
+        <div><small>همه‌ی سفارش‌ها</small><strong>{nr(orders?.length ?? 0)}</strong></div>
+        <div><small>در جریان</small><strong>{nr(open.length)}</strong></div>
+        <div><small>منتظر تأیید تو</small><strong>{nr(orders?.filter(o => o.status === "quoted").length ?? 0)}</strong></div>
+        <div><small>تحویل‌شده</small><strong>{nr(orders?.filter(o => o.status === "delivered").length ?? 0)}</strong></div>
       </div>}
       {!(orders?.length === 0 && designs?.length === 0) && <section className="p-card">
         <div className="p-card-head"><h2>آخرین سفارش‌ها</h2>{(orders?.length ?? 0) > 0 && <button type="button" className="p-link" onClick={() => go("orders")}>همه <ArrowUpLeft size={15} /></button>}</div>
@@ -209,7 +211,7 @@ function OrderList({ orders, reads, onOpen, onNew }: { orders: Order[] | null; r
     return <li key={o.id}>
     <button type="button" onClick={() => onOpen(o.id)} className={[unread && "p-unread", waiting && "p-await"].filter(Boolean).join(" ") || undefined}>
       {unread && <UnreadDot />}
-      <span className="p-list-main"><strong><bdi dir="auto">{o.title}</bdi>{waiting && <span className="p-await-tag">منتظر تأیید تو</span>}</strong><small><bdi dir="ltr">#{shortId(o.id)}</bdi>{o.project_type && <> · {o.project_type}</>} · {fmtDay(o.created_at)}</small></span>
+      <span className="p-list-main"><strong><bdi dir="auto">{o.title}</bdi>{waiting && <span className="p-await-tag">منتظر تأیید تو</span>}</strong><small><bdi dir="ltr">#{shortId(o.id)}</bdi>{o.project_type && <> · {shown(o.project_type)}</>} · {fmtDay(o.created_at)}</small></span>
       <StatusBadge status={o.status} /><ArrowUpLeft size={16} className="p-list-go" />
     </button>
   </li>;

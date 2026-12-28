@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowDownLeft, ArrowUpLeft, Check } from "lucide-react";
-import type { Locale } from "@/i18n";
+import { localePath, type Locale } from "@/i18n/config";
 import { defaultCurrency, formatToman, formatUsd, packagesFor, usdOf, withRate } from "@/lib/packages";
 import CurrencyToggle from "./CurrencyToggle";
 import PackageList from "./PackageList";
@@ -37,6 +37,6 @@ export default function StarterPackages({ lang, kicker }: { lang: Locale; kicker
       </article>
     </div>
     <p className="v2-packages-note cur-usd">{lang === "fa" ? withRate(p.note, lang) : p.noteUsd}</p>{lang === "fa" && <p className="v2-packages-note cur-irt">{p.noteIrt}</p>}
-    {lang === "fa" && <p className="v2-packages-calc"><span>نمی‌دانی کدام بسته به کارت می‌آید؟</span> <Link prefetch={false} href="/price/">با ۴ سؤال حساب کن <ArrowUpLeft size={15} aria-hidden="true"/></Link></p>}
+    <p className="v2-packages-calc"><span>نمی‌دانی کدام بسته به کارت می‌آید؟</span> <Link prefetch={false} href={localePath(lang, "/price/")}>با ۴ سؤال حساب کن <ArrowUpLeft size={15} aria-hidden="true"/></Link></p>
   </div></section>;
 }

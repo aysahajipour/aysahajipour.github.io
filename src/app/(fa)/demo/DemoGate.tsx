@@ -12,6 +12,7 @@ import { demoBySlug, demos, lookShot } from "@/lib/demos";
 import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
 import "./studio.css";
 import "./demo-gate.css";
+import { to } from "@/i18n/edition";
 
 type State = "checking" | "open" | "locked";
 
@@ -50,7 +51,7 @@ export default function DemoGate({ children }: { children: ReactNode }) {
 
 /** Signed out: the first step works for everyone; opening a chosen sample asks for the free account. */
 function DemoTeaser({ checking }: { checking: boolean }) {
-  const [here, setHere] = useState("/demo/");
+  const [here, setHere] = useState(to("/demo/"));
   const [chosen, setChosen] = useState<(typeof demos)[number] | undefined>();
   useLayoutEffect(() => {
     setHere(window.location.pathname + window.location.search);
@@ -86,6 +87,6 @@ function DemoTeaser({ checking }: { checking: boolean }) {
     </div>
     <PlayStage only={chosen.slug} />
     {!checking && <SignupPrompt wanted={wanted} />}
-    <a href="/demo/" className="studio-textlink">دیدن نمونه‌های دیگر</a>
+    <a href={to("/demo/")} className="studio-textlink">دیدن نمونه‌های دیگر</a>
   </section></StudioFrame>;
 }

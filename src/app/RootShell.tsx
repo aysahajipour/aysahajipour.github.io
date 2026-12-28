@@ -13,6 +13,7 @@ import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, languageAlternates, localeMeta, localePath, locales, type Locale } from "@/i18n";
 import { preload } from "react-dom";
 import DetailsAutoClose from "./DetailsAutoClose";
+import LocalePreference from "./LocalePreference";
 import VisitTracker from "./VisitTracker";
 import { LazyDeskMotion, LazyPixelCursor } from "./LazyClient";
 import PhoneNav from "./PhoneNav";
@@ -72,7 +73,7 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
-      <body>{children}<PhoneNav lang={lang}/><HistoryFix/><KeepFiles/><LazyPixelCursor/><LazyDeskMotion/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
+      <body>{lang === "fa" && <LocalePreference/>}{children}<PhoneNav lang={lang}/><HistoryFix/><KeepFiles/><LazyPixelCursor/><LazyDeskMotion/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
     </html>
   );
 }

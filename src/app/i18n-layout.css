@@ -1,7 +1,5 @@
 /* Loaded last on every public page: direction fixes for LTR languages, readable sizes, and the language UI. */
 
-/* Arrows are drawn for right-to-left reading; mirror them for English and French. */
-[dir=ltr] :is(.lucide-arrow-up-left,.lucide-arrow-down-left,.lucide-chevron-left,.lucide-arrow-left){transform:scaleX(-1)}
 [dir=ltr] .studio-home :is(.work-hero h1,.real-project-card h3){text-align:left}
 [dir=ltr] .studio-home .v2-showcase-tabs button.active{box-shadow:inset -4px 0 0 var(--brand-pink)}
 [dir=ltr] .studio-home .v2-step-rule:before{right:auto;left:0}

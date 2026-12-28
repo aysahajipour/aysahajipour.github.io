@@ -1,9 +1,9 @@
-// The two Persian-only parts come first, so their styles stay before the home page's own, as they were.
+// The sample-site stage and the sign-up window come first, so their styles stay before the home page's own.
 import PlayStage from "../PlayStage";
 import SignupPrompt from "../SignupPrompt";
-import LocalePreference from "../LocalePreference";
 import HomePage from "../HomePage";
+import { LANG } from "@/i18n/edition";
 
 export default function Home() {
-  return <HomePage lang="fa" opening={<><LocalePreference lang="fa" path="/"/><SignupPrompt/></>} stage={<PlayStage/>} />;
+  return <HomePage lang={LANG} opening={<SignupPrompt/>} stage={<PlayStage/>} />;
 }

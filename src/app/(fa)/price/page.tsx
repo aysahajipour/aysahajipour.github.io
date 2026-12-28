@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { businessPages } from "@/lib/businessPages";
-import { breadcrumb, faqSchema, graph, packageOffer, personRef, guideByline, guidePage } from "@/lib/seo";
+import { address, breadcrumb, faqSchema, graph, guideByline, guidePage, packageOffer, pageMetadata, personRef } from "@/lib/seo";
 import { site } from "@/lib/site";
 import PackageTable from "../website/PackageTable";
 import PriceCalculator from "./PriceCalculator";
@@ -9,18 +8,12 @@ import FreeNav from "../free/FreeNav";
 import "../free/free.css";
 import "../website/website.css";
 import "./price.css";
+import { DIR, LANG, to } from "@/i18n/edition";
 
 const title = "هزینه‌ی طراحی سایت؛ قیمت شروع و محاسبه‌ی آنلاین";
 const description = "به چهار سؤال ساده جواب بده تا ببینی کسب‌وکارت چه سایتی لازم دارد، از چند تومان شروع می‌شود و چقدر طول می‌کشد. رایگان و بدون ثبت‌نام.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/price/" },
-  openGraph: { type: "website", locale: "fa_IR", url: "/price/", title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata({ path: "/price/", title, description });
 
 const factors: [string, string][] = [
   ["تعداد صفحه و زبان", "هر صفحه‌ی متفاوت طراحی و محتوای خودش را می‌خواهد. زبان دوم هم یعنی همه‌ی متن‌ها و منوها دو بار آماده شوند."],
@@ -38,17 +31,17 @@ const faq: [string, string][] = [
 
 const jsonLd = graph(
   guidePage("/price/", "هزینه‌ی طراحی سایت", description),
-  { "@type": "Service", "@id": `${site.url}/price/#service`, name: "طراحی سایت", description, url: `${site.url}/price/`, provider: personRef, areaServed: { "@type": "Country", name: "Iran" }, offers: (["landing", "business", "platform"] as const).map(id => packageOffer(id, "/price/")) },
+  { "@type": "Service", "@id": `${address("/price/")}#service`, name: "طراحی سایت", description, url: address("/price/"), provider: personRef, areaServed: { "@type": "Country", name: "Iran" }, offers: (["landing", "business", "platform"] as const).map(id => packageOffer(id, "/price/")) },
   breadcrumb(["هزینه‌ی طراحی سایت", "/price/"]),
   faqSchema("/price/", faq),
 );
 
 export default function PricePage() {
   return (
-    <main className="free price" dir="rtl" lang="fa">
+    <main className="free price" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <FreeNav>
-        <Link prefetch={false} href="/free/">چیت‌شیت‌های رایگان</Link>
+        <Link prefetch={false} href={to("/free/")}>چیت‌شیت‌های رایگان</Link>
       </FreeNav>
       <header className="free-head">
         <span className="free-kicker">۴ سؤال · ۳۰ ثانیه · رایگان</span>
@@ -65,12 +58,12 @@ export default function PricePage() {
         </section>
         <section><h2>چه چیزی قیمت را بالا و پایین می‌برد؟</h2><div className="site-needs">{factors.map(([h, t]) => <div key={h}><h3>{h}</h3><p>{t}</p></div>)}</div></section>
         <section className="site-faq"><h2>سؤال‌های رایج درباره‌ی هزینه</h2>{faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
-        <nav aria-labelledby="price-by-business"><h2 id="price-by-business">راهنمای هر کسب‌وکار</h2><ul className="site-more">{businessPages.map(b => <li key={b.slug}><Link prefetch={false} href={`/website/${b.slug}/`}>{b.name}</Link></li>)}</ul></nav>
+        <nav aria-labelledby="price-by-business"><h2 id="price-by-business">راهنمای هر کسب‌وکار</h2><ul className="site-more">{businessPages.map(b => <li key={b.slug}><Link prefetch={false} href={to(`/website/${b.slug}/`)}>{b.name}</Link></li>)}</ul></nav>
       </div>
       <section className="free-cta">
         <h2>قیمت قطعی می‌خواهی؟</h2>
         <p>در چند خط بنویس چه سایتی لازم داری. نیازت را رایگان بررسی می‌کنم و ظرف ۲۴ ساعت قیمت قطعی می‌گیری.</p>
-        <div className="free-cta-row"><a className="free-btn" href="/#project-brief">ثبت درخواست</a><Link prefetch={false} className="free-btn free-btn-ghost" href="/demo/">اول دموی سایتت را ببین</Link></div>
+        <div className="free-cta-row"><a className="free-btn" href={to("/#project-brief")}>ثبت درخواست</a><Link prefetch={false} className="free-btn free-btn-ghost" href={to("/demo/")}>اول دموی سایتت را ببین</Link></div>
       </section>
     </main>
   );

@@ -5,16 +5,18 @@ import Link from "next/link";
 import { ArrowUpLeft, Bell, ChevronLeft, ChevronRight, Lock, Palette, RotateCcw, X } from "lucide-react";
 import { ACCOUNT_READY, askAccount } from "@/lib/askAccount";
 import { hasDemoSession } from "@/lib/demoAccess";
-import { demoBySlug, demoSite, lookShot } from "@/lib/demos";
+import { demoBySlug, demoSite, lookShot, sampleFolder } from "@/lib/demos";
 import { playBySlug, playDemos, playPic, tones, type PlayDemo, type PlayItem } from "@/lib/playDemos";
-import { num } from "@/lib/skills";
+import { listed, LTR, nr, to } from "@/i18n/edition";
 import { toons, type ToonName } from "@/lib/toons";
 import { fastLine, mayFetchAhead, warmDemo } from "@/lib/warmDemo";
 import { coverColours } from "./DemoCover";
 import Pic from "./Pic";
 import "./play-stage.css";
 
-const toman = (n: number) => `${num(n, "fa")} تومان`;
+const toman = (n: number) => `${nr(n)} تومان`;
+/** The arrow keys in the direction of reading. */
+const [FORWARD, BACK] = LTR ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
 const calm = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 /** When each step of the closing scene starts, in ms. */
 const STEP_AT = [0, 3400, 7000];
@@ -162,7 +164,7 @@ function Stage({ demo, name, site, locked, quiet, onEnter }: { demo: PlayDemo; n
     ghost.className = "ps-ghost";
     ghost.style.cssText = `left:${a.left - c.left}px;top:${a.top - c.top}px;width:${a.width}px`;
     box.append(ghost);
-    const x = b.right - 40 - (a.left + a.width / 2), y = b.top + b.height / 2 - (a.top + a.height / 2);
+    const x = (LTR ? b.left + 40 : b.right - 40) - (a.left + a.width / 2), y = b.top + b.height / 2 - (a.top + a.height / 2);
     ghost.animate([
       { transform: "none" },
       { transform: `translate(${x * 0.25}px,-46px) scale(.8) rotate(-18deg)`, offset: 0.32 },
@@ -178,8 +180,8 @@ function Stage({ demo, name, site, locked, quiet, onEnter }: { demo: PlayDemo; n
 
   function onKey(event: KeyboardEvent) {
     if (step >= 0) return;
-    if (event.key === "ArrowLeft") go(at + 1);
-    else if (event.key === "ArrowRight") go(at - 1);
+    if (event.key === FORWARD) go(at + 1);
+    else if (event.key === BACK) go(at - 1);
     else return;
     event.preventDefault();
   }
@@ -205,7 +207,7 @@ function Stage({ demo, name, site, locked, quiet, onEnter }: { demo: PlayDemo; n
 
   const [a, b] = tones[item.tone];
   const done = step === demo.steps.length - 1;
-  const summary = demo.many ? `${num(picked.length, "fa")} ${demo.unit}${total ? `، ${toman(total)}` : ""}` : picked[0]?.name;
+  const summary = demo.many ? listed([`${nr(picked.length)} ${demo.unit}`, ...(total ? [toman(total)] : [])]) : picked[0]?.name;
 
   return <div ref={root} className="ps-stage" style={{ "--a": a, "--b": b } as CSSProperties} onKeyDown={onKey}>
     <span className="ps-air" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i key={i}/>)}</span>
@@ -348,7 +350,7 @@ export default function PlayStage({ only }: { only?: string }) {
 
   function onTab(event: KeyboardEvent<HTMLButtonElement>) {
     const i = playDemos.indexOf(demo), last = playDemos.length - 1;
-    const next = { ArrowLeft: i + 1, ArrowDown: i + 1, ArrowRight: i - 1, ArrowUp: i - 1, Home: 0, End: last }[event.key];
+    const next = { [FORWARD]: i + 1, ArrowDown: i + 1, [BACK]: i - 1, ArrowUp: i - 1, Home: 0, End: last }[event.key];
     if (next === undefined) return;
     event.preventDefault();
     const to = (next + playDemos.length) % playDemos.length;
@@ -367,12 +369,12 @@ export default function PlayStage({ only }: { only?: string }) {
     if (ask(href)) e.preventDefault(); else setOpening(true);
   }}>
     {opening && <p className="ps-opening" role="status"><i aria-hidden="true"/>سایت {demo.tab} دارد باز می‌شود…</p>}
-    <p className="ps-count"><strong>{num(playDemos.length, "fa")} نوع سایت،</strong> هر کدام با ظاهر و امکانات خودش. کسب‌وکار خودت را بزن.</p>
+    <p className="ps-count"><strong>{nr(playDemos.length)} نوع سایت،</strong> هر کدام با ظاهر و امکانات خودش. کسب‌وکار خودت را بزن.</p>
     <div className={`ps-tabs${tour && seen ? " is-touring" : ""}`} role="tablist" aria-label="نوع سایت">
       {playDemos.map(d => <button key={d.slug} id={`ps-tab-${d.slug}`} type="button" role="tab" aria-selected={d === demo} aria-controls="ps-panel" tabIndex={d === demo ? 0 : -1} onKeyDown={onTab}
         onClick={e => { setSlug(d.slug); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" }); }}>
         <span className="ps-kind" aria-hidden="true" style={coverColours(d.slug)}>
-          <span className="ps-kind-site"><i/><Pic src={`/showcase/previews/${d.slug}-front.webp`} srcSet={`/showcase/previews/${d.slug}-front-s.webp 200w, /showcase/previews/${d.slug}-front.webp 400w`} sizes="(max-width:639px) 56px, 190px" alt="" width={400} height={620} loading="lazy" decoding="async"/></span>
+          <span className="ps-kind-site"><i/><Pic src={`/showcase/previews/${sampleFolder(d.slug)}-front.webp`} srcSet={`/showcase/previews/${sampleFolder(d.slug)}-front-s.webp 200w, /showcase/previews/${sampleFolder(d.slug)}-front.webp 400w`} sizes="(max-width:639px) 56px, 190px" alt="" width={400} height={620} loading="lazy" decoding="async"/></span>
           <Pic className="ps-kind-who" src={`/toons/${d.slug}-0-s.webp`} srcSet={`/toons/${d.slug}-0-xs.webp ${Math.floor(toons[d.slug as ToonName].layers[0].w / 4)}w, /toons/${d.slug}-0-s.webp ${Math.floor(toons[d.slug as ToonName].layers[0].w / 2)}w`} sizes="(max-width:639px) 50px, 110px" alt="" width={toons[d.slug as ToonName].layers[0].w} height={toons[d.slug as ToonName].layers[0].h} loading="lazy" decoding="async"/>
         </span>
         <span className="ps-kind-name"><b>{d.tab}</b><small>{d.does}</small></span></button>)}
@@ -387,11 +389,11 @@ export default function PlayStage({ only }: { only?: string }) {
       </div>
       <ul className="ps-looks">{demoBySlug(demo.slug)?.looks.map((l, i) => <li key={`${demo.slug}-${i}`}><a href={demoSite(demo.slug, i + 1)}>
         <LookPic slug={demo.slug} look={i + 1}/>
-        <span><b>سبک {num(i + 1, "fa")}</b>{l.name}</span>
+        <span><b>سبک {nr(i + 1)}</b>{l.name}</span>
       </a></li>)}</ul>
     </section>
     <div className="ps-way">
-      <p><b>نوع {num(playDemos.indexOf(demo) + 1, "fa")} از {num(playDemos.length, "fa")}: سایت {demo.tab}</b><span>این یک نمایش کوتاه است، نه خود سایت</span></p>
+      <p><b>نوع {nr(playDemos.indexOf(demo) + 1)} از {nr(playDemos.length)}: سایت {demo.tab}</b><span>این یک نمایش کوتاه است، نه خود سایت</span></p>
       <button type="button" onClick={() => setSlug(playDemos[(playDemos.indexOf(demo) + 1) % playDemos.length].slug)}>نوع بعدی <ChevronLeft size={17} aria-hidden="true"/></button>
       <a href={demoSite(demo.slug)}>باز کردن سایت کامل <ArrowUpLeft size={16} aria-hidden="true"/></a>
     </div>
@@ -400,7 +402,7 @@ export default function PlayStage({ only }: { only?: string }) {
       <label className="ps-name"><span>می‌خواهی با اسم خودت ببینی؟ بنویس تا روی تابلو برود</span>
         <input value={brand} onChange={e => setBrand(e.target.value)} maxLength={24} placeholder={`مثلاً ${demo.brand}`} autoComplete="organization" enterKeyHint="done" onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}/>
       </label>
-      <Link prefetch={false} href={`/demo/?business=${demo.slug}${name ? `&name=${encodeURIComponent(name)}` : ""}`} className="ps-own"><Palette size={17} aria-hidden="true"/> سه طراحی با اسم خودم</Link>
+      <Link prefetch={false} href={to(`/demo/?business=${demo.slug}${name ? `&name=${encodeURIComponent(name)}` : ""}`)} className="ps-own"><Palette size={17} aria-hidden="true"/> سه طراحی با اسم خودم</Link>
     </div>
   </div>;
 }

@@ -61,14 +61,15 @@ C#, ASP.NET Core 8, Python, FastAPI, Go, Node.js, TypeScript, React, Next.js, Po
 ## Pages
 
 - [English home](${u("/en/")}) · [Français](${u("/fr/")}) · [العربية](${u("/ar/")}) · [فارسی](${u("/")})
-- [Website cost and price calculator (Persian)](${u("/price/")}): starting prices in Toman, what changes the price, FAQ.
-- [Website guides by business type (Persian)](${u("/website/")}): needed features, fitting package, starting price and preparation list:
+- Every page below also exists in English, French and Arabic: put /en, /fr or /ar in front of its address.
+- [Website cost and price calculator](${u("/en/price/")}): starting prices, what changes the price, FAQ.
+- [Website guides by business type](${u("/en/website/")}): needed features, fitting package, starting price and preparation list:
 ${businessPages.map(b => `  - [${b.title}](${u(`/website/${b.slug}/`)})`).join("\n")}
-- [Live demo studio (Persian)](${u("/demo/")}): build a live preview of a restaurant, clinic, online shop, real-estate, hotel, fitness, beauty salon, law firm, interior design or education website. 10 kinds of business, 3 different designs each (30 in total), with the visitor's own business name on it. Free account needed to open a sample. Designs:
+- [Live demo studio](${u("/en/demo/")}): build a live preview of a restaurant, clinic, online shop, real-estate, hotel, fitness, beauty salon, law firm, interior design or education website. 10 kinds of business, 3 different designs each (30 in total), with the visitor's own business name on it. Free account needed to open a sample. Designs:
 ${demos.map(d => `  - ${d.slug}: ${d.looks.map(l => l.name).join("، ")}`).join("\n")}
-- [Free programming cheat sheets (Persian)](${u("/free/")}): ${cheatSheets.length} downloadable sheets (terminal, Git, Python strings, Regex, Docker, Flexbox, HTTP, SQL JOINs, APIs, networking, data structures, OOP, frontend interview questions, frontend roadmap), each with a text version.
-- [Programming challenges with answers (Persian)](${u("/challenges/")})
-- [Full code from the Instagram reels (Persian)](${u("/code/")}): BFS and Dijkstra in Python, a small café page in HTML and CSS.
+- [Free programming cheat sheets](${u("/en/free/")}): ${cheatSheets.length} downloadable sheets (terminal, Git, Python strings, Regex, Docker, Flexbox, HTTP, SQL JOINs, APIs, networking, data structures, OOP, frontend interview questions, frontend roadmap), each with a text version.
+- [Programming challenges with answers](${u("/en/challenges/")})
+- [Full code from the Instagram reels](${u("/en/code/")}): BFS and Dijkstra in Python, a small café page in HTML and CSS.
 
 ## خلاصه‌ی فارسی
 

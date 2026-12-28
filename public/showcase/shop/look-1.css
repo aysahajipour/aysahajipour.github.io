@@ -75,3 +75,4 @@ body { background: #f7dcc6; }
 @media (max-width: 760px) { .hero { min-height: 690px; } }
 /* Latin words run longer than Persian ones. */
 @media (min-width: 900px) { :is(:lang(en), :lang(fr)) .hero__title { max-width: 8.6em; font-size: clamp(2.6rem, min(1rem + 4.6vw, 11svh), 5.4rem); } }
+@media (max-width: 760px) { .hero:lang(en), .hero:lang(fr) { min-height: 800px; } :is(:lang(en), :lang(fr)) .hero__title { font-size: 2.3rem; } :is(:lang(en), :lang(fr)) .hero__lede { font-size: 1rem; line-height: 1.7; } }

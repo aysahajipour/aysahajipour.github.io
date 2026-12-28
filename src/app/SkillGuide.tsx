@@ -29,7 +29,7 @@ export default function SkillGuide({ groups, skills, labels }: { groups: CapGrou
 
   return <details className="cap-glossary" onToggle={e => setGuideOpen(e.currentTarget.open)}>
       <summary><span><b>{labels.glossaryTitle}</b> {labels.glossaryAll}</span><i aria-hidden="true">+</i></summary>
-      {!guideOpen && <p>{skills.map(s => s.name).join("، ")}</p>}
+      {!guideOpen && <p>{skills.map(s => s.name).join(" · ")}</p>}
       {guideOpen && <>
         <div className="cap-glossary-tools">
           <label className="cap-search"><Search size={16} aria-hidden="true"/><span className="sr-only">{labels.search}</span><input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={labels.placeholder}/></label>

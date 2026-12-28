@@ -1,5 +1,5 @@
 import { demoGateEnabled, hasDemoSession, supabaseSessionKey } from "./demoAccess";
-import { demoSite } from "./demos";
+import { demoSite, sampleFolder } from "./demos";
 import { supabaseAnonKey, supabaseUrl } from "./panel/backend";
 
 /** Same name as in public/showcase/loader.js, which reads what is stored here. */
@@ -61,7 +61,7 @@ const ahead = async (link: HTMLLinkElement, page: URL) => (await fetch(new URL(l
 async function keep(slug: string, file: string) {
   if (!("caches" in window)) return;
   const store = await caches.open(STORE);
-  const key = `/showcase/${slug}/${file}`;
+  const folder = `/showcase/${sampleFolder(slug)}/`, key = folder + file;
   if (await store.match(key)) return;
   const session = JSON.parse(localStorage.getItem(supabaseSessionKey) || "null") as { access_token?: string; expires_at?: number } | null;
   // A token that ran out is renewed by the page that opens the site, not here.
@@ -69,6 +69,6 @@ async function keep(slug: string, file: string) {
   const res = await fetch(`${supabaseUrl}/storage/v1/object/authenticated/demos/${encodeURIComponent(file)}`, { headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${session.access_token}` } });
   if (!res.ok) return;
   const html = await res.text();
-  for (const old of await store.keys()) if (new URL(old.url).pathname.startsWith(`/showcase/${slug}/`)) await store.delete(old);
+  for (const old of await store.keys()) if (new URL(old.url).pathname.startsWith(folder)) await store.delete(old);
   await store.put(key, new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
 }

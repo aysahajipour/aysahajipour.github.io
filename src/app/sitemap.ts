@@ -12,25 +12,26 @@ const absolute = (languages: Record<string, string>) => Object.fromEntries(Objec
 // Only indexable, canonical URLs belong here. The /showcase/* demos are
 // fictional businesses marked noindex, so they are deliberately left out.
 // Only the guides carry a date, the day they were last read through: a build-time stamp on every URL teaches crawlers to ignore it.
-// Every page except the Persian-only demo studio (and the Persian order panel) exists in fa, en, fr and ar.
+// Every page exists in fa, en, fr and ar.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const localized = (path: string, priority: number) => locales.map(lang => ({
+  const localized = (path: string, priority: number, more: { changeFrequency?: "weekly" | "yearly"; lastModified?: string } = {}) => locales.map(lang => ({
     url: `${site.url}${localePath(lang, path)}`,
     changeFrequency: "monthly" as const,
+    ...more,
     priority: lang === "fa" ? priority : Math.round(priority * 9) / 10,
     alternates: { languages: absolute(languageAlternates(path)) },
   }));
   return [
     ...localized("/", 1),
     ...projects.flatMap(p => localized(`/work/${p.slug}/`, 0.8)),
-    { url: `${site.url}/website/`, lastModified: guidesRead.iso, changeFrequency: "monthly", priority: 0.8 },
-    ...businessPages.map(b => ({ url: `${site.url}/website/${b.slug}/`, lastModified: guidesRead.iso, changeFrequency: "monthly" as const, priority: 0.8 })),
-    { url: `${site.url}/demo/`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${site.url}/free/`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${site.url}/price/`, lastModified: guidesRead.iso, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${site.url}/challenges/`, changeFrequency: "weekly", priority: 0.6 },
-    { url: `${site.url}/code/`, changeFrequency: "monthly", priority: 0.6 },
-    ...localized("/privacy/", 0.2).map(e => ({ ...e, changeFrequency: "yearly" as const })),
-    ...localized("/terms/", 0.2).map(e => ({ ...e, changeFrequency: "yearly" as const })),
+    ...localized("/website/", 0.8, { lastModified: guidesRead }),
+    ...businessPages.flatMap(b => localized(`/website/${b.slug}/`, 0.8, { lastModified: guidesRead })),
+    ...localized("/demo/", 0.7),
+    ...localized("/free/", 0.7),
+    ...localized("/price/", 0.7, { lastModified: guidesRead }),
+    ...localized("/challenges/", 0.6, { changeFrequency: "weekly" }),
+    ...localized("/code/", 0.6),
+    ...localized("/privacy/", 0.2, { changeFrequency: "yearly" }),
+    ...localized("/terms/", 0.2, { changeFrequency: "yearly" }),
   ];
 }

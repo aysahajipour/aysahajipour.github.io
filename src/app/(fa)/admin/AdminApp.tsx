@@ -11,6 +11,8 @@ import LeadsView from "./LeadsView";
 import VisitStatsView, { fmtDuration } from "./VisitStatsView";
 import { NO_TRACK_KEY } from "@/app/VisitTracker";
 import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, normalizeDigits, Offline, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
+import { shown } from "@/lib/panel/orderOptions";
+import { DIR, nr, to } from "@/i18n/edition";
 
 const views = ["dashboard", "orders", "order", "users", "designs", "stats", "leads"] as const;
 type View = (typeof views)[number];
@@ -68,7 +70,7 @@ export default function AdminApp() {
   if (!profile && offline) return <Offline onRetry={() => void refresh()} />;
   if (!profile || !api) return <>{loading && <Loading wait />}<AuthForm api={api} admin /></>;
   if (!isAdmin) return <div className="p-page p-center"><Empty heading title="این بخش فقط برای مدیر سایت است" text={`با حساب ${profile.email} وارد شده‌ای که دسترسی مدیریت ندارد.`}
-    action={<div className="p-row"><a className="p-btn p-btn-primary" href="/account/">رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); clearViewHash(); }}>خروج</button></div>} /></div>;
+    action={<div className="p-row"><a className="p-btn p-btn-primary" href={to("/account/")}>رفتن به پنل کاربری</a><button type="button" className="p-btn p-btn-ghost" onClick={async () => { try { await api.signOut(); } catch { /* local fallback */ } await refresh(); clearViewHash(); }}>خروج</button></div>} /></div>;
 
   const counts = Object.fromEntries(orderStatuses.map(s => [s, orders?.filter(o => o.status === s).length ?? 0])) as Record<OrderStatus, number>;
   const current = openOrder;
@@ -90,20 +92,20 @@ export default function AdminApp() {
 
     {view === "dashboard" && <>
       <div className="p-page-head p-page-head-row"><div><h1>داشبورد</h1><p>نمای کلی سفارش‌ها و مشتری‌ها</p></div><button type="button" className="p-btn p-btn-ghost" onClick={() => void load()}><RefreshCw size={16} /> به‌روزرسانی</button></div>
-      {newLeads > 0 && <p className="p-notice"><Inbox size={17} /> {newLeads.toLocaleString("fa-IR")} درخواست تازه از فرم سایت منتظر جواب است. <button type="button" className="p-link" onClick={() => go("leads")}>دیدن درخواست‌ها <ArrowUpLeft size={15} /></button></p>}
+      {newLeads > 0 && <p className="p-notice"><Inbox size={17} /> {nr(newLeads)} درخواست تازه از فرم سایت منتظر جواب است. <button type="button" className="p-link" onClick={() => go("leads")}>دیدن درخواست‌ها <ArrowUpLeft size={15} /></button></p>}
       <div className="p-stats">
-        <div className="accent"><small>سفارش تازه</small><strong>{counts.new.toLocaleString("fa-IR")}</strong></div>
-        <div><small>در حال بررسی / پیش‌فاکتور</small><strong>{(counts.reviewing + counts.quoted).toLocaleString("fa-IR")}</strong></div>
-        <div><small>در حال انجام</small><strong>{counts.in_progress.toLocaleString("fa-IR")}</strong></div>
-        <div><small>کاربران</small><strong>{(users?.length ?? 0).toLocaleString("fa-IR")}</strong></div>
+        <div className="accent"><small>سفارش تازه</small><strong>{nr(counts.new)}</strong></div>
+        <div><small>در حال بررسی / پیش‌فاکتور</small><strong>{nr(counts.reviewing + counts.quoted)}</strong></div>
+        <div><small>در حال انجام</small><strong>{nr(counts.in_progress)}</strong></div>
+        <div><small>کاربران</small><strong>{nr(users?.length ?? 0)}</strong></div>
       </div>
       {visits && <section className="p-card">
         <div className="p-card-head"><h2>بازدید سایت</h2><button type="button" className="p-link" onClick={() => go("stats")}>آمار کامل <ArrowUpLeft size={15} /></button></div>
         <div className="p-visit-mini">
-          <div><small>امروز</small><strong>{visits.today_visitors.toLocaleString("fa-IR")}</strong><span>بازدیدکننده</span></div>
-          <div><small>۷ روز گذشته</small><strong>{visits.visitors.toLocaleString("fa-IR")}</strong><span>بازدیدکننده</span></div>
+          <div><small>امروز</small><strong>{nr(visits.today_visitors)}</strong><span>بازدیدکننده</span></div>
+          <div><small>۷ روز گذشته</small><strong>{nr(visits.visitors)}</strong><span>بازدیدکننده</span></div>
           <div><small>میانگین ماندن</small><strong>{fmtDuration(visits.avg_session_seconds)}</strong><span>در هر بازدید</span></div>
-          <div><small>الان در سایت</small><strong>{visits.online_now.toLocaleString("fa-IR")}</strong><span>نفر</span></div>
+          <div><small>الان در سایت</small><strong>{nr(visits.online_now)}</strong><span>نفر</span></div>
         </div>
       </section>}
       <section className="p-card">
@@ -111,7 +113,7 @@ export default function AdminApp() {
         <div className="p-bars">{orderStatuses.map(s => {
           const total = Math.max(orders?.length ?? 0, 1);
           return <button key={s} type="button" onClick={() => go("orders", s)}>
-            <span>{statusLabels[s]}</span><i><em className={`p-status-${s}`} style={{ width: `${(counts[s] / total) * 100}%` }} /></i><b>{counts[s].toLocaleString("fa-IR")}</b>
+            <span>{statusLabels[s]}</span><i><em className={`p-status-${s}`} style={{ width: `${(counts[s] / total) * 100}%` }} /></i><b>{nr(counts[s])}</b>
           </button>;
         })}</div>
       </section>
@@ -136,8 +138,8 @@ export default function AdminApp() {
             <strong dir="auto">{current.user_id ? current.customer?.full_name || "—" : "حساب مشتری حذف شده است"}</strong>
             {current.customer?.email && <a href={`mailto:${current.customer.email}`} dir="ltr"><Mail size={15} /> {current.customer.email}</a>}
             {current.customer?.phone && <a href={`tel:${current.customer.phone}`} dir="ltr"><Phone size={15} /> {current.customer.phone}</a>}
-            {current.customer?.phone && /^(\+98|0)?9\d{9}$/.test(current.customer.phone) && <a href={`https://wa.me/98${current.customer.phone.replace(/^(\+98|0)/, "")}`} target="_blank" rel="noopener noreferrer" dir="rtl">واتساپ ↗</a>}
-            {current.contact_method && <small>ترجیح پیگیری: {current.contact_method}</small>}
+            {current.customer?.phone && /^(\+98|0)?9\d{9}$/.test(current.customer.phone) && <a href={`https://wa.me/98${current.customer.phone.replace(/^(\+98|0)/, "")}`} target="_blank" rel="noopener noreferrer" dir={DIR}>واتساپ ↗</a>}
+            {current.contact_method && <small>ترجیح پیگیری: {shown(current.contact_method)}</small>}
           </section>
           <OrderThread api={api} orderId={current.id} asAdmin onSent={() => void load()} />
         </div>
@@ -228,12 +230,12 @@ function OrdersView({ orders, reads, initialStatus, onOpen }: { orders: Order[] 
 
   const filtered = useMemo(() => {
     const needle = searchKey(q);
-    return (orders ?? []).filter(o => (status === "all" || o.status === status) && (!needle || [o.title, o.project_type, o.id, o.customer?.full_name, o.customer?.email, o.customer?.phone].some(v => v && searchKey(v).includes(needle))));
+    return (orders ?? []).filter(o => (status === "all" || o.status === status) && (!needle || [o.title, shown(o.project_type), o.id, o.customer?.full_name, o.customer?.email, o.customer?.phone].some(v => v && searchKey(v).includes(needle))));
   }, [orders, status, q]);
 
   function exportCsv() {
     const head = ["id", "تاریخ", "عنوان", "نوع", "اندازه", "بودجه", "زمان", "وضعیت", "مشتری", "ایمیل", "تلفن", "امکانات", "توضیحات", "برآورد"];
-    const rows = filtered.map(o => [o.id, fmtDate(o.created_at), o.title, o.project_type, o.package, o.budget, o.timeline, statusLabels[o.status], o.customer?.full_name, o.customer?.email, o.customer?.phone, o.features.join(" | "), o.details, o.quote]);
+    const rows = filtered.map(o => [o.id, fmtDate(o.created_at), o.title, shown(o.project_type), shown(o.package), shown(o.budget), shown(o.timeline), statusLabels[o.status], o.customer?.full_name, o.customer?.email, o.customer?.phone, o.features.map(shown).join(" | "), o.details, o.quote]);
     // Customer text could start with = + - @ and run as a formula in Excel; prefix it with ' to keep it text.
     const cell = (c: unknown) => { let v = String(c ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = `'${v}`; return `"${v.replace(/"/g, '""')}"`; };
     const csv = [head, ...rows].map(r => r.map(cell).join(",")).join("\n");
@@ -245,13 +247,13 @@ function OrdersView({ orders, reads, initialStatus, onOpen }: { orders: Order[] 
   }
 
   return <>
-    <div className="p-page-head p-page-head-row"><div><h1>سفارش‌ها</h1><p>{(orders?.length ?? 0).toLocaleString("fa-IR")} سفارش</p></div>
+    <div className="p-page-head p-page-head-row"><div><h1>سفارش‌ها</h1><p>{nr(orders?.length ?? 0)} سفارش</p></div>
       <button type="button" className="p-btn p-btn-ghost" onClick={exportCsv} disabled={!filtered.length}><Download size={16} /> خروجی Excel (CSV)</button></div>
     <div className="p-toolbar">
       <label className="p-search"><Search size={17} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="جست‌وجو در عنوان، مشتری، ایمیل، تلفن…" aria-label="جست‌وجو" /></label>
       <div className="p-chips" role="group" aria-label="فیلتر وضعیت">
-        <button type="button" className={status === "all" ? "on" : ""} aria-pressed={status === "all"} onClick={() => setStatus("all")}>همه ({(orders?.length ?? 0).toLocaleString("fa-IR")})</button>
-        {orderStatuses.map(s => <button key={s} type="button" className={status === s ? "on" : ""} aria-pressed={status === s} onClick={() => setStatus(s)}>{statusLabels[s]} ({(orders?.filter(o => o.status === s).length ?? 0).toLocaleString("fa-IR")})</button>)}
+        <button type="button" className={status === "all" ? "on" : ""} aria-pressed={status === "all"} onClick={() => setStatus("all")}>همه ({nr(orders?.length ?? 0)})</button>
+        {orderStatuses.map(s => <button key={s} type="button" className={status === s ? "on" : ""} aria-pressed={status === s} onClick={() => setStatus(s)}>{statusLabels[s]} ({nr(orders?.filter(o => o.status === s).length ?? 0)})</button>)}
       </div>
     </div>
     <section className="p-card"><AdminOrderTable orders={orders ? filtered : null} reads={reads} onOpen={onOpen} /></section>
@@ -264,9 +266,9 @@ function AdminOrderTable({ orders, reads, onOpen }: { orders: Order[] | null; re
   return <div className="p-table-wrap"><table className="p-table">
     <thead><tr><th>سفارش</th><th>مشتری</th><th>بودجه</th><th>آخرین فعالیت</th><th>وضعیت</th></tr></thead>
     <tbody>{orders.map(o => { const unread = isUnread(o, reads, true); return <tr key={o.id} onClick={() => onOpen(o.id)}>
-      <td><button type="button" className="p-row-btn" onClick={e => { e.stopPropagation(); onOpen(o.id); }}><strong>{unread && <UnreadDot />}<bdi dir="auto">{o.title}</bdi></strong><small><bdi dir="ltr">#{shortId(o.id)}</bdi>{o.project_type && <> · {o.project_type}</>}</small></button></td>
+      <td><button type="button" className="p-row-btn" onClick={e => { e.stopPropagation(); onOpen(o.id); }}><strong>{unread && <UnreadDot />}<bdi dir="auto">{o.title}</bdi></strong><small><bdi dir="ltr">#{shortId(o.id)}</bdi>{o.project_type && <> · {shown(o.project_type)}</>}</small></button></td>
       <td data-label="مشتری">{o.user_id ? <><bdi dir="auto">{o.customer?.full_name || "—"}</bdi><small dir="ltr" className="p-contact">{o.customer?.phone ? <a href={`tel:${o.customer.phone}`}>{o.customer.phone}</a> : o.customer?.email}</small></> : <span className="p-muted">حساب حذف شده</span>}</td>
-      <td data-label="بودجه">{o.budget}</td>
+      <td data-label="بودجه">{shown(o.budget)}</td>
       <td data-label="آخرین فعالیت">{fmtDay(activity(o))}</td>
       <td><StatusBadge status={o.status} /></td>
     </tr>; })}</tbody>
@@ -278,7 +280,7 @@ function UsersView({ users, selfId, onRole }: { users: ProfileWithCount[] | null
   const needle = searchKey(q);
   const list = (users ?? []).filter(u => !needle || [u.full_name, u.email, u.phone].some(v => v && searchKey(v).includes(needle)));
   return <>
-    <div className="p-page-head"><h1>کاربران</h1><p>{(users?.length ?? 0).toLocaleString("fa-IR")} حساب ثبت‌شده</p></div>
+    <div className="p-page-head"><h1>کاربران</h1><p>{nr(users?.length ?? 0)} حساب ثبت‌شده</p></div>
     <div className="p-toolbar"><label className="p-search"><Search size={17} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="جست‌وجوی نام، ایمیل یا تلفن…" aria-label="جست‌وجو" /></label></div>
     <section className="p-card">{!users ? <p className="p-muted">در حال بارگذاری…</p> : !list.length ? <Empty title="کاربری پیدا نشد" text="عبارت دیگری را جست‌وجو کن." /> :
       <div className="p-table-wrap"><table className="p-table p-table-static">
@@ -286,7 +288,7 @@ function UsersView({ users, selfId, onRole }: { users: ProfileWithCount[] | null
         <tbody>{list.map(u => <tr key={u.id}>
           <td><strong dir="auto">{u.full_name || "—"}</strong></td>
           <td data-label="تماس"><span dir="ltr">{u.email}</span><small dir="ltr">{u.phone}</small></td>
-          <td data-label="سفارش‌ها">{u.order_count.toLocaleString("fa-IR")}</td>
+          <td data-label="سفارش‌ها">{nr(u.order_count)}</td>
           <td data-label="عضویت">{fmtDay(u.created_at)}</td>
           <td>{u.role === "admin" ? <span className="p-role">مدیر</span> : <span className="p-role p-role-customer">مشتری</span>}
             {u.id !== selfId && <button type="button" className="p-mini" onClick={() => { if (window.confirm(u.role === "admin" ? "دسترسی مدیریت این کاربر برداشته شود؟" : "این کاربر مدیر شود؟ به همه‌ی سفارش‌ها و کاربران دسترسی پیدا می‌کند.")) onRole(u.id, u.role === "admin" ? "customer" : "admin"); }}>
