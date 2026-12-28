@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpLeft, Bell, ChevronLeft, ChevronRight, Lock, Palette, RotateCcw, X } from "lucide-react";
 import { ACCOUNT_READY, askAccount } from "@/lib/askAccount";
 import { hasDemoSession } from "@/lib/demoAccess";
-import { demoSite } from "@/lib/demos";
+import { demoBySlug, demoSite, lookShot } from "@/lib/demos";
 import { playBySlug, playDemos, playPic, tones, type PlayDemo, type PlayItem } from "@/lib/playDemos";
 import { num } from "@/lib/skills";
 import { toons, type ToonName } from "@/lib/toons";
@@ -347,13 +347,14 @@ export default function PlayStage({ only }: { only?: string }) {
   }
 
   /** A sample site needs the free account: signed-out visitors get the sign-up window here, and the site right after it. */
-  const ask = () => locked && askAccount({ next: demoSite(demo.slug), name: demo.tab });
+  const ask = (next = demoSite(demo.slug)) => locked && askAccount({ next, name: demo.tab });
 
   if (only) return <div className="ps ps-one"><Stage key={demo.slug} demo={demo} name=""/></div>;
   return <div className="ps" ref={box} onClickCapture={e => {
     // A new tab leaves this page as it is.
-    if (e.ctrlKey || e.metaKey || e.shiftKey || (e.target as Element).closest("a")?.getAttribute("href") !== demoSite(demo.slug)) return;
-    if (ask()) e.preventDefault(); else setOpening(true);
+    const href = (e.target as Element).closest("a")?.getAttribute("href");
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !href?.startsWith(demoSite(demo.slug))) return;
+    if (ask(href)) e.preventDefault(); else setOpening(true);
   }}>
     {opening && <p className="ps-opening" role="status"><i aria-hidden="true"/>سایت {demo.tab} دارد باز می‌شود…</p>}
     <p className="ps-count"><strong>{num(playDemos.length, "fa")} نوع سایت،</strong> هر کدام با ظاهر و امکانات خودش. کسب‌وکار خودت را بزن.</p>
@@ -361,7 +362,7 @@ export default function PlayStage({ only }: { only?: string }) {
       {playDemos.map(d => <button key={d.slug} id={`ps-tab-${d.slug}`} type="button" role="tab" aria-selected={d === demo} aria-controls="ps-panel" tabIndex={d === demo ? 0 : -1} onKeyDown={onTab}
         onClick={e => { setSlug(d.slug); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" }); }}>
         <span className="ps-kind" aria-hidden="true" style={coverColours(d.slug)}>
-          <span className="ps-kind-site"><i/><Pic src={`/showcase/previews/${d.slug}-top.webp`} srcSet={`/showcase/previews/${d.slug}-top-s.webp 200w, /showcase/previews/${d.slug}-top.webp 400w`} sizes="(max-width:639px) 56px, 190px" alt="" width={400} height={620} loading="lazy" decoding="async"/></span>
+          <span className="ps-kind-site"><i/><Pic src={`/showcase/previews/${d.slug}-home.webp`} srcSet={`/showcase/previews/${d.slug}-home-s.webp 200w, /showcase/previews/${d.slug}-home.webp 400w`} sizes="(max-width:639px) 56px, 190px" alt="" width={400} height={620} loading="lazy" decoding="async"/></span>
           <Pic className="ps-kind-who" src={`/toons/${d.slug}-0-s.webp`} srcSet={`/toons/${d.slug}-0-xs.webp ${Math.floor(toons[d.slug as ToonName].layers[0].w / 4)}w, /toons/${d.slug}-0-s.webp ${Math.floor(toons[d.slug as ToonName].layers[0].w / 2)}w`} sizes="(max-width:639px) 50px, 110px" alt="" width={toons[d.slug as ToonName].layers[0].w} height={toons[d.slug as ToonName].layers[0].h} loading="lazy" decoding="async"/>
         </span>
         <span className="ps-kind-name"><b>{d.tab}</b><small>{d.does}</small></span></button>)}
@@ -375,21 +376,21 @@ export default function PlayStage({ only }: { only?: string }) {
     {/* The stage is only a taste. This card shows the finished site itself, as a page in a browser, with the way in. */}
     <section className="ps-site" aria-labelledby="ps-site-title">
       <div className="ps-site-words">
-        <h3 id="ps-site-title">سایت کامل {demo.tab} «{demo.brand}»</h3>
-        <p>آنچه بالا دیدی فقط یک نمایش بود. سایت اصلی اینجاست؛ بازش کن و مثل یک مشتری در آن بگرد.</p>
+        <h3 id="ps-site-title">سایت {demo.tab}، در سه طراحی</h3>
+        <p>آنچه بالا دیدی فقط یک نمایش بود. سایت اصلی این‌جاست، با سه چیدمان و حال‌وهوای متفاوت. هر کدام را بزن و مثل یک مشتری در آن بگرد.</p>
         <a href={demoSite(demo.slug)} className="ps-open">باز کردن سایت کامل <ArrowUpLeft size={20} aria-hidden="true"/></a>
         {locked && <p className="ps-lock"><Lock size={15} aria-hidden="true"/> با یک ثبت‌نام رایگان باز می‌شود</p>}
       </div>
-      <a href={demoSite(demo.slug)} className="ps-window" tabIndex={-1} aria-hidden="true">
-        <span className="ps-window-bar"><i/><i/><i/><b>{demo.brand}</b></span>
-        <Pic key={demo.slug} src={`/showcase/previews/${demo.slug}-${passing ? "top" : "page"}.webp`} alt="" width={800} height={2600} loading="lazy" decoding="async"/>
-      </a>
+      <ul className="ps-looks">{demoBySlug(demo.slug)?.looks.map((l, i) => <li key={`${demo.slug}-${i}`}><a href={demoSite(demo.slug, i + 1)}>
+        <Pic src={lookShot(demo.slug, i + 1)} alt="" width={800} height={480} loading="lazy" decoding="async"/>
+        <span><b>سبک {num(i + 1, "fa")}</b>{l.name}</span>
+      </a></li>)}</ul>
     </section>
     <div className="ps-foot">
       <label className="ps-name"><span>می‌خواهی با اسم خودت ببینی؟ بنویس تا روی تابلو برود</span>
         <input value={brand} onChange={e => setBrand(e.target.value)} maxLength={24} placeholder={`مثلاً ${demo.brand}`} autoComplete="organization" enterKeyHint="done" onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}/>
       </label>
-      <Link prefetch={false} href={`/demo/?business=${demo.slug}${name ? `&name=${encodeURIComponent(name)}` : ""}`} className="ps-own"><Palette size={17} aria-hidden="true"/> ساختن با اسم و رنگ خودم</Link>
+      <Link prefetch={false} href={`/demo/?business=${demo.slug}${name ? `&name=${encodeURIComponent(name)}` : ""}`} className="ps-own"><Palette size={17} aria-hidden="true"/> سه طراحی با اسم خودم</Link>
     </div>
   </div>;
 }

@@ -134,7 +134,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     .replace(MOTION_JS_RE, "")
     .replace(/<html([^>]*)>/i, `<html$1 data-demo="${entry.name}" data-demo-file="${file}" class="demo-loading">`);
   const stub = `${head}</head><body>` +
-    `<div class="demo-poster" style="background-image:url('../previews/${entry.name}.webp')" aria-hidden="true"></div>` +
+    `<div class="demo-poster" style="background-image:url('../previews/${entry.name}-look-1.webp')" aria-hidden="true"></div>` +
     `<div class="demo-spinner" role="status" aria-label="loading"></div></body></html>`;
   demos.push({ slug: entry.name, file, dir, bundle, stub, looks: [...looks.keys()] });
 }

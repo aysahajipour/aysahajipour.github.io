@@ -138,7 +138,7 @@ export default function AccountApp() {
         <h2 id="start-title">حسابت آماده است 🎉 حالا سه قدم داری:</h2>
         <ol>
           <li><b>۱</b><div><strong>یک سایت نمونه ببین</strong><p>سایت کسب‌وکاری شبیه خودت را باز کن و در آن بگرد.</p></div><a className="p-btn p-btn-primary" href="/#work">دیدن نمونه‌ها</a></li>
-          <li><b>۲</b><div><strong>اسم و رنگ خودت را رویش بگذار</strong><p>همان لحظه می‌بینی سایت تو چه شکلی می‌شود. خودکار ذخیره می‌شود.</p></div><a className="p-btn p-btn-ghost" href="/demo/">ساختن سایت خودم</a></li>
+          <li><b>۲</b><div><strong>یکی از سه طراحی را انتخاب کن</strong><p>همان لحظه می‌بینی سایت تو چه شکلی می‌شود. خودکار ذخیره می‌شود.</p></div><a className="p-btn p-btn-ghost" href="/demo/">ساختن سایت خودم</a></li>
           <li><b>۳</b><div><strong>اگر پسندیدی، همان را سفارش بده</strong><p>ظرف ۲۴ ساعت قیمت و زمان را همین‌جا می‌بینی.</p></div><button type="button" className="p-btn p-btn-ghost" onClick={() => go("new")}>ثبت سفارش</button></li>
         </ol>
       </section>}

@@ -8,7 +8,7 @@
   const AUTH_KEY = "__AISA_AUTH_KEY__";
   const BUCKET = "demos";
   const slug = document.documentElement.getAttribute("data-demo") || "";
-  const next = encodeURIComponent(location.pathname);
+  const next = encodeURIComponent(location.pathname + location.search);
   // Each upload has its own name, so a page and its demo always belong to the same deploy.
   const file = document.documentElement.getAttribute("data-demo-file") || slug + ".html";
   const inFrame = window.top !== window.self;
@@ -56,6 +56,10 @@
     if (document.readyState !== "loading") done();
     else document.addEventListener("DOMContentLoaded", done, { once: true });
   });
+
+  // While it downloads, the blurred picture is of the look that was asked for.
+  const look = (location.search.match(/[?&]look=([123])(?!\d)/) || [])[1];
+  if (look) parsed.then(() => { const p = document.querySelector(".demo-poster"); if (p) p.style.backgroundImage = 'url("../previews/' + slug + "-look-" + look + '.webp")'; });
 
   async function card(title, body, actions) {
     await parsed;

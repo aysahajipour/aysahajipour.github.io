@@ -157,3 +157,9 @@ dialog{overscroll-behavior:contain}
 @media(max-width:640px){.demo-bar:has(.look-bar){gap:6px;padding:0 8px}.demo-bar:has(.look-bar) .demo-bar-back{font-size:0;min-width:36px}.demo-bar:has(.look-bar) .demo-bar-back::before{font-size:1.1rem;margin:0}.demo-bar:has(.look-bar) .demo-bar-order{padding:0 10px;font-size:.78rem}}
 :root[data-look="1"] :is(.only-2,.only-3),:root[data-look="2"] :is(.only-1,.only-3),:root[data-look="3"] :is(.only-1,.only-2){display:none!important}
 .solid{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+
+/* Inside the builder's frame: no bar of our own, the builder has the picker. */
+.demo-framed{--bar-h:0px}
+.demo-framed .demo-bar{display:none}
+.demo-framed body .site-header{top:0}
+@media(max-width:359px){.demo-bar:has(.look-bar) .look-bar{gap:2px}.demo-bar .look-bar a{padding:0 11px}.demo-bar:has(.look-bar) .demo-bar-order{padding:0 7px}.demo-bar:has(.look-bar) .demo-bar-back{min-width:30px}}

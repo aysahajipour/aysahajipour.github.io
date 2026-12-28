@@ -245,6 +245,11 @@
     root.dataset.look = n;
     document.querySelectorAll("[data-look-sheet]").forEach((s) => { s.media = s.dataset.lookSheet === String(n) ? "all" : "not all"; });
   }
+  function lookHref(n) {
+    const query = new URLSearchParams(location.search);
+    query.set("look", n);
+    return location.pathname + "?" + query;
+  }
   function lookBar() {
     const bar = document.querySelector(".demo-bar");
     if (!looks.length || !bar || bar.querySelector(".look-bar")) return;
@@ -255,7 +260,7 @@
     box.innerHTML = "<b>سبک</b>";
     looks.forEach((name, i) => {
       const a = document.createElement("a");
-      a.href = "?look=" + (i + 1);
+      a.href = lookHref(i + 1);
       a.innerHTML = "<i>" + "۱۲۳۴"[i] + "</i>";
       a.append(document.createElement("em"));
       a.lastChild.textContent = name;
@@ -270,11 +275,34 @@
         wipe.className = "look-wipe"; wipe.textContent = name;
         document.body.append(wipe);
         // replace(): "back" still leaves the sample instead of walking through its looks.
-        setTimeout(() => location.replace(location.pathname + "?look=" + (i + 1)), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520);
+        setTimeout(() => location.replace(lookHref(i + 1)), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520);
       });
       box.append(a);
     });
     bar.querySelector("span").replaceWith(box);
+  }
+
+  /* The builder (/demo/) shows a sample in a frame and types the visitor's own name into it. */
+  const framed = window.top !== window.self;
+  if (framed) root.classList.add("demo-framed");
+  const brand = document.title.split("|")[0].trim();
+  let spots;
+  function putName(name) {
+    if (!brand) return;
+    if (!spots) {
+      spots = [];
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) { const node = walk.currentNode; if (node.data.includes(brand) && !/^(SCRIPT|STYLE)$/.test(node.parentNode.nodeName)) spots.push([node, node.data]); }
+    }
+    const own = String(name || "").trim().slice(0, 30);
+    spots.forEach(([node, text]) => { node.data = own ? text.split(brand).join(own) : text; });
+  }
+  function listenForName() {
+    if (!framed) return;
+    addEventListener("message", (e) => {
+      if (e.origin === location.origin && e.source === window.parent && e.data && e.data.type === "aisa-name") putName(e.data.name);
+    });
+    window.parent.postMessage({ type: "aisa-ready" }, location.origin);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -291,6 +319,9 @@
     }
 
     lookBar();
+    listenForName();
+    const named = new URLSearchParams(location.search).get("name");
+    if (named) putName(named);
 
     document.querySelectorAll("[data-nav-toggle]").forEach((btn) => {
       const target = document.getElementById(btn.getAttribute("aria-controls"));

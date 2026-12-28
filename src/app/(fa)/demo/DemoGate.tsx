@@ -66,8 +66,8 @@ function DemoTeaser({ checking }: { checking: boolean }) {
       <h2>برای باز کردنش رایگان ثبت‌نام کن</h2>
       <p>کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.</p>
       <ul>
-        <li><Check size={17} aria-hidden="true" /> سایت کامل را باز می‌کنی و می‌گردی</li>
-        <li><Check size={17} aria-hidden="true" /> اسم، رنگ و عکس خودت را رویش می‌بینی</li>
+        <li><Check size={17} aria-hidden="true" /> سه طراحی متفاوتش را زنده می‌بینی و می‌گردی</li>
+        <li><Check size={17} aria-hidden="true" /> اسم خودت را رویش می‌بینی</li>
         <li><Check size={17} aria-hidden="true" /> اگر پسندیدی، همان را سفارش می‌دهی</li>
       </ul>
       <a href={signup} onClick={ask} className="studio-main"><UserPlus size={18} aria-hidden="true" /> ثبت‌نام رایگان</a>
