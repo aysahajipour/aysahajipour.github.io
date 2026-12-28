@@ -28,3 +28,4 @@ h2 { font-size: clamp(2rem, 1.2rem + 3.4vw, 4.4rem); font-weight: 900; line-heig
 :root { --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ffc069' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 @media (max-width: 760px) { .hero { min-height: 900px; } }
 .seg-opt input:checked + span { color: #0c1c2a; }
+@media (max-width: 760px) { .hero .btn-quiet { background: #14263f; border-color: #ffffff80; color: #fff; } }

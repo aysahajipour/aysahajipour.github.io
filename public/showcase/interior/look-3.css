@@ -20,3 +20,4 @@
 @media (max-width: 760px) { .svc { padding: 22px 0 8px; } }
 .not-3 { display: none; }
 .svc-grid { --swipe-gap: 28px; }
+@media (max-width: 899px) { .svc-badge { order: -1; margin: 0 0 14px; } }

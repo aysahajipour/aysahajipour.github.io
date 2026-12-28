@@ -216,9 +216,9 @@
       document.body.append(card);
       requestAnimationFrame(() => card.classList.add("on"));
       card.querySelector(".demo-nudge-close").addEventListener("click", () => card.remove());
-      // After a while, or when the visitor reads on, only the button stays.
+      // After a while, or when the visitor reads on, only the button stays; on phones not even that, the bar on top has it.
       const from = scrollY;
-      const shrink = () => { removeEventListener("scroll", further); card.classList.add("is-small"); };
+      const shrink = () => { removeEventListener("scroll", further); if (matchMedia("(max-width: 760px)").matches) card.remove(); else card.classList.add("is-small"); };
       const further = () => { if (Math.abs(scrollY - from) > 420) shrink(); };
       addEventListener("scroll", further, { passive: true });
       setTimeout(() => { if (!card.matches(":hover,:focus-within")) shrink(); }, 9000);
@@ -275,11 +275,11 @@
 
   /* On phones a long pile of cards becomes one row to swipe (data-swipe in the HTML, styles in base.css). */
   function swipeRows() {
-    const phone = matchMedia("(max-width: 760px)").matches;
+    const small = matchMedia("(max-width: 760px)");
     document.querySelectorAll("[data-swipe]").forEach((row) => {
       // A row without buttons of its own can be moved with the arrow keys; the sample's script may still fill it.
       const reach = () => {
-        const alone = phone && !!row.children.length && !row.querySelector("a[href],button,input,summary");
+        const alone = small.matches && !!row.children.length && !row.querySelector("a[href],button,input,summary");
         if (!alone) { row.removeAttribute("tabindex"); return; }
         const title = row.closest("section") && row.closest("section").querySelector("h2");
         row.tabIndex = 0;
@@ -288,7 +288,8 @@
       setTimeout(reach);
       // A new filter starts from the first card again.
       new MutationObserver(() => { row.scrollLeft = 0; reach(); }).observe(row, { childList: true, attributes: true, attributeFilter: ["data-filter", "data-count"] });
-      if (phone) swipeCount(row);
+      small.addEventListener("change", reach); // the phone was turned
+      swipeCount(row);
     });
   }
   /** "2 of 9" under a row of cards, so a visitor knows that there are more. */
@@ -331,8 +332,11 @@
       button.addEventListener("click", () => {
         list.setAttribute("data-all", "");
         fit();
-        const next = list.children[first] && list.children[first].querySelector("a[href],button");
-        if (next) next.focus({ preventScroll: true });
+        const item = list.children[first];
+        if (!item) return;
+        const next = item.querySelector("a[href],button") || item;
+        if (next === item) item.tabIndex = -1;
+        next.focus({ preventScroll: true });
       });
       fit();
       new MutationObserver(fit).observe(list, { childList: true });

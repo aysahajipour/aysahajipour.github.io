@@ -11,8 +11,8 @@
 // Pictures, fonts and the shared base, motion and 3D files stay public; they are not the demo on their own.
 //
 // Needs NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and the secret SUPABASE_SERVICE_ROLE_KEY
-// (GitHub → Settings → Secrets and variables → Actions → Secrets). Without the secret nothing is changed and the
-// demos keep the front-end gate only. With the secret the lock is wanted, so a failed check stops the deploy:
+// (GitHub → Settings → Secrets and variables → Actions → Secrets). Without the secret nothing is changed: a build at
+// home keeps the front-end gate only, a release on GitHub stops. With the secret the lock is wanted, so a failed check stops the deploy:
 // the site that is already online, with its demos sealed, simply stays.
 import { createHash, randomBytes } from "node:crypto";
 import { readdir, readFile, writeFile, rm, stat } from "node:fs/promises";
@@ -30,6 +30,7 @@ const stop = (msg) => {
 };
 
 if (!url || !anon || !service) {
+  if (process.env.GITHUB_ACTIONS) { console.error("seal-demos: the secret SUPABASE_SERVICE_ROLE_KEY is missing, so the demos would be readable; release stopped"); process.exit(1); }
   console.log("seal-demos: SUPABASE_SERVICE_ROLE_KEY not set, demos keep the front-end gate only");
   process.exit(0);
 }

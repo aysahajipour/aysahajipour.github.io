@@ -758,10 +758,10 @@
   /* ---------- Look 2: a working interval timer in the opening ---------- */
 
   function intervalTimer() {
-    const box = $("#timer"), art = "../../toons/play/fitness/";
-    const MOVES = [["گرم کردن", "start"], ["دویدن درجا", "run"], ["دمبل", "power"], ["کشش", "stretch"]];
+    const box = $("#timer"), art = "../../demos/photo/fitness-";
+    const MOVES = [["گرم کردن", "3"], ["دویدن درجا", "hero"], ["دمبل", "2"], ["کشش", "hero"]];
     const WORK = 40, REST = 15, ROUND = 2 * Math.PI * 88;
-    box.innerHTML = `<div class="timer__ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><circle class="timer__fill" cx="100" cy="100" r="88" stroke-dasharray="${ROUND}"/></svg><img class="timer__art" src="${art}start.webp" width="480" height="480" alt=""></div>
+    box.innerHTML = `<div class="timer__ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><circle class="timer__fill" cx="100" cy="100" r="88" stroke-dasharray="${ROUND}"/></svg><img class="timer__art" src="${art}3-800.webp" width="480" height="480" alt=""></div>
       <div class="timer__face"><p class="timer__phase" id="timer-phase"></p><p class="timer__time" id="timer-time"></p></div>
       <div class="timer__acts"><button type="button" class="btn btn--primary" id="timer-go">شروع</button><button type="button" class="btn btn--outline" id="timer-next">حرکت بعد</button></div>
       <ol class="timer__moves">${MOVES.map(([n]) => `<li>${n}</li>`).join("")}</ol>`;
@@ -775,7 +775,7 @@
       box.classList.toggle("is-rest", rest); box.classList.toggle("is-on", run);
       items.forEach((li, i) => li.setAttribute("aria-current", String(i === move)));
     };
-    const to = (i) => { move = i % MOVES.length; rest = false; left = WORK; img.src = art + MOVES[move][1] + ".webp"; paint(); };
+    const to = (i) => { move = i % MOVES.length; rest = false; left = WORK; img.src = art + MOVES[move][1] + "-800.webp"; paint(); };
     const tick = (now) => {
       if (!run) return;
       left -= Math.min(0.5, (now - last) / 1000); last = now;

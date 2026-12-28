@@ -25,3 +25,4 @@
 .est-result { border-radius: 34px; } @media (min-width: 960px) { .est { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .est-controls { padding: 34px; border-radius: 34px; background: #eef2f7; align-content: center; } }
 @media (min-width: 960px) { .team-grid { grid-template-columns: 1fr 1fr; } .lawyer { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 34px; padding: 34px; } .lawyer > :is(h3, .role, .role-sub) { grid-column: 1; } .lawyer > .bio { grid-column: 1; } .lawyer > dl { grid-column: 2; grid-row: 1 / 5; align-content: center; } }
 .practice-card:hover { background: #0f1f3d; color: #fff; --ink-soft: #c5d1e6; --navy: #fff; } .practice-card { transition: background .3s, color .3s; }
+.section.articles { padding-top: var(--section-y); }
