@@ -67,5 +67,5 @@ body { background: #fdfdfb; color: #3b0710; }
 .menu__note { margin-top: 22px; }
 @media (max-width: 959px) { .hero__lede { margin-top: 1.6em; } }
 .hero__lede { margin-top: 0; }
-.hero__name { margin-bottom: .3em; }
+.hero__name { margin-bottom: .42em; }
 @media (min-width: 960px) { .hero__name { font-size: min(32vw, 47svh); } }
