@@ -1,10 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bot, Building2, CalendarDays, Coffee, CreditCard, FilePenLine, Languages, MapPin, Scissors, Search, ShoppingBag, Sparkles, UserRound, Zap, type LucideIcon } from "lucide-react";
 import { saveBriefDraft } from "@/lib/leads";
 import { packages, formatToman, type PackageId } from "@/lib/packages";
+
+/** What the order form calls the project (same labels as its own choices). */
+function projectTypeFor(kind: string, goal: Goal, picked: Extra[]) {
+  if (goal === "online") return kind === "shop" ? "فروشگاه آنلاین" : "وب‌اپلیکیشن یا پنل";
+  return picked.includes("ai") ? "دستیار هوش مصنوعی" : "سایت معرفی";
+}
+/** Answers stay for this visit, so coming back from the order form does not start over. */
+const KEPT = "price-answers";
 
 type Opt<T extends string> = { id: T; label: string; icon: LucideIcon };
 
@@ -49,6 +57,21 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
   const [goal, setGoal] = useState<Goal | null>(null);
   const [picked, setPicked] = useState<Extra[]>([]);
   const [speed, setSpeed] = useState<"normal" | "rush" | null>(null);
+
+  useEffect(() => {
+    try {
+      const old = JSON.parse(sessionStorage.getItem(KEPT) || "null");
+      if (!old) return;
+      if (kinds.some(k => k.id === old.kind)) setKind(old.kind);
+      if (goals.some(g => g.id === old.goal)) setGoal(old.goal);
+      if (Array.isArray(old.picked)) setPicked(extras.map(e => e.id).filter(id => old.picked.includes(id)));
+      if (speeds.some(s => s.id === old.speed)) setSpeed(old.speed);
+    } catch { /* storage blocked */ }
+  }, []);
+  useEffect(() => {
+    if (!kind && !goal && !speed && !picked.length) return;
+    try { sessionStorage.setItem(KEPT, JSON.stringify({ kind, goal, picked, speed })); } catch { /* storage blocked */ }
+  }, [kind, goal, picked, speed]);
 
   const done = kind && goal && speed;
   const answered = [kind, goal, speed].filter(Boolean).length;
@@ -122,7 +145,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
             <ul>{pkg.base && <li><b>{pkg.base}</b></li>}{pkg.includes.map(i => <li key={i}>{i}</li>)}</ul>
             <p className="calc-note">این قیمت شروع بسته است. قیمت قطعی پیش از شروع کار، کتبی اعلام می‌شود. {pkg.id === "platform" && "اگر کارت از این بزرگ‌تر است، رایگان بررسی‌اش می‌کنم."}</p>
             <div className="free-cta-row">
-              <a className="free-btn" href="/#project-brief" onClick={() => saveBriefDraft({ pkg: pkg.name, notes: summary.split("\n").slice(1, -1).join("\n"), goal: `${goals.find(g => g.id === goal)!.label} برای ${kinds.find(k => k.id === kind)!.label}`, projectType: kind === "shop" && goal === "online" ? "فروشگاه آنلاین" : "سایت معرفی" })}>ثبت سفارش با همین انتخاب‌ها</a>
+              <a className="free-btn" href="/#project-brief" onClick={() => saveBriefDraft({ pkg: pkg.name, notes: summary.split("\n").slice(1, -1).join("\n"), goal: `${goals.find(g => g.id === goal)!.label}${kind === "other" ? "" : kind === "personal" ? " برای سایت شخصی یا نمونه‌کار" : ` برای ${kinds.find(k => k.id === kind)!.label}`}`, projectType: projectTypeFor(kind, goal, picked) })}>ثبت سفارش با همین انتخاب‌ها</a>
               {waHref && <a className="free-btn free-btn-ghost" href={waHref} target="_blank" rel="noopener noreferrer">ارسال همین خلاصه در واتساپ</a>}
               <Link prefetch={false} className="free-btn free-btn-ghost" href="/demo/">اول دموی رایگان سایتت را ببین</Link>
               <a className="free-btn free-btn-ghost" href={instagram} target="_blank" rel="noopener noreferrer">دایرکت اینستاگرام</a>

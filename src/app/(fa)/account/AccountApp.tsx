@@ -26,6 +26,9 @@ export default function AccountApp() {
   const [reads, setReads] = useState<Map<string, string> | null>(null);
   const [error, setError] = useState("");
   const [hasDraft, setHasDraft] = useState(false);
+  const [formOpened, setFormOpened] = useState(false);
+  const [formKey, setFormKey] = useState(0);
+  if (view === "new" && !formOpened) setFormOpened(true);
   const [justCreated, setJustCreated] = useState("");
 
   useEffect(() => { setHasDraft(Boolean(readOrderDraft())); }, []);
@@ -159,11 +162,12 @@ export default function AccountApp() {
       </section>
     </>}
 
-    {view === "new" && <>
+    {/* Stays in the page once opened, so looking at another section does not lose what was typed. */}
+    {formOpened && <div className="p-keep" hidden={view !== "new"} key={formKey}>
       <div className="p-page-head"><h1>ثبت سفارش جدید</h1><p>یک فرم کوتاه؛ بعد از ثبت، وضعیت سفارش را همین‌جا می‌بینی و برآورد زمان و هزینه برایت فرستاده می‌شود.</p></div>
       <OrderForm api={api} onCreated={order => { setHasDraft(false); setJustCreated(order.id); // "Back" from the new order leads to the list, not to the form that was just sent.
-        void loadOrders().then(() => { window.history.replaceState(window.history.state, "", "#orders"); go("order", order.id); }); }} />
-    </>}
+        void loadOrders().then(() => { window.history.replaceState(window.history.state, "", "#orders"); go("order", order.id); setFormOpened(false); setFormKey(k => k + 1); }); }} />
+    </div>}
 
     {view === "orders" && <>
       <div className="p-page-head p-page-head-row"><div><h1>سفارش‌های من</h1><p>روی هر سفارش بزن تا جزئیات، وضعیت و پیام‌هایش را ببینی.</p></div><button type="button" className="p-btn p-btn-primary" onClick={() => go("new")}><PlusCircle size={17} /> سفارش جدید</button></div>

@@ -169,11 +169,16 @@
     const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
     canvas.className = "mx-air";
     canvas.setAttribute("aria-hidden", "true");
+    // Over the photo, under everything that is read or pressed.
+    for (const box of hero.children) if (!box.matches("picture,[class*=media],[class*=shade]") && box.offsetHeight) {
+      if (getComputedStyle(box).position === "static") box.style.position = "relative";
+      if (!(getComputedStyle(box).zIndex > 1)) box.style.zIndex = 2;
+    }
     hero.append(canvas);
     const kind = site.air, tint = site.tint, rnd = (a, b) => a + Math.random() * (b - a);
     const COUNT = { dust: 46, petals: 20, embers: 54, lights: 26, signs: 16, stars: 60, speed: 22 }[kind];
     const SIGNS = ["A", "ب", "?", "{ }", "Ä", "hi", "</>", "ß", "!", "ß", "abc", "+"];
-    let w = 0, h = 0, things = [];
+    let w = 0, h = 0, things = [], page;
     const make = (anywhere) => {
       const t = { x: rnd(0, w), y: anywhere ? rnd(0, h) : kind === "embers" || kind === "signs" ? h + 20 : -20, near: rnd(0.35, 1), turn: rnd(0, 6.3), age: rnd(0, 9), sign: SIGNS[(Math.random() * SIGNS.length) | 0] };
       if (kind === "speed") { t.x = anywhere ? rnd(0, w) : w + 200; t.y = rnd(0, h); }
@@ -181,6 +186,15 @@
     };
     new ResizeObserver(() => {
       w = canvas.width = hero.clientWidth; h = canvas.height = hero.clientHeight;
+      // The part of the opening that holds the words: things nearly fade out there.
+      const top = hero.getBoundingClientRect(), title = hero.querySelector("h1");
+      page = { l: w, t: h, r: 0, b: 0 };
+      for (const el of [title, ...title.parentElement.querySelectorAll("p,a,strong")]) {
+        const range = document.createRange(); range.selectNodeContents(el);
+        const b = range.getBoundingClientRect();
+        if (!b.width) continue;
+        page = { l: Math.min(page.l, b.left - top.left), t: Math.min(page.t, b.top - top.top), r: Math.max(page.r, b.right - top.left), b: Math.max(page.b, b.bottom - top.top) };
+      }
       things = Array.from({ length: Math.round(COUNT * clamp(w / 1300, 0.45, 1)) }, () => make(true));
     }).observe(hero);
     let last = 0;
@@ -191,6 +205,10 @@
         const t = things[i], n = t.near;
         t.age += s;
         const x = t.x - point.x * 26 * n, y = t.y - point.y * 16 * n;
+        // 0 on the words, 1 from 70 pixels away.
+        const away = clamp(Math.max(page.l - x, x - page.r, page.t - y, y - page.b, 0) / 70);
+        t.alpha = t.alpha === undefined ? away : t.alpha + (away - t.alpha) * Math.min(1, s * 4);
+        ctx.globalAlpha = 0.1 + 0.9 * t.alpha;
         if (kind === "petals") {
           t.y += (18 + 34 * n) * s; t.x += Math.sin(t.age * 0.9 + t.turn) * 26 * s; t.turn += s * 0.7 * n;
           ctx.save(); ctx.translate(x, y); ctx.rotate(t.turn); ctx.scale(1, 0.45 + 0.5 * Math.abs(Math.sin(t.age * 1.3)));
@@ -278,10 +296,14 @@
     const wait = (el, go) => { if (below(el)) { el.classList.add("mx-wait"); waiting.set(el, go); eye.observe(el); } };
 
     document.querySelectorAll("main section:not(.hero):not(.mx-story) h2").forEach((h) => { if (!h.closest("dialog,[hidden]")) wait(h, (el) => words(el, 0)); });
-    for (const [, kids] of rows()) {
+    for (const [box, kids] of rows()) {
       const lefts = [...new Set(kids.map((k) => Math.round(k.offsetLeft)))].sort((a, b) => b - a);
       kids.forEach((k) => wait(k, (el) => enter(el, Math.min(5, Math.max(0, lefts.indexOf(Math.round(el.offsetLeft)))) * 110)));
-      if (mouse && lefts.length > 1) kids.forEach(tilt);
+      if (mouse && lefts.length > 1) {
+        kids.forEach(tilt);
+        // Filters build their cards anew.
+        new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => { if (n.tagName === kids[0].tagName) tilt(n); }))).observe(box, { childList: true });
+      }
     }
     // Photos inside the page open like a shutter.
     document.querySelectorAll("main section:not(.hero):not(.mx-story) img").forEach((img) => {
@@ -293,6 +315,7 @@
   }
 
   function tilt(card) {
+    if (card.classList.contains("mx-tilt")) return;
     card.classList.add("mx-tilt");
     card.addEventListener("pointermove", (e) => {
       const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
@@ -315,12 +338,13 @@
   function counts(hero) {
     hero.querySelectorAll('[class*="fact"] strong,[class*="fact"] .big,[class*="fact"] .num,[class*="stat"] dd').forEach((el) => {
       const text = el.textContent.trim();
-      if (!/^\+?[۰-۹٬]+[+٪]?$/.test(text)) return;
+      // Prices stay as they are: a half-counted amount would be a wrong one.
+      if (!/^\+?[۰-۹]+[+٪]?$/.test(text)) return;
       const end = Number(text.replace(/[^۰-۹]/g, "").replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
-      const begin = performance.now() + 700, grouped = text.includes("٬"), show = new Intl.NumberFormat("fa-IR", { useGrouping: grouped });
+      const begin = performance.now() + 700, show = new Intl.NumberFormat("fa-IR", { useGrouping: false });
       (function step(t) {
         const p = 1 - Math.pow(1 - clamp((t - begin) / 1500), 4);
-        el.textContent = p === 1 ? text : text.replace(/[۰-۹٬]+/, show.format(Math.round(end * p)));
+        el.textContent = p === 1 ? text : text.replace(/[۰-۹]+/, show.format(Math.round(end * p)));
         if (p < 1) requestAnimationFrame(step);
       })(performance.now());
     });
@@ -349,17 +373,21 @@
 
   /* The opening that has several pictures changes them by itself until someone chooses one. */
   function cycle(hero) {
-    const options = [...hero.querySelectorAll('.sky-option input, button.sky-option, [class*="sky"] button')];
+    const options = [...hero.querySelectorAll('.sky-option input, button.sky-option, [class*="sky"] button, .dial-btn')];
     if (options.length < 2) return;
     let i = Math.max(0, options.findIndex((o) => o.checked || o.getAttribute("aria-pressed") === "true")), over = false;
     const timer = setInterval(() => {
       if (document.hidden || over || hero.getBoundingClientRect().bottom < 200) return;
+      // Changes nobody asked for are not read out.
+      hero.querySelectorAll("[aria-live]").forEach((e) => { e.setAttribute("aria-live", "off"); quiet.add(e); });
       i = (i + 1) % options.length;
       options[i].click();
     }, 5600);
-    hero.addEventListener("pointerdown", (e) => { if (e.isTrusted) clearInterval(timer); });
-    hero.addEventListener("keydown", () => clearInterval(timer));
-    hero.addEventListener("pointerover", (e) => { over = !!e.target.closest('[class*="sky"]'); });
+    const quiet = new Set();
+    const stop = (e) => { if (!e.isTrusted) return; clearInterval(timer); quiet.forEach((q) => q.setAttribute("aria-live", "polite")); };
+    hero.addEventListener("pointerdown", stop);
+    hero.addEventListener("keydown", stop);
+    hero.addEventListener("pointerover", (e) => { over = !!e.target.closest('[class*="sky"],[class*="dial"],figcaption'); });
   }
 
   function start() {

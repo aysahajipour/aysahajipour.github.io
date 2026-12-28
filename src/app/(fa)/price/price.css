@@ -60,3 +60,5 @@
 .calc-step:has(button[aria-pressed=true]) legend span{background:linear-gradient(135deg,#d13a8e,#7c4dff);color:#fff}
 .calc-progress i{background:linear-gradient(270deg,#d13a8e,#7c4dff)}
 .calc-result.is-ready{border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:radial-gradient(80% 90% at 50% 0,color-mix(in srgb,var(--good) 13%,transparent),transparent),var(--panel)}
+/* One line on every phone, also before the font has arrived: no jump. */
+@media(max-width:480px){.price .free-head h1{font-size:7.4vw;white-space:nowrap}}

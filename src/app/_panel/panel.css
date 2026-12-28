@@ -361,3 +361,5 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
 }
 /* Until the server answers: the sign-in form for everyone, except visitors with an account (theme.ts), who see the spinner. */
 .p-wait{position:fixed;inset:0;z-index:50}html:not([data-member]) .p-wait{display:none}
+.p-keep{display:grid;gap:18px;min-width:0}
+.p-keep[hidden]{display:none}
