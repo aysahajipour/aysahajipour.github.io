@@ -343,7 +343,7 @@
     btnNext.hidden = step === TOTAL;
     btnSubmit.hidden = step !== TOTAL;
     if (step === 4) {
-      renderDays(); renderSlots();
+      renderDays(); renderSlots(); updateSummary();
       if (state.day === null && state.urgency === "urgent") {
         const first = DAYS.find((d) => freeHours(d, state.mode).length);
         if (first) { state.day = first.i; renderDays(); renderSlots(); updateSummary(); }

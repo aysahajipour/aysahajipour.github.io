@@ -20,7 +20,7 @@ h2 { font-size: clamp(2.8rem, 1.6rem + 4.6vw, 6rem); }
 .hero-lead { max-width: 30em; margin-top: 22px; font-size: 1.1rem; line-height: 2; }
 .hero-actions { margin-top: 28px; }
 .hero .btn-primary { background: #f3f6ef; color: #1d3127; }
-@media (max-aspect-ratio: 1/1) { .hero-photo img { height: 66%; object-position: 34% 50%; } .hero-photo::after { background: linear-gradient(0deg, #22392c 38%, #22392c00 74%); } }
+@media (max-aspect-ratio: 1/1) { .hero-photo img { height: 66%; object-position: 34% 50%; } .hero-photo::after { background: linear-gradient(0deg, #22392c 46%, #22392ccc 58%, #22392c00 74%); } .hero h1 { font-size: 3rem; line-height: 1.12; } }
 
 /* A single sentence, then three thin figures. */
 .about { padding-block: var(--section-y) 0; }

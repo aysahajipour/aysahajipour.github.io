@@ -625,3 +625,5 @@ p { text-wrap: pretty; }
 .ethics-list p, .process-list p { margin-top: 6px; color: var(--ink-soft); line-height: 1.95; }
 .article h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.75; } .article h3 a { color: inherit; text-decoration: none; } .article h3 a:hover { text-decoration: underline; text-underline-offset: 6px; } .article-meta { display: flex; gap: 14px; margin-block: 14px 6px; color: var(--ink-soft); font-size: .88rem; } .article-body > p:last-child { margin-top: 8px; color: var(--ink-soft); }
 .cta-inner { display: grid; justify-items: start; gap: 14px; padding-block: clamp(56px, 8vw, 110px); } .cta-inner > svg { display: none; } .cta-band h2 { max-width: 18em; font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 3.4rem); line-height: 1.55; } .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.article-grid { --swipe-gap: 24px; }
+main dd { margin-inline-start: 0; }

@@ -81,7 +81,7 @@ body:not(:has(>.demo-bar))::before{content:"";display:block;height:44px;backgrou
 
 /* Members-only demos (see base.js gate()): until the visitor's account is confirmed the page stays
    blurred; signed-out visitors keep the blurred teaser with a sign-up card on top. */
-html:not(.demo-open) body>*:not(.demo-gate):not(.demo-shield):not(.demo-spinner){filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
+html:not(.demo-open) body>*:not(.demo-gate):not(.demo-shield):not(.demo-spinner):not(noscript){filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
 body>*{transition:filter .25s ease}
 .demo-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0d0e1a80;font-family:Estedad,Tahoma,sans-serif}
 .demo-gate-card{width:min(100%,480px);padding:28px 24px;border-radius:20px;background:#151728f7;color:#eef4ff;text-align:center;box-shadow:0 30px 80px #0009;border:1px solid #2b2e4a}
@@ -198,3 +198,20 @@ dialog{overscroll-behavior:contain}
 /* Phones: the bar names the open design, so the word "design" itself can go. */
 @media(max-width:640px){.look-bar b{display:none}.demo-bar .look-bar a{padding:0 11px}.look-bar a[aria-current]{min-width:0;flex-shrink:1}.look-bar em{overflow:hidden;text-overflow:ellipsis}.look-bar{min-width:0}.demo-bar>a{flex-shrink:0}}
 @media(max-width:359px){.look-bar a[aria-current] em{display:none}}
+
+/* Parts left out by a design (flow() in base.js). */
+main > [hidden], nav li[hidden], footer li[hidden] { display: none !important; }
+
+/* Phones: long piles of cards are one row to swipe; the next card always shows a little. */
+@media (max-width: 760px) {
+  [data-swipe] { position: relative; display: flex !important; align-items: stretch; gap: var(--swipe-gap, 12px) !important; max-width: none; margin-inline: calc(50% - 50vw) !important; padding-inline: calc(50vw - 50%) !important; padding-block-end: 14px !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; }
+  [data-swipe]::-webkit-scrollbar { display: none; }
+  [data-swipe] > * { flex: 0 0 min(80%, 330px) !important; min-width: 0; scroll-snap-align: start; }
+}
+
+/* Phones: less air between the parts, and no second menu in the footer (the menu button has the same links). */
+@media (max-width: 760px) {
+  :root:root { --section-y: 58px; }
+  .footer-grid > .footer-col:last-child:not(.footer-about) { display: none; }
+}
+.demo-noscript { position: fixed; inset: 40% 20px auto; z-index: 9; padding: 20px; border-radius: 16px; background: #14161d; color: #fff; text-align: center; } .demo-noscript a { color: #9fd8ff; }

@@ -20,3 +20,8 @@
 .site-footer { background: #0f1f3d; } .mx-story { --mx-ground: #0f1f3d !important; --mx-tone: #dfb155 !important; }
 .seg input:checked + span { color: #fff; } .summary { --gold: #dfb155; }
 @media (max-width: 760px) { .hero-inner { min-height: 940px; } }
+/* Lower page: scales everywhere, two pans side by side; the estimate is light and comes early. */
+.estimate { background: #cdd9e7; color: var(--ink); } .estimate::before { display: none; } .estimate .section-title { color: var(--navy); } .estimate .section-lead, .est-help, .est-disclaimer { color: var(--ink-soft); } .est-field > label:not(.switch), .est-field legend, .est-disclaimer strong { color: #1c478d !important; } .est-disclaimer { border-color: #0f1f3d55; } .est .switch { color: var(--ink); }
+.est-result { border-radius: 34px; } @media (min-width: 960px) { .est { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .est-controls { padding: 34px; border-radius: 34px; background: #eef2f7; align-content: center; } }
+@media (min-width: 960px) { .team-grid { grid-template-columns: 1fr 1fr; } .lawyer { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 34px; padding: 34px; } .lawyer > :is(h3, .role, .role-sub) { grid-column: 1; } .lawyer > .bio { grid-column: 1; } .lawyer > dl { grid-column: 2; grid-row: 1 / 5; align-content: center; } }
+.practice-card:hover { background: #0f1f3d; color: #fff; --ink-soft: #c5d1e6; --navy: #fff; } .practice-card { transition: background .3s, color .3s; }

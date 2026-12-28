@@ -373,7 +373,7 @@ export default function PlayStage({ only }: { only?: string }) {
       {playDemos.map(d => <button key={d.slug} id={`ps-tab-${d.slug}`} type="button" role="tab" aria-selected={d === demo} aria-controls="ps-panel" tabIndex={d === demo ? 0 : -1} onKeyDown={onTab}
         onClick={e => { setSlug(d.slug); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" }); }}>
         <span className="ps-kind" aria-hidden="true" style={coverColours(d.slug)}>
-          <span className="ps-kind-site"><i/><Pic src={`/showcase/previews/${d.slug}-home.webp`} srcSet={`/showcase/previews/${d.slug}-home-s.webp 200w, /showcase/previews/${d.slug}-home.webp 400w`} sizes="(max-width:639px) 56px, 190px" alt="" width={400} height={620} loading="lazy" decoding="async"/></span>
+          <span className="ps-kind-site"><i/><Pic src={`/showcase/previews/${d.slug}-front.webp`} srcSet={`/showcase/previews/${d.slug}-front-s.webp 200w, /showcase/previews/${d.slug}-front.webp 400w`} sizes="(max-width:639px) 56px, 190px" alt="" width={400} height={620} loading="lazy" decoding="async"/></span>
           <Pic className="ps-kind-who" src={`/toons/${d.slug}-0-s.webp`} srcSet={`/toons/${d.slug}-0-xs.webp ${Math.floor(toons[d.slug as ToonName].layers[0].w / 4)}w, /toons/${d.slug}-0-s.webp ${Math.floor(toons[d.slug as ToonName].layers[0].w / 2)}w`} sizes="(max-width:639px) 50px, 110px" alt="" width={toons[d.slug as ToonName].layers[0].w} height={toons[d.slug as ToonName].layers[0].h} loading="lazy" decoding="async"/>
         </span>
         <span className="ps-kind-name"><b>{d.tab}</b><small>{d.does}</small></span></button>)}

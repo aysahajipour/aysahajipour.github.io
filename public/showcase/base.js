@@ -256,6 +256,41 @@
     root.dataset.look = n;
     document.querySelectorAll("[data-look-sheet]").forEach((s) => { s.media = s.dataset.lookSheet === String(n) ? "all" : "not all"; });
   }
+  /* Each design tells the page in its own order: <main data-flow="projects style ...|...|...">, one list per
+     design, by id or class. A part that a design leaves out disappears together with the links to it. */
+  function flow() {
+    const main = document.querySelector("main[data-flow]");
+    const list = main && main.dataset.flow.split("|")[(root.dataset.look || 1) - 1];
+    if (!list) return;
+    const parts = [...main.children], placed = new Set();
+    list.trim().split(/\s+/).forEach((key) => {
+      const part = parts.find((el) => !placed.has(el) && (el.id === key || el.classList.contains(key)));
+      if (part) { placed.add(part); main.append(part); }
+    });
+    parts.filter((el) => !placed.has(el)).forEach((el) => {
+      el.hidden = true;
+      if (el.id) document.querySelectorAll('a[href="#' + el.id + '"]').forEach((a) => { (a.closest("li") || a).hidden = true; });
+    });
+  }
+
+  /* On phones a long pile of cards becomes one row to swipe (data-swipe in the HTML, styles in base.css). */
+  function swipeRows() {
+    const phone = matchMedia("(max-width: 760px)").matches;
+    document.querySelectorAll("[data-swipe]").forEach((row) => {
+      // A row without buttons of its own can be moved with the arrow keys; the sample's script may still fill it.
+      const reach = () => {
+        const alone = phone && !!row.children.length && !row.querySelector("a[href],button,input,summary");
+        if (!alone) { row.removeAttribute("tabindex"); return; }
+        const title = row.closest("section") && row.closest("section").querySelector("h2");
+        row.tabIndex = 0;
+        if (title && title.id) row.setAttribute("aria-labelledby", title.id);
+      };
+      setTimeout(reach);
+      // A new filter starts from the first card again.
+      new MutationObserver(() => { row.scrollLeft = 0; reach(); }).observe(row, { childList: true, attributes: true, attributeFilter: ["data-filter", "data-count"] });
+    });
+  }
+
   function lookHref(n) {
     const query = new URLSearchParams(location.search);
     query.set("look", n);
@@ -295,7 +330,7 @@
 
   /* Before the footer: the other designs of this same site, as pictures. */
   function otherLooks() {
-    const slug = (location.pathname.match(/showcase\/([a-z]+)/) || [])[1], foot = document.querySelector("body > footer, footer");
+    const slug = (location.pathname.match(/showcase\/([a-z]+)/) || [])[1], foot = document.querySelector(".site-footer");
     if (!looks.length || framed || !slug || !foot) return;
     const band = document.createElement("section");
     band.className = "look-more";
@@ -305,7 +340,7 @@
       if (String(i + 1) === root.dataset.look) return;
       const a = document.createElement("a"), shot = document.createElement("img"), label = document.createElement("strong");
       a.href = lookHref(i + 1);
-      shot.src = "../previews/" + slug + "-look-" + (i + 1) + ".webp"; shot.alt = ""; shot.loading = "lazy"; shot.width = 800; shot.height = 480;
+      shot.src = "../previews/" + slug + "-design-" + (i + 1) + ".webp"; shot.alt = ""; shot.loading = "lazy"; shot.width = 800; shot.height = 480;
       label.textContent = "سبک " + "۱۲۳۴"[i] + "، " + name;
       a.append(shot, label);
       a.addEventListener("click", () => { try { sessionStorage.setItem(lookKey, i + 1); } catch (e) { /* storage blocked */ } });
@@ -402,6 +437,8 @@
       else document.body.insertAdjacentHTML("afterbegin", html);
     }
 
+    flow();
+    swipeRows();
     lookBar();
     if (open) otherLooks();
     listenForName();
