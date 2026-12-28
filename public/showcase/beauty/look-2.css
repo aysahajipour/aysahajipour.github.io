@@ -45,3 +45,4 @@
 @media (min-width: 900px) { .promise { grid-template-columns: 1fr 1fr; } }
 .mx-story { --mx-ground: #201417 !important; --mx-tone: var(--tone) !important; }
 .tab-count { color: inherit; opacity: 1; }
+@media (min-width: 1100px) { .menu-list { grid-template-columns: repeat(6, 1fr); } .menu-item { grid-column: span 2; } .menu-item:nth-child(3n+1):nth-last-child(2), .menu-item:nth-child(3n+2):last-child { grid-column: span 3; } }

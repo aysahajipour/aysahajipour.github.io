@@ -18,3 +18,4 @@ body { background: #f4f5f7; }
 .section--coral .section-lead { color: #fff; } .calc__label { color: #aebcff; }
 .site-footer__links .site-footer__cta { background: #fff; color: #16181d; }
 @media (min-width: 960px) { .hero__lead, .hero__actions { padding-top: 14px; } }
+@media (max-width: 559px) { .hero__proof li:last-child:nth-child(odd) { grid-column: 1 / -1; } }

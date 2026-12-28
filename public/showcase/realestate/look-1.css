@@ -29,3 +29,4 @@ h2 { font-size: clamp(2rem, 1.2rem + 3.4vw, 4.4rem); font-weight: 900; line-heig
 @media (max-width: 760px) { .hero { min-height: 900px; } }
 .seg-opt input:checked + span { color: #0c1c2a; }
 @media (max-width: 760px) { .hero .btn-quiet { background: #14263f; border-color: #ffffff80; color: #fff; } }
+@media (min-width: 1180px) { .cards { grid-template-columns: repeat(6, 1fr); } .cards > * { grid-column: span 2; } .cards > :nth-child(3n+1):nth-last-child(2), .cards > :nth-child(3n+2):last-child { grid-column: span 3; } }

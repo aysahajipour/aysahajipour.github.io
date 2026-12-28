@@ -23,3 +23,4 @@ body { background: #f1f6f8; }
 .seg :checked + span { color: #fff; }
 @media (max-width: 760px) { .hero-photo img { object-position: 12% 40%; } }
 @media (max-width: 899px) { .promise-list { gap: 22px; } .promise-list li { padding-top: 20px; border-top: 1px solid var(--line-strong); } }
+@media (max-width: 559px) { .hero-facts li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
