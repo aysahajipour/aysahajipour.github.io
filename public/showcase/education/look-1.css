@@ -23,3 +23,8 @@ body { background: #063527; }
 .seg :checked + span { color: #04281f !important; } .chip[aria-pressed="true"] { background: #ffe38a; color: #04281f; } .level-chip { background: #0f5f4b; color: #ffe38a; border: 0; } .slot .first { background: #ffe38a; color: #04281f; } .slot .t { color: #d3efe3; }
 .quiz-step { color: #ffe38a; }
 .full-badge { color: #06352b; }
+/* Lower page: a night sky of classes. The level test floats in the middle, courses pass by in one long row. */
+.placement-grid { grid-template-columns: minmax(0, 1fr); max-width: 860px; text-align: center; } .placement .section-title, .placement .section-lead { margin-inline: auto; } .placement-intro .cefr { margin-inline: auto; } .quiz-card { text-align: start; }
+@media (min-width: 761px) { .course-grid { position: relative; display: flex; align-items: stretch; margin-inline: calc(50% - 50vw); padding: 6px calc(50vw - 50%) 22px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: calc(50vw - 50%); scrollbar-color: #ffb08f #0a4637; } .course { flex: 0 0 340px; scroll-snap-align: start; } }
+.promises { background: #ffb08f; color: #04281f; --line: #04281f44; --muted: #1f3b32; } .promises .section-title, .promise-num { color: #04281f; }
+@media (min-width: 960px) { .teacher-grid { grid-template-columns: 1fr 1fr; gap: 20px 50px; } .teacher { grid-template-columns: 170px 1fr; align-content: center; gap: 4px 26px; } .teacher > svg { grid-row: 1 / 6; border-radius: 50%; } .teacher > * { min-width: 0; } .teacher > svg ~ * { grid-column: 2; } .online-figure { order: -1; } }

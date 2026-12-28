@@ -847,3 +847,4 @@ a { text-underline-offset: 0.25em; }
 .online-figure { position: relative; } .frame { overflow: hidden; } .live-pill { position: absolute; top: 16px; inset-inline-start: 16px; display: flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 99px; background: #fff; color: #17212b; font-weight: 700; } .live-pill span { width: 10px; height: 10px; border-radius: 50%; background: #e5322d; }
 .online-req { display: flex; flex-wrap: wrap; gap: 12px 34px; margin-top: 28px; } .online-req dd { font-weight: 800; font-size: 1.15rem; }
 .step-icon svg { width: 34px; height: 34px; }
+.subject-strip > li, .subject-tile { height: 100%; }

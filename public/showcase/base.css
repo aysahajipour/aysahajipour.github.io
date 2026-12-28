@@ -198,3 +198,20 @@ dialog{overscroll-behavior:contain}
 /* Phones: the bar names the open design, so the word "design" itself can go. */
 @media(max-width:640px){.look-bar b{display:none}.demo-bar .look-bar a{padding:0 11px}.look-bar a[aria-current]{min-width:0;flex-shrink:1}.look-bar em{overflow:hidden;text-overflow:ellipsis}.look-bar{min-width:0}.demo-bar>a{flex-shrink:0}}
 @media(max-width:359px){.look-bar a[aria-current] em{display:none}}
+
+/* Parts left out by a design (flow() in base.js). */
+main > [hidden], nav li[hidden], footer li[hidden] { display: none !important; }
+
+/* Phones: long piles of cards are one row to swipe; the next card always shows a little. */
+@media (max-width: 760px) {
+  [data-swipe] { position: relative; display: flex !important; align-items: stretch; gap: var(--swipe-gap, 12px) !important; max-width: none; margin-inline: calc(50% - 50vw) !important; padding-inline: calc(50vw - 50%) !important; padding-block-end: 14px !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; }
+  [data-swipe]::-webkit-scrollbar { display: none; }
+  [data-swipe] > * { flex: 0 0 min(80%, 330px) !important; min-width: 0; scroll-snap-align: start; }
+}
+
+/* Phones: less air between the parts, and no second menu in the footer (the menu button has the same links). */
+@media (max-width: 760px) {
+  :root:root { --section-y: 58px; }
+  .footer-grid > .footer-col:last-child:not(.footer-about) { display: none; }
+}
+.demo-noscript { position: fixed; inset: 40% 20px auto; z-index: 9; padding: 20px; border-radius: 16px; background: #14161d; color: #fff; text-align: center; } .demo-noscript a { color: #9fd8ff; }

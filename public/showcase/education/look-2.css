@@ -22,3 +22,7 @@ body { background: #fff; }
 .online-grid { display: grid; gap: 34px; } .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; margin-top: 26px; } .steps li { padding: 22px; border-radius: 34px; background: #efeeff; } .step-icon { color: #3b2fd6; } .online-figure { min-height: 340px; } .frame-a { height: 100%; border-radius: 44px; } .frame-b { display: none; }
 @media (min-width: 1000px) { .online-grid { grid-template-columns: 1.25fr .75fr; } }
 .mx-story { --mx-ground: #1b1464 !important; --mx-tone: #ffc928 !important; }
+/* Lower page: more cards to turn. Teachers lean like a hand of cards, the online class is one big coloured block. */
+@media (min-width: 960px) { .teacher-grid { gap: 0; padding-block: 20px; } .teacher { transition: translate .3s, rotate .3s; rotate: -4deg; } .teacher:nth-child(2) { rotate: 2deg; translate: 0 18px; } .teacher:nth-child(3) { rotate: -2deg; } .teacher:nth-child(4) { rotate: 5deg; translate: 0 14px; } .teacher:hover { z-index: 1; rotate: 0deg; translate: 0 -14px; } }
+.placement { background: #ff5fa2; color: #1b1464; } .placement::before { display: none; } .placement .section-title, .placement .section-lead { color: #1b1464; } @media (min-width: 960px) { .placement-grid > :first-child { order: 2; } }
+.faq-grid { grid-template-columns: minmax(0, 1fr); } @media (min-width: 900px) { .faq-list { grid-template-columns: 1fr 1fr; align-items: start; } }

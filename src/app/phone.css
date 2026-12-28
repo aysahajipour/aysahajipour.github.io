@@ -117,3 +117,10 @@ html .studio-home .v2-contact-info a{font-family:var(--font-body)}
   html:root body:has(>.pn):has(.studio-home>.v2-footer){padding-bottom:0}
   html:root .studio-home>.v2-footer{padding-bottom:calc(20px + var(--pn-h,0px))!important}
 }
+
+/* The order form's first question comes sooner: on phones the three steps are left to the form itself. */
+@media (max-width: 760px) {
+  .project-brief .brief-simple-how { display: none; }
+  html body .project-brief .brief-toon { height: 150px; }
+  html body .project-brief .brief-toon .toon { height: 150px; width: auto; aspect-ratio: 4 / 3; margin-inline: auto; }
+}

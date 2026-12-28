@@ -256,6 +256,33 @@
     root.dataset.look = n;
     document.querySelectorAll("[data-look-sheet]").forEach((s) => { s.media = s.dataset.lookSheet === String(n) ? "all" : "not all"; });
   }
+  /* Each design tells the page in its own order: <main data-flow="projects style ...|...|...">, one list per
+     design, by id or class. A part that a design leaves out disappears together with the links to it. */
+  function flow() {
+    const main = document.querySelector("main[data-flow]");
+    const list = main && main.dataset.flow.split("|")[(root.dataset.look || 1) - 1];
+    if (!list) return;
+    const parts = [...main.children], placed = new Set();
+    list.trim().split(/\s+/).forEach((key) => {
+      const part = parts.find((el) => !placed.has(el) && (el.id === key || el.classList.contains(key)));
+      if (part) { placed.add(part); main.append(part); }
+    });
+    parts.filter((el) => !placed.has(el)).forEach((el) => {
+      el.hidden = true;
+      if (el.id) document.querySelectorAll('a[href="#' + el.id + '"]').forEach((a) => { (a.closest("li") || a).hidden = true; });
+    });
+  }
+
+  /* On phones a long pile of cards becomes one row to swipe (data-swipe in the HTML, styles in base.css). */
+  function swipeRows() {
+    if (!matchMedia("(max-width: 760px)").matches) return;
+    document.querySelectorAll("[data-swipe]").forEach((row) => {
+      if (!row.querySelector("a[href],button,input,summary")) row.tabIndex = 0;
+      // A new filter starts from the first card again.
+      new MutationObserver(() => { row.scrollLeft = 0; }).observe(row, { childList: true, attributes: true, attributeFilter: ["data-filter", "data-count"] });
+    });
+  }
+
   function lookHref(n) {
     const query = new URLSearchParams(location.search);
     query.set("look", n);
@@ -402,6 +429,8 @@
       else document.body.insertAdjacentHTML("afterbegin", html);
     }
 
+    flow();
+    swipeRows();
     lookBar();
     if (open) otherLooks();
     listenForName();
