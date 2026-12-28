@@ -571,7 +571,7 @@
     let own;
     const stage = window.solid(box, {
       parts, eye: [0, 1.5, 11], look: [0, 0.2, 0], sky: "#ffffff", floor: "#c8b8a4", key: "#fff3df", shadows: [[0, F - 0.1, 0, 5, 0.28]],
-      fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.75 : 1.36; s.shift = wide ? [-0.42, 0] : [0, -0.1]; },
+      fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.75 : 1.36; s.shift = wide ? [-0.47, 0] : [0, -0.1]; },
       frame(t, s) {
         // The scene keeps its own copy of every part: work on those.
         if (!own) own = Object.fromEntries(Object.entries({ back, left, pane, patch, bulb }).map(([k, p]) => [k, s.parts[parts.indexOf(p)]])), own.seat = seat.map((p) => s.parts[parts.indexOf(p)]), own.leaves = leaves.map((p) => s.parts[parts.indexOf(p)]);

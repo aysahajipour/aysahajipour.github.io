@@ -110,7 +110,8 @@
       const src = img.currentSrc || img.src;
       if (!seen.has(src)) {
         const map = src.replace(/(-(?:800|1100))?\.webp$/, "-depth.webp");
-        seen.set(src, Promise.all([load(src), load(map)]));
+        // Only the opening photos have a depth map; the others stay plain pictures.
+        seen.set(src, /-hero|(hotel|realestate)-[23]\b/.test(src) ? Promise.all([load(src), load(map)]) : Promise.reject(new Error("no depth map")));
       }
       return seen.get(src);
     };

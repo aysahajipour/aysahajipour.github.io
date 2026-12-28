@@ -44,3 +44,5 @@ body { background: #0e0504; }
 .hours__img { border-radius: 6px; }
 .hours__row--today { color: #ffb75e; }
 .mx-story { --mx-ground: #120503 !important; --mx-tone: #ff8a3a !important; }
+.hero__name { margin-bottom: .3em; }
+@media (min-width: 760px) { .hero__name { font-size: min(4rem + 20vw, 44svh, 25rem); } }

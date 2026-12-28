@@ -292,7 +292,15 @@
     if (!spots) {
       spots = [];
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (walk.nextNode()) { const node = walk.currentNode; if (node.data.includes(brand) && !/^(SCRIPT|STYLE)$/.test(node.parentNode.nodeName)) spots.push([node, node.data]); }
+      // Some made-up names are also ordinary words (a wind tower, a pace): data-keep lists those phrases.
+      const keep = (root.dataset.keep || "").split("|").filter(Boolean);
+      const sign = ".site-header, .hero, footer";
+      while (walk.nextNode()) {
+        const node = walk.currentNode, box = node.parentElement;
+        if (!node.data.includes(brand) || box.closest("script, style") || keep.some((k) => node.data.includes(k))) continue;
+        if (node.data.trim() === brand && !box.closest(sign)) continue;
+        spots.push([node, node.data]);
+      }
     }
     const own = String(name || "").trim().slice(0, 30);
     spots.forEach(([node, text]) => { node.data = own ? text.split(brand).join(own) : text; });

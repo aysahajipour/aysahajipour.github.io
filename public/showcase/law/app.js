@@ -571,7 +571,7 @@
     let tilt = 0, speed = 0;
     const stage = window.solid(box, {
       parts, eye: [0, 0.7, 10], look: [0, 0, 0], sky: "#f7faff", floor: "#8fa3bf", key: "#fffaf0", shadows: [[0, -2.2, 0, 2.6, 0.3]],
-      fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.75 : 1.26; s.shift = wide ? [-0.4, 0] : [0, -0.1]; },
+      fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.75 : 1.26; s.shift = wide ? [-0.46, 0] : [0, -0.1]; },
       frame(t, s) {
         const mine = PROOFS.reduce((n, p) => n + (p.on ? p.w : 0), 0), goal = (mine - 5) * 0.052 * -1;
         if (s.still) tilt = goal; else { speed = (speed + (goal - tilt) * 0.022) * 0.94; tilt += speed; }

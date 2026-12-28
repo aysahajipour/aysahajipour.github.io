@@ -10,3 +10,4 @@ body { background: var(--paper); } .site-header { background: #f7faf8; }
 @media (max-width: 760px) { .hero-grid { min-height: 1000px; } }
 .projects .work-media { border-radius: 26px; } .svc { border-radius: 30px; background: #e3ece5; } .svc--feature { background: #14291f; color: #fff; --ink-soft: #c3d3ca; --line: rgb(255 255 255 / .2); } .svc-badge { color: #ff9b66; } .step-num { color: var(--terra); }
 .materials { background: #14291f; color: #fff; --ink-soft: #c3d3ca; --ink-mute: #c3d3ca; --ink: #fff; --terra-deep: #ff9b66; --line-strong: rgb(255 255 255 / .4); } .mx-story { --mx-ground: #1c3f33 !important; --mx-tone: #ff9b66 !important; } .site-footer { background: #0e1f17; }
+@media (min-width: 960px) { .hero-title { font-size: min(1rem + 3.3vw, 12svh, 4.9rem); } }

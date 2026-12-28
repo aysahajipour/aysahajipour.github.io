@@ -163,3 +163,4 @@ dialog{overscroll-behavior:contain}
 .demo-framed .demo-bar{display:none}
 .demo-framed body .site-header{top:0}
 @media(max-width:359px){.demo-bar:has(.look-bar) .look-bar{gap:2px}.demo-bar .look-bar a{padding:0 11px}.demo-bar:has(.look-bar) .demo-bar-order{padding:0 7px}.demo-bar:has(.look-bar) .demo-bar-back{min-width:30px}}
+.site-header :is(.btn,.nav-cta){white-space:nowrap}
