@@ -268,7 +268,10 @@
     title.querySelectorAll(".mx-word").forEach((w, i) => w.animate([FROM[site.words], { opacity: 1, transform: "none", filter: "none" }],
       { duration: 900, delay: delay + i * 85, easing: site.words === "pop" ? "cubic-bezier(.2,1.7,.4,1)" : EASE, fill: "backwards" }));
   }
-  const enter = (el, delay, from) => el.animate([from || { opacity: 0, transform: "translateY(54px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 950, delay, easing: EASE, fill: "backwards" });
+  const enter = (el, delay, from) => el.animate(from ? [from, { opacity: 1, transform: "none" }] : mouse
+    // Large screens: a card swings up from well below its place.
+    ? [{ opacity: 0, transform: "perspective(1000px) translateY(170px) rotateX(30deg) scale(.86)" }, { opacity: 1, offset: 0.25 }, { opacity: 1, transform: "perspective(1000px) translateY(0) rotateX(0) scale(1)" }]
+    : [{ opacity: 0, transform: "translateY(54px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: from || !mouse ? 950 : 1200, delay, easing: EASE, fill: "backwards" });
 
   /** Rows of cards on the page: at least three brothers of the same kind, side by side or below each other. */
   function rows() {

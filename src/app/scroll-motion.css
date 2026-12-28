@@ -30,23 +30,25 @@
   }
 
   /* Windows stand up from the page: the projects and the needs builder. */
-  .studio-home :is(.rp-window,.nb-scene){transform-origin:50% 100%;animation:sm-stand linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
-  .studio-home .nb-scene{animation-name:sm-stand-wide}
+  @media(max-width:1023px){.studio-home :is(.rp-window,.nb-scene){transform-origin:50% 100%;animation:sm-stand linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+  .studio-home .nb-scene{animation-name:sm-stand-wide}}
   @keyframes sm-stand{from{transform:perspective(900px) rotateX(38deg) translateY(56px) scale(.9)}}
   @keyframes sm-stand-wide{from{transform:perspective(1600px) rotateX(24deg) translateY(50px) scale(.93);opacity:.4}}
 
   /* Cards arrive one after another. */
-  .studio-home :is(.real-project-card,.nb-need,.v2-package){animation:sm-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-  @media(min-width:1024px){
-    .studio-home .v2-package{animation-name:sm-deal}
-    .studio-home .v2-package:nth-child(1){--sm-x:60px;--sm-r:3deg;animation-range-end:entry 45%}
-    .studio-home .v2-package:nth-child(2){--sm-x:20px;--sm-r:1deg;animation-range-end:entry 60%}
-    .studio-home .v2-package:nth-child(3){--sm-x:-20px;--sm-r:-1deg;animation-range-end:entry 75%}
-    .studio-home .v2-package:nth-child(4){--sm-x:-60px;--sm-r:-3deg;animation-range-end:entry 90%}
-    [dir=ltr] .studio-home .v2-package{--sm-flip:-1}
-  }
+  @media(max-width:1023px){.studio-home :is(.real-project-card,.nb-need,.v2-package){animation:sm-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
   @keyframes sm-rise{from{opacity:0;translate:0 56px;scale:.96}}
-  @keyframes sm-deal{from{opacity:0;translate:calc(var(--sm-x)*var(--sm-flip,1)) 130px;rotate:calc(var(--sm-r)*var(--sm-flip,1))}}
+
+  /* Large screens: each project fills the view, and the next one comes up from below and covers it. */
+  @media(min-width:1024px) and (min-height:620px){
+    .studio-home .real-projects-grid{timeline-scope:--sm-next}
+    .studio-home .real-project-card:nth-child(1){position:sticky;top:max(24px,50vh - 280px);animation:sm-up linear both,sm-under linear both;animation-timeline:view(),--sm-next;animation-range:entry 0% entry 80%,entry 20% cover 58%}
+    .studio-home .real-project-card:nth-child(2){position:sticky;top:max(44px,50vh - 260px);z-index:1;view-timeline:--sm-next;animation:sm-up linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+    @keyframes sm-up{from{translate:0 90px;rotate:x 12deg;scale:.9}}
+    @keyframes sm-under{to{filter:brightness(.45);scale:.88}}
+    .studio-home .rp-window{animation:sm-window linear both;animation-timeline:view();animation-range:cover}
+    @keyframes sm-window{from{translate:0 70px}to{translate:0 -36px}}
+  }
 
   /* Phones: the second project slides over the first, which steps back. */
   @media(max-width:760px) and (min-height:700px){

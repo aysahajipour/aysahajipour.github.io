@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 // Decoration only: when its script does not arrive (weak connection), show nothing instead of failing the page.
 const nothing = () => ({ default: () => null });
 const PixelCursor = dynamic(() => import("./PixelCursor").catch(nothing), { ssr: false });
+const DeskMotion = dynamic(() => import("./DeskMotion").catch(nothing), { ssr: false });
 const StudioEffects = dynamic(() => import("./StudioEffects").catch(nothing), { ssr: false });
 
 /**
@@ -73,6 +74,11 @@ function useIdleMatch(query: string) {
 /** The mouse pixel trail: only for a fine pointer with hover, never on touch screens or with reduced motion. */
 export function LazyPixelCursor() {
   return useIdleMatch("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)") ? <PixelCursor/> : null;
+}
+
+/** Rising cards and scenes that turn with the mouse: large screens only. */
+export function LazyDeskMotion() {
+  return useIdleMatch("(min-width: 1024px) and (prefers-reduced-motion: no-preference)") ? <DeskMotion/> : null;
 }
 
 /** Card light, tilt and click sounds: mouse only. */

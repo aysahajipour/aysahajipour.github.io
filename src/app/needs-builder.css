@@ -1,5 +1,5 @@
 /* What I do: switches on one side, a sample site that gets the pieces on the other (NeedsBuilder.tsx). */
-html .studio-home .nb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:1fr auto;gap:18px 28px;align-items:stretch}
+html .studio-home .nb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:1fr auto;gap:18px 28px;align-items:stretch}
 html .studio-home .nb-pick{grid-row:1/3;display:flex;flex-direction:column;gap:14px}
 html .studio-home .nb-base{display:flex;align-items:center;gap:9px;margin:0;font-size:15px;color:var(--ct-muted)}
 html .studio-home .nb-base svg{flex:none;color:var(--sx-str)}
@@ -13,10 +13,14 @@ html .studio-home .nb-need small{display:block;font-size:14px;line-height:1.7;co
 html .studio-home .nb-need>i{width:44px;height:26px;border-radius:99px;background:color-mix(in srgb,var(--ct-muted) 34%,transparent);position:relative;transition:background .25s}
 html .studio-home .nb-need>i::after{content:"";position:absolute;inset-block:3px;inset-inline-start:3px;width:20px;border-radius:50%;background:#fff;transition:inset-inline-start .3s cubic-bezier(.3,1.5,.6,1)}
 html .studio-home .nb-need:is([aria-pressed=true],.is-demo){border-color:color-mix(in srgb,var(--c) 70%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 15%,transparent),color-mix(in srgb,var(--c) 5%,transparent)),var(--ct-panel)}
-html .studio-home .nb-need[aria-pressed=true]>i{background:var(--c)}
-html .studio-home .nb-need[aria-pressed=true]>i::after{inset-inline-start:21px}
+html .studio-home .nb-need:is([aria-pressed=true],.is-demo)>i{background:var(--c)}
+html .studio-home .nb-need:is([aria-pressed=true],.is-demo)>i::after{inset-inline-start:21px}
 html .studio-home .nb-need:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 @media(hover:hover){html .studio-home .nb-need:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent)}}
+
+/* The one that has just come on by itself lights up once. */
+@media(prefers-reduced-motion:no-preference){html .studio-home .nb-need.is-demo{animation:nb-lit .9s ease-out}@keyframes nb-lit{25%{box-shadow:0 0 0 1px var(--c),0 0 34px -4px var(--c)}}}
+.nb-spark{position:absolute;z-index:3;top:-8px;left:-8px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--ct-lime),0 0 26px 8px var(--ct-lime);opacity:0;pointer-events:none}
 
 /* The sample site */
 html .studio-home .nb-scene{position:relative;min-height:430px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--ct-line);border-radius:18px;background:radial-gradient(60% 60% at 80% 10%,color-mix(in srgb,var(--ct-amber) 20%,transparent),transparent),radial-gradient(60% 60% at 10% 95%,color-mix(in srgb,var(--sx-key) 16%,transparent),transparent),var(--ct-bg)}
@@ -103,3 +107,5 @@ html .studio-home .nb-price .v2-primary{flex:none}
   html .studio-home .nb-price{flex-direction:column;align-items:stretch;min-height:0;padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.nb *,.nb *::after{animation:none!important;transition:none!important}}
+/* Next to a visitor's own choice, what the show switches on stays fainter: it is not part of the price. */
+html .studio-home .nb:has([aria-pressed=true]) .nb-need.is-demo>i{opacity:.45}

@@ -43,3 +43,18 @@ html .studio-home .v2-cur-toggle button{border-radius:10px}
 /* Nothing moves where nobody looks: parts far from the screen (RestAway) and the page behind the menu or the sign-up window. */
 .studio-home [data-away],.studio-home [data-away] :is(*,::before,::after),.studio-home[data-away],
 html.mm-locked .studio-home>:not(.sp-backdrop) :is(*,::before,::after){animation-play-state:paused!important}
+
+/* Large screens (DeskMotion.tsx): held back until it comes into view, and scenes that turn a little with the mouse. */
+@media screen{[data-dm]{opacity:0!important}}
+@media(min-width:1024px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  .hb{perspective:1400px}
+  .hb-editor{transform:rotateY(calc(var(--tx,0)*7deg)) rotateX(calc(var(--ty,0)*-5deg)) translate(calc(var(--tx,0)*-12px),calc(var(--ty,0)*-8px));transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+  html .studio-home .nb-scene{transform:perspective(1300px) rotateY(calc(var(--tx,0)*6deg)) rotateX(calc(var(--ty,0)*-4deg));transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+}
+/* The ten businesses on the demo page fit one screen, so they come up as it opens. */
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+  .studio-templates>*{animation:dc-up .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*70ms)}
+  .studio-templates>:nth-child(2){--i:1}.studio-templates>:nth-child(3){--i:2}.studio-templates>:nth-child(4){--i:3}.studio-templates>:nth-child(5){--i:4}
+  .studio-templates>:nth-child(6){--i:3}.studio-templates>:nth-child(7){--i:4}.studio-templates>:nth-child(8){--i:5}.studio-templates>:nth-child(9){--i:6}.studio-templates>:nth-child(10){--i:7}
+  @keyframes dc-up{from{opacity:0;transform:perspective(900px) translateY(170px) rotateX(32deg) scale(.86)}}
+}

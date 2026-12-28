@@ -30,6 +30,21 @@ html .studio-home .rp-window li{position:relative;display:flex;align-items:cente
 @media(hover:hover){.real-project-card:hover .rp-window{transform:translateY(-10px)}}
 html body .studio-home .real-project-card h3{margin:0;font-size:clamp(28px,2.6vw,38px)!important}
 
+/* Large screens: one wide card per project, picture beside the words. */
+@media(min-width:1024px){
+  html .studio-home .real-projects-grid{grid-template-columns:minmax(0,1fr);gap:56px}
+  html .studio-home .real-project-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:52px;row-gap:18px;min-height:520px;padding:0 0 0 44px!important}
+  [dir=ltr] .studio-home .real-project-card{padding:0 44px 0 0!important}
+  html .studio-home .real-project-card>*{grid-column:2}
+  html .studio-home .real-project-card>.rp-pic{grid-area:1/1/-1/2;height:auto;margin:0}
+  html .studio-home .real-project-card>.real-project-top{grid-row:2}html .studio-home .real-project-card>h3{grid-row:3}html .studio-home .real-project-card>p{grid-row:4}html .studio-home .real-project-card>ul{grid-row:5}html .studio-home .real-project-card>.real-project-more{grid-row:6}
+  .rp-window{inset:64px 48px auto}
+  html .studio-home .rp-window ol{min-height:400px;gap:14px}
+  .rp-toon{height:80%}
+  html body .studio-home .real-project-card h3{font-size:clamp(40px,4vw,60px)!important}
+  html .studio-home .real-project-card>p{font-size:17px;line-height:2}
+}
+
 /* Skills: rounded, as tall as their text. */
 html .studio-home .cap-visual{display:none}
 html .studio-home .capabilities :is(.capability-card,.cap-stats>div,.cap-glossary){min-height:0!important;border-radius:16px!important}
