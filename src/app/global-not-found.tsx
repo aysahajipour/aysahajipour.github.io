@@ -7,6 +7,7 @@ import "./brand-theme.css";
 import "./i18n-layout.css";
 import "./neon-day.css";
 import "./one-look.css";
+import "./type-scale.css";
 import { themeScript } from "./theme";
 import { contentSecurityPolicy, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, locales } from "@/i18n";

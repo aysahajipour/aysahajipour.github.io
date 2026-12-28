@@ -81,6 +81,6 @@
 @media(max-width:800px){.studio-home .v2-showcase-tabs button:hover,.studio-home .v2-showcase-tabs button.active{box-shadow:inset 0 -4px 0 var(--brand-cyan)}}
 .studio-home .v2-work-guide{max-width:420px}
 .studio-home .v2-work-guide p{max-width:none}
-.studio-home .v2-all-demos{display:inline-flex;align-items:center;gap:10px;margin-top:17px;padding:9px 13px;border:1px solid var(--brand-cyan);color:#a4e9ff;font-size:12px;font-weight:750;box-shadow:0 18px 40px -22px #07070e8c}
+.studio-home .v2-all-demos{display:inline-flex;align-items:center;gap:10px;margin-top:17px;padding:9px 13px;border:1px solid var(--brand-cyan);color:#a4e9ff;font-size:12px;font-weight:700;box-shadow:0 18px 40px -22px #07070e8c}
 .studio-home .v2-all-demos:hover{background:#1a1c32;color:#ffffff}
 @media(max-width:800px){.studio-home .v2-work-guide{margin-top:20px}}

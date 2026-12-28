@@ -9,7 +9,7 @@
 .ha-busy text{opacity:.55;text-decoration:line-through}
 .ha-mine{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--a) 75%,transparent))}
 .ha .ha-mine :is(.ha-table,.ha-seat,.ha-dot){fill:var(--a);stroke:none}
-.ha .ha-mine text{fill:var(--ct-bg);font-weight:800}
+.ha .ha-mine text{fill:var(--ct-bg);font-weight:700}
 .ha-ring{fill:color-mix(in srgb,var(--a) 14%,transparent);stroke:var(--a);stroke-width:1.2;stroke-opacity:.6}
 .ha-tick{fill:none;stroke:var(--ct-bg);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .ha-grid{stroke:var(--ct-line);stroke-dasharray:3 5}

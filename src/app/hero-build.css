@@ -23,22 +23,22 @@ html .studio-home .hb-code p{display:flex;align-items:center;width:max-content;m
 .hb-head{display:flex;align-items:center;gap:10px}
 .hb-head b{display:flex;align-items:center;gap:7px;margin-inline-end:auto;font-size:15px}.hb-head svg{color:var(--a)}
 .hb-head span{width:26px;height:5px;border-radius:3px;background:currentColor;opacity:.22}
-.hb-title{font-size:19px;line-height:1.5}
+.hb-title{font-size:18px;line-height:1.5}
 .hb-art{overflow:hidden;height:136px;border:1px solid var(--ct-line);border-radius:11px;background:radial-gradient(90% 120% at 62% 50%,color-mix(in srgb,var(--a) 20%,transparent),transparent 70%),var(--ct-bg)}
 .hb-page ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none}
 .hb-page li{display:grid;gap:1px;padding:8px 9px;border-radius:10px;background:color-mix(in srgb,var(--ct-text) 7%,transparent);line-height:1.6}
 .hb-page li svg{color:var(--a)}.hb-page li b{overflow:hidden;font-size:13px;text-overflow:ellipsis;white-space:nowrap}.hb-page li small{font-size:12px;opacity:.75}
-.hb-action{display:grid;place-items:center;height:40px;border-radius:10px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font-size:14px;font-weight:800}
-.hb-toast{position:absolute;inset:auto auto -14px -34px;display:flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--ct-line);border-radius:12px;background:var(--ct-raised);color:var(--ct-text);font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:0 18px 40px -14px #000d}
+.hb-action{display:grid;place-items:center;height:40px;border-radius:10px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font-size:14px;font-weight:700}
+.hb-toast{position:absolute;inset:auto auto -14px -34px;display:flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--ct-line);border-radius:12px;background:var(--ct-raised);color:var(--ct-text);font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 18px 40px -14px #000d}
 .hb-toast svg{padding:2px;border-radius:50%;background:var(--sx-str);color:var(--ct-bg)}
 
-@media(max-width:1200px){.hb-code{font-size:13.5px}}
-@media(max-width:1023px){.hb{height:590px}.hb-editor{width:100%}.hb-site{width:min(86%,320px)}.hb-art{height:118px}.hb-code{padding-bottom:230px;font-size:12.5px}}
+@media(max-width:1200px){.hb-code{font-size:14px}}
+@media(max-width:1023px){.hb{height:590px}.hb-editor{width:100%}.hb-site{width:min(86%,320px)}.hb-art{height:118px}.hb-code{padding-bottom:230px;font-size:13px}}
 /* Phones: the code is a short strip and the site rises out of it. */
 @media(max-width:760px){
   .hb{height:auto;padding:0 0 20px}
   .hb-editor{position:static;width:100%}
-  .hb-tabs button{flex:1;padding:0 6px;font-size:12.5px}.hb-tabs button:last-child{border:0}
+  .hb-tabs button{flex:1;padding:0 6px;font-size:13px}.hb-tabs button:last-child{border:0}
   .hb-code{padding:10px 0 92px;font-size:13px;line-height:1.95}
   .hb-code p:not(.hb-run,.hb-ok):before{width:34px;padding-right:12px}
   .hb-code .hb-run,.hb-code .hb-ok{display:none!important}

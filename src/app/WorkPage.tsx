@@ -79,9 +79,6 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
   const job = project.org ? resume.experience.find(e => e.org === project.org) : undefined;
   const decisions = workDecisions[project.slug]?.[lang] ?? [];
   const outcomes = project.outcomes ?? [];
-  type Part = "problem" | "built" | "decisions" | "stack" | "seo" | "outcomes";
-  const sections: Part[] = ["problem", "built", ...(decisions.length ? ["decisions" as const] : []), "stack", ...(text.seo ? ["seo" as const] : []), ...(outcomes.length ? ["outcomes" as const] : [])];
-  const eyebrow = (key: Part) => `${pad2(sections.indexOf(key) + 1, lang)} / ${x[key]}`;
   const jsonLd = { "@context": "https://schema.org", "@graph": [
     { "@type": "CreativeWork", "@id": `${pageUrl}#work`, name: project.name, description: text.summary, url: pageUrl, inLanguage: localeMeta[lang].bcp47, creator: { "@id": `${site.url}/#person` }, author: { "@id": `${site.url}/#person` }, image: { "@type": "ImageObject", url: `${site.url}${project.image?.src || project.ogImage || "/opengraph-image.png"}`, ...(project.image ? { width: 1600, height: 1000, caption: text.imageAlt } : { width: 1200, height: 630 }) }, about: project.stack.map(name => ({ "@type": "Thing", name })), keywords: project.stack.join(", "), ...(project.links ? { sameAs: project.links.map(l => l.url) } : project.url ? { sameAs: project.url } : {}) },
     { "@type": "BreadcrumbList", itemListElement: [
@@ -131,20 +128,20 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
       </div></aside>
 
       <section className="work-body"><div className="v2-wrap work-grid">
-        <div><div className="v2-section-label"><span aria-hidden="true">{eyebrow("problem")}</span><span>{w.problem}</span></div><p className="work-problem">{text.problem}</p></div>
-        <div><div className="v2-section-label"><span aria-hidden="true">{eyebrow("built")}</span><span>{w.built}</span></div>
+        <div><h2 className="work-part">{x.problem}</h2><p className="work-problem">{text.problem}</p></div>
+        <div><h2 className="work-part">{x.built}</h2>
           <ul className="work-list">{text.built.map(item => <li key={item}>{item}</li>)}</ul>
         </div>
-        {decisions.length > 0 && <div><div className="v2-section-label"><span aria-hidden="true">{eyebrow("decisions")}</span><span>{x.decisionsTitle}</span></div>
+        {decisions.length > 0 && <div><h2 className="work-part">{x.decisions}</h2>
           <ol className="work-list work-decisions">{decisions.map(item => <li key={item}>{item}</li>)}</ol>
         </div>}
-        <div><div className="v2-section-label"><span aria-hidden="true">{eyebrow("stack")}</span><span>{w.stack}</span></div>
+        <div><h2 className="work-part">{x.stack}</h2>
           <ul className="work-stack" dir="ltr">{project.stack.map(s => <li key={s}>{s}</li>)}</ul>
         </div>
-        {text.seo && <div className="work-seo"><div className="v2-section-label"><span aria-hidden="true">{eyebrow("seo")}</span><span>{w.seo}</span></div>
+        {text.seo && <div className="work-seo"><h2 className="work-part">{x.seo}</h2>
           <ul className="work-list">{text.seo.map(item => <li key={item}>{item}</li>)}</ul>
         </div>}
-        {outcomes.length > 0 && <div className="work-outcomes"><div className="v2-section-label"><span aria-hidden="true">{eyebrow("outcomes")}</span><span>— {x.outcomes}</span></div>
+        {outcomes.length > 0 && <div className="work-outcomes"><h2 className="work-part">{x.outcomes}</h2>
           <dl className="work-outcome-list">{outcomes.map(o => <div key={o.value + o.label.en}><dt>{o.value}</dt><dd>{pick(o.label, lang)}</dd></div>)}</dl>
         </div>}
       </div></section>

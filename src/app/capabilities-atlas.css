@@ -9,7 +9,7 @@
 .cap-glossary>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;font-size:14px;color:#b4e6fd}
 .cap-glossary>summary::-webkit-details-marker{display:none}
 .cap-glossary>summary b{color:#5ad7ff;margin-inline-end:10px}
-.cap-glossary>summary i{font:300 26px/1 Arial,sans-serif;font-style:normal;color:#5ad7ff;transition:transform .2s}
+.cap-glossary>summary i{font:300 26px/1 var(--font-body);font-style:normal;color:#5ad7ff;transition:transform .2s}
 .cap-glossary[open]>summary i{transform:rotate(45deg)}
 .cap-glossary>summary:hover{background:#151728}
 .cap-glossary>summary:focus-visible{outline:2px solid #5ad7ff;outline-offset:-2px}

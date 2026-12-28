@@ -1,0 +1,38 @@
+/* One scale of headings for the whole public site and the panels. Loaded last by RootShell and by the 404 page.
+   Page title > section title > part title > card title; anything smaller is normal text (12, 13, 14, 15, 16, 18px in the
+   other files). The sample sites and the demo preview (.sp-*) have type of their own. */
+:root{--t-page:clamp(32px,4vw,54px);--t-tool:clamp(27px,3vw,40px);--t-section:clamp(27px,3.5vw,46px);--t-part:clamp(22px,2.2vw,30px);--t-card:clamp(18px,1.5vw,22px);--t-item:clamp(16px,1.25vw,18px)}
+
+/* Page title: one on each page. Tools, panels and the text pages use the quieter one. */
+html:root body :is(.free-head,.not-found-page) h1{font-size:var(--t-page)!important;line-height:1.4!important}
+html:root:root body .work-page .work-hero h1{font-size:clamp(40px,5vw,68px)!important}
+html:root body :is(.price .free-head,.studio-title,.order-head,.legal,.p-page .p-hello) h1{font-size:var(--t-tool)!important;line-height:1.45!important}
+@media(max-width:370px){html:root body .price .free-head h1{font-size:7.4vw!important}}
+
+/* Section title */
+html:root:root body .studio-home :is(#work,#projects,#capabilities,#pricing,#project-brief,#faq) h2,
+html:root body .work-page .work-cta h2{font-size:var(--t-section)!important;line-height:1.35!important}
+
+/* Part title: a heading inside a text page, or the name on a big card */
+html:root body :is(.site-body,.site-faq,.site-other,.free-cta) h2,
+html:root body .calc-result h2{font-size:var(--t-part)!important;line-height:1.5!important}
+html:root:root body .studio-home .real-project-card h3{font-size:clamp(26px,2.8vw,40px)!important;line-height:1.35!important}
+
+/* Card title */
+html:root:root body .work-page .work-grid h2.work-part,
+html:root body :is(.free-top,.chl-card,.code-card,.legal section,.site-cards) h2,
+html:root:root body .studio-home :is(.v2-package,.capabilities .capability-card) h3{font-size:var(--t-card)!important;line-height:1.6!important}
+
+html:root .work-page h2.work-part{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--ct-line);color:var(--ct-text)}
+
+/* Item title: a short name above a line or two of text */
+html:root body :is(.site-body,.code-card,.free-card) h3{font-size:var(--t-item)!important;line-height:1.7!important}
+
+/* Labels that only group things are headings for a screen reader, not for the eye. */
+html:root body .mm-group h2,html:root body .resume .resume-block h3{font-size:13px!important;line-height:1.6!important;font-weight:600!important}
+
+/* Browser defaults that broke the rule: extra-heavy bold inside bold text, and code in the device's own font. */
+b,strong{font-weight:700}
+pre,code,kbd,samp{font-family:var(--font-mono)}
+/* Persian needs a little more size than Latin at the small end. */
+html:root:is([lang=fa],[lang=ar]) .pn-item>span:last-child{font-size:13px}

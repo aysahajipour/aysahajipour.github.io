@@ -8,7 +8,7 @@ html .studio-home .nb-need{--c:var(--ct-lime);position:relative;display:grid;gri
 html .studio-home .nb-need:nth-child(3n+2){--c:var(--sx-key)}
 html .studio-home .nb-need:nth-child(3n){--c:var(--ct-amber)}
 html .studio-home .nb-need>svg{color:var(--c)}
-html .studio-home .nb-need b{display:block;font-size:17px;font-weight:700;line-height:1.5}
+html .studio-home .nb-need b{display:block;font-size:18px;font-weight:700;line-height:1.5}
 html .studio-home .nb-need small{display:block;font-size:14px;line-height:1.7;color:var(--ct-muted)}
 html .studio-home .nb-need>i{width:44px;height:26px;border-radius:99px;background:color-mix(in srgb,var(--ct-muted) 34%,transparent);position:relative;transition:background .25s}
 html .studio-home .nb-need>i::after{content:"";position:absolute;inset-block:3px;inset-inline-start:3px;width:20px;border-radius:50%;background:#fff;transition:inset-inline-start .3s cubic-bezier(.3,1.5,.6,1)}
@@ -43,7 +43,7 @@ html .studio-home .nb-site{width:62%;transition:translate .6s cubic-bezier(.3,1.
 .nb-hero :is(strong,button)>span+span{opacity:0}
 .nb-hero.is-on :is(strong,button)>span{animation:nb-a 3.2s .5s infinite}.nb-hero.is-on :is(strong,button)>span+span{animation-name:nb-b}
 @keyframes nb-a{0%,45%{opacity:1}50%,95%{opacity:0}}@keyframes nb-b{0%,45%{opacity:0}50%,95%{opacity:1}}
-.nb-hero strong{font-size:25px;line-height:1.5;color:var(--ct-text)}
+.nb-hero strong{font-size:24px;line-height:1.5;color:var(--ct-text)}
 .nb-hero u{width:70%}.nb-hero u+u{width:48%}
 html .studio-home .nb-hero button{margin-top:5px;padding:7px 16px;border:0;border-radius:9px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font:700 13px/1.6 var(--font-body);pointer-events:none}
 .nb-goods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 16px 18px}
@@ -62,7 +62,7 @@ html .studio-home :is(.nb-search,.nb-paid,.nb-panel,.nb-chat,.nb-note).is-on{opa
 .nb-search.is-on .nb-type{animation:nb-type .9s steps(12) .3s both}@keyframes nb-type{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 [dir=ltr] .nb-search.is-on .nb-type{animation-name:nb-type-l}@keyframes nb-type-l{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .nb-search>div{margin-top:7px;padding-top:7px;border-top:1px solid var(--ct-line);display:grid}.nb-search.is-on>div{animation:nb-in .4s 1.2s both}
-.nb-search b{font-size:14px;color:var(--c)}.nb-search small,.nb-note small{font-size:12.5px;color:var(--ct-muted)}
+.nb-search b{font-size:14px;color:var(--c)}.nb-search small,.nb-note small{font-size:13px;color:var(--ct-muted)}
 @keyframes nb-in{from{opacity:0;translate:0 8px}}
 .nb-paid{--c:var(--sx-str);--from:calc(70px*var(--s,1)) 0;inset-inline-end:3.5%;top:64%;display:flex;align-items:center;gap:9px;padding:10px 14px;font-size:14px;font-weight:700}
 .nb-paid i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--ct-bg)}
@@ -70,7 +70,7 @@ html .studio-home :is(.nb-search,.nb-paid,.nb-panel,.nb-chat,.nb-note).is-on{opa
 .nb-panel b{display:flex;align-items:center;gap:7px;font-size:13px}.nb-panel b svg{color:var(--c)}
 .nb-panel>span{display:flex;align-items:end;gap:6px;height:44px;margin:10px 0 8px}.nb-panel>span i{flex:1;height:100%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--c) 45%,transparent);transform-origin:bottom;scale:1 .1;transition:scale .6s cubic-bezier(.2,1.2,.4,1) .3s}
 .nb-panel.is-on>span i{scale:1 .4}.nb-panel.is-on>span i:nth-child(2){scale:1 .62}.nb-panel.is-on>span i:nth-child(3){scale:1 .5}.nb-panel.is-on>span i:nth-child(4){scale:1 .8}.nb-panel.is-on>span i:nth-child(5){scale:1;background:var(--c)}
-.nb-panel small{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--sx-str)}
+.nb-panel small{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--sx-str)}
 .nb-chat{--c:var(--sx-key);--from:0 70px;bottom:16px;inset-inline-start:3.5%;width:min(230px,48%);padding:11px;display:grid;gap:7px}
 .nb-chat p{margin:0;padding:6px 11px;border-radius:10px;font-size:13px;line-height:1.7;background:color-mix(in srgb,var(--ct-muted) 20%,transparent);justify-self:start}
 .nb-chat p+p{display:flex;align-items:center;gap:7px;justify-self:end;background:color-mix(in srgb,var(--c) 24%,transparent)}.nb-chat p+p svg{flex:none;color:var(--c)}

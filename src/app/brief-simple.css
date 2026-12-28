@@ -29,7 +29,7 @@
 .brief-simple-form .brief-option-marker{flex:none;min-width:34px;height:28px;padding:0 4px;display:grid;place-items:center;border-radius:6px;background:#17192d;color:#b9c4d3;font:700 12px/1 var(--font-mono)}
 .brief-simple-form .brief-option-card.selected .brief-option-marker{background:#5ad7ff;color:#07080f}
 .brief-simple-form .brief-option-text{display:grid;min-width:0}
-.brief-simple-form .brief-option-text strong{font-size:14px;font-weight:650;color:#f3f4f7;line-height:1.35}
+.brief-simple-form .brief-option-text strong{font-size:14px;font-weight:600;color:#f3f4f7;line-height:1.35}
 .brief-simple-form .brief-option-text small{font-size:12px;color:#9eadc1;line-height:1.4}
 .brief-simple-form .brief-option-check{margin-inline-start:auto;flex:none;color:#5ad7ff;opacity:0}
 .brief-simple-form .brief-option-card.selected .brief-option-check{opacity:1}
@@ -70,7 +70,7 @@
 .brief-simple-done{justify-items:center;text-align:center;gap:14px;padding-block:56px;outline:none}
 .brief-simple-done-contact{font-weight:700;font-size:18px;overflow-wrap:anywhere}
 /* Ready-made answers under the goal question; they leave once something is written. */
-.brief-ideas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--ct-muted);font-size:13.5px;line-height:1.7}
+.brief-ideas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--ct-muted);font-size:14px;line-height:1.7}
 .brief-ideas span{flex-basis:100%}
 .brief-ideas button{min-height:44px;padding:8px 14px;border:1px dashed var(--ct-line);border-radius:10px;background:transparent;color:var(--ct-text);font:inherit;font-size:14px;cursor:pointer;transition:border-color .16s,transform .16s}
 .brief-ideas button:active{transform:scale(.96)}
@@ -79,7 +79,7 @@
 
 /* While filling in: how many answers are left, and a tick beside each one that is in. */
 html .studio-home .brief-left{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--ct-line)}
-html .studio-home .brief-left p{margin:0;color:var(--ct-muted);font-size:14.5px;font-weight:600;line-height:1.7}
+html .studio-home .brief-left p{margin:0;color:var(--ct-muted);font-size:15px;font-weight:600;line-height:1.7}
 .brief-left>span{display:flex;flex:none;gap:5px}
 .brief-left i{position:relative;overflow:hidden;width:30px;height:6px;border-radius:6px;background:var(--ct-line)}
 .brief-left i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,#d13a8e,#7c4dff);transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
