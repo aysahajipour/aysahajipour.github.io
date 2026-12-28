@@ -7,12 +7,21 @@ html[data-theme=light] .ps-bar{background:color-mix(in srgb,var(--b) 14%,#fff)}
 html[data-theme=light] .ps-scene{background:#f3f2ff}
 html[data-theme=light] .ps{--ground:#fff;--ink:#171930;--soft:#33375f;--mix-a:44%;--mix-b:36%;--veil:#ffffffb8}
 
-.ps-tabs{display:flex;gap:4px;margin-inline:-16px;padding:4px 12px;overflow-x:auto;scrollbar-width:none}
-.ps-tabs::-webkit-scrollbar{display:none}
-.ps-tabs button{display:grid;flex:none;justify-items:center;gap:5px;width:78px;padding:6px 2px;border:0;border-radius:14px;background:none;color:var(--ct-muted);font:inherit;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;cursor:pointer}
-.ps-tabs .dc-face{width:54px;height:54px;transition:box-shadow .2s,scale .2s}
+/* The ten kinds: a card each, with the real site in a window and the person it is made for in front of it. */
+html .studio-home .ps-count,.ps-count{margin:0;color:var(--ct-muted);font-size:16px;line-height:1.9}
+.ps-count strong{color:var(--ct-text);font-size:1.25em;font-weight:900}
+.ps-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px}
+.ps-tabs button{display:grid;align-content:start;gap:5px;min-width:0;padding:0;border:0;border-radius:14px;background:none;color:var(--ct-muted);font:inherit;text-align:center;cursor:pointer}
+.ps-kind{position:relative;display:block;height:78px;overflow:hidden;border-radius:14px;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 72%,#0d0e1a),color-mix(in srgb,var(--b) 72%,#0d0e1a));transition:box-shadow .3s}
+html[data-theme=light] .ps-kind{background:linear-gradient(150deg,color-mix(in srgb,var(--a) 62%,#fff),color-mix(in srgb,var(--b) 58%,#fff))}
+.ps-kind-site{position:absolute;inset:8px 6px -4px 26%;overflow:hidden;border-radius:6px 6px 0 0;background:#fff;box-shadow:0 8px 22px #0a082066}
+.ps-kind-site i{position:absolute;z-index:1;inset:0 0 auto;height:6px;background:#20233a}
+.ps-kind-site img{display:block;width:100%;height:auto;margin-top:6px}
+.ps-kind-who{position:absolute;left:2px;bottom:-4px;width:auto;max-width:58%;height:66px;object-fit:contain;object-position:0 100%;filter:drop-shadow(0 6px 8px #0a082080);transform-origin:50% 100%}
+.ps-kind-name b{display:block;font-size:12.5px;font-weight:800;line-height:1.5}
+.ps-kind-name small{display:none}
 .ps-tabs [aria-selected=true]{color:var(--ct-text)}
-.ps-tabs [aria-selected=true] .dc-face{box-shadow:0 0 0 3px var(--ct-panel),0 0 0 6px #b794ff;scale:1.04}
+.ps-tabs [aria-selected=true] .ps-kind{box-shadow:0 0 0 2px var(--ct-bg),0 0 0 4px var(--a),0 10px 30px -6px var(--a)}
 .ps-tabs button:focus-visible,.ps-stage button:focus-visible,.ps a:focus-visible{outline:3px solid var(--ct-lime);outline-offset:2px}
 
 .ps-stage{position:relative;height:604px;overflow:hidden;border-radius:26px;background:radial-gradient(100% 26% at 50% 62%,var(--veil),transparent),radial-gradient(70% 40% at 50% 34%,color-mix(in srgb,var(--a) 50%,transparent),transparent),linear-gradient(165deg,color-mix(in srgb,var(--a) var(--mix-a),var(--ground)),color-mix(in srgb,var(--b) var(--mix-b),var(--ground)) 78%);color:var(--ink);transition:--a .5s,--b .5s;isolation:isolate}
@@ -56,9 +65,15 @@ html .studio-home .ps-bubble,.ps-bubble{position:relative;width:calc(100% - 176p
 /* Outside the picture, so it is not taken for part of the show */
 .ps-way{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-4px}
 html .studio-home .ps-way p,.ps-way p{margin:0;color:var(--ct-muted);font-size:14.5px;font-weight:700;line-height:1.7}
-.ps-way a{display:flex;flex:none;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--ct-line);border-radius:12px;color:var(--ct-text);font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap}
-.ps-way a:hover{border-color:var(--ct-lime)}
-@media(max-width:374px){.ps-way p span{display:none}}
+.ps-way :is(a,button){display:flex;flex:none;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--ct-line);border-radius:12px;color:var(--ct-text);font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.ps-way :is(a,button):hover{border-color:var(--ct-lime)}
+.ps-way button{border-color:transparent;background:color-mix(in srgb,var(--ct-lime) 14%,transparent);font-family:inherit;cursor:pointer}
+.ps-way p{margin-inline-end:auto!important}.ps-way b{display:block;color:var(--ct-text);font-size:18px;font-weight:900}.ps-way span{display:block;font-size:14px;font-weight:500}
+@media(max-width:639px){.ps-way a,.ps-way span{display:none}.ps-way b{font-size:clamp(14px,4.3vw,17px);white-space:nowrap}.ps-way button{padding:0 10px}
+  /* The kinds change by themselves, so a longer name must not push the page. */
+  html .studio-home .ps-site h3{white-space:nowrap}}
+
+.ps-sign small{display:block;margin-bottom:-6px;font-size:13px;font-weight:700;opacity:.75}
 
 /* What happens after choosing */
 .ps-scene{position:absolute;inset:0;z-index:4;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#171930}
@@ -109,7 +124,14 @@ html .studio-home .ps-lock,.ps-lock{display:flex;align-items:center;gap:8px;marg
 .ps-lock svg{flex:none}
 
 @media(min-width:640px){
-  .ps-tabs{justify-content:center;flex-wrap:wrap;margin-inline:0;overflow:visible}
+  .ps-tabs{gap:14px 12px}
+  .ps-tabs button{gap:0;overflow:hidden;border:1px solid var(--ct-line);border-radius:18px;background:var(--ct-panel);text-align:start}
+  .ps-kind{height:clamp(104px,10.4vw,150px);border-radius:0}
+  .ps-kind-site{inset:14px 12px -6px 30%;border-radius:9px 9px 0 0}.ps-kind-site i{height:12px;background:radial-gradient(circle at 9px 6px,#ff7ac3 2.4px,transparent 3px),radial-gradient(circle at 18px 6px,#b794ff 2.4px,transparent 3px),radial-gradient(circle at 27px 6px,#5ad7ff 2.4px,transparent 3px),#20233a}.ps-kind-site img{margin-top:12px}
+  .ps-kind-who{left:6px;height:88%;max-width:54%}
+  .ps-kind-name{display:grid;gap:1px;padding:9px 14px 11px}
+  .ps-kind-name b{color:var(--ct-text);font-size:clamp(15px,1.25vw,18px)}.ps-kind-name small{display:block;font-size:13px;line-height:1.6}
+  .ps-tabs [aria-selected=true]{border-color:transparent;box-shadow:0 0 0 2px #b794ff,0 18px 44px -14px #b794ff}.ps-tabs [aria-selected=true] .ps-kind{box-shadow:none}
   .ps-foot{grid-template-columns:minmax(0,1fr) auto;align-items:end}
 }
 /* Wide: words on the right, the thing in the middle, the character on the left. */
@@ -117,7 +139,6 @@ html .studio-home .ps-lock,.ps-lock{display:flex;align-items:center;gap:8px;marg
   .ps-site{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:0 40px}
   .ps-site-words{justify-items:start;padding:36px 0}.ps-site .ps-open{padding-inline:32px}
   .ps-window{align-self:end;height:272px;margin:30px 0 -10px}
-  .ps-tabs{justify-content:space-between;flex-wrap:nowrap}.ps-tabs button{width:auto;min-width:84px;font-size:14px}.ps-tabs .dc-face{width:60px;height:60px}
   .ps-stage{height:560px;background:radial-gradient(44% 70% at 88% 46%,var(--veil),transparent),radial-gradient(40% 60% at 50% 44%,color-mix(in srgb,var(--a) 50%,transparent),transparent),linear-gradient(165deg,color-mix(in srgb,var(--a) var(--mix-a),var(--ground)),color-mix(in srgb,var(--b) var(--mix-b),var(--ground)) 78%)}
   .ps-main{grid-template:auto 1fr auto 1fr auto/minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
   html .studio-home .ps-sign,.ps-sign{grid-area:1/1;justify-self:start;margin:26px 36px 0 0;font-size:22px}
@@ -137,6 +158,14 @@ html .studio-home .ps-lock,.ps-lock{display:flex;align-items:center;gap:8px;marg
   .ps-window{transition:translate .35s cubic-bezier(.2,.9,.3,1.1)}
   .ps-window img{animation:ps-rise .45s cubic-bezier(.2,.9,.3,1.1)}
   @media(hover:hover){.ps-site:has(a:hover) .ps-window{translate:0 -10px}}
+  /* The one on stage moves in its card: the site scrolls and its person hops. */
+  .ps-kind-who{animation:ps-sway 3.4s ease-in-out infinite alternate}.ps-tabs button:nth-child(3n+2) .ps-kind-who{animation-delay:-1.3s}.ps-tabs button:nth-child(3n) .ps-kind-who{animation-delay:-2.4s}
+  .ps-tabs [aria-selected=true] .ps-kind-who{animation:ps-hop .7s cubic-bezier(.3,.8,.4,1),ps-sway 3.4s .7s ease-in-out infinite alternate}
+  .ps-kind-site img{transition:translate 1s ease-out}
+  .ps-tabs [aria-selected=true] .ps-kind-site img{translate:0 -58%;transition:translate 3.4s .4s ease-in-out}
+  @media(hover:hover){.ps-tabs button:hover .ps-kind-site img{translate:0 -58%;transition:translate 3.4s ease-in-out}}
+  .is-touring [aria-selected=true] .ps-kind::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:4px;background:#fff;transform-origin:100% 50%;animation:ps-wait 4.2s linear both}
+  @keyframes ps-wait{from{scale:0 1}}
   .ps-say{animation:ps-rise .4s cubic-bezier(.2,.9,.3,1.1)}
   .ps-bubble{animation:ps-pop .4s cubic-bezier(.2,1.5,.4,1)}
   .ps-who img{animation:ps-sway 4.4s ease-in-out infinite alternate}
@@ -183,7 +212,7 @@ html .studio-home .ps-lock,.ps-lock{display:flex;align-items:center;gap:8px;marg
   .ps-thing picture{display:block;height:100%;animation:ps-float 3.8s ease-in-out infinite alternate}
   .ps-reel-box::after{content:"";position:absolute;left:50%;top:50%;width:min(62cqw,100cqh);aspect-ratio:1;border:2px solid color-mix(in srgb,var(--ink) 42%,transparent);border-radius:50%;translate:-50% -50%;opacity:0;pointer-events:none;animation:ps-ring 4.2s ease-out infinite}
   .ps-pages.is-turning .is-now::before{animation:ps-fill 4.2s linear}
-  .ps-tabs button:hover .dc-face{translate:0 -6px;scale:1.1}.ps-tabs .dc-face{transition:box-shadow .2s,scale .35s cubic-bezier(.2,1.8,.4,1),translate .35s cubic-bezier(.2,1.8,.4,1)}
+  .ps-tabs button{transition:translate .45s cubic-bezier(.2,1.6,.4,1),box-shadow .3s}.ps-tabs :is([aria-selected=true],button:hover){translate:0 -6px}
   .ps-buy button,.ps-nav{transition:scale .25s cubic-bezier(.2,1.8,.4,1),opacity .2s}.ps-buy button:hover,.ps-nav:hover{scale:1.07}
   .ps-air{position:absolute;inset:-60px;z-index:-1;display:block;overflow:hidden;translate:calc(var(--mx)*34px) calc(var(--my)*20px);transition:translate 1s cubic-bezier(.2,.8,.2,1)}
   .ps-air i{--s:16px;position:absolute;left:calc(var(--i)*6.4%);bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,color-mix(in srgb,var(--a) 70%,#fff) 45%,color-mix(in srgb,var(--b) 70%,transparent));opacity:.6;animation:ps-up 11s linear infinite;animation-delay:calc(var(--i)*-2.7s)}
