@@ -25,7 +25,7 @@
 .dock-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; }
 .dock-tabs button { min-height: 52px; padding: 6px; border: 0; border-radius: 22px; background: none; color: #b8cfcd; font-weight: 700; transition: background-color .4s, color .4s; }
 .dock-tabs button:hover { color: #fff; }
-.dock-tabs [aria-pressed="true"] { background: rgb(var(--organ)); color: #14090a; }
+.dock-tabs [aria-pressed="true"], .dock-tabs [aria-pressed="true"]:hover { background: rgb(var(--organ)); color: #14090a; }
 .dock-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 12px 20px 18px; }
 .dock-info p { display: grid; line-height: 1.55; }
 .dock-info small { color: #9fbbb8; font-size: .82rem; }

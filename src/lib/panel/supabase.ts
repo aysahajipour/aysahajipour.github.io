@@ -225,7 +225,7 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       return (res.data ?? []) as DemoDesign[];
     },
     async adminDesigns() {
-      const res = await sb.from("demo_designs").select("*, customer:profiles(full_name,email,phone)").order("updated_at", { ascending: false }).limit(300);
+      const res = await allRows((from, to) => sb.from("demo_designs").select("*, customer:profiles(full_name,email,phone)").order("updated_at", { ascending: false }).order("user_id").order("business").range(from, to));
       if (isOldSchema(res.error)) return [];
       fail(res.error);
       return (res.data ?? []) as DemoDesign[];

@@ -45,7 +45,6 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
   const formRef = useRef<HTMLFormElement>(null);
   const [projectType, setProjectType] = useState(projectOptions[0].value);
   const [business, setBusiness] = useState("");
-  const [industry, setIndustry] = useState("");
   const [existingUrl, setExistingUrl] = useState("");
   const [goal, setGoal] = useState("");
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
@@ -120,7 +119,6 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
     line(m.projectType, projectType),
     ...(pkg ? [line(t.packageLabel, pkg)] : []),
     ...(business.trim() ? [line(m.businessName, business.trim())] : []),
-    ...(industry.trim() ? [line(m.industry, industry.trim())] : []),
     ...(existingUrl.trim() ? [line(m.existingUrl, existingUrl.trim())] : []),
     `\n— ${m.goals} —`,
     line(m.goal, goal.trim()),
@@ -201,7 +199,7 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
   }
 
   const isFirstChoice = (value: string, options: readonly string[]) => value === options[0];
-  const extrasCount = [business, industry, existingUrl, notes].filter(v => v.trim()).length + selectedFeatures.length + selectedTech.length
+  const extrasCount = [business, existingUrl, notes].filter(v => v.trim()).length + selectedFeatures.length + selectedTech.length
     + [!isFirstChoice(pages, t.pages), !isFirstChoice(timeline, t.timelines), !isFirstChoice(budget, t.budgets), !isFirstChoice(contactMethod, t.contactMethods)].filter(Boolean).length;
 
   return <section className={demoSummary ? "project-brief brief-simple demo-project-brief" : "project-brief brief-simple"} id={demoSummary ? "request" : "project-brief"} aria-labelledby="brief-title"><div className="v2-wrap">

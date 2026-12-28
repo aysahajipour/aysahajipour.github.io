@@ -21,6 +21,7 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [titleMissing, setTitleMissing] = useState(false);
+  const [extraFeatures, setExtraFeatures] = useState<string[]>([]);
   const titleRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -35,7 +36,6 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
     setFromDemo(true);
   }, []);
 
-  const [extraFeatures, setExtraFeatures] = useState<string[]>([]);
   const allFeatures = [...orderFeatures, ...extraFeatures];
   const titleOk = title.trim().length >= 2;
   function toggle(f: string) { setFeatures(prev => prev.includes(f) ? prev.filter(x => x !== f) : [...prev, f]); }

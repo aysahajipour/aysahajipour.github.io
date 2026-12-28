@@ -1,5 +1,5 @@
 /* Look 3, دیوار گلی: an arch in a clay wall that opens onto the desert as you scroll. */
-:root { --sand: #f0ddd2; --sand-deep: #e4c8b8; --paper: #faf1ec; --ink: #43180f; --ink-soft: #7b4c3f; --clay: #9c3b22; --clay-dark: #772a16; --teal: #43180f; --dusk: #43180f; --dusk-soft: #5e2a1d; --line: #d9b5a3; --focus: #43180f; --radius: 4px; --radius-lg: 6px; }
+:root { --sand: #f0ddd2; --sand-deep: #e4c8b8; --paper: #faf1ec; --ink: #43180f; --ink-soft: #75463a; --clay: #9c3b22; --clay-dark: #772a16; --teal: #43180f; --dusk: #43180f; --dusk-soft: #5e2a1d; --line: #d9b5a3; --focus: #43180f; --radius: 4px; --radius-lg: 6px; }
 body { background: #f0ddd2; }
 .btn { border-radius: 4px; }
 .site-header { background: #c66a48; color: #2c0d06; } .hero { background: #c66a48; }

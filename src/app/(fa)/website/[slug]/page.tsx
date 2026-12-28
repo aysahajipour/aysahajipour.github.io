@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { businessPage, businessPages } from "@/lib/businessPages";
-import { breadcrumb, faqSchema, graph, packageOffer, personRef } from "@/lib/seo";
+import { breadcrumb, faqSchema, graph, packageOffer, personRef, guideByline, guidePage } from "@/lib/seo";
 import { demoBySlug, lookShot } from "@/lib/demos";
 import { site } from "@/lib/site";
 import Pic from "../../../Pic";
@@ -27,14 +27,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = businessPage((await params).slug);
   if (!b) return {};
   const { title } = b;
-  const description = withDesigns(b);
+  // Search results cut a description at about 160 characters: the designs are named only where they fit.
+  const long = withDesigns(b), description = long.length <= 160 ? long : b.description;
   const url = `/website/${b.slug}/`;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: "website", locale: "fa_IR", url, title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
+    openGraph: { type: "website", locale: "fa_IR", url, title, description, images: [{ url: `/demos/og/${b.slug}.jpg`, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title, description, images: [`/demos/og/${b.slug}.jpg`] },
     robots: { index: true, follow: true },
   };
 }
@@ -46,6 +47,7 @@ export default async function BusinessWebsitePage({ params }: Props) {
   const name = b.h1.join(" ");
   const looks = demoBySlug(b.slug)?.looks ?? [];
   const jsonLd = graph(
+    guidePage(path, name, b.description, `/demos/og/${b.slug}.jpg`),
     { "@type": "ItemList", "@id": `${site.url}${path}#designs`, name: `سه طراحی آماده برای سایت ${b.name}`, numberOfItems: looks.length,
       itemListElement: looks.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: l.name, description: l.feel, image: `${site.url}${lookShot(b.slug, i + 1)}`, url: `${site.url}/demo/?business=${b.slug}&look=${i + 1}` })) },
     { "@type": "Service", "@id": `${site.url}${path}#service`, name, serviceType: name, description: withDesigns(b), url: `${site.url}${path}`, provider: personRef,
@@ -63,6 +65,7 @@ export default async function BusinessWebsitePage({ params }: Props) {
       <div className="site-body">
         <section>
           <p className="site-answer">{b.answer}</p>
+          <p className="site-caption">{guideByline}</p>
           <div className="free-cta-row">
             <OrderLink className="free-btn" pkg="" notes={`کسب‌وکار: ${b.name}`} goal={`یک سایت برای ${b.name} می‌خواهم.`}>گرفتن قیمت قطعی</OrderLink>
             <a className="free-btn free-btn-ghost" href={`/demo/?business=${b.slug}`}>دیدن سه طراحی آماده</a>

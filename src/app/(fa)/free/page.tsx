@@ -86,7 +86,7 @@ export default function FreePage() {
                 <p><Mixed text={c.summary}/></p>
               </div>
               <a href={`/free/${c.id}.jpg`} target="_blank" rel="noopener" className="free-img">
-                <img src={`/free/${c.id}.jpg`} alt={c.title} width={1080} height={1350} loading="lazy" decoding="async"/>
+                <Pic src={`/free/view/${c.id}.webp`} alt={c.title} width={1000} height={1250} loading="lazy" decoding="async"/>
               </a>
               <div className="free-body">
                 <div className="free-actions">

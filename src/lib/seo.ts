@@ -20,4 +20,12 @@ export const packageOffer = (id: PackageId, path: string) => ({
   priceSpecification: { "@type": "PriceSpecification", minPrice: tierPrices[id] * 10, priceCurrency: "IRR" },
 });
 
+/** When the price and business guides were last read through. Shown on the page too: change both here. */
+const guidesRead = { iso: "2026-12-28", shown: "۷ دی ۱۴۰۵" };
+export const guideByline = `نوشته‌ی ${site.name}، به‌روزرسانی ${guidesRead.shown}`;
+export const guidePage = (path: string, name: string, description: string, image = "/opengraph-image.png") => ({
+  "@type": "WebPage", "@id": `${site.url}${path}#page`, url: `${site.url}${path}`, name, description, inLanguage: "fa-IR", author: personRef, publisher: personRef,
+  dateModified: guidesRead.iso, primaryImageOfPage: `${site.url}${image}`, isPartOf: { "@id": `${site.url}/#website` },
+});
+
 export const graph = (...nodes: object[]) => JSON.stringify({ "@context": "https://schema.org", "@graph": nodes });

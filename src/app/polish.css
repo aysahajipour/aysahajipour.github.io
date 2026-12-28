@@ -63,3 +63,21 @@ html.mm-locked .studio-home>:not(.sp-backdrop) *,html.mm-locked .studio-home>:no
   .studio-home>:is(.v2-work,.capabilities,.v2-packages,.brief-simple,.v2-faq){content-visibility:auto;contain-intrinsic-size:auto var(--tall,1200px)}
   .studio-home>.v2-work{--tall:2170px}.studio-home>.v2-packages{--tall:1770px}.studio-home>.brief-simple{--tall:1930px}.studio-home>.v2-faq{--tall:770px}
 }
+/* The two products that are online today, right under the first buttons. */
+html .studio-home .v2-hero-live{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+html .studio-home .v2-hero-live a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ct-line);border-radius:12px;background:color-mix(in srgb,var(--ct-panel) 60%,transparent);color:var(--ct-text);font-size:15px;text-decoration:none}
+html .studio-home .v2-hero-live a:hover{border-color:var(--ct-lime)}
+html .studio-home .v2-hero-live span{color:var(--ct-muted);font-size:14px}
+html .studio-home .v2-hero-live i{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-style:normal;font-weight:600;color:#7ee2a0}
+html .studio-home .v2-hero-live i::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+html[data-theme=light] .studio-home .v2-hero-live i{color:#14683a}
+html .studio-home .v2-hero-live+.v2-hero-proof{margin-top:12px}
+@media(max-width:639px){
+  html .studio-home .v2-hero-live{gap:8px}html .studio-home .v2-hero-live a{padding:0 12px}
+  html .studio-home{--section-y:44px}
+  /* Ten guides in one row that slides, instead of four rows. */
+  html .studio-home .v2-business-links{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  html .studio-home .v2-business-links>*{flex:none}html .studio-home .v2-business-links>span{flex-basis:auto;margin:0}
+}
+/* Both first buttons fit one line in the stand-in font too, so nothing moves when the real one arrives. */
+@media(max-width:410px){html:is([lang=en],[lang=fr]) .studio-home .v2-hero-buttons{gap:8px}html:is([lang=en],[lang=fr]) .studio-home .v2-hero :is(.v2-primary,.v2-ghost){padding:0 13px}}

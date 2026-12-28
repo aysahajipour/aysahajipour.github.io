@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { businessPages } from "@/lib/businessPages";
-import { breadcrumb, faqSchema, graph, packageOffer, personRef } from "@/lib/seo";
+import { breadcrumb, faqSchema, graph, packageOffer, personRef, guideByline, guidePage } from "@/lib/seo";
 import { site } from "@/lib/site";
 import PackageTable from "../website/PackageTable";
 import PriceCalculator from "./PriceCalculator";
@@ -37,6 +37,7 @@ const faq: [string, string][] = [
 ];
 
 const jsonLd = graph(
+  guidePage("/price/", "هزینه‌ی طراحی سایت", description),
   { "@type": "Service", "@id": `${site.url}/price/#service`, name: "طراحی سایت", description, url: `${site.url}/price/`, provider: personRef, areaServed: { "@type": "Country", name: "Iran" }, offers: (["landing", "business", "platform"] as const).map(id => packageOffer(id, "/price/")) },
   breadcrumb(["هزینه‌ی طراحی سایت", "/price/"]),
   faqSchema("/price/", faq),
@@ -58,6 +59,7 @@ export default function PricePage() {
       <div className="site-body price-guide">
         <section>
           <h2>طراحی سایت چقدر هزینه دارد؟</h2>
+          <p className="site-caption">{guideByline}</p>
           <PackageTable rows={[["landing", "می‌خواهی کارت معرفی شود و مشتری تماس بگیرد."], ["business", "چند صفحه می‌خواهی و محتوا را خودت عوض می‌کنی."], ["platform", "فروش، رزرو یا نوبت‌دهی آنلاین لازم داری."]]}/>
           <p className="site-caption">این‌ها قیمت شروع‌اند. پروژه‌های تخصصی بعد از بررسی رایگان قیمت می‌گیرند.</p>
         </section>

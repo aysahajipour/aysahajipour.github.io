@@ -17,11 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
@@ -37,8 +42,37 @@ jobs:
           # Optional CAPTCHA on sign-up/login (see supabase/README.md). Leave unset to disable.
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_PlpcrslLbA-Um3dulTHo0w_lEd7UyKv' }}
-      # The secret key exists only in this step, after the site has been built, so no package script can read it.
-      - run: npm run seal
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          name: built
+          path: out
+
+  # The secret key exists only here, on a fresh machine where nothing from npm has ever run: the script below uses
+  # Node's own modules only. So no package in the build can reach the key.
+  seal:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Fetch the built site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name built --dir "$RUNNER_TEMP/built"
+          mkdir out
+          tar -xf "$RUNNER_TEMP/built/artifact.tar" -C out
+          # Plain files only: a link inside could make the script below read something else than the site.
+          test -z "$(find out ! -type f ! -type d)"
+          test -f out/index.html
+      - run: node scripts/seal-demos.mjs
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://qmpkvzyjmegskzvqrmls.supabase.co' }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_PlpcrslLbA-Um3dulTHo0w_lEd7UyKv' }}
@@ -47,7 +81,7 @@ jobs:
           # never written into the site. Without it the release stops here.
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       # A broken build stops here and the live site stays as it was.
-      - run: npm run smoke
+      - run: node scripts/smoke.mjs
         env:
           SEALED: 'true'
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
@@ -59,7 +93,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: seal
     permissions:
       pages: write
       id-token: write

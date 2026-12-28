@@ -65,7 +65,7 @@
   }
 
 
-  /* Demo protection: a small corner "preview" badge plus a faint tiled pattern that sits behind the
+  /* Demo protection: a small "preview" mark in the margin at the edge plus a faint tiled pattern that sits behind the
      content (never over text), no copy/drag/context menu, and the page hides itself while the tab
      is in the background or about to be printed. Browsers cannot fully block OS screenshots. */
   function protect() {
@@ -138,16 +138,11 @@
 
 
   /* Members only: the demos open for visitors signed in to the site's panel (Supabase session in
-     localStorage). Others keep a blurred teaser and a sign-up card that brings them back here.
+     localStorage). The published samples are sealed and their loader (loader.js) shows the sign-up card before
+     any of this arrives; a build without the seal sends visitors to the sign-up page, which brings them back.
      "__AISA_AUTH_KEY__" becomes the Supabase session key at deploy (scripts/protect-demos.mjs);
      left as is (local preview, no Supabase configured) the demos stay open. */
   const AUTH_KEY = "__AISA_AUTH_KEY__";
-  const GATE_TEXT = {
-    fa: ["برای باز کردنش رایگان ثبت‌نام کن", "کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.", "ثبت‌نام رایگان", "حساب دارم", "بازگشت به سایت", "rtl"],
-    en: ["This demo is for registered users", "Create a free account (takes under a minute) to open every demo. You will come straight back to this page afterwards. The sign-up form is in Persian.", "Sign up & view demo", "I have an account", "Back to the site", "ltr"],
-    fr: ["Cette démo est réservée aux membres", "Créez un compte gratuit (moins d’une minute) pour ouvrir toutes les démos ; vous reviendrez ensuite directement ici. Le formulaire est en persan.", "S’inscrire et voir la démo", "J’ai déjà un compte", "Retour au site", "ltr"],
-    ar: ["هذا العرض متاح للمستخدمين المسجّلين فقط", "أنشئ حسابًا مجانيًا (أقل من دقيقة) لفتح جميع العروض، وستعود بعدها مباشرة إلى هذه الصفحة. نموذج التسجيل بالفارسية.", "سجّل وشاهد العرض", "لدي حساب", "العودة إلى الموقع", "rtl"],
-  };
   function signedIn() {
     if (AUTH_KEY.indexOf("__AISA") === 0) return true;
     try {
@@ -157,30 +152,7 @@
   }
   function gate() {
     if (signedIn()) return true;
-    if (window.top !== window.self) return false;
-    // The language the visitor came from (/en/, /fr/, /ar/ pages), else the one they picked, else Persian.
-    let lang = "";
-    try { const m = new URL(document.referrer).pathname.match(/^\/(en|fr|ar)\//); if (m && new URL(document.referrer).host === location.host) lang = m[1]; } catch (e) { /* no referrer */ }
-    if (!lang) try { lang = localStorage.getItem("site-lang") || ""; } catch (e) { /* storage blocked */ }
-    if (!GATE_TEXT[lang]) lang = "fa";
-    const t = GATE_TEXT[lang];
-    const next = encodeURIComponent(location.pathname);
-    const home = lang === "fa" ? "/" : "/" + lang + "/";
-    const box = document.createElement("div");
-    box.className = "demo-gate";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-modal", "true");
-    box.setAttribute("aria-label", t[0]);
-    box.innerHTML = '<div class="demo-gate-card" dir="' + t[5] + '" lang="' + lang + '"><strong></strong><p></p><div>' +
-      '<a class="demo-gate-main" href="/account/?signup=1&next=' + next + '"></a>' +
-      '<a class="demo-gate-alt" href="/account/?next=' + next + '"></a></div>' +
-      '<a class="demo-gate-back" href="' + home + '#work"></a></div>';
-    const links = box.querySelectorAll("a");
-    box.querySelector("strong").textContent = t[0];
-    box.querySelector("p").textContent = t[1];
-    links[0].textContent = t[2]; links[1].textContent = t[3]; links[2].textContent = t[4];
-    document.body.append(box);
-    links[0].focus({ preventScroll: true });
+    if (window.top === window.self) location.replace("/account/?signup=1&next=" + encodeURIComponent(location.pathname + location.search));
     return false;
   }
 
@@ -448,7 +420,7 @@
       const range = document.createRange();
       range.selectNodeContents(el);
       const first = parseFloat(getComputedStyle(el).fontSize);
-      const lead = hero.querySelector("p:not(.sr-only)"), room = () => Math.max(120, Math.min(innerWidth - 24, (el.closest(".container, .wrap, .shell, [class*=inner]") || hero).clientWidth));
+      const room = () => Math.max(120, Math.min(innerWidth - 24, (el.closest(".container, .wrap, .shell, [class*=inner]") || hero).clientWidth));
       el.style.setProperty("white-space", "normal", "important");
       el.style.setProperty("max-width", "100%", "important");
       for (let size = first; size > 26; size *= 0.92) {

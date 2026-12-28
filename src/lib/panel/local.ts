@@ -42,7 +42,7 @@ async function load(): Promise<Db> {
 }
 function save(db: Db) { localStorage.setItem(KEY, JSON.stringify(db)); }
 function emit() { listeners.forEach(cb => cb()); }
-function strip({ password: _password, ...profile }: Account): Profile { return profile; }
+function strip(account: Account): Profile { const { password: _password, ...profile } = account; return profile; }
 
 async function me(db?: Db) {
   const data = db ?? await load();

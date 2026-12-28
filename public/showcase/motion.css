@@ -60,3 +60,5 @@
 /* Where the scene stands still (design 2, reduced motion) phones get one row of pictures to swipe. */
 @media(max-width:760px){.mx-story:not(.mx-scene) .mx-pin{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.mx-story:not(.mx-scene) .mx-shot{flex:0 0 84%;height:400px;min-height:0;scroll-snap-align:center}}
 @media(max-aspect-ratio:1/1){.mx-scene .mx-shot img[src*="fitness-2"]{object-position:72% 50%}.mx-scene .mx-shot img[src*="fitness-hero"]{object-position:34% 50%}}
+/* A box that holds a moving layer. Weightless on purpose: a design that places the box itself always wins, also when its styles arrive late. */
+:where(.mx-holder){position:relative}

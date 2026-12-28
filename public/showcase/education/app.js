@@ -133,7 +133,7 @@
     const en = e.target.closest("[data-enroll]");
     if (en) { pickCourse(en.dataset.enroll, true); return; }
     const w = e.target.closest("[data-wait]");
-    if (w) window.toast && window.toast("در لیست انتظار «" + byId(w.dataset.wait).title + "» قرار گرفتید (نمایشی).");
+    if (w && window.toast) window.toast("در لیست انتظار «" + byId(w.dataset.wait).title + "» قرار گرفتید (نمایشی).");
   });
 
   /* ---------- Placement test ---------- */
@@ -154,7 +154,6 @@
     B2: { name: "بالای متوسط", desc: "ساختارهای پیچیده را می‌فهمی. با تمرین نوشتن و بحث، آمادهٔ آیلتس می‌شوی.", rec: "en-adv" },
     C1: { name: "پیشرفته", desc: "دقت گرامری‌ات بالاست. یک دورهٔ فشردهٔ آیلتس برای گرفتن نمرهٔ هدف کافی است.", rec: "ielts-ac" },
   };
-  const ORDER = ["A1", "A2", "B1", "B2", "C1"];
 
   const qStart = $("#quiz-start"), qRun = $("#quiz-run"), qResult = $("#quiz-result");
   const qStep = $("#quiz-step"), qBar = $("#quiz-bar"), qLegend = $("#quiz-legend"), qPrompt = $("#quiz-prompt"), qOpts = $("#quiz-options"), qErr = $("#quiz-error");
@@ -326,7 +325,7 @@
     const s = e.target.closest("[data-pick]");
     if (!s) return;
     const c = byId(s.dataset.pick);
-    if (c.seats === 0) { window.toast && window.toast("«" + c.title + "» ظرفیتش تکمیل است؛ از کاتالوگ به لیست انتظار بپیوندید."); return; }
+    if (c.seats === 0) { if (window.toast) window.toast("«" + c.title + "» ظرفیتش تکمیل است؛ از کاتالوگ به لیست انتظار بپیوندید."); return; }
     pickCourse(c.id, true);
   });
 
@@ -524,7 +523,7 @@
     const show = (i) => {
       set = i; paint(i); burst = still ? 0 : 1; speed = 0.09;
       word.textContent = SETS[i].hello; word.dir = SETS[i].dir;
-      word.animate && !still && word.animate([{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,1.5,.4,1)" });
+      if (word.animate && !still) word.animate([{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,1.5,.4,1)" });
       [...tabs.children].forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
       draw(); again();
     };

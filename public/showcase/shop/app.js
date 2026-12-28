@@ -694,7 +694,7 @@
   function bindRail() {
     const rail = $("#rail");
     PRODUCTS.forEach((p) => rail.append(productCard(p)));
-    rail.querySelectorAll(".product").forEach((card) => { const box = el("div", "product"); box.dataset.cat = card.dataset.cat; box.append(...card.childNodes); card.replaceWith(box); });
+    rail.querySelectorAll(".product").forEach((card) => { const box = el("div", "product"); box.dataset.cat = card.dataset.cat; const h = card.querySelector("h3"); h.replaceWith(el("p", h.className, h.textContent)); box.append(...card.childNodes); card.replaceWith(box); });
     let from = null, start = 0, moved = false;
     rail.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { from = e.clientX; start = rail.scrollLeft; moved = false; } });
     addEventListener("pointermove", (e) => { if (from === null) return; if (Math.abs(e.clientX - from) > 5) { moved = true; rail.classList.add("is-held"); } rail.scrollLeft = start - (e.clientX - from); });

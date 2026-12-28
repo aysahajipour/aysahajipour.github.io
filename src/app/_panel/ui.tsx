@@ -1,5 +1,6 @@
 "use client";
 
+export { normalizeDigits, phoneOk } from "@/lib/phone";
 import ThemeToggle from "../ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -15,10 +16,6 @@ export const fmtDate = (iso: string) => dateFmt.format(new Date(iso));
 export const fmtDay = (iso: string) => shortFmt.format(new Date(iso));
 export const shortId = (id: string) => id.slice(0, 6).toUpperCase();
 
-/** Persian/Arabic digits → ASCII, so tel: links and admin search work. */
-export const normalizeDigits = (v: string) => v.replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06f0)).replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
-/** Empty is fine (phone is optional); otherwise an Iranian mobile or an international number. */
-export const phoneOk = (v: string) => !v || /^(\+98|0098|0)?9\d{9}$/.test(v.replace(/[\s-]/g, "")) || /^\+\d{8,15}$/.test(v.replace(/[\s-]/g, ""));
 
 /** Error that Supabase put in the URL after an email or OAuth link (expired or already used). */
 export function urlAuthError(): string {

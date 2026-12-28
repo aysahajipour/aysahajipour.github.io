@@ -652,13 +652,14 @@ input:checked + .check-box,
 .day:disabled {
   background: transparent;
   border-style: dashed;
-  color: #a99598;
+  color: #85706f;
   cursor: not-allowed;
+  text-decoration: line-through;
 }
 
 .day:disabled .day-wd,
 .day:disabled .day-mo {
-  color: #a99598;
+  color: #85706f;
 }
 
 .slots-head {

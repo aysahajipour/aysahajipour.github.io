@@ -827,12 +827,12 @@
   /* ---------- Look 2: pick a polish and the whole site wears it ---------- */
 
   const SHADES = [
-    { name: "انار", tone: "#d31f3f", pale: "#ffd9dc", on: "#fff" },
-    { name: "هلو", tone: "#ff8a5c", pale: "#ffe6d8", on: "#3a1206" },
-    { name: "یاس", tone: "#9a6cf0", pale: "#eadfff", on: "#fff" },
-    { name: "فیروزه", tone: "#0a8f95", pale: "#cdf3f1", on: "#fff" },
-    { name: "خردل", tone: "#efb01c", pale: "#fff0c4", on: "#332200" },
-    { name: "شکلات", tone: "#6b3324", pale: "#f0ddd4", on: "#fff" },
+    { name: "انار", tone: "#d31f3f", ink: "#c01836", pale: "#ffd9dc", on: "#fff" },
+    { name: "هلو", tone: "#ff8a5c", ink: "#a8380f", pale: "#ffe6d8", on: "#3a1206" },
+    { name: "یاس", tone: "#7a48d8", ink: "#6d3fd0", pale: "#eadfff", on: "#fff" },
+    { name: "فیروزه", tone: "#087b80", ink: "#07696e", pale: "#cdf3f1", on: "#fff" },
+    { name: "خردل", tone: "#efb01c", ink: "#7a5200", pale: "#fff0c4", on: "#332200" },
+    { name: "شکلات", tone: "#6b3324", ink: "#6b3324", pale: "#f0ddd4", on: "#fff" },
   ];
 
   function shades() {
@@ -853,7 +853,7 @@
       now = i;
       const s = SHADES[i];
       bottles.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
-      root.style.setProperty("--tone", s.tone); root.style.setProperty("--pale", s.pale); root.style.setProperty("--on-tone", s.on);
+      root.style.setProperty("--tone", s.tone); root.style.setProperty("--tone-ink", s.ink); root.style.setProperty("--pale", s.pale); root.style.setProperty("--on-tone", s.on);
       if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       // A drop of the colour spreads from the bottle over the opening.
       const hero = $(".hero"), h = hero.getBoundingClientRect(), r = from.getBoundingClientRect(), drop = el("i", "spill");
