@@ -17,7 +17,7 @@
 .brief-simple-form textarea{resize:vertical;min-height:96px}
 .brief-simple-form input::placeholder,.brief-simple-form textarea::placeholder{color:#8194af}
 .brief-simple-form :is(input,textarea):focus{border-color:#5ad7ff;box-shadow:0 0 0 3px #5ad7ff33}
-.brief-simple-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.brief-simple-two{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 /* Single-choice cards (BriefOptionPicker). */
 .brief-simple-form .brief-option-group{display:grid;gap:10px;min-width:0}
 .brief-simple-form .brief-option-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -68,7 +68,6 @@
 .brief-simple-actions .brief-simple-email{flex:1 1 120px}
 .brief-simple-error a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;color:inherit}
 .brief-simple-done{justify-items:center;text-align:center;gap:14px;padding-block:56px;outline:none}
-.brief-simple-done>svg{color:#5ad7ff}
 .brief-simple-done-contact{font-weight:700;font-size:18px;overflow-wrap:anywhere}
 /* Ready-made answers under the goal question; they leave once something is written. */
 .brief-ideas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--ct-muted);font-size:13.5px;line-height:1.7}
@@ -77,3 +76,52 @@
 .brief-ideas button:active{transform:scale(.96)}
 @media(hover:hover){.brief-ideas button:hover{border-color:var(--ct-lime)}}
 .brief-simple-again{min-height:44px;padding:0 12px;border:0;background:transparent;color:var(--ct-lime);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* While filling in: how many answers are left, and a tick beside each one that is in. */
+html .studio-home .brief-left{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--ct-line)}
+html .studio-home .brief-left p{margin:0;color:var(--ct-muted);font-size:14.5px;font-weight:600;line-height:1.7}
+.brief-left>span{display:flex;flex:none;gap:5px}
+.brief-left i{position:relative;overflow:hidden;width:30px;height:6px;border-radius:6px;background:var(--ct-line)}
+.brief-left i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,#d13a8e,#7c4dff);transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+[dir=rtl] .brief-left i::after{transform:translateX(101%)}
+html .brief-left i.on::after{transform:none}
+html .studio-home .brief-left.is-full p{color:var(--sx-str)}
+.brief-left.is-full i::after{background:var(--sx-str)}
+.brief-simple-field label{display:flex;align-items:center;gap:8px;min-height:24px}
+.brief-tick{flex:none;padding:3px;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--sx-str) 18%,transparent);color:var(--sx-str)}
+[dir=rtl] .brief-simple-form #brief-contact:placeholder-shown{direction:rtl}
+/* Choices: a drawing for each kind of project, on phones too. */
+html .studio-home .brief-simple-form .brief-option-group-project .brief-option-marker{display:grid;min-width:36px;height:36px;padding:0;border-radius:10px;background:var(--ct-raised);color:var(--ct-amber);transition:transform .3s cubic-bezier(.3,1.5,.6,1)}
+html .studio-home .brief-simple-form .brief-option-group-project .selected .brief-option-marker{background:linear-gradient(135deg,#d13a8e,#7c4dff);color:#fff}
+html .studio-home .brief-simple-form .brief-option-text small{font-size:13px}
+html .studio-home .brief-simple-form .brief-option-marker{font-size:13px}
+html .studio-home .brief-simple-form .brief-option-card.selected{border-color:var(--ct-lime);background:color-mix(in srgb,var(--ct-lime) 9%,var(--ct-panel));box-shadow:inset 0 0 0 1px var(--ct-lime)}
+@media(max-width:640px){
+  html .studio-home .brief-simple-form .brief-option-group-project .brief-option-card{gap:8px;min-height:56px;padding:8px}
+  html .studio-home .brief-simple-form .brief-option-group-project .brief-option-marker{min-width:32px;height:32px}
+  html .studio-home .brief-simple-form .brief-option-group-project .brief-option-check{display:none}
+}
+/* Sending, and the answer once it has arrived. */
+html .studio-home .brief-simple-send.is-busy{opacity:1}
+html .studio-home .brief-simple-send{position:relative;overflow:hidden}
+.brief-sent{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:color-mix(in srgb,var(--sx-str) 16%,transparent);color:var(--sx-str);box-shadow:inset 0 0 0 2px var(--sx-str)}
+@media(prefers-reduced-motion:no-preference){
+  .brief-simple-form :is(.brief-option-card,.brief-chips button,.brief-simple-send,.brief-simple-email){transition:transform .18s cubic-bezier(.2,.9,.25,1),border-color .15s,background .15s}
+  .brief-simple-form :is(.brief-option-card,.brief-chips button):active{transform:scale(.96)}
+  .brief-simple-form :is(.brief-simple-send,.brief-simple-email):active{transform:scale(.98)}
+  .brief-option-group-project .selected .brief-option-marker{transform:scale(1.06)}
+  .brief-tick{animation:brief-pop .38s cubic-bezier(.3,1.6,.6,1)}
+  .brief-simple-field .brief-simple-error,.brief-simple-notice{animation:brief-in .28s ease-out}
+  .brief-simple-more[open] .brief-simple-more-body{animation:brief-in .32s ease-out}
+  .brief-simple-send.is-busy svg{animation:brief-fly .9s cubic-bezier(.5,0,.4,1) infinite}
+  /* One pass of light when the last answer is in. */
+  .brief-simple-send.is-ready::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff59 50%,transparent 65%);transform:translateX(-100%);animation:brief-sheen .9s ease-out .15s;pointer-events:none}
+  html:not([data-lite]) .brief-simple-done>:not(.op){animation:brief-in .45s cubic-bezier(.2,.9,.25,1) backwards}
+  .brief-simple-done>.brief-sent.brief-sent{animation:brief-pop .5s cubic-bezier(.3,1.5,.6,1)}
+  .brief-sent::after{content:"";position:absolute;inset:0;border:2px solid var(--sx-str);border-radius:50%;opacity:0;animation:brief-ring 1s ease-out .2s}
+  @keyframes brief-pop{from{transform:scale(.3);opacity:0}}
+  @keyframes brief-in{from{transform:translateY(10px);opacity:0}}
+  @keyframes brief-fly{45%{transform:translate(14px,-14px);opacity:0}46%{transform:translate(-14px,14px);opacity:0}}
+  @keyframes brief-sheen{to{transform:translateX(100%)}}
+  @keyframes brief-ring{from{transform:none;opacity:.8}to{transform:scale(1.8);opacity:0}}
+}

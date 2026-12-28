@@ -13,10 +13,10 @@
 .calc-opts button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .calc-result{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:30px 26px;text-align:center}
 .calc-result h2{font-size:clamp(1.6rem,5vw,2.3rem);margin:12px 0 4px}
-.calc-price{font-size:1.3rem;margin:0}.calc-price strong{color:var(--lime);font-size:1.7rem}
+.calc-price{font-size:1.3rem;margin:0}.calc-price strong{color:var(--good);font-size:1.7rem}
 .calc-time{color:var(--muted);margin:4px 0 12px}
 .calc-result ul{list-style:none;padding:0;margin:14px auto;max-width:520px;text-align:right;display:flex;flex-direction:column;gap:6px}
-.calc-result li::before{content:"✓ ";color:var(--lime);font-weight:900}
+.calc-result li::before{content:"✓ ";color:var(--good);font-weight:900}
 .calc-result li:has(b)::before{content:""}
 .calc-note{color:var(--muted);font-size:.9rem}
 .calc-wait{color:var(--muted);margin:0}
@@ -52,3 +52,11 @@
 .calc-result li{position:relative;padding-inline-start:26px}
 .calc-result li::before{position:absolute;inset-inline-start:0}.calc-result li:has(b){padding-inline-start:0}
 @media(max-width:640px){.calc-opts button small{font-size:.86rem}}
+
+/* A chosen answer is filled in the colour of the main action, so the way through the four questions can be seen at a glance. */
+.calc-opts button svg{transition:transform .3s cubic-bezier(.3,1.5,.6,1)}
+.calc-opts button[aria-pressed=true] svg{transform:scale(1.18)}
+.calc-step legend span{transition:background .25s,color .25s}
+.calc-step:has(button[aria-pressed=true]) legend span{background:linear-gradient(135deg,#d13a8e,#7c4dff);color:#fff}
+.calc-progress i{background:linear-gradient(270deg,#d13a8e,#7c4dff)}
+.calc-result.is-ready{border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:radial-gradient(80% 90% at 50% 0,color-mix(in srgb,var(--good) 13%,transparent),transparent),var(--panel)}

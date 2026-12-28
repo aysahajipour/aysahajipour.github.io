@@ -1,0 +1,41 @@
+/* Finish of the home page: readable small print, answers to a tap, and lists that open softly. Loaded last. */
+
+/* Nothing smaller than 13px. */
+html .studio-home :is(.v2-kicker,.v2-package-badge,.rp-bar span){font-size:13px!important}
+html .studio-home .real-project-card :is(.real-project-live,.real-project-top,li){font-size:13px!important}
+html .studio-home .v2-package-time{font-size:14px}
+@media(min-width:641px){html .studio-home :is(.v2-all-demos,.capabilities-cta){min-height:44px;font-size:14px}}
+html .studio-home .v2-section-label span:first-child:before{margin-inline:0 9px}
+@media(min-width:641px){html .studio-home .brief-simple-copy h2{margin-bottom:18px!important}}
+
+/* Questions: the open one is lit, and its answer slides in under it. */
+html .studio-home .v2-faq-list details p{font-size:15px;line-height:2}
+html .studio-home .v2-faq-list summary{transition:color .2s}
+html .studio-home .v2-faq-list details[open] summary{color:var(--ct-lime)}
+
+/* Prices: what a visitor compares sits in its own row on computers. */
+html .studio-home .v2-package-cta{border-radius:12px}
+html .studio-home .v2-package:not(.v2-package-featured) .v2-package-cta{border-color:color-mix(in srgb,var(--c) 45%,var(--ct-line))}
+@media(hover:hover){html .studio-home .v2-package:not(.v2-package-featured) .v2-package-cta:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ct-text)}}
+html .studio-home .v2-cur-toggle button{border-radius:10px}
+
+@media(prefers-reduced-motion:no-preference){
+  html .studio-home .v2-faq-list details[open] p,.v2-package-list.is-open>*{animation:pl-in .3s ease-out}
+  @keyframes pl-in{from{transform:translateY(-8px);opacity:0}}
+  /* A tap is answered at once. */
+  html .studio-home :is(.v2-primary,.v2-ghost,.v2-package-cta,.v2-all-demos,.nb-need,.v2-cur-toggle button,.v2-business-links a,.v2-contact-info a){transition:transform .18s cubic-bezier(.2,.9,.25,1),border-color .2s,background .2s,color .2s,box-shadow .2s}
+  html .studio-home :is(.v2-primary,.v2-ghost,.v2-package-cta,.v2-all-demos,.nb-need,.v2-cur-toggle button,.v2-business-links a,.v2-contact-info a):active{transform:scale(.97)}
+  /* Arrows lean the way they point. */
+  html .studio-home :is(.v2-primary,.v2-ghost,.v2-package-cta) svg{transition:translate .25s cubic-bezier(.2,.9,.25,1)}
+  @media(hover:hover){html .studio-home :is(.v2-primary,.v2-ghost,.v2-package-cta):hover svg{translate:-3px 3px}}
+}
+
+/* The parts of VitMeet beside the robot: whole chips only, none cut off by the edge of the picture. */
+@media(min-width:761px){
+  html .studio-home .rp-pic:has(.rp-toon) ol{gap:8px;padding-block:14px}
+  html .studio-home .rp-pic:has(.rp-toon) li{min-height:38px}
+}
+@media(min-width:761px) and (max-width:1300px){html .studio-home .rp-pic:has(.rp-toon) li:nth-child(n+4){display:none}}
+
+/* A finger leaves :hover behind on the last thing it touched; the button must not stay filled. */
+@media(hover:none){html .studio-home .v2-package:not(.v2-package-featured) .v2-package-cta:hover{background:transparent;color:var(--ct-text)}}

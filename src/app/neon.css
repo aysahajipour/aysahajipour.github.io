@@ -44,7 +44,9 @@ html:not([data-theme=light]) .fx-marquee-set span:nth-child(3n+2) i{color:var(--
 
 /* The light runs around the edges on computers only; on phones it stands still and saves battery. */
 @media(min-width:1024px) and (prefers-reduced-motion:no-preference){
-  html:not([data-theme=light]) :is(.hb-editor,.hb-site):after,html:not([data-theme=light]) .studio-home .v2-package-featured:before{animation:nx 7s linear infinite}
+  html:not([data-theme=light]) :is(.hb-editor,.hb-site):after{animation:nx 7s linear infinite}
+  /* The recommended package answers the pointer; a light that never stops cost a repaint on every frame. */
+  html:not([data-theme=light]) .studio-home .v2-package-featured:hover:before{animation:nx 2.4s cubic-bezier(.4,0,.2,1)}
   @keyframes nx{to{--nx:480deg}}
 }
 html:not([data-theme=light]) body{background:var(--ct-bg)}
