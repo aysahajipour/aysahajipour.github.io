@@ -40,9 +40,9 @@ html .studio-home .v2-cur-toggle button{border-radius:10px}
 /* A finger leaves :hover behind on the last thing it touched; the button must not stay filled. */
 @media(hover:none){html .studio-home .v2-package:not(.v2-package-featured) .v2-package-cta:hover{background:transparent;color:var(--ct-text)}}
 
-/* Nothing moves where nobody looks: parts far from the screen (RestAway) and the page behind the menu or the sign-up window. */
-.studio-home [data-away],.studio-home [data-away] :is(*,::before,::after),.studio-home[data-away],
-html.mm-locked .studio-home>:not(.sp-backdrop) :is(*,::before,::after){animation-play-state:paused!important}
+/* (:is() cannot hold ::before and ::after, so they are written out.) Nothing moves where nobody looks: parts far from the screen (RestAway) and the page behind the menu or the sign-up window. */
+.studio-home [data-away],.studio-home [data-away] *,.studio-home [data-away] *::before,.studio-home [data-away] *::after,.studio-home[data-away],
+html.mm-locked .studio-home>:not(.sp-backdrop) *,html.mm-locked .studio-home>:not(.sp-backdrop) *::before,html.mm-locked .studio-home>:not(.sp-backdrop) *::after{animation-play-state:paused!important}
 
 /* Large screens (DeskMotion.tsx): held back until it comes into view, and scenes that turn a little with the mouse. */
 @media screen{[data-dm]{opacity:0!important}}
@@ -57,4 +57,9 @@ html.mm-locked .studio-home>:not(.sp-backdrop) :is(*,::before,::after){animation
   .studio-templates>:nth-child(2){--i:1}.studio-templates>:nth-child(3){--i:2}.studio-templates>:nth-child(4){--i:3}.studio-templates>:nth-child(5){--i:4}
   .studio-templates>:nth-child(6){--i:3}.studio-templates>:nth-child(7){--i:4}.studio-templates>:nth-child(8){--i:5}.studio-templates>:nth-child(9){--i:6}.studio-templates>:nth-child(10){--i:7}
   @keyframes dc-up{from{opacity:0;transform:perspective(900px) translateY(170px) rotateX(32deg) scale(.86)}}
+}
+/* Phones and tablets: parts below the screen are laid out only when they come near. The heights are those of a 390px phone, so jumps land right. */
+@media screen and (max-width:1023px){
+  .studio-home>:is(.v2-work,.capabilities,.v2-packages,.brief-simple,.v2-faq){content-visibility:auto;contain-intrinsic-size:auto var(--tall,1200px)}
+  .studio-home>.v2-work{--tall:2170px}.studio-home>.v2-packages{--tall:1770px}.studio-home>.brief-simple{--tall:1930px}.studio-home>.v2-faq{--tall:770px}
 }

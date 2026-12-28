@@ -62,3 +62,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tells Bing and the other IndexNow engines that the pages changed.
+      # The key is public by design: it only proves that public/5bb58bcf3e16e9b5e96b402eac982ba2.txt is ours.
+      - name: IndexNow
+        continue-on-error: true
+        env:
+          SITE: ${{ vars.SITE_URL || 'https://aysahajipour.github.io' }}
+          KEY: 5bb58bcf3e16e9b5e96b402eac982ba2
+        run: |
+          curl -sf "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' |
+            jq -Rn --arg host "${SITE#https://}" --arg key "$KEY" --arg at "$SITE/$KEY.txt" '{host: $host, key: $key, keyLocation: $at, urlList: [inputs]}' |
+            curl -sS -m 20 -o /dev/null -w 'IndexNow answered %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data-binary @- https://api.indexnow.org/indexnow

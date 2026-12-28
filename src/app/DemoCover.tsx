@@ -30,7 +30,7 @@ export function DemoFace({ slug }: { slug: string }) {
 }
 
 /** The picture of a sample site everywhere outside the sample itself: a cartoon of the people the site is for. */
-export default function DemoCover({ slug, tiles, sizes = "(max-width:640px) 46vw, 400px" }: { slug: string; tiles?: readonly string[]; sizes?: string }) {
+export default function DemoCover({ slug, tiles, sizes = "(max-width:640px) 29vw, 260px" }: { slug: string; tiles?: readonly string[]; sizes?: string }) {
   const name = cover(slug);
   const [a, b] = covers[name];
   return <div className="dc" aria-hidden="true" style={{ "--a": a, "--b": b } as CSSProperties}>
