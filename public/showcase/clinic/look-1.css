@@ -1,0 +1,103 @@
+/* Look 1, تپش: deep night teal and a living organ made of light. */
+:root {
+  --night: #06191c; --bg: #eff5f3; --surface: #fff; --ink: #08262a; --muted: #4a6266; --line: #c9d8d6;
+  --brand: #ff6a5a; --brand-hover: #ff8577; --on-brand: #210705;
+  --deep: var(--night); --on-deep: #eaf5f3; --slip: #ff6a5a; --slip-ink: #210705; --slip-tone: #210705;
+  --head-bg: #06191cf2; --head-ink: #eaf5f3; --menu-bg: #06191c; --focus: #2f8cff; --head-w: 900; --card-r: 28px;
+  --field: #fff; --field-ink: #08262a; --closed: #b83624;
+}
+.brand-mark path:last-child { stroke: var(--brand); }
+
+.hero { --organ: 255 106 90; padding-block: clamp(20px, 3vw, 40px) clamp(24px, 3vw, 40px); background: radial-gradient(60% 70% at 32% 45%, rgb(var(--organ) / .2), transparent 70%), var(--night); color: #eaf5f3; transition: --organ .8s; }
+.hero[data-organ="dental"] { --organ: 255 226 178; }
+.hero[data-organ="internal"] { --organ: 74 222 206; }
+.hero-line { position: absolute; inset: 0 0 auto; width: 100%; height: min(74vh, 640px); pointer-events: none; }
+.hero-grid { position: relative; display: grid; gap: 16px; }
+.hero-copy { position: relative; z-index: 3; }
+.hero h1 { font-size: clamp(2.3rem, 1.1rem + 5.2vw, 6rem); line-height: 1.22; }
+.hero-lead { max-width: 33em; margin-top: 18px; color: #b8cfcd; font-size: clamp(1rem, .9rem + .4vw, 1.2rem); }
+.hero-actions { margin-top: 26px; }
+.organ { position: relative; z-index: 2; height: min(92vw, 430px); margin-block: -6px -18px; touch-action: pan-y; cursor: grab; }
+.organ:active { cursor: grabbing; }
+.organ canvas, .service-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.organ.is-flat { background: radial-gradient(circle at 50% 50%, rgb(var(--organ) / .7), transparent 60%); }
+.dock { position: relative; z-index: 3; border: 1px solid #ffffff24; border-radius: 28px; background: #0c2b2fdb; }
+.dock-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; }
+.dock-tabs button { min-height: 52px; padding: 6px; border: 0; border-radius: 22px; background: none; color: #b8cfcd; font-weight: 700; transition: background-color .4s, color .4s; }
+.dock-tabs button:hover { color: #fff; }
+.dock-tabs [aria-pressed="true"] { background: rgb(var(--organ)); color: #14090a; }
+.dock-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 12px 20px 18px; }
+.dock-info p { display: grid; line-height: 1.55; }
+.dock-info small { color: #9fbbb8; font-size: .82rem; }
+.btn-organ { background: rgb(var(--organ)); color: #14090a; transition: background-color .4s; }
+@media (max-width: 899px) {
+  .hero-grid { grid-template-areas: "copy" "organ" "dock"; }
+  .btn-organ { width: 100%; }
+}
+@media (min-width: 900px) {
+  .hero { min-height: calc(100svh - var(--bar-h) - var(--head-h)); display: grid; }
+  .hero-grid { grid-template-columns: 1.1fr .9fr; grid-template-rows: 1fr auto; align-items: center; }
+  .organ { grid-area: 1 / 1 / 3 / 3; align-self: stretch; height: auto; min-height: 600px; margin: -40px 38% -40px -9%; }
+  .hero-copy { grid-area: 1 / 1; pointer-events: none; }
+  .hero-copy a { pointer-events: auto; }
+  .dock { grid-area: 2 / 1 / 3 / 3; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; }
+  .dock-info { padding: 8px 24px; flex-wrap: nowrap; }
+}
+
+.about { padding-top: var(--section-y); }
+.about-grid { display: grid; gap: 36px; align-items: center; }
+.about-photo { position: relative; }
+.about-photo img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 18% 50%; border-radius: 28px; }
+.about-photo .hero-status { position: absolute; inset: auto 16px 16px auto; padding: 10px 18px; border-radius: 99px; background: #fff; font-size: .9rem; }
+.facts { margin-top: clamp(20px, 3vw, 40px); }
+.facts li { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); padding-block: clamp(10px, 1.4vw, 18px); border-top: 1px solid var(--line); }
+.facts strong { min-width: 1.5em; color: #d8412f; font-size: clamp(3.4rem, 7vw, 6.4rem); font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.facts span { max-width: 15em; font-size: 1.15rem; font-weight: 600; line-height: 1.7; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: .9fr 1.1fr; gap: 72px; } .about-photo { order: 2; margin-inline-end: calc(-1 * max(var(--gutter), (100vw - var(--max)) / 2)); } .about-photo img { aspect-ratio: 1.12; border-radius: 0 48px 48px 0; } }
+
+.service-grid { display: grid; }
+.service-stage { display: none; }
+.service-row { --tone: #ff6a5a; position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; padding: 20px 4px; border-top: 1px solid var(--line); isolation: isolate; transition: padding .35s, color .35s; }
+.service-row:last-child { border-bottom: 1px solid var(--line); }
+.service-row[data-group="dental"] { --tone: #f3cd84; }
+.service-row[data-group="internal"] { --tone: #56dccb; }
+.service-row::before { content: ""; position: absolute; inset: -1px 0; z-index: -1; border-radius: 20px; background: var(--tone); clip-path: inset(0 0 0 100% round 20px); transition: clip-path .5s cubic-bezier(.2, .9, .2, 1); }
+.service-row h3 { font-size: clamp(1.25rem, 1rem + 1vw, 1.8rem); font-weight: 800; }
+.service-words p { color: var(--muted); font-size: .96rem; }
+.service-icon { display: none; }
+.service-price { grid-row: 2; font-size: .95rem; }
+.service-price strong { font-size: 1.1rem; }
+.service-price small { color: var(--muted); }
+.service-book { grid-area: 1 / 2 / 3 / 3; display: grid; place-items: center; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; }
+.service-book span { display: none; }
+@media (hover: hover) {
+  .service-row:hover, .service-row:focus-within { padding-inline: 24px; color: #14090a; }
+  .service-row:is(:hover, :focus-within)::before { clip-path: inset(0 round 20px); }
+  .service-row:is(:hover, :focus-within) :is(p, small) { color: #2c1f1c; }
+}
+@media (min-width: 700px) { .service-row { grid-template-columns: 1fr 11em auto; } .service-price { grid-area: 1 / 2; } .service-book { grid-area: 1 / 3; } }
+@media (min-width: 1000px) {
+  .service-grid { grid-template-columns: .82fr 1.18fr; gap: 56px; align-items: start; }
+  .service-stage { --organ: 255 106 90; position: sticky; top: calc(var(--bar-h) + var(--head-h) + 24px); display: block; height: min(74vh, 620px); overflow: hidden; border-radius: 36px; background: radial-gradient(70% 60% at 50% 45%, rgb(var(--organ) / .28), transparent), var(--night); }
+  .service-stage[data-organ="dental"] { --organ: 255 226 178; }
+  .service-stage[data-organ="internal"] { --organ: 74 222 206; }
+  .service-stage span { position: absolute; inset: auto 28px 20px; color: #fff; font-size: 2rem; font-weight: 900; }
+}
+
+.doctor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 20px; }
+.doctor-card { display: grid; grid-template-rows: auto 1fr; border-radius: 28px; background: var(--surface); overflow: hidden; }
+.doctor-photo { aspect-ratio: 4 / 4.7; }
+.doctor-photo::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #06191ce8); }
+.doctor-photo > :is(svg, img) { transition: scale .7s cubic-bezier(.2, .8, .2, 1); }
+.doctor-card:hover .doctor-photo > :is(svg, img) { scale: 1.06; }
+.doctor-titles { position: absolute; z-index: 1; inset: auto 20px 16px; color: #fff; }
+.doctor-titles h3 { font-size: 1.4rem; }
+.doctor-body { display: grid; grid-template-rows: 1fr auto auto; gap: 16px; padding: 18px 20px 20px; }
+.doctor-bio { color: var(--muted); font-size: .95rem; }
+.doctor-foot .btn { min-height: 46px; padding-inline: 1.3rem; background: var(--ink); color: #fff; }
+
+.booking { border-radius: 48px 48px 0 0; }
+.booking-form .btn-submit { background: #fff; color: #08262a; }
+.hours { background: var(--bg); }
+.faq { background: #fff; }
+@media (max-width: 640px) { .booking { border-radius: 32px 32px 0 0; } .site-header { background: #06191c; } }

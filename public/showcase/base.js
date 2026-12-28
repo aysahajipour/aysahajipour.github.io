@@ -226,9 +226,56 @@
     if (!link) return;
     const name = document.title.split(/[|·—–-]/)[0].trim();
     try {
-      sessionStorage.setItem("aysa-brief-draft", JSON.stringify({ pkg: "", notes: "نمونه‌ی انتخابی: " + name + " (" + location.pathname + ")", goal: "سایتی شبیه نمونه‌ی «" + name + "» می‌خواهم." }));
+      sessionStorage.setItem("aysa-brief-draft", JSON.stringify({ pkg: "", notes: "نمونه‌ی انتخابی: " + name + (looks.length ? "، سبک " + looks[root.dataset.look - 1] : "") + " (" + location.pathname + ")", goal: "سایتی شبیه نمونه‌ی «" + name + "» می‌خواهم." }));
     } catch (err) { /* storage blocked */ }
   });
+
+  /* Samples that come in several looks: <html data-looks="first|second|third">, one style sheet each
+     (data-look-sheet). ?look=2 opens the second; the choice is remembered for this sample. */
+  const root = document.documentElement;
+  const looks = (root.dataset.looks || "").split("|").filter(Boolean);
+  const lookKey = "aisa-look-" + ((location.pathname.match(/showcase\/([a-z]+)/) || [])[1] || "");
+  function lookNow() {
+    let n = Number(new URLSearchParams(location.search).get("look"));
+    if (!n) try { n = Number(sessionStorage.getItem(lookKey)); } catch (e) { /* storage blocked */ }
+    return looks[n - 1] ? n : 1;
+  }
+  if (looks.length) {
+    const n = lookNow();
+    root.dataset.look = n;
+    document.querySelectorAll("[data-look-sheet]").forEach((s) => { s.media = s.dataset.lookSheet === String(n) ? "all" : "not all"; });
+  }
+  function lookBar() {
+    const bar = document.querySelector(".demo-bar");
+    if (!looks.length || !bar || bar.querySelector(".look-bar")) return;
+    const box = document.createElement("div");
+    box.className = "look-bar";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "سبک طراحی");
+    box.innerHTML = "<b>سبک</b>";
+    looks.forEach((name, i) => {
+      const a = document.createElement("a");
+      a.href = "?look=" + (i + 1);
+      a.innerHTML = "<i>" + "۱۲۳۴"[i] + "</i>";
+      a.append(document.createElement("em"));
+      a.lastChild.textContent = name;
+      a.setAttribute("aria-label", "سبک " + "۱۲۳۴"[i] + "، " + name);
+      if (String(i + 1) === root.dataset.look) a.setAttribute("aria-current", "true");
+      a.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        if (a.hasAttribute("aria-current")) return;
+        try { sessionStorage.setItem(lookKey, i + 1); } catch (err) { /* storage blocked */ }
+        const wipe = document.createElement("div");
+        wipe.className = "look-wipe"; wipe.textContent = name;
+        document.body.append(wipe);
+        // replace(): "back" still leaves the sample instead of walking through its looks.
+        setTimeout(() => location.replace(location.pathname + "?look=" + (i + 1)), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520);
+      });
+      box.append(a);
+    });
+    bar.querySelector("span").replaceWith(box);
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     if (lockIfCopied()) { document.documentElement.classList.add("demo-open"); return; }
@@ -242,6 +289,8 @@
       if (skip) skip.insertAdjacentHTML("afterend", html);
       else document.body.insertAdjacentHTML("afterbegin", html);
     }
+
+    lookBar();
 
     document.querySelectorAll("[data-nav-toggle]").forEach((btn) => {
       const target = document.getElementById(btn.getAttribute("aria-controls"));

@@ -5,7 +5,7 @@
   const root = document.documentElement;
   const slug = (location.pathname.match(/showcase\/([a-z]+)/) || [])[1];
   const SITES = {
-    clinic: { air: "dust", tint: "255,255,255", words: "rise" },
+    clinic: { air: "dust", tint: "255,255,255", words: "rise", looks: [{}, { air: "", words: "pop", cards: "pop" }, { words: "blur", cards: "calm" }] },
     shop: { air: "petals", tint: "226,132,130", words: "drop" },
     beauty: { air: "petals", tint: "214,140,146", words: "blur" },
     restaurant: { air: "embers", tint: "255,176,72", words: "glow" },
@@ -16,7 +16,13 @@
     law: { air: "dust", tint: "240,206,140", words: "rise" },
     interior: { air: "dust", tint: "255,240,210", words: "drop" },
   };
-  const site = SITES[slug];
+  // A sample with several looks may move differently in each one.
+  const site = SITES[slug] && { ...SITES[slug], ...(SITES[slug].looks || [])[lookNow() - 1] };
+  function lookNow() {
+    let kept = 0;
+    try { kept = sessionStorage.getItem("aisa-look-" + slug); } catch {}
+    return Number(new URLSearchParams(location.search).get("look") || kept) || 1;
+  }
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const weak = navigator.deviceMemory <= 2;
   const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -33,7 +39,7 @@
 
   /* One loop for everything; each part runs only while it is on screen. */
   const parts = [];
-  let running = false, before = 0, frames = 0, spent = 0;
+  let running = false, before = 0, frames = 0, spent = 0, dropped = false;
   function loop(now) {
     if (document.hidden || !parts.some((p) => p.on)) { running = false; before = 0; return; }
     // A device that cannot keep up gets the plain photo back; the rest of the movement is light.
@@ -41,6 +47,7 @@
     before = now;
     if (frames === 70) {
       if (spent / frames > 42) {
+        dropped = true;
         document.querySelectorAll(".mx-depth,.mx-air").forEach((c) => c.remove());
         for (const p of parts) if (p.heavy) { p.on = false; p.draw = () => {}; }
       }
@@ -54,7 +61,7 @@
   function part(el, draw, heavy) {
     const p = { on: false, draw, heavy };
     parts.push(p);
-    new IntersectionObserver(([e]) => { p.on = e.isIntersecting && !(heavy && !document.querySelector(".mx-air")); if (p.on) wake(); }).observe(el);
+    new IntersectionObserver(([e]) => { p.on = e.isIntersecting && !(heavy && dropped); if (p.on) wake(); }).observe(el);
   }
 
   /* ---------- photos with depth: near things move more than far ones ---------- */
@@ -66,7 +73,7 @@
   const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
   function depth(hero) {
-    const all = [...hero.querySelectorAll("img")].filter((i) => /demos\/photo\//.test(i.currentSrc || i.src));
+    const all = [...hero.querySelectorAll("img")].filter((i) => i.offsetWidth && /demos\/photo\//.test(i.currentSrc || i.src));
     const showing = () => all.find((i) => i.hasAttribute("data-active")) || all[0];
     const first = showing();
     if (!first) return;
@@ -268,7 +275,14 @@
     title.querySelectorAll(".mx-word").forEach((w, i) => w.animate([FROM[site.words], { opacity: 1, transform: "none", filter: "none" }],
       { duration: 900, delay: delay + i * 85, easing: site.words === "pop" ? "cubic-bezier(.2,1.7,.4,1)" : EASE, fill: "backwards" }));
   }
-  const enter = (el, delay, from) => el.animate(from ? [from, { opacity: 1, transform: "none" }] : mouse
+  const CARDS = {
+    pop: [[{ opacity: 0, transform: "translateY(90px) scale(.7) rotate(-3deg)" }, { opacity: 1, offset: 0.3 }, { opacity: 1, transform: "none" }], 900, "cubic-bezier(.2,1.5,.4,1)"],
+    calm: [[{ opacity: 0, clipPath: "inset(0 0 100% 0)", transform: "translateY(40px)" }, { opacity: 1, clipPath: "inset(0 0 -10% 0)", transform: "none" }], 1500, EASE],
+    slide: [[{ opacity: 0, transform: "translateX(-120px)" }, { opacity: 1, transform: "none" }], 1000, EASE],
+    zoom: [[{ opacity: 0, transform: "scale(1.18)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "none" }], 1100, EASE],
+    turn: [[{ opacity: 0, transform: "perspective(1100px) rotateY(55deg) translateX(-60px)" }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: "perspective(1100px) rotateY(0) translateX(0)" }], 1200, EASE],
+  };
+  const enter = (el, delay, from) => !from && CARDS[site.cards] ? el.animate(CARDS[site.cards][0], { duration: CARDS[site.cards][1], delay, easing: CARDS[site.cards][2], fill: "backwards" }) : el.animate(from ? [from, { opacity: 1, transform: "none" }] : mouse
     // Large screens: a card swings up from well below its place.
     ? [{ opacity: 0, transform: "perspective(1000px) translateY(170px) rotateX(30deg) scale(.86)" }, { opacity: 1, offset: 0.25 }, { opacity: 1, transform: "perspective(1000px) translateY(0) rotateX(0) scale(1)" }]
     : [{ opacity: 0, transform: "translateY(54px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: from || !mouse ? 950 : 1200, delay, easing: EASE, fill: "backwards" });
@@ -407,7 +421,7 @@
       for (const el of title.parentElement.children) if (el !== title && !el.matches(".sr-only,svg") && el.getBoundingClientRect().height) enter(el, 380 + after++ * 110, { opacity: 0, transform: "translateY(26px)" });
     }
     counts(hero);
-    if (!weak) { depth(hero); air(hero); }
+    if (!weak) { depth(hero); if (site.air) air(hero); }
     document.querySelectorAll(".mx-story").forEach(story);
     if (site.cycle) cycle(hero);
     if (mouse) magnets();

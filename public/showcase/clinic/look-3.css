@@ -1,0 +1,90 @@
+/* Look 3, آرامش: one large photograph, a book face, thin lines and a lot of quiet. */
+:root {
+  --bg: #e6ebe1; --surface: #f3f6ef; --ink: #1d3127; --muted: #4b5d50; --line: #b9c5b6;
+  --brand: #1f3b2d; --brand-hover: #2e5441; --on-brand: #f3f6ef;
+  --deep: #1f3b2d; --on-deep: #eaf0e4; --slip: #f3f6ef; --slip-ink: #1d3127;
+  --focus: #b4551f; --head-w: 500; --font-head: "Markazi Text", Vazirmatn, serif; --font-display: var(--font-head); --card-r: 4px; --btn-r: 2px;
+  --field: #f3f6ef; --field-ink: #1d3127; --closed: #9a4a26;
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; }
+h2 { font-size: clamp(2.8rem, 1.6rem + 4.6vw, 6rem); }
+.brand-mark path:last-child { stroke: currentColor; }
+.brand-name { font-family: var(--font-head); font-size: 1.7rem; font-weight: 500; line-height: 1; }
+.btn { font-weight: 600; }
+
+.hero { position: relative; display: grid; min-height: calc(100svh - var(--bar-h) - var(--head-h)); background: #2a4133; color: #fff; }
+.hero-photo, .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(270deg, #14271cd9 4%, #14271c99 36%, #14271c00 66%), linear-gradient(0deg, #14271c80, transparent 40%); }
+.hero-grid { position: relative; z-index: 2; display: grid; align-items: end; padding-block: 40px clamp(36px, 8vh, 90px); }
+.hero h1 { max-width: 8.4em; font-size: clamp(3.5rem, min(1.6rem + 8vw, 17svh), 9rem); line-height: 1; letter-spacing: -.01em; }
+.hero-lead { max-width: 30em; margin-top: 22px; font-size: 1.1rem; line-height: 2; }
+.hero-actions { margin-top: 28px; }
+.hero .btn-primary { background: #f3f6ef; color: #1d3127; }
+@media (max-aspect-ratio: 1/1) { .hero-photo img { height: 66%; object-position: 34% 50%; } .hero-photo::after { background: linear-gradient(0deg, #22392c 38%, #22392c00 74%); } }
+
+/* A single sentence, then three thin figures. */
+.about { padding-block: var(--section-y) 0; }
+.about-photo { display: none; }
+.about h2 { max-width: 12em; font-size: clamp(3rem, 1.4rem + 6.4vw, 8rem); line-height: 1.05; }
+.facts { display: grid; margin-top: clamp(36px, 6vw, 90px); border-top: 1px solid var(--ink); }
+.facts li { display: flex; align-items: baseline; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.facts strong { min-width: 1.2em; font-family: var(--font-head); font-size: clamp(4rem, 7vw, 7rem); font-weight: 500; line-height: .9; }
+
+@media (min-width: 800px) { .facts { grid-template-columns: repeat(3, 1fr); } .facts li { display: grid; gap: 14px; padding: 26px 0 0 32px; border: 0; } .facts span { max-width: 14em; } }
+
+/* The price list reads like a printed card: name, a line of dots, the amount. */
+.section-head { display: grid; gap: 8px; }
+.service-list { columns: 2; column-gap: 80px; }
+.service-row { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: baseline; padding: 24px 0; break-inside: avoid; border-bottom: 1px solid var(--line); }
+.service-icon { display: none; }
+.service-words { display: contents; }
+.service-row h3 { display: flex; align-items: baseline; gap: 14px; font-size: 2.1rem; font-weight: 500; }
+.service-row h3::after { content: ""; flex: 1; border-bottom: 2px dotted var(--line); }
+.service-words p { grid-area: 2 / 1; max-width: 30em; color: var(--muted); }
+.service-price { grid-area: 1 / 2; }
+.service-price strong { font-size: 1.05rem; font-weight: 600; }
+.service-price small { display: none; }
+.service-book { grid-area: 2 / 2; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; }
+.service-book svg { transition: translate .3s; }
+.service-row:hover .service-book svg { translate: -8px 0; }
+@media (max-width: 900px) { .service-list { columns: 1; } .service-row h3 { font-size: 1.8rem; } .service-row h3::after { display: none; } }
+.chip { border-radius: 2px; }
+.search-field input { border-radius: 2px; }
+
+/* Portraits stand in a stepped row, like frames on a stairwell. */
+.doctor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 40px 24px; align-items: start; }
+.doctor-photo { aspect-ratio: 3 / 4; overflow: visible; margin-bottom: 92px; }
+.doctor-photo > :is(svg, img) { filter: saturate(.75); transition: filter .6s; }
+.doctor-card:hover .doctor-photo > :is(svg, img) { filter: none; }
+.doctor-titles { position: absolute; top: calc(100% + 16px); }
+.doctor-titles h3 { font-size: 2rem; }
+.doctor-role { color: var(--muted); }
+.doctor-body { display: grid; gap: 16px; }
+.doctor-bio { font-size: .95rem; }
+.doctor-days li { border-radius: 2px; }
+.doctor-foot { padding-top: 14px; border-top: 1px solid var(--line); }
+.doctor-foot .btn { min-height: 46px; padding-inline: 1.2rem; }
+@media (min-width: 1100px) { .doctor-card:nth-child(2) { margin-top: 64px; } .doctor-card:nth-child(3) { margin-top: 128px; } .doctor-card:nth-child(4) { margin-top: 192px; } #doctors { padding-bottom: 60px; } #doctors .section-head { position: relative; z-index: 1; max-width: 60%; margin-bottom: 40px; margin-inline-start: 0; } }
+
+.booking { --edge: #eaf0e440; }
+.choice-card, .step { border-radius: 4px; }
+.step { padding-inline: 0; border-width: 1px 0 0; background: none; }
+.step-no { border-radius: 0; background: none; color: inherit; font-family: var(--font-head); font-size: 2rem; }
+.booking .choice-card { background: none; }
+.choice input:checked + .choice-card { border-color: #eaf0e4; background: #eaf0e4; color: #1d3127; }
+.booking-form .btn-submit { background: #eaf0e4; color: #1d3127; }
+.booking input, .booking select { border-radius: 2px; }
+.booking-summary, .booking-success { border-radius: 4px; }
+.summary-head h3, .booking-success h3 { font-size: 2rem; }
+.hours-art img { aspect-ratio: 1 / 1.1; }
+.hours-table .today-tag { border-radius: 2px; }
+.contact-avatar { color: inherit; }
+.contact-phone { font-family: var(--font-head); font-size: 2.6rem; font-weight: 500; }
+.contact-card .btn { background: #eaf0e4; color: #1d3127; }
+.faq-item h3 { font-size: 1.55rem; }
+.faq-trigger { font-weight: 500; }
+.footer-word { font-family: var(--font-head); font-weight: 500; }
+.footer-title { font-family: inherit; font-weight: 700; }
+.mx-story { --mx-ground: #14271c !important; --mx-tone: #dfe8cf !important; }
+.mx-shot em { border-radius: 2px; }
+.site-footer .brand-mark path:last-child { stroke: currentColor; }

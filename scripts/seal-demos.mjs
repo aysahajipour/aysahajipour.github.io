@@ -44,6 +44,8 @@ const sha = (text) => `'sha256-${createHash("sha256").update(text, "utf8").diges
 const safeScript = (js) => js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
 const CSP_RE = /<meta http-equiv="Content-Security-Policy"[^>]*>/i;
 const STYLE_RE = /<link rel="stylesheet" href="style\.css"[^>]*>/;
+// A sample may come in several looks, one more style sheet for each (base.js switches between them).
+const LOOK_RE = /<link rel="stylesheet" href="(look-\d\.css)" (data-look-sheet="\d"(?: media="not all")?)[^>]*>/g;
 const BASE_JS_RE = /<script src="\.\.\/base\.js"[^>]*><\/script>/;
 const MOTION_JS_RE = /<script src="\.\.\/motion\.js"[^>]*><\/script>/;
 const APP_JS_RE = /<script src="app\.js"[^>]*><\/script>/;
@@ -99,11 +101,14 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     stop(`showcase/${entry.name}/index.html has an unexpected layout`);
   }
   html = await inlineSharedCss(html);
+  const looks = new Map();
+  for (const [, file] of html.matchAll(LOOK_RE)) looks.set(file, await readFile(path.join(dir, file), "utf8"));
   const csp = html.match(CSP_RE)[0];
   const scripts = [safeScript(baseJs), safeScript(app), safeScript(motionJs)];
   const bundle = html
     .replace(CSP_RE, "")
     .replace(STYLE_RE, () => `<style>${css}</style>`)
+    .replace(LOOK_RE, (_, file, marks) => `<style ${marks}>${looks.get(file)}</style>`)
     .replace(BASE_JS_RE, "")
     .replace(APP_JS_RE, "")
     .replace(MOTION_JS_RE, "")
@@ -118,6 +123,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   const head = html.slice(0, html.indexOf("</head>"))
     .replace(CSP_RE, () => `${stubCsp}<link rel="preconnect" href="${url}" crossorigin><script>${loaderJs}</script>`)
     .replace(STYLE_RE, "")
+    .replace(LOOK_RE, "")
     .replace(BASE_JS_RE, "")
     .replace(APP_JS_RE, "")
     .replace(MOTION_JS_RE, "")
@@ -125,7 +131,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   const stub = `${head}</head><body>` +
     `<div class="demo-poster" style="background-image:url('../previews/${entry.name}.webp')" aria-hidden="true"></div>` +
     `<div class="demo-spinner" role="status" aria-label="loading"></div></body></html>`;
-  demos.push({ slug: entry.name, file, dir, bundle, stub });
+  demos.push({ slug: entry.name, file, dir, bundle, stub, looks: [...looks.keys()] });
 }
 if (!demos.length) { console.log("seal-demos: no demos found"); process.exit(0); }
 
@@ -178,5 +184,6 @@ for (const d of demos) {
   await writeFile(path.join(d.dir, "index.html"), d.stub);
   await rm(path.join(d.dir, "style.css"), { force: true });
   await rm(path.join(d.dir, "app.js"), { force: true });
+  for (const look of d.looks) await rm(path.join(d.dir, look), { force: true });
 }
 console.log(`seal-demos: ${demos.length} demos sealed; the public site now has only the loader`);
