@@ -24,6 +24,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232a1a10'/%3E%3Cpath d='M6 26V20h6v-5h6v-5h8v16z' fill='%23d9c2a0'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../fonts/lalezar.css">
   <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -153,6 +154,24 @@
           <p>عبارت جست‌وجو را کوتاه‌تر کنید یا همه‌ی دسته‌ها را ببینید.</p>
           <button class="btn btn--solid" type="button" id="reset-filters">پاک کردن فیلترها</button>
         </div>
+      </div>
+    </section>
+
+    <section class="mx-story" data-open="water" style="--mx-ground:#2a1a10;--mx-tone:#f3d3b5" aria-label="از دل آب چشمه‌ی لار">
+      <div class="mx-pin">
+        <figure class="mx-shot">
+          <img src="../../demos/photo/shop-2.webp" srcset="../../demos/photo/shop-2-800.webp 800w, ../../demos/photo/shop-2.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس قطره‌چکان سرم در میان آب و گلبرگ">
+          <figcaption><strong>از دل آب چشمه‌ی لار</strong><span>هر سرم با آبی شروع می‌شود که سال‌ها از میان سنگ گذشته است.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/shop-3.webp" srcset="../../demos/photo/shop-3-800.webp 800w, ../../demos/photo/shop-3.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس کرم‌ها کنار گل خشک و زعفران">
+          <figcaption><strong>زعفران، گل سرخ، شیر بادام</strong><span>چیزی که روی پوستت می‌گذاری، باید اسمش را هم بشناسی.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/shop-hero.webp" srcset="../../demos/photo/shop-hero-800.webp 800w, ../../demos/photo/shop-hero.webp 1600w" sizes="(max-width: 799px) 130vw, 110vw" width="1600" height="900" loading="lazy" decoding="async" alt="عکس بطری‌های سرم روی سنگ">
+          <figcaption><strong>یک قفسه‌ی کوچک، بدون شلوغی</strong><span>دوازده محصول؛ هر کدام فقط یک کار، ولی درست.</span></figcaption>
+        </figure>
+        <ol class="mx-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
       </div>
     </section>
 
@@ -397,5 +416,6 @@
 
   <script src="../base.js"></script>
   <script src="app.js"></script>
+  <script src="../motion.js" defer></script>
 </body>
 </html>

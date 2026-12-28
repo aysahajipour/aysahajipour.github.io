@@ -24,9 +24,11 @@
   <link rel="preload" as="image" href="../../demos/photo/hotel-hero.webp" imagesrcset="../../demos/photo/hotel-hero-800.webp 800w, ../../demos/photo/hotel-hero-1100.webp 1100w, ../../demos/photo/hotel-hero.webp 1600w" imagesizes="1600px" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/markazi-text.css">
   <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
   <script src="../base.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="../motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">پرش به محتوا</a>
@@ -277,7 +279,25 @@
         </div>
       </section>
 
-      <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <section class="mx-story" data-open="towers" style="--mx-ground:#1b1f3d;--mx-tone:#cfba98" aria-label="ساعت هفت عصر، دیوارها طلایی‌اند">
+      <div class="mx-pin">
+        <figure class="mx-shot">
+          <img src="../../demos/photo/hotel-hero.webp" srcset="../../demos/photo/hotel-hero-800.webp 800w, ../../demos/photo/hotel-hero.webp 1600w" sizes="(max-width: 799px) 130vw, 110vw" width="1600" height="900" loading="lazy" decoding="async" alt="عکس اقامتگاه خشتی در غروب">
+          <figcaption><strong>ساعت هفت عصر، دیوارها طلایی‌اند</strong><span>چای روی تخت حیاط، وقتی باد تازه از برج پایین می‌آید.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/hotel-2.webp" srcset="../../demos/photo/hotel-2-800.webp 800w, ../../demos/photo/hotel-2.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس سوئیت با طاقچه و نور فانوس">
+          <figcaption><strong>ساعت ده، فقط نور فانوس</strong><span>تخت کتان، فرش دست‌باف و پنجره‌ای رو به بام‌های خشتی.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/hotel-3.webp" srcset="../../demos/photo/hotel-3-800.webp 800w, ../../demos/photo/hotel-3.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس کویر زیر کهکشان راه شیری">
+          <figcaption><strong>نیمه‌شب، آسمان نزدیک‌تر است</strong><span>چراغ‌ها را خاموش می‌کنیم تا راه شیری را ببینی.</span></figcaption>
+        </figure>
+        <ol class="mx-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
         <div class="wrap">
           <div class="gallery-head">
             <h2 class="section-title" id="gallery-title">از نزدیک‌تر</h2>

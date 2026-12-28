@@ -23,6 +23,7 @@
   <link rel="preload" as="image" href="../../demos/photo/realestate-hero.webp" imagesrcset="../../demos/photo/realestate-hero-800.webp 800w, ../../demos/photo/realestate-hero-1100.webp 1100w, ../../demos/photo/realestate-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 57vw" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/noto-naskh-arabic.css">
   <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -224,6 +225,24 @@
           <p id="empty-text">سقف قیمت را کمی بالاتر ببرید یا محله و نوع ملک را عوض کنید.</p>
           <button type="button" class="btn btn-primary" id="reset-filters">پاک‌کردن همه‌ی فیلترها</button>
         </div>
+      </div>
+    </section>
+
+    <section class="mx-story" data-open="blinds" style="--mx-ground:#0f1d23;--mx-tone:#e29a3b" aria-label="اول از کوچه نگاهش کن">
+      <div class="mx-pin">
+        <figure class="mx-shot">
+          <img src="../../demos/photo/realestate-3.webp" srcset="../../demos/photo/realestate-3-800.webp 800w, ../../demos/photo/realestate-3.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس ساختمان آپارتمانی در غروب">
+          <figcaption><strong>اول از کوچه نگاهش کن</strong><span>نور پنجره‌ها، سایه‌ی درخت و سکوت کوچه را قبل از متراژ ببین.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/realestate-2.webp" srcset="../../demos/photo/realestate-2-800.webp 800w, ../../demos/photo/realestate-2.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس نشیمن با پنجره‌های بلند رو به شهر">
+          <figcaption><strong>بعد بنشین و غروب را تماشا کن</strong><span>بازدید ما عجله‌ای نیست. یک غروب کامل در خانه بمان.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/realestate-hero.webp" srcset="../../demos/photo/realestate-hero-800.webp 800w, ../../demos/photo/realestate-hero.webp 1600w" sizes="(max-width: 799px) 130vw, 110vw" width="1600" height="900" loading="lazy" decoding="async" alt="عکس ویلا با استخر در غروب">
+          <figcaption><strong>و یک شب، کلید دست خودت است</strong><span>سند و پروانه از قبل بررسی شده است.</span></figcaption>
+        </figure>
+        <ol class="mx-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
       </div>
     </section>
 
@@ -456,5 +475,6 @@
 
   <script src="../base.js"></script>
   <script src="app.js"></script>
+  <script src="../motion.js" defer></script>
 </body>
 </html>

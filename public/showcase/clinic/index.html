@@ -21,9 +21,11 @@
   <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="../../demos/photo/clinic-hero.webp" imagesrcset="../../demos/photo/clinic-hero-800.webp 800w, ../../demos/photo/clinic-hero-1100.webp 1100w, ../../demos/photo/clinic-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 80vw" fetchpriority="high">
   <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
   <script src="../base.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="../motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">پرش به محتوای اصلی</a>
@@ -138,6 +140,24 @@
           به صورت مکتوب به شما می‌رسد. بدون رفت‌وآمد بین چند مرکز.
         </p>
         <button class="btn btn-primary" type="button" data-pick-service="s-ecg">رزرو نوار و ویزیت قلب</button>
+      </div>
+    </section>
+
+    <section class="mx-story" data-open="circle" style="--mx-ground:#0b3a38;--mx-tone:#f3b49f" aria-label="از در که وارد شوی، نوبتت شروع شده">
+      <div class="mx-pin">
+        <figure class="mx-shot">
+          <img src="../../demos/photo/clinic-2.webp" srcset="../../demos/photo/clinic-2-800.webp 800w, ../../demos/photo/clinic-2.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس پذیرش روشن کلینیک با مبل‌های آبی و گیاه">
+          <figcaption><strong>از در که وارد شوی، نوبتت شروع شده</strong><span>پرونده‌ات روی میز پذیرش باز است و کسی از تو دوباره همان سؤال‌ها را نمی‌پرسد.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/clinic-3.webp" srcset="../../demos/photo/clinic-3-800.webp 800w, ../../demos/photo/clinic-3.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس تبلت با نمودار ضربان قلب کنار گوشی پزشکی">
+          <figcaption><strong>نتیجه همان روز، روی همان میز</strong><span>نوار قلب را کنار پزشک می‌بینی و هر خطش را برایت توضیح می‌دهد.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/clinic-hero.webp" srcset="../../demos/photo/clinic-hero-800.webp 800w, ../../demos/photo/clinic-hero.webp 1600w" sizes="(max-width: 799px) 130vw, 110vw" width="1600" height="900" loading="lazy" decoding="async" alt="عکس پزشک در حال گفت‌وگو با بیمار">
+          <figcaption><strong>سی دقیقه فقط برای تو</strong><span>کسی پشت در عجله ندارد. بپرس، بشنو و با یک برنامه‌ی روشن برو.</span></figcaption>
+        </figure>
+        <ol class="mx-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
       </div>
     </section>
 

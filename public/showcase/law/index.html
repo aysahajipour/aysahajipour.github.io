@@ -25,9 +25,11 @@
   <link rel="stylesheet" href="../fonts/noto-naskh-arabic.css">
   <link rel="stylesheet" href="../fonts/markazi-text.css">
   <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
   <script src="../base.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="../motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">پرش به محتوا</a>
@@ -206,7 +208,25 @@
       </section>
 
       <!-- TEAM -->
-      <section class="section team" id="team" aria-labelledby="team-title">
+      <section class="mx-story" data-open="page" style="--mx-ground:#15203a;--mx-tone:#c9a96e" aria-label="پرونده‌ات از همین میز شروع می‌شود">
+      <div class="mx-pin">
+        <figure class="mx-shot">
+          <img src="../../demos/photo/law-hero.webp" srcset="../../demos/photo/law-hero-800.webp 800w, ../../demos/photo/law-hero.webp 1600w" sizes="(max-width: 799px) 130vw, 110vw" width="1600" height="900" loading="lazy" decoding="async" alt="عکس دفتر وکالت با قفسه‌ی کتاب و چراغ برنجی">
+          <figcaption><strong>پرونده‌ات از همین میز شروع می‌شود</strong><span>اول می‌خوانیم، بعد حرف می‌زنیم.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/law-3.webp" srcset="../../demos/photo/law-3-800.webp 800w, ../../demos/photo/law-3.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس قرارداد و خودنویس روی میز">
+          <figcaption><strong>هر بند، پیش از امضا</strong><span>حق‌الوکاله و محدوده‌ی کار روی کاغذ می‌آید؛ بدون جمله‌ی مبهم.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/law-2.webp" srcset="../../demos/photo/law-2-800.webp 800w, ../../demos/photo/law-2.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس میز مشاوره رو به شهر">
+          <figcaption><strong>و تصمیم آخر، با خودت</strong><span>راه‌ها، هزینه و زمان هر کدام را روشن کنار هم می‌گذاریم.</span></figcaption>
+        </figure>
+        <ol class="mx-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+      </div>
+    </section>
+
+    <section class="section team" id="team" aria-labelledby="team-title">
         <div class="wrap">
           <header class="section-head section-head-split">
             <div>

@@ -24,6 +24,7 @@
   <link rel="preload" as="image" href="../../demos/photo/fitness-hero.webp" imagesrcset="../../demos/photo/fitness-hero-800.webp 800w, ../../demos/photo/fitness-hero-1100.webp 1100w, ../../demos/photo/fitness-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/lalezar.css">
   <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -169,6 +170,24 @@
 
           <div class="quiz__result" id="quiz-result" tabindex="-1" hidden></div>
         </div>
+      </div>
+    </section>
+
+    <section class="mx-story" data-open="slash" style="--mx-ground:#0b1236;--mx-tone:#ff6b5a" aria-label="ضربانت دروغ نمی‌گوید">
+      <div class="mx-pin">
+        <figure class="mx-shot">
+          <img src="../../demos/photo/fitness-3.webp" srcset="../../demos/photo/fitness-3-800.webp 800w, ../../demos/photo/fitness-3.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس ساعت هوشمند با نمودار ضربان">
+          <figcaption><strong>ضربانت دروغ نمی‌گوید</strong><span>شدت هر تمرین از روی بدن خودت تنظیم می‌شود، نه از روی جدول.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/fitness-2.webp" srcset="../../demos/photo/fitness-2-800.webp 800w, ../../demos/photo/fitness-2.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس مربی کنار شاگرد در حال تمرین با دمبل">
+          <figcaption><strong>یک چشم حرفه‌ای روی هر تکرار</strong><span>ویدیوی تمرینت را می‌فرستی و اصلاحش را همان روز می‌گیری.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/fitness-hero.webp" srcset="../../demos/photo/fitness-hero-800.webp 800w, ../../demos/photo/fitness-hero.webp 1600w" sizes="(max-width: 799px) 130vw, 110vw" width="1600" height="900" loading="lazy" decoding="async" alt="عکس ورزشکار در حالت استارت">
+          <figcaption><strong>آماده؟ برو</strong><span>هفته‌ی اول فقط سه جلسه‌ی کوتاه است.</span></figcaption>
+        </figure>
+        <ol class="mx-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
       </div>
     </section>
 
@@ -435,5 +454,6 @@
 
   <script src="../base.js"></script>
   <script src="app.js"></script>
+  <script src="../motion.js" defer></script>
 </body>
 </html>
