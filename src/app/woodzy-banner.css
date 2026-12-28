@@ -1,20 +1,21 @@
-/* Woodzy Home in the list of live sites: the same kind of item as its neighbours, drawn as a small crimson banner.
-   Crimson, cream and gold in both themes: the colours at the top of the shop itself. The logo picture carries the
-   same ground (#3a0f1a), so change them together. */
+/* Woodzy Home in the list of live sites: the same kind of item as its neighbours, drawn as a small banner in the
+   colours that open the shop (its "rose" world: palette.css there), the same in both themes. To follow a new look of the
+   shop, change the three colours here and the two pictures public/work/woodzyhome-{room,mark}. */
 html .studio-home .v2-hero-live .wz{flex:0 1 468px;min-width:0}
-html .studio-home .v2-hero-live .wz-card{--wz-side:270deg;position:relative;isolation:isolate;overflow:hidden;gap:14px;min-height:84px;padding:12px 16px;border-color:#8a4a3c;border-radius:16px;background:#3a0f1a;color:#f8eedf;transition:border-color .3s,box-shadow .3s}
+html .studio-home .v2-hero-live .wz-card{--wz-ground:#e4d3c9;--wz-ink:#4a3026;--wz-line:#b39f95;--wz-side:270deg;position:relative;isolation:isolate;overflow:hidden;gap:14px;min-height:84px;padding:12px 16px;border-color:var(--wz-line);border-radius:16px;background:var(--wz-ground);color:var(--wz-ink);transition:border-color .3s,box-shadow .3s}
 [dir=ltr] .wz-card{--wz-side:90deg!important}
-html .studio-home .v2-hero-live .wz-card:hover{border-color:#ddb56c;box-shadow:0 14px 34px -18px #ddb56c}
+html .studio-home .v2-hero-live .wz-card:hover{border-color:#fff;box-shadow:0 14px 34px -18px var(--wz-ground)}
 html .studio-home .v2-hero-live .wz-room{position:absolute;inset:0;inset-inline-start:52%;z-index:-1}
 .wz-room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.16,1,.3,1)}
+[dir=ltr] .wz-room img{transform:scaleX(-1)}
 .wz-card:hover .wz-room img{scale:1.05}
-.wz-room::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--wz-side),#3a0f1a 8%,#3a0f1ad0 34%,#3a0f1a00 70%)}
-.wz-mark{display:block;flex:none;width:84px;height:46px;object-fit:cover}
+.wz-room::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--wz-side),var(--wz-ground) 4%,transparent 32%)}
+.wz-mark{display:block;flex:none;width:78px;height:46px;object-fit:cover}
 html .studio-home .v2-hero-live .wz-copy{display:grid;gap:4px;min-width:0;color:inherit}
 html .studio-home .v2-hero-live .wz-name{display:flex;align-items:center;gap:10px;color:inherit;font-size:16px}
-html .studio-home .v2-hero-live .wz-name b{color:#f8eedf}
-html:root .studio-home .v2-hero-live .wz-name i{color:#7ee2a0}
-html .studio-home .v2-hero-live .wz-note{color:#ecd9c2;font-size:14px;line-height:1.6}
-.wz-arrow{flex:none;margin-inline-start:auto;box-sizing:content-box;padding:8px;border-radius:50%;background:#ddb56c;color:#3a0f1a}
-@media(max-width:760px){.wz-mark{width:73px;height:40px}html .studio-home .v2-hero-live .wz-card{gap:12px;padding:12px}html .studio-home .v2-hero-live .wz{flex-basis:100%}}
+html .studio-home .v2-hero-live .wz-name b{color:var(--wz-ink)}
+html:root .studio-home .v2-hero-live .wz-name i{color:#14683a}
+html .studio-home .v2-hero-live .wz-note{display:flex;align-items:center;gap:6px;color:var(--wz-ink);font-size:14px;line-height:1.6}
+.wz-note svg{flex:none}
+@media(max-width:760px){.wz-mark{width:68px;height:40px}html .studio-home .v2-hero-live .wz-card{gap:12px;padding:12px}html .studio-home .v2-hero-live .wz{flex-basis:100%}html .studio-home .v2-hero-live .wz-room{inset-inline-start:72%}.wz-room img{object-position:18% 50%}}
 @media(prefers-reduced-motion:reduce){.wz-room img,html .studio-home .v2-hero-live .wz-card{transition:none}.wz-card:hover .wz-room img{scale:none}}
