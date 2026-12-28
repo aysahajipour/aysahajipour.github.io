@@ -1,13 +1,13 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowDownLeft, ArrowUpLeft, ExternalLink, MessageCircle, Send, UserRound } from "lucide-react";
+import { liveSites } from "@/lib/seo";
 import { sameAs, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
 import { HashLanding, LazyStudioEffects, RestAway } from "./LazyClient";
 import ProjectBrief from "./ProjectBrief";
 import HeroBuild from "./HeroBuild";
 import RealProjects from "./RealProjects";
-import WoodzyBanner from "./WoodzyBanner";
 import ResumeSection from "./ResumeSection";
 import StarterPackages from "./StarterPackages";
 import Capabilities from "./Capabilities";
@@ -60,6 +60,7 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
     { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.shortName, alternateName: [site.name, site.nameEn], url: `${site.url}/`, inLanguage: ["fa-IR", "en", "fr", "ar"], publisher: { "@id": person }, about: { "@id": person } },
     { "@type": "ProfilePage", "@id": `${home}#profile`, url: home, name: `${t.meta.name} | ${t.meta.titleSuffix}`, inLanguage, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: { "@id": person } },
     ...(lang === "fa" ? [{ "@type": "ItemList", "@id": `${home}#sample-sites`, name: "نمونه‌سایت‌های آماده برای هر کسب‌وکار، هر کدام در سه طراحی", numberOfItems: businessPages.length, itemListElement: businessPages.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.title, url: `${site.url}/website/${b.slug}/` })) }] : []),
+    liveSites(lang),
     { "@type": "FAQPage", "@id": `${home}#faq`, inLanguage, mainEntity: t.faq.items.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ] };
   const n = t.nav;
@@ -98,7 +99,6 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
       <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> {homeUi.heroKicker[lang]}</div><h1>{t.hero.titleA} <em>{t.hero.titleB}<span className="v2-cursor" aria-hidden="true"/></em></h1><p>{t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a><a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a></div><ul className="v2-hero-live">{([["AsllMarket", t.hero.liveMarket, "asllmarket"], ["VitMeet", t.hero.liveAssistant, "vitmeet"]] as const).map(([name, note, slug]) => <li key={slug}><Link prefetch={false} href={localePath(lang, `/work/${slug}/`)}><b dir="ltr">{name}</b> <span>{note}</span> <i>{t.hero.live}</i></Link></li>)}<li><a href={woodzy.url} target="_blank" rel="noopener"><b dir="ltr">{woodzy.name}</b> <span>{woodzy.note[lang]}</span> <i>{t.hero.live}</i></a></li></ul><p className="v2-hero-proof">{t.hero.reply}</p></div><div className="v2-hero-art"><HeroBuild lang={lang}/></div></section>
       <TechMarquee/>
     </div>
-    <Suspense><WoodzyBanner lang={lang}/></Suspense>
     {lang === "fa" && <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p>{t.showcase.demoLanguageNote && <p className="lang-note-block">{t.showcase.demoLanguageNote}</p>}<Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><div className="work-play">{stage}</div><nav className="v2-business-links" aria-label="راهنمای سایت هر کسب‌وکار"><span>امکانات و هزینه‌ی سایت برای:</span>{businessPages.map(b => <Link key={b.slug} prefetch={false} href={`/website/${b.slug}/`}>{b.name}</Link>)}</nav></div></section></Suspense>}
     <Suspense><RealProjects lang={lang} kicker={k("projects")} after={<aside className="v2-mini-brief" aria-labelledby="mini-brief-title"><p><strong id="mini-brief-title">{homeUi.miniTitle[lang]}</strong><span>{homeUi.miniBody[lang]}</span></p><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18} aria-hidden="true"/></a></aside>}/></Suspense>
     <Suspense><Capabilities lang={lang} t={t.capabilities} kicker={k("capabilities")}/></Suspense>

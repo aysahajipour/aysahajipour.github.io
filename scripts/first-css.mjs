@@ -20,7 +20,8 @@ async function sheet(href) {
 
 /** Whether every class, id and attribute-free name in the selector exists in the page. State parts in :not() don't count. */
 function fits(selector, words) {
-  const plain = selector.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, "").replace(/\[[^\]]*\]/g, "");
+  const plain = selector.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, "").replace(/\[[^\]]*\]/g, "")
+    .replace(/:where\(([^(),]*)\)/g, " $1 "); // a :where() with one part only (index-css.mjs) asks for all its names too
   if (/:(is|where|has)\(/.test(plain)) return true; // unclear: keep
   return [...plain.matchAll(/[.#]((?:[\w-]|\\.|[^\x00-\x7f])+)/g)].every(m => m[1].includes("\\") || words.has(m[1]));
 }

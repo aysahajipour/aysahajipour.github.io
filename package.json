@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/prune-css.mjs && node scripts/first-css.mjs && node scripts/protect-demos.mjs && node scripts/hash-csp.mjs",
+    "build": "next build && node scripts/prune-css.mjs && node scripts/index-css.mjs && node scripts/first-css.mjs && node scripts/protect-demos.mjs && node scripts/hash-csp.mjs",
     "seal": "node scripts/seal-demos.mjs",
     "smoke": "node scripts/smoke.mjs",
     "start": "next start",
