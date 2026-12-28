@@ -66,6 +66,7 @@
     const box = document.querySelector(".demo-gate") || document.createElement("div");
     box.className = "demo-gate";
     box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", title);
     box.innerHTML = '<div class="demo-gate-card" dir="' + t[5] + '" lang="' + lang + '"><strong></strong><p></p><div></div></div>';
     box.querySelector("strong").textContent = title;
@@ -80,17 +81,25 @@
     back.className = "demo-gate-back"; back.href = (lang === "fa" ? "/" : "/" + lang + "/") + "#work"; back.textContent = t[4];
     box.querySelector(".demo-gate-card").append(back);
     document.body.append(box);
+    const main = row.querySelector("a");
+    if (main) main.focus({ preventScroll: true });
     document.documentElement.classList.remove("demo-loading");
   }
 
+  /* In the builder's frame the page around it shows the message. */
+  function tell(type) {
+    document.documentElement.classList.remove("demo-loading");
+    window.parent.postMessage({ type }, location.origin);
+  }
+
   function locked() {
-    if (inFrame) return document.documentElement.classList.remove("demo-loading");
+    if (inFrame) return tell("aisa-locked");
     card(t[0], t[1], [[t[2], "/account/?signup=1&next=" + next, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
   }
 
   function failed() {
-    if (inFrame) return document.documentElement.classList.remove("demo-loading");
-    card(t[6], t[7], [[t[8], location.pathname, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
+    if (inFrame) return tell("aisa-failed");
+    card(t[6], t[7], [[t[8], location.pathname + location.search, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
   }
 
   /* Only a refused session means "sign in again"; a dropped connection means "try again". */

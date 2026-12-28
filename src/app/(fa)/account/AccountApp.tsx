@@ -225,7 +225,7 @@ function SetNewPassword({ api, email, onDone }: { api: Backend; email: string; o
   const [error, setError] = useState("");
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (pass.length < 8) return setError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
+    if (pass.length < 8) return setError("رمز عبور باید دست‌کم ۸ حرف باشد.");
     if (email && pass.trim().toLowerCase() === email.trim().toLowerCase()) return setError("رمز عبور نباید با ایمیلت یکی باشد؛ رمز دیگری انتخاب کن.");
     if (pass !== pass2) return setError(MISMATCH);
     setBusy(true); setError("");
@@ -236,7 +236,7 @@ function SetNewPassword({ api, email, onDone }: { api: Backend; email: string; o
     <form className="p-card" onSubmit={save} noValidate style={{ maxWidth: 480 }}>
       <label className="p-field"><span>رمز تازه</span><input type="password" value={pass} onChange={e => { setPass(e.target.value); setError(""); }} dir="ltr" autoComplete="new-password" minLength={8} maxLength={72} autoFocus
         aria-invalid={error ? true : undefined} aria-describedby={["new-pass-help", error ? "new-pass-error" : ""].filter(Boolean).join(" ")} />
-        <small className="p-help" id="new-pass-help">دست‌کم ۸ نویسه، و نه خودِ ایمیلت</small></label>
+        <small className="p-help" id="new-pass-help">دست‌کم ۸ حرف، و نه خودِ ایمیلت</small></label>
       <label className="p-field"><span>تکرار رمز تازه</span><input type="password" value={pass2} onChange={e => { setPass2(e.target.value); setError(""); }} dir="ltr" autoComplete="new-password" maxLength={72}
         aria-invalid={error === MISMATCH ? true : undefined} aria-describedby={error === MISMATCH ? "new-pass-error" : undefined} /></label>
       {error && <p className="p-error" id="new-pass-error" role="alert">{error}</p>}

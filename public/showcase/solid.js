@@ -92,11 +92,20 @@
   }
   const rgb = (c) => (typeof c === "string" ? [1, 3, 5].map((i) => Math.pow(parseInt(c.slice(i, i + 2), 16) / 255, 1.15)) : c);
 
+  /** Without 3D: a picture of the same object. */
+  function picture(host) {
+    const slug = (location.pathname.match(/showcase\/([a-z]+)/) || [])[1], img = new Image();
+    img.className = "solid-still"; img.alt = ""; img.src = "../../demos/photo/" + slug + "-solid.webp";
+    host.prepend(img);
+    document.documentElement.classList.add("no-solid");
+    return null;
+  }
+
   window.solid = function solid(host, scene) {
     const canvas = document.createElement("canvas");
     canvas.className = "solid"; canvas.setAttribute("aria-hidden", "true");
     const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
-    if (!gl) return null;
+    if (!gl) return picture(host);
     const make = (v, f, names) => {
       const p = gl.createProgram();
       for (const [type, text] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); }
@@ -106,7 +115,7 @@
     };
     const body = make(VERT, FRAG, ["vp", "m", "eye", "color", "sky", "floor_", "key", "tint", "mat", "band", "glow", "lights"]);
     const shade = make(SHADE_V, SHADE_F, ["vp", "at", "dark"]);
-    if (!body || !shade) return null;
+    if (!body || !shade) return picture(host);
     const store = (list) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(list), gl.STATIC_DRAW); return { b, count: list.length / 6 }; };
     const parts = scene.parts.map((p) => ({ at: [0, 0, 0], turn: [0, 0, 0], size: 1, rough: 0.4, metal: 0, alpha: 1, glow: 0, lights: 0, ...p, mesh: store(p.lathe ? lathe(p.lathe, p.round) : p.box ? box(p.box, p.r) : tube(p.tube, p.r, p.round)) }));
     const flat = store([-1, 0, -1, 0, 1, 0, 1, 0, -1, 0, 1, 0, 1, 0, 1, 0, 1, 0, -1, 0, -1, 0, 1, 0, 1, 0, 1, 0, 1, 0, -1, 0, 1, 0, 1, 0]);
@@ -141,8 +150,10 @@
         gl.drawArrays(gl.TRIANGLES, 0, attach(p.mesh));
       }
     }
+    // A device that cannot keep up gets fewer pixels, and in the end a still picture that changes only when asked.
+    let ease = 1, frames = 0, spent = 0, before = 0;
     const fit = () => {
-      const sharp = Math.min(devicePixelRatio || 1, 1.75), w = Math.round(host.clientWidth * sharp), h = Math.round(host.clientHeight * sharp);
+      const sharp = Math.min(devicePixelRatio || 1, 1.75) * ease, w = Math.round(host.clientWidth * sharp), h = Math.round(host.clientHeight * sharp);
       if (!w || !h) return;
       canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h);
       if (scene.fit) scene.fit(api, host.clientWidth, host.clientHeight);
@@ -163,11 +174,20 @@
       asked = false;
       if (!on || document.hidden) return;
       api.x += (toX - api.x) * 0.06; api.y += (toY - api.y) * 0.06;
-      draw(time); again();
+      draw(time);
+      if (before && time - before < 400) { frames++; spent += time - before; }
+      before = time;
+      if (frames === 30) {
+        const slow = spent / frames > 42;
+        frames = spent = 0;
+        if (slow && ease < 0.5) { api.still = true; for (let i = 0; i < 60; i++) if (scene.frame) scene.frame((time + i * 40) / 1000, api); draw(time + 2400); return; }
+        if (slow) { ease *= 0.62; fit(); }
+      }
+      again();
     };
     const again = () => { if (!asked) { asked = true; requestAnimationFrame(step); } };
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) again(); }).observe(host);
-    document.addEventListener("visibilitychange", again);
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; before = 0; if (on && !api.still) again(); }).observe(host);
+    document.addEventListener("visibilitychange", () => { before = 0; if (!api.still) again(); });
     canvas.addEventListener("webglcontextlost", () => { on = false; canvas.remove(); });
     return api;
   };

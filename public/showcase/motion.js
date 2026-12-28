@@ -5,16 +5,16 @@
   const root = document.documentElement;
   const slug = (location.pathname.match(/showcase\/([a-z]+)/) || [])[1];
   const SITES = {
-    clinic: { air: "dust", tint: "255,255,255", words: "rise", looks: [{}, { air: "", words: "pop", cards: "pop" }, { words: "blur", cards: "calm" }] },
-    shop: { air: "petals", tint: "226,132,130", words: "drop", looks: [{ air: "" , cards: "turn" }, { air: "", words: "pop", cards: "pop" }, { words: "blur", cards: "calm" }] },
-    beauty: { air: "petals", tint: "214,140,146", words: "blur", looks: [{ air: "", cards: "zoom" }, { air: "", words: "pop", cards: "pop" }, { words: "rise", cards: "calm" }] },
-    restaurant: { air: "", tint: "255,176,72", words: "glow", looks: [{ cards: "slide" }, { words: "drop", cards: "pop" }, { words: "blur", cards: "calm" }] },
-    realestate: { air: "lights", tint: "255,206,130", words: "rise", cycle: true, looks: [{ cards: "zoom" }, { air: "", words: "slam", cards: "pop" }, { air: "", words: "rise", cards: "calm" }] },
-    education: { air: "signs", tint: "255,255,255", words: "pop", looks: [{ air: "", words: "glow", cards: "zoom" }, { air: "", words: "slam", cards: "turn" }, { air: "", words: "rise", cards: "calm" }] },
-    hotel: { air: "stars", tint: "255,236,200", words: "blur", looks: [{ air: "", words: "glow", cards: "zoom" }, { air: "", words: "pop", cards: "turn" }, { air: "", words: "drop", cards: "calm", cycle: true }] },
-    fitness: { air: "speed", tint: "255,120,100", words: "slam", looks: [{ air: "", words: "slam", cards: "zoom" }, { air: "", words: "pop", cards: "pop" }, { words: "slam", cards: "slide" }] },
-    law: { air: "dust", tint: "240,206,140", words: "rise", looks: [{ air: "", words: "rise", cards: "calm" }, { air: "", words: "pop", cards: "pop" }, { words: "blur", cards: "slide" }] },
-    interior: { air: "dust", tint: "255,240,210", words: "drop", looks: [{ air: "", words: "drop", cards: "turn" }, { air: "", words: "pop", cards: "pop" }, { air: "", words: "blur", cards: "calm" }] },
+    clinic: { air: "dust", tint: "255,255,255", words: "rise", looks: [{}, { air: "", words: "pop", cards: "pop", open: "slash" }, { words: "blur", cards: "calm", open: "page" }] },
+    shop: { air: "petals", tint: "226,132,130", words: "drop", looks: [{ air: "" , cards: "turn" }, { air: "", words: "pop", cards: "pop", open: "dots" }, { words: "blur", cards: "calm", open: "page" }] },
+    beauty: { air: "petals", tint: "214,140,146", words: "blur", looks: [{ air: "", cards: "zoom" }, { air: "", words: "pop", cards: "pop", open: "dots" }, { words: "rise", cards: "calm", open: "frame" }] },
+    restaurant: { air: "", tint: "255,176,72", words: "glow", looks: [{ cards: "slide" }, { words: "drop", cards: "pop", open: "circle" }, { words: "blur", cards: "calm", open: "page" }] },
+    realestate: { air: "lights", tint: "255,206,130", words: "rise", cycle: true, looks: [{ cards: "zoom" }, { air: "", words: "slam", cards: "pop", open: "slash" }, { air: "", words: "rise", cards: "calm", open: "curtain" }] },
+    education: { air: "signs", tint: "255,255,255", words: "pop", looks: [{ air: "", words: "glow", cards: "zoom" }, { air: "", words: "slam", cards: "turn", open: "towers" }, { air: "", words: "rise", cards: "calm", open: "page" }] },
+    hotel: { air: "stars", tint: "255,236,200", words: "blur", looks: [{ air: "", words: "glow", cards: "zoom" }, { air: "", words: "pop", cards: "turn", open: "dots" }, { air: "", words: "drop", cards: "calm", cycle: true, open: "frame" }] },
+    fitness: { air: "speed", tint: "255,120,100", words: "slam", looks: [{ air: "", words: "slam", cards: "zoom" }, { air: "", words: "pop", cards: "pop", open: "circle" }, { words: "slam", cards: "slide", open: "blinds" }] },
+    law: { air: "dust", tint: "240,206,140", words: "rise", looks: [{ air: "", words: "rise", cards: "calm" }, { air: "", words: "pop", cards: "pop", open: "slash" }, { words: "blur", cards: "slide", open: "curtain" }] },
+    interior: { air: "dust", tint: "255,240,210", words: "drop", looks: [{ air: "", words: "drop", cards: "turn" }, { air: "", words: "pop", cards: "pop", open: "blinds" }, { air: "", words: "blur", cards: "calm", open: "page" }] },
   };
   // A sample with several looks may move differently in each one.
   const site = SITES[slug] && { ...SITES[slug], ...(SITES[slug].looks || [])[lookNow() - 1] };
@@ -370,6 +370,8 @@
 
   /* ---------- the full-screen scene ---------- */
   function story(box) {
+    // Each design of a sample opens the pictures in its own way (the first keeps the one in its page).
+    if (site.open) box.dataset.open = site.open;
     const shots = [...box.querySelectorAll(".mx-shot")], dots = [...box.querySelectorAll(".mx-dots li")];
     const n = shots.length;
     let was = -1;
@@ -381,9 +383,9 @@
       was = p;
       shots.forEach((s, i) => {
         const open = i ? clamp((p - i + 0.45) / 0.55) : 1, eased = open < 0.5 ? 2 * open * open : 1 - Math.pow(-2 * open + 2, 2) / 2;
-        const text = i ? clamp((p - i + 0.12) / 0.2) : 1, leave = i < n - 1 ? 1 - clamp((p - i - 0.5) / 0.16) : 1;
+        const text = i ? clamp((p - i + 0.12) / 0.2) : 1, leave = i < n - 1 ? 1 - clamp((p - i - 0.42) / 0.1) : 1;
         s.style.setProperty("--r", eased.toFixed(4)); s.style.setProperty("--v", open > 0 ? "visible" : "hidden");
-        s.style.setProperty("--g", clamp((p - i + 0.5) / 1.5).toFixed(4)); s.style.setProperty("--t", (text * leave).toFixed(3));
+        s.style.setProperty("--g", clamp((p - i + 0.5) / 1.5).toFixed(4)); s.style.setProperty("--t", text * leave > 0.02 ? 1 : 0);
         if (dots[i]) dots[i].style.setProperty("--f", clamp(p - i + (i ? 0.2 : 0)).toFixed(3));
       });
     });

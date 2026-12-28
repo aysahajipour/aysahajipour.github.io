@@ -58,16 +58,21 @@ export default function DemoBuilder() {
     if (shown.current === step) return;
     shown.current = step;
     window.scrollTo({ top: 0, behavior: "instant" });
+    // Keyboard and screen reader users continue at the title of the new step, not at the top of the page.
+    const title = [...document.querySelectorAll<HTMLElement>(".studio h1")].find(h => h.offsetParent);
+    if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
   }, [step]);
   // The page behind the full-screen preview stays put; Escape closes it like the back button does.
   useEffect(() => {
     if (place !== "view") return;
     document.documentElement.style.overflow = "hidden";
+    const before = document.activeElement as HTMLElement | null;
+    document.querySelector<HTMLElement>(".studio-preview .studio-close")?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeView(); };
     window.addEventListener("keydown", onKey);
-    return () => { document.documentElement.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+    return () => { document.documentElement.style.overflow = ""; window.removeEventListener("keydown", onKey); before?.focus({ preventScroll: true }); };
   }, [place]);
-  const openedHere = useRef(false);
+  const openedHere = useRef(false), preview = useRef<HTMLElement>(null);
   function go(next: Place) {
     if (next === place) return;
     if (next === "view") openedHere.current = true;
@@ -154,12 +159,12 @@ export default function DemoBuilder() {
     </section>}
 
     {step === "edit" && <section className="studio-page studio-edit">
-      <header className="studio-title">
+      <header className="studio-title" inert={full}>
         <h1>سه طراحی برای {sample.name}</h1>
         <p>هر کدام چیدمان و حال‌وهوای خودش را دارد. یکی را بزن تا زنده‌اش را ببینی.</p>
       </header>
 
-      <fieldset className="studio-looks">
+      <fieldset className="studio-looks" inert={full}>
         <legend className="sr-only">سبک طراحی</legend>
         {sample.looks.map((l, i) => <label key={l.name} className={look === i + 1 ? "is-on" : undefined}>
           <input type="radio" name="look" checked={look === i + 1} onChange={() => setLook(i + 1)} />
@@ -169,11 +174,12 @@ export default function DemoBuilder() {
         </label>)}
       </fieldset>
 
-      <label className="studio-field studio-name"><span>اسم کسب‌وکارت را رویش ببین</span>
-        <input value={name} maxLength={30} placeholder={`مثلاً ${businesses[business].name}`} autoComplete="organization" enterKeyHint="done" onChange={e => setName(e.target.value)} />
+      <label className="studio-field studio-name" inert={full}><span>اسم کسب‌وکارت را رویش ببین</span>
+        <input value={name} maxLength={30} placeholder={`مثلاً ${businesses[business].name}`} autoComplete="organization" enterKeyHint="done" onChange={e => setName(e.target.value)}
+          onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.blur(); if (small) preview.current?.scrollIntoView({ block: "start", behavior: "smooth" }); } }} />
       </label>
 
-      <section className={full ? "studio-preview is-full" : "studio-preview"} aria-label="پیش‌نمایش سایت">
+      <section ref={preview} className={full ? "studio-preview is-full" : "studio-preview"} role={full ? "dialog" : undefined} aria-modal={full || undefined} aria-label="پیش‌نمایش سایت">
         <div className="studio-toolbar">
           <strong>سبک {digits[look - 1]}، {chosen.name}</strong>
           <div className="studio-tools studio-devices">
@@ -182,16 +188,20 @@ export default function DemoBuilder() {
           </div>
           <div className="studio-tools">
             {full
-              ? <button type="button" onClick={closeView}><X size={17} aria-hidden="true" />بستن</button>
+              ? <button type="button" className="studio-close" onClick={closeView}><X size={17} aria-hidden="true" />بستن</button>
               : <button type="button" onClick={() => go("view")}><Maximize2 size={16} aria-hidden="true" />تمام‌صفحه</button>}
           </div>
         </div>
-        <LivePreview slug={sample.slug} look={look} brand={name.trim()} title={`نمونه‌ی ${sample.name}، سبک ${chosen.name}`} phone={phone} full={full} />
+        <LivePreview slug={sample.slug} look={look} brand={name.trim()} title={`نمونه‌ی ${sample.name}، سبک ${chosen.name}`} phone={phone} full={full} onEscape={() => { if (full) closeView(); }} />
+        {full && <div className="full-bar">
+          <div role="group" aria-label="سبک طراحی">{sample.looks.map((l, i) => <button key={l.name} type="button" aria-pressed={look === i + 1} aria-label={`سبک ${digits[i]}، ${l.name}`} onClick={() => setLook(i + 1)}>{digits[i]}</button>)}</div>
+          <button type="button" className="studio-main" onClick={() => go("order")}>همین را می‌خواهم <ArrowLeft size={18} aria-hidden="true" /></button>
+        </div>}
         {/* On a phone the frame would swallow the page's own scrolling, so a tap opens it on the whole screen. */}
         {small && !full && <button type="button" className="live-open" onClick={() => go("view")}><span><Maximize2 size={18} aria-hidden="true" />بازش کن و بگرد</span></button>}
       </section>
 
-      <div className="studio-next">
+      <div className="studio-next" inert={full}>
         <button type="button" className="studio-main" onClick={() => go("order")}>همین را می‌خواهم <ArrowLeft size={18} aria-hidden="true" /></button>
         <a href={demoSite(business, look)} target="_blank" className="studio-alt">سایت کامل <ExternalLink size={16} aria-hidden="true" /></a>
         <button type="button" className="studio-alt studio-copy" onClick={copyLink}>{copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}{copied ? "کپی شد" : "کپی لینک"}</button>

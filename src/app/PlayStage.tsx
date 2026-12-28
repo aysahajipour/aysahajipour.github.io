@@ -39,6 +39,17 @@ function fetchPic(src: string) {
   });
 }
 
+/** One design: as a phone shows it on phones, wide elsewhere. */
+function LookPic({ slug, look }: { slug: string; look: number }) {
+  const phone = lookShot(slug, look, true), wide = lookShot(slug, look), narrow = "(max-width:639px)";
+  return <picture className="pic">
+    <source media={narrow} srcSet={light(phone)} type="image/avif" width={390} height={700}/><source media={narrow} srcSet={phone} width={390} height={700}/>
+    <source srcSet={light(wide)} type="image/avif"/>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={wide} alt="" width={800} height={480} loading="lazy" decoding="async"/>
+  </picture>;
+}
+
 /**
  * The first look at a sample site: flick through what the business offers, choose, and watch what happens next.
  * A click on the picture opens the real sample site; "I want this one" plays what a customer would see.
@@ -367,25 +378,25 @@ export default function PlayStage({ only }: { only?: string }) {
         </span>
         <span className="ps-kind-name"><b>{d.tab}</b><small>{d.does}</small></span></button>)}
     </div>
+    {/* The finished sites come first: three real designs, each one tap away. The stage below is only a taste. */}
+    <section className="ps-site" aria-labelledby="ps-site-title">
+      <div className="ps-site-words">
+        <h3 id="ps-site-title">سایت {demo.tab}، در سه طراحی</h3>
+        <p>هر کدام چیدمان و حال‌وهوای خودش را دارد. یکی را بزن و مثل یک مشتری در آن بگرد.</p>
+        <a href={demoSite(demo.slug)} className="ps-open">باز کردن سایت کامل <ArrowUpLeft size={20} aria-hidden="true"/></a>
+        {locked && <p className="ps-lock"><Lock size={15} aria-hidden="true"/> با یک ثبت‌نام رایگان باز می‌شود</p>}
+      </div>
+      <ul className="ps-looks">{demoBySlug(demo.slug)?.looks.map((l, i) => <li key={`${demo.slug}-${i}`}><a href={demoSite(demo.slug, i + 1)}>
+        <LookPic slug={demo.slug} look={i + 1}/>
+        <span><b>سبک {num(i + 1, "fa")}</b>{l.name}</span>
+      </a></li>)}</ul>
+    </section>
     <div className="ps-way">
       <p><b>نوع {num(playDemos.indexOf(demo) + 1, "fa")} از {num(playDemos.length, "fa")}: سایت {demo.tab}</b><span>این یک نمایش کوتاه است، نه خود سایت</span></p>
       <button type="button" onClick={() => setSlug(playDemos[(playDemos.indexOf(demo) + 1) % playDemos.length].slug)}>نوع بعدی <ChevronLeft size={17} aria-hidden="true"/></button>
       <a href={demoSite(demo.slug)}>باز کردن سایت کامل <ArrowUpLeft size={16} aria-hidden="true"/></a>
     </div>
     <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name} quiet={tour} site={demoSite(demo.slug)} locked={locked} onEnter={() => { if (!ask()) { setOpening(true); location.assign(demoSite(demo.slug)); } }}/></div>
-    {/* The stage is only a taste. This card shows the finished site itself, as a page in a browser, with the way in. */}
-    <section className="ps-site" aria-labelledby="ps-site-title">
-      <div className="ps-site-words">
-        <h3 id="ps-site-title">سایت {demo.tab}، در سه طراحی</h3>
-        <p>آنچه بالا دیدی فقط یک نمایش بود. سایت اصلی این‌جاست، با سه چیدمان و حال‌وهوای متفاوت. هر کدام را بزن و مثل یک مشتری در آن بگرد.</p>
-        <a href={demoSite(demo.slug)} className="ps-open">باز کردن سایت کامل <ArrowUpLeft size={20} aria-hidden="true"/></a>
-        {locked && <p className="ps-lock"><Lock size={15} aria-hidden="true"/> با یک ثبت‌نام رایگان باز می‌شود</p>}
-      </div>
-      <ul className="ps-looks">{demoBySlug(demo.slug)?.looks.map((l, i) => <li key={`${demo.slug}-${i}`}><a href={demoSite(demo.slug, i + 1)}>
-        <Pic src={lookShot(demo.slug, i + 1)} alt="" width={800} height={480} loading="lazy" decoding="async"/>
-        <span><b>سبک {num(i + 1, "fa")}</b>{l.name}</span>
-      </a></li>)}</ul>
-    </section>
     <div className="ps-foot">
       <label className="ps-name"><span>می‌خواهی با اسم خودت ببینی؟ بنویس تا روی تابلو برود</span>
         <input value={brand} onChange={e => setBrand(e.target.value)} maxLength={24} placeholder={`مثلاً ${demo.brand}`} autoComplete="organization" enterKeyHint="done" onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}/>

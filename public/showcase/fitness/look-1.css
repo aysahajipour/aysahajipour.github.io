@@ -20,3 +20,4 @@ body { background: #1d0d16; }
 .mx-story { --mx-ground: #1d0d16 !important; --mx-tone: #ff5a3c !important; }
 :root { --mark: #c9371f; } .quiz__box { background: #1d0d16; } .calc__result { background: #4a1420; color: #fff3ee; } .section--coral .section-lead { color: #1d0d16; }
 @media (max-width: 760px) { .hero__copy { min-height: 830px; } }
+.site-footer__links .site-footer__cta { background: #fff; color: #16181d; }

@@ -48,7 +48,7 @@ function fail(error: ApiError): void {
   if (/email rate limit/i.test(error.message)) throw new PanelError(authCodeText.over_email_send_rate_limit);
   if (/reauthenticat/i.test(error.message)) throw new PanelError(authCodeText.reauthentication_needed);
   if (/rate limit/i.test(error.message)) throw new PanelError("تعداد درخواست‌ها زیاد بود؛ چند دقیقهٔ دیگر دوباره امتحان کن.");
-  if (/password.*(at least|characters|length)/i.test(error.message)) throw new PanelError("رمز عبور باید دست‌کم ۸ نویسه باشد.");
+  if (/password.*(at least|characters|length)/i.test(error.message)) throw new PanelError("رمز عبور باید دست‌کم ۸ حرف باشد.");
   if (/fetch|network/i.test(error.message)) throw new PanelError("اتصال به سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.");
   console.warn("[panel]", error.message);
   throw new PanelError("خطایی پیش آمد. دوباره تلاش کن و اگر تکرار شد از واتساپ خبر بده.");

@@ -96,7 +96,7 @@ select option, select optgroup { background: #fff; color: #111; }
 .doctor-photo { position: relative; overflow: hidden; }
 .doctor-photo > :is(svg, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .doctor-days { display: flex; gap: 5px; }
-.doctor-days li { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: .8rem; font-weight: 700; color: color-mix(in srgb, currentColor 40%, transparent); }
+.doctor-days li { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: .8rem; font-weight: 700; color: color-mix(in srgb, currentColor 62%, transparent); }
 .doctor-days .is-on { background: var(--day-on, var(--brand)); color: var(--day-ink, var(--on-brand)); }
 .doctor-foot { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
 .doctor-next { display: grid; line-height: 1.6; }
@@ -110,6 +110,7 @@ select option, select optgroup { background: #fff; color: #111; }
 .dial circle { fill: none; stroke: #ffffff30; stroke-width: 6; }
 .dial .dial-run { stroke: var(--mx-tone); stroke-linecap: round; stroke-dasharray: var(--p, 0) 1; }
 .dial b { font-size: clamp(2.6rem, 6.4vw, 6rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+@media (max-width: 799px) { .mx-on .dial { top: 84px; } }
 .dial small { font-size: clamp(.85rem, 1.3vw, 1.2rem); }
 
 /* ---------- Booking ---------- */

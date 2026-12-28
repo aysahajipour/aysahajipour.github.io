@@ -22,3 +22,4 @@ body { background: #063527; }
 .mx-story { --mx-ground: #04281f !important; --mx-tone: #ffb08f !important; }
 .seg :checked + span { color: #04281f !important; } .chip[aria-pressed="true"] { background: #ffe38a; color: #04281f; } .level-chip { background: #0f5f4b; color: #ffe38a; border: 0; } .slot .first { background: #ffe38a; color: #04281f; } .slot .t { color: #d3efe3; }
 .quiz-step { color: #ffe38a; }
+.full-badge { color: #06352b; }

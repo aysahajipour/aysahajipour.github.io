@@ -16,3 +16,4 @@ body { background: #f4f5f7; }
 .plan { padding: 26px 0; border-top: 4px solid #1c1f26; } .plan__name { font: 400 clamp(2.4rem, 4vw, 3.6rem)/1.2 var(--font-display); } .plan__ribbon { position: absolute; top: 34px; inset-inline-end: 0; padding: 3px 14px; background: #2747ff; color: #fff; font-size: .88rem; } .plans { display: grid; gap: 30px; } @media (min-width: 960px) { .plans { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
 .mx-story { --mx-ground: #1c1f26 !important; --mx-tone: #aebcff !important; }
 .section--coral .section-lead { color: #fff; } .calc__label { color: #aebcff; }
+.site-footer__links .site-footer__cta { background: #fff; color: #16181d; }

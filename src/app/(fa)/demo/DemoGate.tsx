@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Check, LogIn, UserPlus } from "lucide-react";
 import { getBackend } from "@/lib/panel/backend";
 import { demoGateEnabled, demoSignupHref, hasDemoSession } from "@/lib/demoAccess";
@@ -21,6 +21,8 @@ type State = "checking" | "open" | "locked";
 export default function DemoGate({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(demoGateEnabled ? "checking" : "open");
 
+  // A visitor with a session here sees the builder at once; the check below only takes it away if the account is gone.
+  useLayoutEffect(() => { if (demoGateEnabled && hasDemoSession()) setState("open"); }, []);
   useEffect(() => {
     if (!demoGateEnabled) return;
     let off = () => {};

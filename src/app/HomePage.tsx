@@ -58,7 +58,7 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
       hasOfferCatalog: { "@type": "OfferCatalog", name: t.meta.servicesCatalog, itemListElement: t.schemaServices.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.description, provider: { "@id": person } } })) } },
     { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.shortName, alternateName: [site.name, site.nameEn], url: `${site.url}/`, inLanguage: ["fa-IR", "en", "fr", "ar"], publisher: { "@id": person }, about: { "@id": person } },
     { "@type": "ProfilePage", "@id": `${home}#profile`, url: home, name: `${t.meta.name} | ${t.meta.titleSuffix}`, inLanguage, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: { "@id": person } },
-    ...(lang === "fa" ? [{ "@type": "ItemList", "@id": `${home}#sample-sites`, name: "نمونه‌سایت‌های آماده برای هر کسب‌وکار", numberOfItems: businessPages.length, itemListElement: businessPages.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.title, url: `${site.url}/website/${b.slug}/` })) }] : []),
+    ...(lang === "fa" ? [{ "@type": "ItemList", "@id": `${home}#sample-sites`, name: "نمونه‌سایت‌های آماده برای هر کسب‌وکار، هر کدام در سه طراحی", numberOfItems: businessPages.length, itemListElement: businessPages.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.title, url: `${site.url}/website/${b.slug}/` })) }] : []),
     { "@type": "FAQPage", "@id": `${home}#faq`, inLanguage, mainEntity: t.faq.items.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ] };
   const n = t.nav;

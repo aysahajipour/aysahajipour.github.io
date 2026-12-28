@@ -605,7 +605,6 @@
   /* یک جمله: the visitor finishes one sentence and gets the lawyer, the time and the cost. */
   function sentence() {
     const box = $("#say"), pick = { s: SERVICES[0].id, c: 0, m: "online" };
-    const TOON = { family: "family", property: "property", commercial: "contract", criminal: "act", company: "company", immigration: "win" };
     const select = (label, options, now, on) => {
       const wrap = el("span", "blank"), s = el("select"); s.setAttribute("aria-label", label);
       options.forEach(([v, t]) => s.add(new Option(t, v, false, String(v) === String(now))));
@@ -620,8 +619,7 @@
     function draw() {
       const s = SERVICES.find((x) => x.id === pick.s), c = CASES.find((x) => x.id === s.group), l = LAWYERS[c.lawyer], k = COMPLEX[pick.c];
       const w = s.steps.reduce((a, x) => [a[0] + x.w[0] * k.time, a[1] + x.w[1] * k.time], [0, 0]);
-      out.innerHTML = `<img src="../../toons/play/law/${TOON[s.group]}.webp" width="400" height="300" alt="">
-        <dl><div><dt>وکیل تو</dt><dd>${l.name}</dd></div><div><dt>زمان معمول</dt><dd>${durText(w)}</dd></div><div><dt>حق‌الوکاله</dt><dd>${n(roundFee(s.fee[0] * k.fee))} تا ${n(roundFee(s.fee[1] * k.fee))} میلیون تومان</dd></div></dl>`;
+      out.innerHTML = `<dl><div><dt>وکیل تو</dt><dd>${l.name}</dd></div><div><dt>زمان معمول</dt><dd>${durText(w)}</dd></div><div><dt>حق‌الوکاله</dt><dd>${n(roundFee(s.fee[0] * k.fee))} تا ${n(roundFee(s.fee[1] * k.fee))} میلیون تومان</dd></div></dl>`;
       const go = el("a", "btn btn-gold btn-lg", "با همین جمله وقت بگیر"); go.href = "#consult";
       go.addEventListener("click", () => { preselectCase(s.group); const m = $(`input[name="mode"][value="${pick.m}"]`); if (m) { m.checked = true; m.dispatchEvent(new Event("change", { bubbles: true })); } });
       out.append(go);

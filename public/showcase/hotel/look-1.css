@@ -22,3 +22,4 @@ body { background: #0d1030; }
 .around-grid { display: grid; gap: 40px; align-items: center; } .around-list { margin-top: 26px; } .around-list li { grid-template-columns: 52px 1fr; padding: 16px 0; border-top: 1px solid var(--line); } .pin-no { grid-row: 1 / 3; color: #ffb765; font: 500 2.6rem/1 var(--font-display); } .around-name { font-size: 1.15rem; font-weight: 700; } .around-note, .around-dist { color: var(--ink-soft); }
 @media (min-width: 960px) { .around-grid { grid-template-columns: 1fr 1fr; gap: 70px; } }
 .mx-story { --mx-ground: #0a0c26 !important; --mx-tone: #ffcb8b !important; }
+.date-value, .stepper-value { color: var(--ink); } .link-btn { color: #ffcb8b; }

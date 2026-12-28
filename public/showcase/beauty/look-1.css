@@ -49,3 +49,12 @@
 .mx-story { --mx-ground: #230a15 !important; --mx-tone: #ff9ba2 !important; }
 .receipt, .slip, .summary { background: #3b1424 !important; }
 .book, .gift { background: #230a15 !important; }
+/* This look swaps the dark and light tones, so the parts that were built on fixed ones are set here. */
+.gift, .gift .section-title, .gift .field > label { color: #ffe9e4; }
+.gift .field input, .gift .field textarea { color: #3b0d1d; }
+.gift .chip input:checked + span, .btn-gold { background: #f1bd8c; border-color: #f1bd8c; color: #3b0d1d; }
+.btn-gold:hover { background: #ffd3a8; color: #3b0d1d; }
+.gift .chip:hover span, .theme-opt:hover, .theme-opt:has(input:checked) { border-color: #f1bd8c; }
+.receipt-inner { background: #3b1424; }
+.staff-opt:has(input:checked) { background: #5c2338; }
+.footer-title { color: #ff9ba2; }

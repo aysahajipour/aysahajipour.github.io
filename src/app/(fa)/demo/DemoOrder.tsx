@@ -7,6 +7,7 @@ import { Check, CheckCircle2, LayoutDashboard, Mail, MessageCircle, Pencil, Send
 import { getBackend } from "@/lib/panel/backend";
 import { PanelError, type Profile } from "@/lib/panel/types";
 import { site } from "@/lib/site";
+import Pic from "../../Pic";
 import { demoBySlug, demos, lookShot } from "@/lib/demos";
 import { businesses, type Business } from "./demoContent";
 import "./demo-order.css";
@@ -138,7 +139,8 @@ export default function DemoOrder({ business, look, name, settings, onEdit, onAn
 
       <div className="order-grid">
         <aside className="order-summary" aria-label={t.yourDesign}>
-          <div className="order-swatch" style={{ backgroundImage: `linear-gradient(transparent 30%, #0d0e1aeb 78%), url("${lookShot(business, look)}")` }}>
+          <div className="order-swatch">
+            <Pic src={lookShot(business, look)} alt="" width={800} height={480} />
             <span>{content.label}</span>
             <strong>{name || content.name}</strong>
             <small>سبک {style}</small>

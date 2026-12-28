@@ -3,7 +3,7 @@
 body { background: #fff; }
 h2 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.6rem); font-weight: 400; line-height: 1.22; }
 .btn { border-radius: 14px; } .btn-primary { background: #1746d1; color: #fff; box-shadow: none; } .btn-primary:hover { background: #101a3c; box-shadow: none; } .btn-quiet { border-color: #101a3c; color: #101a3c; } .btn-quiet:hover { background: #101a3c; color: #fff; }
-.site-header { background: #fff; } .brand { color: #1746d1; } .brand-name { font: 400 1.8rem/1.2 var(--font-display); } .nav-cta { background: #ffd22e !important; color: #101a3c !important; }
+.site-header { background: #fff; } .brand, .brand-name { color: #1746d1; } .brand-name { font: 400 1.8rem/1.2 var(--font-display); } .nav-cta { background: #ffd22e !important; color: #101a3c !important; }
 .hero { background: #ffd22e; color: #101a3c; }
 .hero-grid { display: grid; gap: 22px; padding-block: 26px; } .hero h1 { font-size: clamp(3rem, 1rem + 6.4vw, 8rem); font-weight: 400; line-height: 1.14; } .hero-lead { max-width: 32em; margin-top: 14px; font-size: 1.08rem; font-weight: 500; }
 .citymap { position: relative; height: 620px; overflow: hidden; border-radius: 40px; background: #cfe6ff; } .citymap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
