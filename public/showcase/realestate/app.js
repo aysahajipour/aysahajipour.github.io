@@ -936,3 +936,110 @@ updatePriceOut();
 render();
 setHero(0);
 calculate();
+
+/* ---------- look 1: a tower at dusk, one lift button per floor ---------- */
+
+function tower() {
+  const box = $("#tower"), lift = $("#lift"), FLOORS = 9;
+  const views = ["حیاط و باغچه", "کوچه‌ی چنارها", "بالای درخت‌ها", "پارک روبه‌رو", "بام‌های محله", "برج میلاد", "شهر تا میدان آزادی", "شهر و کوه", "سیصد و شصت درجه"];
+  let now = 6, since = 0;
+  const floors = [], parts = [];
+  for (let i = 0; i < FLOORS; i++) {
+    const top = i === FLOORS - 1, w = top ? 1.7 : 2.3, d = top ? 1.2 : 1.6, group = { at: [0, 0.75 + i * 0.52, 0], turn: [0, 0, 0], y: 0.75 + i * 0.52, out: 0 };
+    floors.push(group);
+    group.body = { in: group, box: [w, 0.44, d], r: 0.02, color: "#31465a", rough: 0.35, lights: 0.7 + i * 0.02, tint: "#ffc36b" };
+    parts.push(group.body, { in: group, box: [w + 0.22, 0.07, d + 0.26], r: 0.02, at: [0, 0.25, 0], color: "#d9cdbb", rough: 0.7 });
+    if (!top) parts.push({ in: group, box: [0.9, 0.16, 0.05], r: 0.01, at: [i % 2 ? 0.55 : -0.55, -0.1, d / 2 + 0.13], color: "#9fc3cf", rough: 0.1, alpha: 0.5 });
+  }
+  parts.push({ box: [3.4, 0.5, 2.6], r: 0.03, at: [0, 0.2, 0], color: "#b9a88f", rough: 0.9 });
+  [[-3.2, 1.6, -2.4, 1.5], [-4.9, 1, 0.2, 1.5], [-1.2, 1.3, -4.6, 2], [-6.4, 1.9, -3.4, 1.8], [-8.4, 1.2, -1.6, 2.1], [2.6, 0.7, -3.6, 1.6]].forEach(([x, h, z, w], i) =>
+    parts.push({ box: [w, h * 2, w], r: 0.02, at: [x, h, z], color: "#22374a", rough: 0.8, lights: 0.22 + i * 0.02, tint: "#ffb869" }));
+  const { smooth } = window.solid;
+  [[1.9, 1.7], [-2.1, 1.5], [-1.5, 2], [2.5, 0.4], [-2.6, 0.2], [0.9, 2.1]].forEach(([x, z], i) => parts.push({ lathe: smooth([[0, 0.05], [0.16, 0.2], [0.27, 0.5], [0.2, 0.85], [0, 1.1]]), at: [x, 0, z], size: 0.8 + (i % 3) * 0.22, color: "#2f6152", rough: 1 }));
+  parts.push({ box: [40, 0.1, 40], r: 0.01, at: [0, -0.1, 0], color: "#182c3b", rough: 1 });
+
+  const stage = window.solid(box, {
+    parts, eye: [5, 3.6, 8.4], look: [0, 2.6, 0], sky: "#7f8fb4", floor: "#d98a5a", key: "#ffd9b0", shadows: [],
+    fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.35 : 1.62; s.shift = wide ? [-0.34, -0.06] : [0, -0.3]; },
+    frame(t, s) {
+      since = since || t;
+      const rise = s.still ? 9 : t - since;
+      floors.forEach((g, i) => {
+        const on = i === now, p = Math.min(1, Math.max(0, rise * 1.5 - i * 0.16)), e = 1 - Math.pow(1 - p, 3);
+        g.out += ((on ? 1 : 0) - g.out) * (s.still ? 1 : 0.09);
+        g.at = [g.out * 0.7, g.y + (1 - e) * 5, g.out * 0.5];
+        g.size = e || 0.001;
+        g.body.glow = g.out * 0.7; g.body.color = on ? "#c98a3a" : "#31465a";
+      });
+      const a = 0.55 + s.x * 0.5 + (s.spin || 0) * 0.5 + Math.sin(t * 0.12) * 0.25;
+      s.eye = [Math.sin(a) * 9.6, 3.4 - s.y * 1.6, Math.cos(a) * 9.6];
+    },
+  });
+
+  const buttons = document.createElement("div"), card = document.createElement("div");
+  buttons.className = "lift-buttons"; buttons.setAttribute("role", "group"); buttons.setAttribute("aria-label", "انتخاب طبقه");
+  card.className = "lift-card"; card.setAttribute("aria-live", "polite");
+  const show = (i) => {
+    now = i;
+    const area = i === FLOORS - 1 ? 310 : 185, meter = 118 + i * 9;
+    card.innerHTML = `<p class="lift-floor">${i === FLOORS - 1 ? "پنت‌هاوس" : "طبقه‌ی " + nf0.format(i + 1)}</p><p>${nf0.format(area)} متر، ${nf0.format(i === FLOORS - 1 ? 4 : 3)} خواب، رو به ${views[i]}</p><p class="lift-price num">${nf0.format(Math.round(area * meter / 1000))} میلیارد تومان</p>`;
+    $$("button", buttons).forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.floor) === i)));
+    if (stage && stage.still) stage.draw();
+  };
+  for (let i = FLOORS - 1; i >= 0; i--) {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.floor = i; b.className = "num"; b.textContent = nf0.format(i + 1);
+    b.addEventListener("click", () => { clearInterval(tour); show(i); });
+    buttons.append(b);
+  }
+  lift.append(card, buttons);
+  const tour = stage && !stage.still ? setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2) show((now + 1) % FLOORS); }, 3600) : 0;
+  show(6);
+}
+
+/* ---------- look 2: the city as a map with a price on every neighbourhood ---------- */
+
+function cityMap() {
+  const box = $("#citymap");
+  const PLACES = { "نوشهر": [27, 13], "لواسان": [84, 38], "نیاوران": [62, 47], "زعفرانیه": [36, 50], "الهیه": [47, 65], "پاسداران": [74, 67], "ونک": [30, 82] };
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let blocks = "";
+  for (let y = 0; y < 13; y++) for (let x = 0; x < 20; x++) {
+    const w = 26 + rnd() * 12, h = 20 + rnd() * 10, kind = rnd();
+    blocks += `<rect x="${x * 44 + rnd() * 4}" y="${y * 36 + rnd() * 4}" width="${w}" height="${h}" rx="5" class="${kind > 0.93 ? "park" : kind > 0.8 ? "tint" : "house"}"/>`;
+  }
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const roads = ["M-20 610C160 560 240 470 420 480S700 420 840 330", "M250 760C290 620 330 560 330 460S270 330 300 290", "M620 760C600 640 640 560 560 460S520 330 560 280"];
+  box.innerHTML = `<svg viewBox="0 0 800 740" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="800" height="740" class="land"/>
+    <g transform="rotate(-9 400 500) translate(-40 270)">${blocks}</g>
+    ${roads.map((d) => `<path d="${d}" class="road"/><path d="${d}" class="lane"/>`).join("")}
+    <path d="M-10 0H810V96C700 128 620 74 500 108S300 150 180 112 60 132 -10 108Z" class="sea"/>
+    <path d="M60 60q14-10 28 0t28 0M420 42q14-10 28 0t28 0M650 66q14-10 28 0t28 0" class="wave"/>
+    <path d="M-10 300L70 196 120 236 214 150 300 246 372 172 470 262 566 158 640 232 716 180 810 280V318C640 286 500 330 360 304S120 300 -10 326Z" class="hill"/>
+    <path d="M214 150L184 178 206 188 222 176 240 190 246 184ZM566 158L540 184 562 194 580 180 596 190 598 186ZM372 172L350 194 372 200 392 196Z" class="snow"/>
+    ${still ? "" : roads.map((d, i) => `<circle r="6" class="car"><animateMotion dur="${15 + i * 5}s" repeatCount="indefinite" path="${d}"/></circle>`).join("")}
+  </svg><div class="pin-card" id="pin-card" aria-live="polite"></div>`;
+  const card = $("#pin-card"), pins = [];
+  const pick = (hood) => {
+    const l = LISTINGS.find((x) => x.hood === hood && x.deal === "buy") || LISTINGS.find((x) => x.hood === hood);
+    pins.forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.hood === hood)));
+    card.innerHTML = `<div class="pin-photo">${photoHtml(l, altFor(l), true)}</div><div><p>${esc(TYPE_LABEL[l.type])} در ${esc(hood)}، ${nf0.format(l.area)} متر</p><strong>${esc(l.title)}</strong><button type="button" class="btn btn-primary">دیدن ملک</button></div>`;
+    $("button", card).addEventListener("click", (e) => openDetail(l.id, e.currentTarget));
+  };
+  Object.keys(PLACES).forEach((hood, i) => {
+    const all = LISTINGS.filter((l) => l.hood === hood);
+    if (!all.length) return;
+    const buy = all.filter((l) => l.deal === "buy").map((l) => l.price), b = document.createElement("button");
+    b.type = "button"; b.className = "pin"; b.dataset.hood = hood;
+    b.style.cssText = `left:${PLACES[hood][0]}%;top:${PLACES[hood][1]}%;--d:${i * 0.09}s`;
+    b.innerHTML = `<b>${esc(hood)}</b><span class="num">${buy.length ? "از " + nf1.format(Math.min(...buy)) + " میلیارد" : "رهن و اجاره"}</span>`;
+    b.addEventListener("click", () => pick(hood));
+    pins.push(b); box.append(b);
+  });
+  pick("نیاوران");
+}
+
+if (document.documentElement.dataset.look === "1") tower();
+if (document.documentElement.dataset.look === "2") cityMap();

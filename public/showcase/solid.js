@@ -2,8 +2,8 @@
    solid(box, { parts, eye, look, ... }) draws into a canvas inside `box`. No dependencies, no model files. */
 (function () {
   "use strict";
-  const VERT = "attribute vec3 p,n;uniform mat4 vp,m;varying vec3 N,W,L;void main(){vec4 w=m*vec4(p,1.);W=w.xyz;L=p;N=mat3(m[0].xyz,m[1].xyz,m[2].xyz)*n;gl_Position=vp*w;}";
-  const FRAG = "precision highp float;varying vec3 N,W,L;uniform vec3 eye,color,sky,floor_,key,tint;uniform vec4 mat;uniform vec3 band;uniform float glow,lights;" +
+  const VERT = "attribute vec3 p,n;uniform mat4 vp,m;varying vec3 N,W,L,O;void main(){O=n;vec4 w=m*vec4(p,1.);W=w.xyz;L=p;N=mat3(m[0].xyz,m[1].xyz,m[2].xyz)*n;gl_Position=vp*w;}";
+  const FRAG = "precision highp float;varying vec3 N,W,L,O;uniform vec3 eye,color,sky,floor_,key,tint;uniform vec4 mat;uniform vec3 band;uniform float glow,lights;" +
     // A studio: soft gradient, one tall softbox on each side and one above.
     "float pane(float a,float b,float w){return smoothstep(-w,w,a)*smoothstep(-w,w,b);}" +
     "vec3 studio(vec3 r,float rough){float w=.05+rough*.55;vec3 c=mix(floor_,sky,smoothstep(-.35-rough,.5+rough,r.y));" +
@@ -15,7 +15,7 @@
     "vec3 amb=mix(floor_,sky,n.y*.5+.5)*.62;vec3 diff=base*(amb+key*lam);vec3 spec=studio(r,rough);" +
     "vec3 c=mix(diff+spec*(.045+f*.8)*(1.-rough*.6),spec*mix(base,vec3(1.),f*.7),metal);" +
     // Windows: a grid of lit panes on the sides of a box.
-    "if(lights>0.){vec2 g=abs(n.y)<.5?vec2((abs(n.x)>.5?W.z:W.x)*7.,L.y*7.):vec2(-9.);vec2 k=floor(g),q=fract(g);if(g.x>-8.9){float on=step(.42,fract(sin(dot(k,vec2(12.9,78.2)))*43758.5));float pane_=step(.18,q.x)*step(q.x,.82)*step(.22,q.y)*step(q.y,.8);c=mix(c,mix(vec3(.16,.2,.28)+spec*.35,tint*1.25,on*lights),pane_);}}" +
+    "if(lights>0.){vec2 g=abs(O.y)<.5?vec2((abs(O.x)>.5?L.z:L.x)*5.+40.,L.y*3.4+.5):vec2(-9.);vec2 k=floor(g),q=fract(g);if(g.x>-8.9){float on=step(.42,fract(sin(dot(k+floor(lights*50.),vec2(12.9,78.2)))*43758.5));float pane_=step(.18,q.x)*step(q.x,.82)*step(.22,q.y)*step(q.y,.8);c=mix(c,mix(vec3(.16,.2,.28)+spec*.35,tint*1.25,on*lights),pane_);}}" +
     "c+=base*glow;float a=mat.z;gl_FragColor=vec4(c*a+spec*(1.-a)*(.12+f),clamp(a+(1.-a)*(.1+f*.9),0.,1.));}";
   const SHADE_V = "attribute vec3 p;uniform mat4 vp;uniform vec4 at;varying vec2 q;void main(){q=p.xz;gl_Position=vp*vec4(p.x*at.w+at.x,at.y,p.z*at.w+at.z,1.);}";
   const SHADE_F = "precision mediump float;varying vec2 q;uniform float dark;void main(){float d=length(q);gl_FragColor=vec4(0.,0.,0.,dark*pow(max(0.,1.-d),1.7));}";

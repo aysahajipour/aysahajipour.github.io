@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-looks="برج شب|نقشه‌ی شهر|آلبوم" data-look="1">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
@@ -20,11 +20,14 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/noto-naskh-arabic-arabic-600.woff2" crossorigin>
-  <link rel="preload" as="image" href="../../demos/photo/realestate-hero.webp" imagesrcset="../../demos/photo/realestate-hero-800.webp 800w, ../../demos/photo/realestate-hero-1100.webp 1100w, ../../demos/photo/realestate-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 57vw" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/noto-naskh-arabic.css">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../fonts/lalezar.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="look-1.css" data-look-sheet="1">
+  <link rel="stylesheet" href="look-2.css" data-look-sheet="2" media="not all">
+  <link rel="stylesheet" href="look-3.css" data-look-sheet="3" media="not all">
 </head>
 <body>
   <a class="skip" href="#listings">پرش به فهرست ملک‌ها</a>
@@ -59,26 +62,17 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">خانه‌ای که از آن، <span class="keep">شهر را قشنگ می‌بینی</span></h1>
-          <p class="hero-lead">
-            از سال ۱۳۸۴ ملک‌های شمال تهران و ساحل خزر را با سند و پروانه‌ی بررسی‌شده،
-            قیمت شفاف و بازدید همراه با مشاور معرفی می‌کنیم. ملک‌ها را در ساعت‌های مختلف روز ببینید؛
-            خانه‌ی خوب در هر نوری خوب است.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#listings">مشاهده فهرست ملک‌ها</a>
-            <a class="btn btn-quiet" href="#calc">قسط ماهانه‌ام چقدر می‌شود؟</a>
+        <div class="tower only-1" id="tower" aria-hidden="true"></div>
+        <div class="hero-grid wrap">
+          <div class="hero-copy">
+            <h1 id="hero-title">خانه‌ای که از آن، <span class="keep">شهر را قشنگ می‌بینی</span></h1>
+            <p class="hero-lead">از سال ۱۳۸۴ ملک‌های شمال تهران و ساحل خزر را با سند و پروانه‌ی بررسی‌شده، قیمت شفاف و بازدید همراه با مشاور معرفی می‌کنیم.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="#listings">مشاهده فهرست ملک‌ها</a><a class="btn btn-quiet" href="#calc">قسط ماهانه‌ام چقدر می‌شود؟</a></div>
           </div>
-          <dl class="hero-stats">
-            <div><dt>سال تجربه</dt><dd class="num">+۲۰</dd></div>
-            <div><dt>معامله‌ی موفق</dt><dd class="num">۱٬۸۴۰</dd></div>
-            <div><dt>رضایت مشتری</dt><dd class="num">۹۶٪</dd></div>
-          </dl>
+          <div class="lift only-1" id="lift"></div>
+          <div class="citymap only-2" id="citymap"></div>
         </div>
-
-        <figure class="hero-view" id="hero-view">
+        <figure class="hero-view only-3" id="hero-view">
           <div class="hero-photo">
             <img fetchpriority="high" src="../../demos/photo/realestate-hero.webp" srcset="../../demos/photo/realestate-hero-800.webp 800w, ../../demos/photo/realestate-hero-1100.webp 1100w, ../../demos/photo/realestate-hero.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 57vw" width="1600" height="900"
                  alt="عکس ویلای مدرن با دیوارهای شیشه‌ای و استخر بی‌انتها در غروب"
@@ -119,13 +113,16 @@
             </button>
           </figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
+      <dl class="hero-stats wrap">
+            <div><dt>سال تجربه</dt><dd class="num">+۲۰</dd></div>
+            <div><dt>معامله‌ی موفق</dt><dd class="num">۱٬۸۴۰</dd></div>
+            <div><dt>رضایت مشتری</dt><dd class="num">۹۶٪</dd></div>
+          </dl>
 
     <section class="finder" id="listings" aria-labelledby="listings-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">فایل‌های بررسی‌شده‌ی این هفته</p>
           <h2 id="listings-title">فهرست ملک‌ها</h2>
         </div>
 
@@ -250,7 +247,6 @@
       <div class="wrap">
         <div class="method-intro">
           <div>
-            <p class="eyebrow eyebrow-light">روش کار دفتر</p>
             <h2 id="method-title">پیش از آنکه ملکی را به شما نشان بدهیم</h2>
           </div>
           <p>
@@ -281,7 +277,6 @@
     <section class="calc" id="calc" aria-labelledby="calc-title">
       <div class="wrap calc-grid">
         <div class="calc-form">
-          <p class="eyebrow">برنامه‌ریزی مالی</p>
           <h2 id="calc-title">محاسبه‌گر قسط وام مسکن</h2>
           <p class="calc-note">
             قسط ماهانه با فرمول اقساط مساوی (آنوئیته) حساب می‌شود. نرخ و سقف وام هر بانک
@@ -474,6 +469,7 @@
   </dialog>
 
   <script src="../base.js"></script>
+  <script src="../solid.js"></script>
   <script src="app.js"></script>
   <script src="../motion.js" defer></script>
 </body>
