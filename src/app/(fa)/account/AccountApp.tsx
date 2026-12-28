@@ -86,7 +86,7 @@ export default function AccountApp() {
   if (!profile && offline) return <Offline onRetry={() => void refresh()} />;
   if (!profile || !api) return <>{loading && <Loading wait />}<AuthForm api={api} key={wantsSignup ? "register" : "login"} initialMode={wantsSignup ? "register" : "login"}
     title={hasDraft ? "طرحت آماده است" : fromDemo ? "برای دیدن این نمونه عضو شو" : undefined}
-    hello={hasDraft ? "طرحت را نگه داشته‌ام. وارد شو تا فرم سفارش با همان پر شود." : fromDemo ? "سلام! بعد از ثبت‌نام یا ورود، همان سایتی باز می‌شود که می‌خواستی." : undefined} /></>;
+    hello={hasDraft ? "طرحت را نگه داشته‌ام. وارد شو تا فرم سفارش با همان پر شود." : fromDemo ? "رایگان است و بعدش همان سایت باز می‌شود." : undefined} /></>;
 
   const open = orders?.filter(o => !["delivered", "cancelled"].includes(o.status)) ?? [];
   const current = openOrder;

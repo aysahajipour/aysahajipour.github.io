@@ -104,7 +104,7 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
       <button type="button" className="sp-close" onClick={close} aria-label="بستن"><X size={22} aria-hidden="true"/></button>
       <Card key={request?.next ?? ""} heading="h2" headingId="sp-title" initialMode={member ? "login" : "register"}
         title={request ? `${member ? "وارد شو" : "عضو شو"} تا سایت ${request.name ?? "نمونه"} باز شود` : undefined}
-        hello={request ? "سلام! کمتر از یک دقیقه طول می‌کشد و بعدش همان سایت باز می‌شود." : undefined}
+        hello={request ? "رایگان است و بعدش همان سایت باز می‌شود." : undefined}
         onStart={() => { if (request) rememberDemoReturn(request.next); }} onDone={done}
         aside={<button type="button" onClick={close}>فعلاً فقط سایت را می‌بینم</button>}/>
     </div>
