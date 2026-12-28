@@ -1,37 +1,38 @@
-/* The Woodzy Home banner. The card keeps the shop's own walnut and cream in both themes; the ground is the site's. */
+/* The Woodzy Home banner. Deep crimson in both themes, taken from the rose glow at the top of the page; the
+   photo is toned to match (public/work/woodzyhome-room-crimson). */
 .wz{background:var(--ct-bg);padding:56px 0}
-.wz-card{--wz-side:270deg;position:relative;display:flex;align-items:center;min-height:440px;overflow:clip;isolation:isolate;border-radius:24px;border:1px solid #7a5b46;background:#2a1c14;color:#fff8f0;text-decoration:none;transition:border-color .3s,box-shadow .3s}
+.wz-card{--wz-side:270deg;position:relative;display:flex;align-items:center;min-height:440px;overflow:clip;isolation:isolate;border-radius:24px;border:1px solid #8f2a58;background:#380a22;color:#fff5f8;text-decoration:none;transition:border-color .3s,box-shadow .3s}
 [dir=ltr] .wz-card{--wz-side:90deg}
-.wz-card:hover{border-color:#e0b48c;box-shadow:0 26px 60px -30px #c98a5a}
+.wz-card:hover{border-color:#ff7ac3;box-shadow:0 26px 60px -30px #d13a8e}
 .wz-room{position:absolute;inset:0;z-index:-1}
 .wz-room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.16,1,.3,1)}
 [dir=ltr] .wz-room img{transform:scaleX(-1)}
 .wz-card:hover .wz-room img{scale:1.035}
-.wz-room::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--wz-side),#2a1c14 32%,#2a1c14d9 40%,#2a1c1400 58%)}
-html .studio-home .wz-card :is(.wz-title,.wz-brand b){color:#fff8f0}
+.wz-room::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--wz-side),#380a22 32%,#380a22d9 40%,#380a2200 58%)}
+html .studio-home .wz-card :is(.wz-title,.wz-brand b){color:#fff5f8}
 /* The unlit room; it clears as the banner comes into view, as if the lamps were switched on. */
-.wz-night{position:absolute;inset:0;background:#120d18;opacity:0}
+.wz-night{position:absolute;inset:0;background:#12060f;opacity:0}
 .wz-copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px;width:min(46%,560px);padding:44px 52px}
 .wz-brand{display:flex;align-items:center;gap:14px}
 .wz-brand img{display:block;width:91px;height:44px;border-radius:10px;object-fit:cover}
 .wz-brand>span{display:grid;gap:2px}
 .wz-brand b{font:700 18px/1.4 var(--font-label);text-align:start}
 [dir=rtl] .wz-brand b{text-align:right}
-.wz-brand small{font-size:14px;color:#ecd3bd}
+.wz-brand small{font-size:14px;color:#f3c3d6}
 .wz-title{font-size:clamp(28px,3.4vw,46px);line-height:1.4;font-weight:800;text-wrap:balance}
 [dir=ltr] .wz-title{font-weight:700;line-height:1.2}
-.wz-text{font-size:16px;line-height:2;color:#f3e4d6}
+.wz-text{font-size:16px;line-height:2;color:#f8e1ea}
 .wz-go{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:4px}
-.wz-button{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:14px;background:#ffe1c6;color:#2a1c14;font-size:16px;font-weight:700;transition:background .2s}
-.wz-card:hover .wz-button{background:#fff}
-.wz-host{font:14px var(--font-label);color:#ecd3bd}
+.wz-button{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:14px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font-size:16px;font-weight:700;transition:filter .2s}
+.wz-card:hover .wz-button{filter:brightness(1.12)}
+.wz-host{font:14px var(--font-label);color:#f3c3d6}
 
-@media(max-width:1100px){.wz-copy{width:52%;padding:36px}.wz-room::after{background:linear-gradient(var(--wz-side),#2a1c14 46%,#2a1c14d9 54%,#2a1c1400 74%)}}
+@media(max-width:1100px){.wz-copy{width:52%;padding:36px}.wz-room::after{background:linear-gradient(var(--wz-side),#380a22 46%,#380a22d9 54%,#380a2200 74%)}}
 @media(max-width:760px){
   .wz{padding:32px 0}
   .wz-card{display:block;min-height:0;border-radius:20px}
   .wz-room{position:relative;display:block;aspect-ratio:8/5;z-index:0}
-  .wz-room::after{background:linear-gradient(#2a1c1400 62%,#2a1c14)}
+  .wz-room::after{background:linear-gradient(#380a2200 62%,#380a22)}
   .wz-copy{position:relative;width:auto;gap:14px;padding:4px 20px 24px}
   .wz-text{font-size:15px;line-height:1.9}
   .wz-go{width:100%}.wz-button{flex:1 1 auto;justify-content:center}

@@ -11,10 +11,10 @@ export default function WoodzyBanner({ lang }: { lang: Locale }) {
     <a className="wz-card" href={woodzy.url} target="_blank" rel="noopener">
       <span className="wz-room" aria-hidden="true">
         <picture>
-          <source media="(max-width:760px)" srcSet="/work/woodzyhome-room-m.avif" type="image/avif"/>
-          <source media="(max-width:760px)" srcSet="/work/woodzyhome-room-m.webp"/>
-          <source srcSet="/work/woodzyhome-room.avif" type="image/avif"/>
-          <img src="/work/woodzyhome-room.webp" alt="" width={1500} height={510} loading="lazy" decoding="async"/>
+          <source media="(max-width:760px)" srcSet="/work/woodzyhome-room-crimson-m.avif" type="image/avif"/>
+          <source media="(max-width:760px)" srcSet="/work/woodzyhome-room-crimson-m.webp"/>
+          <source srcSet="/work/woodzyhome-room-crimson.avif" type="image/avif"/>
+          <img src="/work/woodzyhome-room-crimson.webp" alt="" width={1500} height={510} loading="lazy" decoding="async"/>
         </picture>
         <i className="wz-night"/>
       </span>
