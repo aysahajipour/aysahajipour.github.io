@@ -163,16 +163,24 @@ export default function DemoBuilder() {
   // and shows up in their panel and in the admin panel.
   const [savedAt, setSavedAt] = useState<"idle" | "saving" | "saved">("idle");
   const firstSave = useRef(true);
+  const openedWith = useRef(settingsKey);
+  const edited = useRef(false);
   useEffect(() => {
     if (firstSave.current && !window.location.search) { firstSave.current = false; return; }
     firstSave.current = false;
+    if (settingsKey !== openedWith.current) edited.current = true;
+    const settings = Object.fromEntries(settingsUrl().searchParams);
+    // Only looked at so far (a sample, or someone's link): it must not replace a design this visitor made before.
+    const untouched = !edited.current || Object.keys(settings).every(key => key === "business");
     let cancelled = false;
     const id = window.setTimeout(async () => {
       try {
         const api = await getBackend();
         if (cancelled || !(await api.getProfile())) return;
+        if (untouched && (await api.myDesigns()).some(d => d.business === business)) return;
+        if (cancelled) return;
         setSavedAt("saving");
-        await api.saveDesign({ business, brand: texts.brand.trim().slice(0, 60), settings: Object.fromEntries(settingsUrl().searchParams) });
+        await api.saveDesign({ business, brand: texts.brand.trim().slice(0, 60), settings });
         if (!cancelled) setSavedAt("saved");
       } catch { if (!cancelled) setSavedAt("idle"); }
     }, 1500);

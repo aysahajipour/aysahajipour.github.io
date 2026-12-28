@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { ACCOUNT_READY, ASK_ACCOUNT, type AccountRequest } from "@/lib/askAccount";
-import { hasDemoSession, rememberDemoReturn } from "@/lib/demoAccess";
+import { hasDemoSession, rememberDemoReturn, takeDemoReturn } from "@/lib/demoAccess";
 import type { AuthCardProps } from "./_panel/AuthForm";
 import { useBackClose } from "./useBackClose";
 import "./signup-prompt.css";
@@ -91,6 +91,8 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
   function close() { setOpen(false); try { sessionStorage.setItem(KEY, "1"); } catch { /* storage blocked */ } }
   function done() {
     try { localStorage.setItem(MEMBER_KEY, "1"); } catch { /* storage blocked */ }
+    // The visitor goes there right now; left in place, it would later pull them out of their own panel.
+    takeDemoReturn();
     window.dispatchEvent(new Event(ACCOUNT_READY));
     // replace, so that Back from the sample returns to this page and not to the window over it.
     if (request && request.next !== window.location.pathname + window.location.search) window.location.replace(request.next);

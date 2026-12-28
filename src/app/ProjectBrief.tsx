@@ -56,8 +56,8 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
   // script is ready, and whatever was typed before that is picked up here.
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const typed = (id: FieldId) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
-    const early: [FieldId, (v: string) => void][] = [["brief-goal", setGoal], ["brief-name", setName], ["brief-contact", setContact]];
+    const typed = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
+    const early: [string, (v: string) => void][] = [["brief-goal", setGoal], ["brief-name", setName], ["brief-contact", setContact], ["brief-business", setBusiness], ["brief-url", setExistingUrl], ["brief-notes", setNotes]];
     for (const [id, set] of early) { const v = typed(id); if (v) set(v); }
     const type = formRef.current?.querySelector<HTMLInputElement>('input[name="project-type"]:checked')?.value;
     if (type) setProjectType(type);

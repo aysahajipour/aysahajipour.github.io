@@ -1,7 +1,7 @@
 // Keeps the site's files on the visitor's device. GitHub Pages lets browsers keep a file for ten minutes only, so
 // without this every later visit asks for everything again over a slow line.
 // - Pages always come from the network, so a new version shows at once; the kept copy is used only when the network
-//   fails or has not answered after a few seconds.
+//   fails, answers with a server error or has not answered after a few seconds.
 // - Built files (/_next/static/) have a new name in every version, so the kept copy is always right.
 // - Pictures and fonts come from the device and are checked again in the background once a day.
 // The panels and the sample sites are left alone: they decide themselves who may see what.
@@ -51,7 +51,7 @@ async function page(event) {
   event.waitUntil(fresh.catch(() => {}));
   const kept = await caches.match(key, { cacheName: PAGES });
   if (!kept) return fresh;
-  return Promise.race([fresh.catch(() => kept), new Promise(done => setTimeout(done, PATIENCE, kept))]);
+  return Promise.race([fresh.then(response => response.status < 500 ? response : kept, () => kept), new Promise(done => setTimeout(done, PATIENCE, kept))]);
 }
 
 self.addEventListener("fetch", event => {

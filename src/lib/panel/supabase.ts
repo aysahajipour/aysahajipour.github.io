@@ -65,12 +65,25 @@ const normalize = (rows: unknown[] | null): Order[] => (rows ?? []).map(r => {
   return { ...o, admin_note: "", accepted_quote: o.accepted_quote ?? "", accepted_at: o.accepted_at ?? null, last_activity_at: o.last_activity_at ?? o.updated_at };
 });
 
+/** A connection that hangs is given up after a while, so a form says so instead of waiting forever.
+ *  An AbortError, because the client would try any other failure three more times. */
+const PATIENCE = 25000;
+const patientFetch: typeof fetch = async (input, init) => {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), PATIENCE);
+  const outer = init?.signal;
+  if (outer?.aborted) stop.abort(); else outer?.addEventListener("abort", () => stop.abort(), { once: true });
+  try { return await fetch(input, { ...init, signal: stop.signal }); }
+  catch (e) { throw stop.signal.aborted && !outer?.aborted ? new DOMException("Failed to fetch", "AbortError") : e; }
+  finally { clearTimeout(timer); }
+};
+
 /** Passes a CAPTCHA answer to Supabase Auth only when there is one (see turnstileSiteKey). */
 const captcha = (captchaToken?: string) => (captchaToken ? { captchaToken } : {});
 
 export function createSupabaseBackend(url: string, key: string, accountUrl: string): Backend {
   // PKCE returns with ?code= instead of a #access_token hash, which the panels use for their own views.
-  const sb: SupabaseClient = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" } });
+  const sb: SupabaseClient = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }, global: { fetch: patientFetch } });
   // Subscribe now, before the client finishes exchanging ?code=, so a PASSWORD_RECOVERY event is never missed.
   let recovery = false;
   try { recovery = sessionStorage.getItem(RECOVERY_KEY) === "1"; } catch { /* storage blocked */ }

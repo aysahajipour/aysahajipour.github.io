@@ -15,7 +15,8 @@ const StudioEffects = dynamic(() => import("./StudioEffects").catch(nothing), { 
  */
 export function HashLanding() {
   useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* a broken link: no target */ }
     if (!id) return;
     let touched = false;
     const mark = () => { touched = true; };

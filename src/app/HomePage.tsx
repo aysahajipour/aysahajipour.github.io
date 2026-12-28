@@ -12,7 +12,7 @@ import StarterPackages from "./StarterPackages";
 import Capabilities from "./Capabilities";
 import Testimonials from "./Testimonials";
 import { businessPages } from "@/lib/businessPages";
-import { packagesFor, usdOf } from "@/lib/packages";
+import { packagesFor, tierPrices, usdOf } from "@/lib/packages";
 import { allSkills, num, pick } from "@/lib/skills";
 import { homeUi, sectionKickers, type SectionKey } from "@/lib/sections";
 import { testimonials } from "@/lib/testimonials";
@@ -47,11 +47,13 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
   const inLanguage = localeMeta[lang].bcp47;
   const demoHref = "/demo/";
   const person = `${site.url}/#person`;
+  // The currency shown on the page. Schema.org needs an ISO code, so Toman becomes rial (×10).
+  const money = lang === "fa" ? "IRR" : "USD";
   const pk = packagesFor(lang);
   const structuredData = { "@context": "https://schema.org", "@graph": [
     { "@type": "Person", "@id": person, name: lang === "fa" ? site.name : site.nameEn, alternateName: [...new Set([site.nameEn, site.name, "Aysa Hajipour", "aysahajipour"])].filter(n => n !== (lang === "fa" ? site.name : site.nameEn)), givenName: "Aisa", familyName: "Hajipour", url: `${site.url}/`, mainEntityOfPage: home, image: `${site.url}/opengraph-image.png`, email: `mailto:${site.email}`, telephone: site.phoneIntl, sameAs, jobTitle: t.meta.jobTitle, description: t.meta.description, knowsLanguage: site.languages, address: { "@type": "PostalAddress", addressCountry: "IR" }, workLocation: { "@type": "Place", name: "Remote" }, knowsAbout: ["Web development", "Full-stack development", "Backend development", "React", "Next.js", "TypeScript", "Node.js", "C#", "ASP.NET Core", "Python", "FastAPI", "Go", "PostgreSQL", "Redis", "Docker", "Linux", "REST API development", "Large language models", "vLLM", "Retrieval-augmented generation", "LLM integration", "AI infrastructure", "Prometheus", "Technical SEO", "Core Web Vitals", ...allSkills.map(k => k.name)].filter((v, i, a) => a.indexOf(v) === i) },
     { "@type": "ProfessionalService", "@id": `${site.url}/#service`, name: `${t.meta.name} — ${t.meta.serviceName}`, url: `${site.url}/`, image: `${site.url}/opengraph-image.png`, description: t.meta.description, founder: { "@id": person }, email: site.email, telephone: site.phoneIntl, areaServed: [{ "@type": "Country", name: "Iran" }, { "@type": "Place", name: "Worldwide" }], knowsLanguage: site.languages, priceRange: "$$", address: { "@type": "PostalAddress", addressCountry: "IR" }, sameAs,
-      ...(pk ? { makesOffer: pk.items.map(item => ({ "@type": "Offer", name: item.name, description: item.summary, url: `${home}#pricing`, priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", minPrice: usdOf(item.id), priceCurrency: "USD" }, itemOffered: { "@type": "Service", name: item.name, provider: { "@id": person } } })) } : {}),
+      ...(pk ? { makesOffer: pk.items.map(item => ({ "@type": "Offer", name: item.name, description: item.summary, url: `${home}#pricing`, priceCurrency: money, priceSpecification: { "@type": "PriceSpecification", minPrice: lang === "fa" ? tierPrices[item.id] * 10 : usdOf(item.id), priceCurrency: money }, itemOffered: { "@type": "Service", name: item.name, provider: { "@id": person } } })) } : {}),
       hasOfferCatalog: { "@type": "OfferCatalog", name: t.meta.servicesCatalog, itemListElement: t.schemaServices.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.description, provider: { "@id": person } } })) } },
     { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.shortName, alternateName: [site.name, site.nameEn], url: `${site.url}/`, inLanguage: ["fa-IR", "en", "fr", "ar"], publisher: { "@id": person }, about: { "@id": person } },
     { "@type": "ProfilePage", "@id": `${home}#profile`, url: home, name: `${t.meta.name} | ${t.meta.titleSuffix}`, inLanguage, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: { "@id": person } },

@@ -71,19 +71,14 @@ export function usePanel() {
   const [offline, setOffline] = useState(false);
 
   const refresh = useCallback(async () => {
-    const b = await getBackend();
-    setApi(b);
-    try { setProfile(await b.getProfile()); setOffline(false); } catch { setOffline(true); }
+    try { const b = await getBackend(); setApi(b); setProfile(await b.getProfile()); setOffline(false); } catch { setOffline(true); }
     setLoading(false);
     delete document.documentElement.dataset.member;
   }, []);
 
-  useEffect(() => {
-    let off = () => {};
-    void refresh();
-    void getBackend().then(b => { off = b.onAuthChange(() => void refresh()); });
-    return () => off();
-  }, [refresh]);
+  useEffect(() => { void refresh(); }, [refresh]);
+  // Follows `api`, so it also starts when the server was reached only at the second try.
+  useEffect(() => api?.onAuthChange(() => void refresh()), [api, refresh]);
 
   return { api, profile, loading, offline, refresh };
 }
