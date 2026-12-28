@@ -782,7 +782,6 @@ html[data-theme=light] .p-field [aria-invalid=true]{border-color:#3500a3}
 html[data-theme=light] .order-head h1{color:#161a20}
 html[data-theme=light] .order-head p{color:#394351}
 html[data-theme=light] .order-summary{background:#ffffff;border:1px solid #f3f3f7}
-html[data-theme=light] .order-swatch{color:#171717;text-shadow:0 1px 8px #07070e1f}
 html[data-theme=light] .order-edit{background:none;border:1px solid #eeeef3;color:#046e9f}
 html[data-theme=light] .order-edit:hover{border-color:#007ca3}
 html[data-theme=light] .order-form{background:#ffffff;border:1px solid #f3f3f7}

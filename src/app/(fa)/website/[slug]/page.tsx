@@ -1,10 +1,11 @@
-import DemoCover from "../../../DemoCover";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { businessPage, businessPages } from "@/lib/businessPages";
 import { breadcrumb, faqSchema, graph, packageOffer, personRef } from "@/lib/seo";
+import { demoBySlug, lookShot } from "@/lib/demos";
 import { site } from "@/lib/site";
+import Pic from "../../../Pic";
 import OrderLink from "../OrderLink";
 import PackageTable from "../PackageTable";
 import FreeNav from "../../free/FreeNav";
@@ -16,10 +17,17 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => businessPages.map(b => ({ slug: b.slug }));
 
+/** Names the three ready designs in the description, where they fit. */
+const withDesigns = (b: { slug: string; description: string }) => {
+  const looks = demoBySlug(b.slug)?.looks.map(l => l.name).join("، ");
+  return looks ? `${b.description.replace(/ همراه با دموی قابل ویرایش\.$/, "")} سه طراحی آماده: ${looks}.` : b.description;
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = businessPage((await params).slug);
   if (!b) return {};
-  const { title, description } = b;
+  const { title } = b;
+  const description = withDesigns(b);
   const url = `/website/${b.slug}/`;
   return {
     title,
@@ -36,8 +44,11 @@ export default async function BusinessWebsitePage({ params }: Props) {
   if (!b) notFound();
   const path = `/website/${b.slug}/`;
   const name = b.h1.join(" ");
+  const looks = demoBySlug(b.slug)?.looks ?? [];
   const jsonLd = graph(
-    { "@type": "Service", "@id": `${site.url}${path}#service`, name, serviceType: name, description: b.description, url: `${site.url}${path}`, provider: personRef,
+    { "@type": "ItemList", "@id": `${site.url}${path}#designs`, name: `سه طراحی آماده برای سایت ${b.name}`, numberOfItems: looks.length,
+      itemListElement: looks.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: l.name, description: l.feel, image: `${site.url}${lookShot(b.slug, i + 1)}`, url: `${site.url}/demo/?business=${b.slug}&look=${i + 1}` })) },
+    { "@type": "Service", "@id": `${site.url}${path}#service`, name, serviceType: name, description: withDesigns(b), url: `${site.url}${path}`, provider: personRef,
       areaServed: { "@type": "Country", name: "Iran" }, availableLanguage: "fa", offers: b.fits.map(([id]) => packageOffer(id, path)) },
     breadcrumb(["طراحی سایت", "/website/"], [b.name, path]),
     faqSchema(path, b.faq),
@@ -54,13 +65,17 @@ export default async function BusinessWebsitePage({ params }: Props) {
           <p className="site-answer">{b.answer}</p>
           <div className="free-cta-row">
             <OrderLink className="free-btn" pkg="" notes={`کسب‌وکار: ${b.name}`} goal={`یک سایت برای ${b.name} می‌خواهم.`}>گرفتن قیمت قطعی</OrderLink>
-            <a className="free-btn free-btn-ghost" href={`/demo/?business=${b.slug}`}>ساخت دموی همین سایت</a>
+            <a className="free-btn free-btn-ghost" href={`/demo/?business=${b.slug}`}>دیدن سه طراحی آماده</a>
           </div>
         </section>
-        <figure style={{ margin: 0 }}>
-          <div className="site-hero"><DemoCover slug={b.slug} sizes="(max-width:640px) 90vw, 640px"/></div>
-          <figcaption className="site-caption">نمونه‌ی کامل این سایت در دموساز است.</figcaption>
-        </figure>
+        <section className="site-looks">
+          <h2>سه طراحی آماده برای {b.name}</h2>
+          <ul>{looks.map((l, i) => <li key={l.name}><a href={`/demo/?business=${b.slug}&look=${i + 1}`}>
+            <Pic src={lookShot(b.slug, i + 1)} alt={`طراحی ${l.name} برای سایت ${b.name}`} width={800} height={480} loading={i ? "lazy" : undefined} decoding="async"/>
+            <h3>{l.name}</h3><p>{l.feel}</p>
+          </a></li>)}</ul>
+          <p className="site-caption">هر سه را با اسم کسب‌وکار خودت زنده ببین؛ با یک ثبت‌نام رایگان باز می‌شود.</p>
+        </section>
         <section><h2>{b.needsTitle}</h2><div className="site-needs">{b.needs.map(([h, t]) => <div key={h}><h3>{h}</h3><p>{t}</p></div>)}</div></section>
         <section>
           <h2>هزینه و زمان {name}</h2>

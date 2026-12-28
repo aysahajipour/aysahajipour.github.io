@@ -50,7 +50,7 @@ export function RestAway() {
     if (!("IntersectionObserver" in window)) return;
     const watch = new IntersectionObserver(entries => { for (const e of entries) e.target.toggleAttribute("data-away", !e.isIntersecting); }, { rootMargin: "40px 0px" });
     // The page is complete by now, but the parts below the opening can still be swapped in; look once more when it has settled.
-    const look = () => document.querySelectorAll(".studio-home>:is(section,div,footer),.v2-hero,.fx-marquee,.ps-tabs,.ps-panel,.ps-window,.rp-toon,.nb-scene").forEach(el => watch.observe(el));
+    const look = () => document.querySelectorAll(".studio-home>:is(section,div,footer),.v2-hero,.fx-marquee,.ps-tabs,.ps-panel,.ps-looks,.rp-toon,.nb-scene").forEach(el => watch.observe(el));
     look();
     const id = window.setTimeout(look, 2500);
 

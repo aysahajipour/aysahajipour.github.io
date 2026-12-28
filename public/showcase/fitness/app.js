@@ -690,6 +690,112 @@
 
   /* ---------- Init ---------- */
 
+/* ---------- Look 1: a barbell in 3D, the visitor loads the plates ---------- */
+
+  function barbell() {
+    const box = $("#gym"), load = $("#load"), side = Math.PI / 2;
+    const KINDS = { 20: { r: 1.42, w: 0.3, color: "#1d0d16", ring: "#ff5a3c" }, 10: { r: 1.12, w: 0.24, color: "#ffc93c", ring: "#7a3b00" }, 5: { r: 0.84, w: 0.18, color: "#fff4ec", ring: "#c02a16" } };
+    const bar = { at: [0, 0, 0], turn: [0, 0, 0] }, plates = [];
+    const parts = [
+      { in: bar, lathe: [[0.075, -3.9], [0.075, 3.9]], turn: [0, 0, side], color: "#f4e6df", metal: 0.95, rough: 0.25 },
+      { in: bar, lathe: [[0.13, 0], [0.15, 0.03], [0.15, 1.75], [0.12, 1.8], [0, 1.8]], at: [-2, 0, 0], turn: [0, 0, side], color: "#ffd9cf", metal: 0.9, rough: 0.2 },
+      { in: bar, lathe: [[0.13, 0], [0.15, 0.03], [0.15, 1.75], [0.12, 1.8], [0, 1.8]], at: [2, 0, 0], turn: [0, 0, -side], color: "#ffd9cf", metal: 0.9, rough: 0.2 },
+      { in: bar, lathe: [[0, -0.05], [0.26, -0.05], [0.28, 0], [0.26, 0.05], [0, 0.05]], at: [-1.98, 0, 0], turn: [0, 0, side], color: "#f4e6df", metal: 0.95, rough: 0.2 },
+      { in: bar, lathe: [[0, -0.05], [0.26, -0.05], [0.28, 0], [0.26, 0.05], [0, 0.05]], at: [1.98, 0, 0], turn: [0, 0, side], color: "#f4e6df", metal: 0.95, rough: 0.2 },
+    ];
+    const ORDER = [20, 20, 10, 10, 5, 5];
+    ORDER.forEach((kg) => {
+      const k = KINDS[kg], w = k.w / 2;
+      const shape = [[0.16, -w], [k.r * 0.3, -w], [k.r * 0.34, -w * 0.45], [k.r * 0.74, -w * 0.45], [k.r * 0.8, -w], [k.r - 0.05, -w], [k.r, -w + 0.05], [k.r, w - 0.05], [k.r - 0.05, w], [k.r * 0.8, w], [k.r * 0.74, w * 0.45], [k.r * 0.34, w * 0.45], [k.r * 0.3, w], [0.16, w]];
+      const ring = [[k.r * 0.56, w * 0.47], [k.r * 0.68, w * 0.47]], back = [[k.r * 0.68, -w * 0.47], [k.r * 0.56, -w * 0.47]];
+      const plate = { kg, x: 9, on: false, both: [] };
+      [-1, 1].forEach((dir) => {
+        const group = { in: bar, at: [9 * dir, 0, 0], turn: [0, 0, side], dir };
+        [{ lathe: shape, color: k.color, rough: 0.42 }, { lathe: ring, color: k.ring, rough: 0.6 }, { lathe: back, color: k.ring, rough: 0.6 }].forEach((p) => { const part = { in: group, ...p }; plate.both.push(part); parts.push(part); });
+        (plate.groups = plate.groups || []).push(group);
+      });
+      plates.push(plate);
+    });
+    let kg = 60, kick = 0;
+    const stage = window.solid(box, {
+      parts, eye: [0, 1.1, 9], look: [0, 0, 0], sky: "#ffd2c4", floor: "#c02a16", key: "#fff1e6", shadows: [[0, -1.75, 0, 4.6, 0.32]],
+      fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.4 : 1.06; s.shift = wide ? [-0.34, -0.06] : [-0.05, -0.24]; },
+      frame(t, s) {
+        kick *= 0.9;
+        bar.turn = [0, -0.62 + Math.sin(t * 0.35) * 0.16 + s.x * 0.45 + (s.spin || 0) * 0.6, -0.1 + Math.sin(t * 0.7) * 0.025];
+        bar.at = [0, Math.sin(t * 0.9) * 0.09 + kick * 0.5, 0];
+        let x = 2.03;
+        plates.forEach((p) => {
+          const half = KINDS[p.kg].w / 2, goal = p.on ? x + half : 8.5;
+          if (p.on) x += half * 2 + 0.03;
+          p.x += (goal - p.x) * (s.still ? 1 : 0.11);
+          p.groups.forEach((g) => { g.at = [p.x * g.dir, 0, 0]; g.size = p.x > 7.5 ? 0.001 : 1; });
+        });
+        s.eye = [s.x * 0.8, 1.1 - s.y * 0.8, 9];
+      },
+    });
+    const less = el("button", null, "−"), more = el("button", null, "+"), out = el("p", "load__kg");
+    less.type = more.type = "button"; less.setAttribute("aria-label", "سبک‌تر"); more.setAttribute("aria-label", "سنگین‌تر"); out.setAttribute("aria-live", "polite");
+    const set = (next) => {
+      kg = Math.max(20, Math.min(140, next));
+      let left = (kg - 20) / 2;
+      plates.forEach((p) => { p.on = left >= p.kg; if (p.on) left -= p.kg; });
+      out.innerHTML = `<strong>${fmt(kg)}</strong> کیلو<span>${kg < 50 ? "گرم کردن" : kg < 100 ? "ست اصلی" : "رکورد شخصی"}</span>`;
+      less.disabled = kg === 20; more.disabled = kg === 140; kick = 0.25;
+      if (stage && stage.still) stage.draw();
+    };
+    // Every reachable weight is one that the plates can really make.
+    const STEPS = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140];
+    const move = (d) => set(STEPS[Math.max(0, Math.min(STEPS.length - 1, STEPS.indexOf(kg) + d))]);
+    less.addEventListener("click", () => { clearInterval(tour); move(-1); });
+    more.addEventListener("click", () => { clearInterval(tour); move(1); });
+    load.append(more, out, less);
+    let dir = 1;
+    const tour = reducedMotion() ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight / 2) return; if (kg >= 120) dir = -1; if (kg <= 40) dir = 1; move(dir); }, 2100);
+    set(60);
+  }
+
+  /* ---------- Look 2: a working interval timer in the opening ---------- */
+
+  function intervalTimer() {
+    const box = $("#timer"), art = "../../toons/play/fitness/";
+    const MOVES = [["گرم کردن", "start"], ["دویدن درجا", "run"], ["دمبل", "power"], ["کشش", "stretch"]];
+    const WORK = 40, REST = 15, ROUND = 2 * Math.PI * 88;
+    box.innerHTML = `<div class="timer__ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><circle class="timer__fill" cx="100" cy="100" r="88" stroke-dasharray="${ROUND}"/></svg><img class="timer__art" src="${art}start.webp" width="480" height="480" alt=""></div>
+      <div class="timer__face"><p class="timer__phase" id="timer-phase"></p><p class="timer__time" id="timer-time"></p></div>
+      <div class="timer__acts"><button type="button" class="btn btn--primary" id="timer-go">شروع</button><button type="button" class="btn btn--outline" id="timer-next">حرکت بعد</button></div>
+      <ol class="timer__moves">${MOVES.map(([n]) => `<li>${n}</li>`).join("")}</ol>`;
+    const fill = $(".timer__fill", box), img = $(".timer__art", box), go = $("#timer-go"), phase = $("#timer-phase"), time = $("#timer-time"), items = [...box.querySelectorAll("li")];
+    let move = 0, rest = false, left = WORK, run = false, last = 0;
+    const paint = () => {
+      const all = rest ? REST : WORK, sec = Math.ceil(left);
+      fill.style.strokeDashoffset = ROUND * (1 - left / all);
+      time.textContent = "۰۰:" + fmt(sec).padStart(2, "۰");
+      phase.textContent = rest ? "استراحت" : MOVES[move][0];
+      box.classList.toggle("is-rest", rest); box.classList.toggle("is-on", run);
+      items.forEach((li, i) => li.setAttribute("aria-current", String(i === move)));
+    };
+    const to = (i) => { move = i % MOVES.length; rest = false; left = WORK; img.src = art + MOVES[move][1] + ".webp"; paint(); };
+    const tick = (now) => {
+      if (!run) return;
+      left -= Math.min(0.5, (now - last) / 1000); last = now;
+      if (left <= 0) { if (rest) to(move + 1); else { rest = true; left = REST; } }
+      paint(); requestAnimationFrame(tick);
+    };
+    go.addEventListener("click", () => { run = !run; go.textContent = run ? "مکث" : "ادامه"; last = performance.now(); paint(); if (run) requestAnimationFrame(tick); });
+    $("#timer-next").addEventListener("click", () => to(move + 1));
+    paint();
+  }
+
+  /* ---------- Look 3: the headline runs in two directions while the page scrolls ---------- */
+
+  function runningTitle() {
+    const hero = $(".hero");
+    if (reducedMotion()) return;
+    let asked = false;
+    addEventListener("scroll", () => { if (!asked && scrollY < innerHeight * 1.2) { asked = true; requestAnimationFrame(() => { asked = false; hero.style.setProperty("--run", (scrollY / innerHeight).toFixed(3)); }); } }, { passive: true });
+  }
+
   function init() {
     bindQuiz();
     renderProgramPicker();
@@ -699,6 +805,7 @@
     bindCalc();
     bindPricing();
     bindJoin();
+    ({ 1: barbell, 2: intervalTimer, 3: runningTitle })[document.documentElement.dataset.look || 1]();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-looks="کره‌ی حرف‌ها|کارت واژه|دفتر" data-look="1">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
@@ -18,13 +18,16 @@
   <meta property="og:locale" content="fa_IR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/estedad-arabic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/lalezar-arabic-400.woff2" crossorigin>
-  <link rel="preload" as="image" href="../../demos/photo/education-hero.webp" imagesrcset="../../demos/photo/education-hero-800.webp 800w, ../../demos/photo/education-hero-1100.webp 1100w, ../../demos/photo/education-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/lalezar.css">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../fonts/markazi-text.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="look-1.css" data-look-sheet="1">
+  <link rel="stylesheet" href="look-2.css" data-look-sheet="2" media="not all">
+  <link rel="stylesheet" href="look-3.css" data-look-sheet="3" media="not all">
   <script src="../base.js" defer></script>
   <script src="app.js" defer></script>
   <script src="../motion.js" defer></script>
@@ -65,30 +68,27 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-media">
-        <img class="hero-img" src="../../demos/photo/education-hero.webp" srcset="../../demos/photo/education-hero-800.webp 800w, ../../demos/photo/education-hero-1100.webp 1100w, ../../demos/photo/education-hero.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw" width="1600" height="900" fetchpriority="high"
-             alt="عکس زن جوانی با روسری سبک که پشت میز با لپ‌تاپ، هدفون و دفترچه با لبخند درس می‌خواند">
-      </div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="sticker sticker-mustard"><span class="dot" aria-hidden="true"></span>ثبت‌نام ترم زمستان باز است</p>
-          <h1 class="hero-title" id="hero-title">زبان را با <span class="scribble">برنامه</span> یاد بگیر، نه با شانس</h1>
-          <p class="hero-lead">انگلیسی، آیلتس، آلمانی و برنامه‌نویسی برای بچه‌ها؛ در کلاس‌های کوچک، آنلاین یا حضوری. اول سطحت را در هشت سؤال پیدا کن، بعد دوره‌ای را بردار که دقیقاً برای همان سطح است.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#placement">
-              تست تعیین سطح رایگان
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn-ghost btn-lg" href="#courses">دیدن دوره‌ها</a>
+        <div class="hero-grid wrap">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="hero-title">زبان را با برنامه یاد بگیر، نه با شانس</h1>
+            <p class="hero-lead">انگلیسی، آیلتس، آلمانی و برنامه‌نویسی برای بچه‌ها؛ در کلاس‌های کوچک، آنلاین یا حضوری. اول سطحت را در هشت سؤال پیدا کن، بعد دورهٔ همان سطح را بردار.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#placement">تست تعیین سطح رایگان</a>
+              <a class="btn btn-ghost btn-lg" href="#courses">دیدن دوره‌ها</a>
+            </div>
           </div>
-          <ul class="hero-facts">
-            <li><strong class="num">۸</strong><span>نفر، سقف هر کلاس</span></li>
-            <li><strong class="num">۴</strong><span>دقیقه، زمان تست سطح</span></li>
-            <li><strong class="num">۳</strong><span>قسط بدون کارمزد</span></li>
-          </ul>
+          <div class="globe only-1" id="globe"></div>
+          <div class="flash only-2" id="flash" aria-label="کارت واژه"></div>
         </div>
-      </div>
-    </section>
+        <figure class="hero-photo only-3">
+        <img loading="lazy" fetchpriority="high" src="../../demos/photo/education-hero.webp" srcset="../../demos/photo/education-hero-800.webp 800w, ../../demos/photo/education-hero-1100.webp 1100w, ../../demos/photo/education-hero.webp 1600w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" width="1600" height="900" alt="عکس زن جوانی با روسری سبک که پشت میز با لپ‌تاپ، هدفون و دفترچه با لبخند درس می‌خواند">
+      </figure>
+      </section>
+      <ul class="hero-facts wrap">
+        <li><strong class="num">۸</strong><span>نفر، سقف هر کلاس</span></li>
+        <li><strong class="num">۴</strong><span>دقیقه، زمان تست سطح</span></li>
+        <li><strong class="num">۳</strong><span>قسط بدون کارمزد</span></li>
+      </ul>
 
     <!-- SUBJECT STRIP -->
     <section class="subjects" aria-label="رشته‌ها">
@@ -114,7 +114,6 @@
     <section class="courses section" id="courses" aria-labelledby="courses-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">کاتالوگ ترم زمستان</p>
           <h2 class="section-title" id="courses-title">دوره‌ای که به سطح و ساعتت می‌خورد</h2>
           <p class="section-lead">قیمت‌ها برای کل دوره است و با سه قسط بدون کارمزد هم پرداخت می‌شود. ظرفیت هر کلاس هشت نفر است.</p>
         </div>
@@ -178,7 +177,6 @@
     <section class="placement section" id="placement" aria-labelledby="placement-title">
       <div class="wrap placement-grid">
         <div class="placement-intro">
-          <p class="eyebrow eyebrow-light">تست تعیین سطح انگلیسی</p>
           <h2 class="section-title" id="placement-title">هشت سؤال، چهار دقیقه، یک پیشنهاد روشن</h2>
           <p class="section-lead">سؤال‌ها از ساده به سخت می‌روند. اگر جواب را نمی‌دانی، حدس نزن؛ گزینهٔ «نمی‌دانم» را بزن تا نتیجه دقیق‌تر شود.</p>
           <ol class="cefr" aria-label="سطح‌های استاندارد اروپایی">
@@ -245,7 +243,6 @@
       <div class="wrap">
         <div class="section-head section-head-row">
           <div>
-            <p class="eyebrow">برنامهٔ کلاس‌ها</p>
             <h2 class="section-title" id="tt-title">هفتهٔ ترم، روز به روز</h2>
           </div>
           <div class="week-nav">
@@ -283,7 +280,6 @@
           <figcaption class="sticker sticker-coral">کلاس حضوری، طبقهٔ دوم</figcaption>
         </figure>
         <div class="promises-copy">
-          <p class="eyebrow">قول‌های ما</p>
           <h2 class="section-title" id="promises-title">چیزهایی که در قرارداد ثبت‌نام می‌نویسیم</h2>
           <ul class="promise-list">
             <li>
@@ -311,7 +307,6 @@
     <section class="teachers section" id="teachers" aria-labelledby="teachers-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">استادها</p>
           <h2 class="section-title" id="teachers-title">چهار نفر که کلاس را می‌چرخانند</h2>
           <p class="section-lead">هر استاد پیش از شروع ترم، برنامهٔ جلسه‌به‌جلسه را منتشر می‌کند تا بدانی هر هفته به کجا می‌رسی.</p>
         </div>
@@ -394,7 +389,6 @@
     <section class="online section" id="online" aria-labelledby="online-title">
       <div class="wrap online-grid">
         <div class="online-copy">
-          <p class="eyebrow">کلاس آنلاین چطور برگزار می‌شود</p>
           <h2 class="section-title" id="online-title">زنده، کوچک، و با تمرینی که دنبالت می‌کند</h2>
           <ol class="steps">
             <li>
@@ -438,7 +432,6 @@
     <section class="enroll section" id="enroll" aria-labelledby="enroll-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">ثبت‌نام</p>
           <h2 class="section-title" id="enroll-title" tabindex="-1">جای خودت را در کلاس نگه دار</h2>
           <p class="section-lead">با ثبت فرم، جا تا ۴۸ ساعت برایت نگه داشته می‌شود. پرداخت یکجا ۵٪ تخفیف دارد؛ قسطی هم بدون کارمزد است.</p>
         </div>
@@ -534,7 +527,6 @@
     <section class="faq section" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div class="faq-head">
-          <p class="eyebrow">پرسش‌های پرتکرار</p>
           <h2 class="section-title" id="faq-title">قبل از ثبت‌نام می‌پرسند</h2>
           <p class="section-lead">جوابت اینجا نبود؟ شنبه تا پنجشنبه از ۹ تا ۲۱ پاسخ می‌دهیم.</p>
           <a class="btn btn-ghost" href="tel:+982100000000"><span class="num" dir="ltr">۰۲۱ ۰۰۰۰ ۰۰۰۰</span></a>

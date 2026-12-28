@@ -7,7 +7,8 @@
 
 .order-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
 .order-summary{position:sticky;top:84px;padding:14px;border-radius:20px;background:#0d0e19;border:1px solid #1a1c32}
-.order-swatch{display:flex;flex-direction:column;gap:4px;min-height:150px;justify-content:flex-end;padding:18px;border-radius:14px;color:#ffffff;text-shadow:0 1px 8px #07070e66}
+.order-swatch{display:grid;gap:2px;padding-bottom:8px}
+.order-swatch img{display:block;width:100%;height:auto;margin-bottom:10px;border-radius:12px}
 .order-swatch span{font-size:12px;opacity:.85}
 .order-swatch strong{font-size:24px;line-height:1.3}
 .order-swatch small{font-size:13px;opacity:.9;line-height:1.7}
@@ -60,7 +61,7 @@
 @media (max-width:700px){
   .order{padding:24px 0 50px}
   .order-wrap{width:calc(100% - 32px)}
-  .order-swatch{min-height:110px}
+  .order-swatch{grid-template-columns:130px 1fr;column-gap:14px;align-content:center}.order-swatch img{grid-row:1/5;margin:0}
   .order-actions>*{flex:1 1 100%}
   .order-head h1{font-size:24px}
   .order-packages p{line-height:1.8}

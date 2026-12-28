@@ -7,8 +7,9 @@ import { Check, CheckCircle2, LayoutDashboard, Mail, MessageCircle, Pencil, Send
 import { getBackend } from "@/lib/panel/backend";
 import { PanelError, type Profile } from "@/lib/panel/types";
 import { site } from "@/lib/site";
-import { businesses, cornerLabels, layoutLabels, surfaceLabels, type Business } from "./demoContent";
-import type { PreviewConfig } from "./SitePreview";
+import Pic from "../../Pic";
+import { demoBySlug, demos, lookShot } from "@/lib/demos";
+import { businesses, type Business } from "./demoContent";
 import "./demo-order.css";
 
 /* All visible strings live here so the section can be translated in one place. */
@@ -16,7 +17,7 @@ const t = {
   title: "همین طرح را برایم بساز",
   lead: "نوع سایت را انتخاب کن و ثبت بزن. ظرف ۲۴ ساعت برای جزئیات و قیمت دقیق تماس می‌گیرم.",
   yourDesign: "طرح تو",
-  edit: "تغییر ظاهر",
+  edit: "تغییر سبک",
   size: "کدام را می‌خواهی؟",
   featuresHint: "امکانات و توضیح (اختیاری)",
   notes: "توضیح کوتاه",
@@ -55,10 +56,11 @@ const commonFeatures = ["چندزبانه", "سئو و سرعت", "چت‌بات
 /** The panel's project type for each business on the "website + online system" package. */
 const platformType: Partial<Record<Business, string>> = { shop: "فروشگاه آنلاین", realestate: "وب‌اپلیکیشن یا پنل اختصاصی", education: "وب‌اپلیکیشن یا پنل اختصاصی" };
 
-type Props = { config: PreviewConfig; hasLogo: boolean; hasImage: boolean; /** Shareable link to this design. */ settings?: string; onEdit: () => void; onAnother: () => void };
+type Props = { business: Business; /** Which of the three designs, from 1. */ look: number; /** The visitor's own business name, if they wrote one. */ name: string; /** Shareable link to this design. */ settings?: string; onEdit: () => void; onAnother: () => void };
 
-export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit, onAnother }: Props) {
-  const content = businesses[config.business];
+export default function DemoOrder({ business, look, name, settings, onEdit, onAnother }: Props) {
+  const content = businesses[business];
+  const style = (demoBySlug(business) ?? demos[0]).looks[look - 1].name;
   const [pkg, setPkg] = useState<(typeof packages)[number]["id"]>("business");
   const [features, setFeatures] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
@@ -68,7 +70,7 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit,
   const [done, setDone] = useState<"panel" | "message" | null>(null);
 
   // Features belong to one business: start over when the business changes.
-  useEffect(() => { setFeatures([]); }, [config.business]);
+  useEffect(() => { setFeatures([]); }, [business]);
   // A changed design is a new order, so the "sent" state belongs to the previous one.
   useEffect(() => { setDone(null); }, [settings]);
   useEffect(() => {
@@ -77,23 +79,18 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit,
     return () => { alive = false; };
   }, []);
 
-  const allFeatures = [...featureSets[config.business], ...commonFeatures];
+  const allFeatures = [...featureSets[business], ...commonFeatures];
   const chosen = features.filter(f => allFeatures.includes(f));
   const pkgTitle = packages.find(p => p.id === pkg)?.title ?? "";
 
   const designLines = useMemo(() => [
-    `• کسب‌وکار: ${content.label} — ${config.brand}`,
+    `• کسب‌وکار: ${content.label}${name ? ` — ${name}` : ""}`,
+    `• سبک: ${look}، ${style}`,
     `• پکیج: ${pkgTitle}`,
     chosen.length ? `• امکانات: ${chosen.join("، ")}` : "",
     notes.trim() ? `• توضیح: ${notes.trim()}` : "",
-    "",
-    "تنظیمات دمو:",
-    `تیتر: ${config.headline}`,
-    `رنگ: ${config.accent} • چیدمان: ${layoutLabels[config.layout]} • زمینه: ${surfaceLabels[config.surface]} • گوشه‌ها: ${cornerLabels[config.corners]}`,
-    config.city ? `شهر: ${config.city}` : "",
-    hasLogo || hasImage ? `فایل‌های من: ${[hasLogo && "لوگو", hasImage && "عکس"].filter(Boolean).join(" و ")} (بعداً می‌فرستم)` : "",
     settings ? `لینک طرح: ${settings}` : "",
-  ].filter((line, i, all) => line !== "" || all[i - 1] !== ""), [content, config, pkgTitle, chosen, notes, hasLogo, hasImage, settings]);
+  ].filter(Boolean), [content, name, look, style, pkgTitle, chosen, notes, settings]);
 
   function toggle(item: string) { setFeatures(prev => prev.includes(item) ? prev.filter(x => x !== item) : [...prev, item]); }
 
@@ -107,8 +104,8 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit,
       if (!me) { setBusy(false); return send("whatsapp"); }
       setProfile(me);
       await api.createOrder({
-        title: (config.brand ? `${content.label}: ${config.brand}` : content.label).slice(0, 120),
-        project_type: pkg === "platform" ? platformType[config.business] ?? "سایت رزرو یا نوبت‌دهی" : "سایت معرفی کسب‌وکار",
+        title: (name ? `${content.label}: ${name}` : content.label).slice(0, 120),
+        project_type: pkg === "platform" ? platformType[business] ?? "سایت رزرو یا نوبت‌دهی" : "سایت معرفی کسب‌وکار",
         // The stored value has to match the panel's own list, whatever the label here says.
         package: orderPackages[packages.findIndex(p => p.id === pkg)]?.id ?? pkgTitle,
         features: chosen,
@@ -128,7 +125,7 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit,
       // encodeURIComponent keeps spaces as %20: WhatsApp shows a literal "+" for form-style encoding.
       window.open(`${site.whatsapp}${site.whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     } else {
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`سفارش طرح ${content.label}: ${config.brand}`)}&body=${encodeURIComponent(message)}`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`سفارش طرح ${content.label}${name ? `: ${name}` : ""}`)}&body=${encodeURIComponent(message)}`;
     }
     setDone("message");
   }
@@ -142,10 +139,11 @@ export default function DemoOrder({ config, hasLogo, hasImage, settings, onEdit,
 
       <div className="order-grid">
         <aside className="order-summary" aria-label={t.yourDesign}>
-          <div className="order-swatch" style={{ background: `linear-gradient(135deg, ${config.accent}, color-mix(in srgb, ${config.accent} 40%, #0d1628))` }}>
+          <div className="order-swatch">
+            <Pic src={lookShot(business, look)} alt="" width={800} height={480} />
             <span>{content.label}</span>
-            <strong>{config.brand}</strong>
-            <small>{config.headline}</small>
+            <strong>{name || content.name}</strong>
+            <small>سبک {style}</small>
           </div>
           <button type="button" className="order-edit" onClick={onEdit}><Pencil size={14} aria-hidden="true" /> {t.edit}</button>
         </aside>

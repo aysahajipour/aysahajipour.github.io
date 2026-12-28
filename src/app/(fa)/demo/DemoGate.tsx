@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Check, LogIn, UserPlus } from "lucide-react";
 import { getBackend } from "@/lib/panel/backend";
 import { demoGateEnabled, demoSignupHref, hasDemoSession } from "@/lib/demoAccess";
@@ -21,6 +21,8 @@ type State = "checking" | "open" | "locked";
 export default function DemoGate({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(demoGateEnabled ? "checking" : "open");
 
+  // A visitor with a session here sees the builder at once; the check below only takes it away if the account is gone.
+  useLayoutEffect(() => { if (demoGateEnabled && hasDemoSession()) setState("open"); }, []);
   useEffect(() => {
     if (!demoGateEnabled) return;
     let off = () => {};
@@ -66,8 +68,8 @@ function DemoTeaser({ checking }: { checking: boolean }) {
       <h2>برای باز کردنش رایگان ثبت‌نام کن</h2>
       <p>کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.</p>
       <ul>
-        <li><Check size={17} aria-hidden="true" /> سایت کامل را باز می‌کنی و می‌گردی</li>
-        <li><Check size={17} aria-hidden="true" /> اسم، رنگ و عکس خودت را رویش می‌بینی</li>
+        <li><Check size={17} aria-hidden="true" /> سه طراحی متفاوتش را زنده می‌بینی و می‌گردی</li>
+        <li><Check size={17} aria-hidden="true" /> اسم خودت را رویش می‌بینی</li>
         <li><Check size={17} aria-hidden="true" /> اگر پسندیدی، همان را سفارش می‌دهی</li>
       </ul>
       <a href={signup} onClick={ask} className="studio-main"><UserPlus size={18} aria-hidden="true" /> ثبت‌نام رایگان</a>

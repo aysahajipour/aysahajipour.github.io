@@ -34,7 +34,7 @@ function strength(password: string) {
   const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z\d]/].filter(k => k.test(password)).length;
   return Math.min(3, 1 + Number(password.length >= 11) + Number(kinds >= 3));
 }
-const strengthText = ["دست‌کم ۸ نویسه، و نه خودِ ایمیلت", "قبول است، ولی بلندتر بهتر است", "رمز خوبی است", "رمزت محکم است"];
+const strengthText = ["دست‌کم ۸ حرف، و نه خودِ ایمیلت", "قبول است، ولی بلندتر بهتر است", "رمز خوبی است", "رمزت محکم است"];
 
 export type AuthCardProps = {
   /** Missing while its code is still on the way; the form can be read and filled in already. */
@@ -133,13 +133,13 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
       setStep(2);
       return;
     }
-    if (mode === "register" && name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ نویسه).");
+    if (mode === "register" && name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ حرف).");
     if (mode === "register" && !phoneOk(normalizeDigits(phone.trim()))) return invalid("phone", "شماره‌ی موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
     const byPhone = mode === "login" && looksLikePhone(email);
     if (byPhone && admin) return invalid("email", "پنل مدیریت برای امنیت با شماره باز نمی‌شود؛ ایمیلت را بنویس یا با گوگل وارد شو.");
     if (byPhone && !phoneOk(normalizeDigits(email.trim()))) return invalid("email", "شماره‌ی موبایل درست نیست؛ مثل 09121234567 بنویس.");
     if (!byPhone && !emailOk(email)) return invalid("email", mode === "login" && !admin ? "ایمیل یا شماره‌ی موبایل معتبر وارد کن." : "ایمیل معتبر وارد کن.");
-    if (mode !== "forgot" && password.length < 8) return invalid("password", "رمز عبور باید دست‌کم ۸ نویسه باشد.");
+    if (mode !== "forgot" && password.length < 8) return invalid("password", "رمز عبور باید دست‌کم ۸ حرف باشد.");
     if (mode === "register" && password.trim().toLowerCase() === email.trim().toLowerCase()) return invalid("password", "رمز عبور نباید با ایمیلت یکی باشد؛ رمز دیگری انتخاب کن.");
     if (needsCaptcha()) return;
     setBusy(true);

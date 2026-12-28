@@ -27,7 +27,7 @@ export default function ProfileForm({ api, profile, onSaved }: { api: Backend; p
 
   async function saveInfo(e: React.FormEvent) {
     e.preventDefault();
-    if (name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ نویسه).");
+    if (name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ حرف).");
     const cleanPhone = normalizeDigits(phone.trim()).replace(/[\s-]/g, "");
     if (!phoneOk(cleanPhone)) return invalid("phone", "شماره‌ی موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
     setBusy(true);
@@ -37,7 +37,7 @@ export default function ProfileForm({ api, profile, onSaved }: { api: Backend; p
   }
   async function savePass(e: React.FormEvent) {
     e.preventDefault();
-    if (pass.length < 8) return invalid("pass", "رمز عبور باید دست‌کم ۸ نویسه باشد.");
+    if (pass.length < 8) return invalid("pass", "رمز عبور باید دست‌کم ۸ حرف باشد.");
     if (pass.trim().toLowerCase() === profile.email.trim().toLowerCase()) return invalid("pass", "رمز عبور نباید با ایمیلت یکی باشد؛ رمز دیگری انتخاب کن.");
     if (pass !== pass2) return invalid("pass2", "تکرار رمز با خود رمز یکی نیست.");
     setBusy(true);

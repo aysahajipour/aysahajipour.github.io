@@ -41,7 +41,7 @@ export default function OrderForm({ api, onCreated }: { api: Backend; onCreated:
   function toggle(f: string) { setFeatures(prev => prev.includes(f) ? prev.filter(x => x !== f) : [...prev, f]); }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!titleOk) { setError("نام کسب‌وکار یا پروژه را بنویس (دست‌کم ۲ نویسه)."); setTitleMissing(true); titleRef.current?.focus(); return; }
+    if (!titleOk) { setError("نام کسب‌وکار یا پروژه را بنویس (دست‌کم ۲ حرف)."); setTitleMissing(true); titleRef.current?.focus(); return; }
     setBusy(true); setError("");
     try {
       const order = await api.createOrder({ title: title.trim(), project_type: projectType, package: pkg, features, budget, timeline, details: details.trim(), contact_method: contact });

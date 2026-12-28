@@ -6,7 +6,7 @@
 .code-card ol{list-style:persian;margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
 .code-file{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b0c16;color:#e6edf3}
 .code-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;background:#1c1e35;font-family:var(--font-mono);font-size:.875rem}
-.code-copy{min-height:44px;min-width:76px;padding:0 14px;border:0;border-radius:11px;background:#5ad7ff;color:#0d0e1a;font:700 .875rem "Vazirmatn Variable",Vazirmatn,sans-serif;cursor:pointer}
+.code-copy{min-height:44px;min-width:76px;padding:0 14px;border:0;border-radius:11px;background:#5ad7ff;color:#0d0e1a;font:700 .875rem "Estedad Variable",Estedad,sans-serif;cursor:pointer}
 .code-copy:focus-visible{outline:3px solid #ffffff;outline-offset:-5px}
 .code pre{margin:0;overflow-x:auto;font-family:var(--font-mono);font-size:.8125rem;line-height:1.8;font-variant-ligatures:none}
 .code-file pre{padding:14px 16px;max-height:560px}

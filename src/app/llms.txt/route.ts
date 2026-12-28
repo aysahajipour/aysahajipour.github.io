@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import { cheatSheets } from "@/lib/cheatsheets";
 import { businessPages } from "@/lib/businessPages";
+import { demos } from "@/lib/demos";
 import { getDictionary } from "@/i18n";
 import { formatToman, formatUsd, packages, usdOf, type PackageId } from "@/lib/packages";
 
@@ -62,14 +63,15 @@ C#, ASP.NET Core 8, Python, FastAPI, Go, Node.js, TypeScript, React, Next.js, Po
 - [Website cost and price calculator (Persian)](${u("/price/")}): starting prices in Toman, what changes the price, FAQ.
 - [Website guides by business type (Persian)](${u("/website/")}): needed features, fitting package, starting price and preparation list:
 ${businessPages.map(b => `  - [${b.title}](${u(`/website/${b.slug}/`)})`).join("\n")}
-- [Live demo studio (Persian)](${u("/demo/")}): build a live preview of a restaurant, clinic, online shop, real-estate, hotel, fitness, beauty salon, law firm, interior design or education website (10 templates).
+- [Live demo studio (Persian)](${u("/demo/")}): build a live preview of a restaurant, clinic, online shop, real-estate, hotel, fitness, beauty salon, law firm, interior design or education website. 10 kinds of business, 3 different designs each (30 in total), with the visitor's own business name on it. Free account needed to open a sample. Designs:
+${demos.map(d => `  - ${d.slug}: ${d.looks.map(l => l.name).join("، ")}`).join("\n")}
 - [Free programming cheat sheets (Persian)](${u("/free/")}): ${cheatSheets.length} downloadable sheets (terminal, Git, Python strings, Regex, Docker, Flexbox, HTTP, SQL JOINs, APIs, networking, data structures, OOP, frontend interview questions, frontend roadmap), each with a text version.
 - [Programming challenges with answers (Persian)](${u("/challenges/")})
 - [Full code from the Instagram reels (Persian)](${u("/code/")}): BFS and Dijkstra in Python, a small café page in HTML and CSS.
 
 ## خلاصه‌ی فارسی
 
-آیسا حاجی‌پور (limestack.dev) طراح سایت و توسعه‌دهنده‌ی فول‌استک در ایران است و برای کسب‌وکارها سایت معرفی، فروشگاه آنلاین، سیستم نوبت‌دهی و چت‌بات هوش مصنوعی می‌سازد. قیمت قطعی و زمان تحویل پیش از شروع کار کتبی اعلام می‌شود. ثبت سفارش: ${u("/#project-brief")} · تلفن و واتساپ: ${site.phone}
+آیسا حاجی‌پور (limestack.dev) طراح سایت و توسعه‌دهنده‌ی فول‌استک در ایران است و برای کسب‌وکارها سایت معرفی، فروشگاه آنلاین، سیستم نوبت‌دهی و چت‌بات هوش مصنوعی می‌سازد. قیمت قطعی و زمان تحویل پیش از شروع کار کتبی اعلام می‌شود. برای ۱۰ نوع کسب‌وکار، هر کدام ۳ طراحی متفاوت آماده است که با ثبت‌نام رایگان باز می‌شود و مشتری اسم خودش را رویش می‌بیند: ${u("/demo/")} · ثبت سفارش: ${u("/#project-brief")} · تلفن و واتساپ: ${site.phone}
 
 ${packages.fa.items.map(p => `- ${p.name}: از ${formatToman(p.id, "fa")} (${p.time}). ${p.summary}`).join("\n")}
 

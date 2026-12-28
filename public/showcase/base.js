@@ -92,7 +92,7 @@
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillStyle = "#000";
       const spaced = (t) => t.split("").join("\u200A");
-      ctx.font = "600 18px Vazirmatn, 'Helvetica Neue', Arial, sans-serif";
+      ctx.font = "600 18px Estedad, 'Helvetica Neue', Arial, sans-serif";
       ctx.fillText(spaced("PREVIEW · LIMESTACK.DEV"), 0, 0);
       mark.style.backgroundImage = 'url("' + canvas.toDataURL("image/png") + '")';
     };
@@ -129,7 +129,7 @@
     if (location.protocol !== "file:" && (h === "localhost" || h === "127.0.0.1" || hostList.includes(h))) return false;
     const home = "https://" + (hostList.find((x) => x !== "aysahajipour.github.io" && !x.startsWith("www.")) || hostList[0]) + "/";
     document.documentElement.innerHTML = '<head><meta charset="utf-8"><title>LIMESTACK.DEV</title></head>' +
-      '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0e1a;color:#eef0ff;font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center">' +
+      '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0e1a;color:#eef0ff;font-family:Estedad,Tahoma,sans-serif;direction:rtl;text-align:center">' +
       '<main style="max-width:440px;padding:24px"><h1 style="font-size:22px">این طراحی متعلق به LIMESTACK.DEV است</h1>' +
       '<p style="line-height:2;color:#b9bdd8">این صفحه فقط پیش‌نمایش است و خارج از سایت اصلی کار نمی‌کند. نسخهٔ واقعی آن را با برند خودت سفارش بده.</p>' +
       '<a href="' + home + '#project-brief" style="display:inline-block;margin-top:8px;padding:12px 24px;border-radius:999px;background:linear-gradient(100deg,#7c4dff,#d13a8e);color:#fff;font-weight:800;text-decoration:none">سفارش سایت در ' + home.replace(/^https:\/\/|\/$/g, "") + '</a></main></body>';
@@ -188,6 +188,7 @@
   function nudge() {
     if (window.top !== window.self) return;
     try { if (sessionStorage.getItem("aisa-nudge")) return; } catch (e) { /* storage blocked */ }
+    const wanted = root.dataset.look ? "&look=" + root.dataset.look : "";
     const parts = location.pathname.split("/");
     const slug = parts[parts.indexOf("showcase") + 1] || "";
     let shown = false, late = false;
@@ -197,6 +198,10 @@
       const scene = document.querySelector(".mx-on .mx-story");
       const box = scene && scene.getBoundingClientRect();
       if (box && box.top < innerHeight * 0.6 && box.bottom > innerHeight * 0.4) { late = true; return; }
+      // Nor over a form that is being filled in.
+      if (document.activeElement && document.activeElement.closest("form")) { late = true; return; }
+      const middle = document.elementFromPoint(innerWidth / 2, innerHeight * 0.6);
+      if (middle && middle.closest("form,dialog")) { late = true; return; }
       shown = true;
       removeEventListener("scroll", onScroll);
       try { sessionStorage.setItem("aisa-nudge", "1"); } catch (e) { /* storage blocked */ }
@@ -207,10 +212,16 @@
       card.innerHTML = '<button type="button" class="demo-nudge-close" aria-label="بستن">×</button>' +
         "<strong>این طراحی را برای کسب‌وکار خودت می‌خواهی؟</strong>" +
         "<p>نسخهٔ واقعی با برند، محتوا و دامنهٔ خودت ساخته می‌شود؛ سریع، امن و آمادهٔ گوگل. شروع قیمت از ۴۰ میلیون تومان.</p>" +
-        '<div><a class="demo-nudge-main" href="../../#project-brief">ثبت سفارش</a><a href="../../demo/?business=' + encodeURIComponent(slug) + '">اول شخصی‌سازی کن</a></div>';
+        '<div><a class="demo-nudge-main" href="../../#project-brief">ثبت سفارش</a><a href="../../demo/?business=' + encodeURIComponent(slug) + wanted + '">اول شخصی‌سازی کن</a></div>';
       document.body.append(card);
       requestAnimationFrame(() => card.classList.add("on"));
       card.querySelector(".demo-nudge-close").addEventListener("click", () => card.remove());
+      // After a while, or when the visitor reads on, only the button stays.
+      const from = scrollY;
+      const shrink = () => { removeEventListener("scroll", further); card.classList.add("is-small"); };
+      const further = () => { if (Math.abs(scrollY - from) > 420) shrink(); };
+      addEventListener("scroll", further, { passive: true });
+      setTimeout(() => { if (!card.matches(":hover,:focus-within")) shrink(); }, 9000);
     };
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -226,9 +237,157 @@
     if (!link) return;
     const name = document.title.split(/[|·—–-]/)[0].trim();
     try {
-      sessionStorage.setItem("aysa-brief-draft", JSON.stringify({ pkg: "", notes: "نمونه‌ی انتخابی: " + name + " (" + location.pathname + ")", goal: "سایتی شبیه نمونه‌ی «" + name + "» می‌خواهم." }));
+      sessionStorage.setItem("aysa-brief-draft", JSON.stringify({ pkg: "", notes: "نمونه‌ی انتخابی: " + name + (looks.length ? "، سبک " + looks[root.dataset.look - 1] : "") + " (" + location.pathname + (looks.length ? "?look=" + root.dataset.look : "") + ")", goal: "سایتی شبیه نمونه‌ی «" + name + "» می‌خواهم." }));
     } catch (err) { /* storage blocked */ }
   });
+
+  /* Samples that come in several looks: <html data-looks="first|second|third">, one style sheet each
+     (data-look-sheet). ?look=2 opens the second; the choice is remembered for this sample. */
+  const root = document.documentElement;
+  const looks = (root.dataset.looks || "").split("|").filter(Boolean);
+  const lookKey = "aisa-look-" + ((location.pathname.match(/showcase\/([a-z]+)/) || [])[1] || "");
+  function lookNow() {
+    let n = Number(new URLSearchParams(location.search).get("look"));
+    if (!n) try { n = Number(sessionStorage.getItem(lookKey)); } catch (e) { /* storage blocked */ }
+    return looks[n - 1] ? n : 1;
+  }
+  if (looks.length) {
+    const n = lookNow();
+    root.dataset.look = n;
+    document.querySelectorAll("[data-look-sheet]").forEach((s) => { s.media = s.dataset.lookSheet === String(n) ? "all" : "not all"; });
+  }
+  function lookHref(n) {
+    const query = new URLSearchParams(location.search);
+    query.set("look", n);
+    return location.pathname + "?" + query;
+  }
+  function lookBar() {
+    const bar = document.querySelector(".demo-bar");
+    if (!looks.length || !bar || bar.querySelector(".look-bar")) return;
+    const box = document.createElement("div");
+    box.className = "look-bar";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "سبک طراحی");
+    box.innerHTML = "<b>سبک</b>";
+    looks.forEach((name, i) => {
+      const a = document.createElement("a");
+      a.href = lookHref(i + 1);
+      a.innerHTML = "<i>" + "۱۲۳۴"[i] + "</i>";
+      a.append(document.createElement("em"));
+      a.lastChild.textContent = name;
+      a.setAttribute("aria-label", "سبک " + "۱۲۳۴"[i] + "، " + name);
+      if (String(i + 1) === root.dataset.look) a.setAttribute("aria-current", "true");
+      a.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        if (a.hasAttribute("aria-current")) return;
+        try { sessionStorage.setItem(lookKey, i + 1); } catch (err) { /* storage blocked */ }
+        const wipe = document.createElement("div");
+        wipe.className = "look-wipe"; wipe.textContent = name;
+        document.body.append(wipe);
+        // replace(): "back" still leaves the sample instead of walking through its looks.
+        setTimeout(() => location.replace(lookHref(i + 1)), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520);
+      });
+      box.append(a);
+    });
+    bar.querySelector("span").replaceWith(box);
+  }
+
+  /* Before the footer: the other designs of this same site, as pictures. */
+  function otherLooks() {
+    const slug = (location.pathname.match(/showcase\/([a-z]+)/) || [])[1], foot = document.querySelector("body > footer, footer");
+    if (!looks.length || framed || !slug || !foot) return;
+    const band = document.createElement("section");
+    band.className = "look-more";
+    band.setAttribute("aria-label", "طراحی‌های دیگر همین سایت");
+    band.innerHTML = "<h2>همین سایت، دو طراحی دیگر</h2><div></div>";
+    looks.forEach((name, i) => {
+      if (String(i + 1) === root.dataset.look) return;
+      const a = document.createElement("a"), shot = document.createElement("img"), label = document.createElement("strong");
+      a.href = lookHref(i + 1);
+      shot.src = "../previews/" + slug + "-look-" + (i + 1) + ".webp"; shot.alt = ""; shot.loading = "lazy"; shot.width = 800; shot.height = 480;
+      label.textContent = "سبک " + "۱۲۳۴"[i] + "، " + name;
+      a.append(shot, label);
+      a.addEventListener("click", () => { try { sessionStorage.setItem(lookKey, i + 1); } catch (e) { /* storage blocked */ } });
+      band.lastChild.append(a);
+    });
+    const own = document.createElement("a");
+    own.className = "look-more-own"; own.href = "../../demo/?business=" + slug + "&look=" + root.dataset.look;
+    own.textContent = "اسم خودم را روی همین طراحی ببینم";
+    band.append(own);
+    foot.before(band);
+    // The order card would cover these pictures.
+    new IntersectionObserver(([e]) => root.classList.toggle("at-more", e.isIntersecting)).observe(band);
+  }
+
+  /* The builder (/demo/) shows a sample in a frame and types the visitor's own name into it. */
+  const framed = window.top !== window.self;
+  if (framed) root.classList.add("demo-framed");
+  const brand = document.title.split("|")[0].trim();
+  let spots;
+  function putName(name) {
+    if (!brand) return;
+    if (!spots) {
+      spots = [];
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      // Some made-up names are also ordinary words (a wind tower, a pace): data-keep lists those phrases.
+      const keep = (root.dataset.keep || "").split("|").filter(Boolean);
+      const sign = ".site-header, .hero, footer";
+      // The name without its kind ("سوسن" of "کلینیک سوسن"), when the text uses it alone.
+      const short = root.dataset.short || brand;
+      while (walk.nextNode()) {
+        const node = walk.currentNode, box = node.parentElement;
+        if (!node.data.includes(short) || box.closest("script, style") || keep.some((k) => node.data.includes(k))) continue;
+        if (node.data.trim() === brand && !box.closest(sign)) continue;
+        spots.push([node, node.data.split(brand).join("\u0001").split(short).join("\u0001"), node.data]);
+      }
+    }
+    const own = String(name || "").trim().slice(0, 30);
+    spots.forEach(([node, text, before]) => { node.data = own ? text.split("\u0001").join(own) : before; });
+    root.toggleAttribute("data-named", Boolean(own));
+    root.toggleAttribute("data-long-name", own.length > 12);
+    fitNames();
+  }
+  /* The openings are drawn for the sample's own short name; a longer one gets smaller letters until it fits. */
+  function fitNames() {
+    const named = root.hasAttribute("data-named"), done = new Set();
+    (spots || []).forEach(([node]) => {
+      const el = node.parentElement && node.parentElement.closest("h1, h1 *, .hero__name, .hero-title");
+      const hero = el && el.closest(".hero");
+      if (!hero || done.has(el)) return;
+      done.add(el);
+      for (const p of ["font-size", "white-space", "line-height", "overflow-wrap", "max-width"]) el.style.removeProperty(p);
+      if (!named) return;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const first = parseFloat(getComputedStyle(el).fontSize);
+      const lead = hero.querySelector("p:not(.sr-only)"), room = () => Math.max(120, Math.min(innerWidth - 24, (el.closest(".container, .wrap, .shell, [class*=inner]") || hero).clientWidth));
+      el.style.setProperty("white-space", "normal", "important");
+      el.style.setProperty("max-width", "100%", "important");
+      for (let size = first; size > 26; size *= 0.92) {
+        el.style.setProperty("font-size", size + "px", "important");
+        const box = range.getBoundingClientRect(), many = range.getClientRects().length > 1 || box.height > size * 2;
+        if (many) el.style.setProperty("line-height", "1.3", "important"); else el.style.removeProperty("line-height");
+        const now = range.getBoundingClientRect();
+        if (now.left >= 6 && now.right <= innerWidth - 6 && now.width <= room() && now.height <= Math.max(innerHeight * 0.42, 150)) return;
+      }
+      el.style.setProperty("overflow-wrap", "anywhere", "important");
+    });
+  }
+  let refit = 0;
+  addEventListener("resize", () => { if (root.hasAttribute("data-named")) { clearTimeout(refit); refit = setTimeout(fitNames, 150); } });
+  function listenForName() {
+    if (!framed) return;
+    addEventListener("message", (e) => {
+      if (e.origin === location.origin && e.source === window.parent && e.data && e.data.type === "aisa-name") putName(e.data.name);
+    });
+    // Escape reaches the builder too, unless something of the sample's own is open.
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.querySelector("dialog[open], [data-nav-toggle][aria-expanded=true]")) window.parent.postMessage({ type: "aisa-escape" }, location.origin);
+    });
+    if (document.fonts) document.fonts.ready.then(fitNames);
+    window.parent.postMessage({ type: "aisa-ready" }, location.origin);
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     if (lockIfCopied()) { document.documentElement.classList.add("demo-open"); return; }
@@ -242,6 +401,12 @@
       if (skip) skip.insertAdjacentHTML("afterend", html);
       else document.body.insertAdjacentHTML("afterbegin", html);
     }
+
+    lookBar();
+    if (open) otherLooks();
+    listenForName();
+    const named = new URLSearchParams(location.search).get("name");
+    if (named) putName(named);
 
     document.querySelectorAll("[data-nav-toggle]").forEach((btn) => {
       const target = document.getElementById(btn.getAttribute("aria-controls"));

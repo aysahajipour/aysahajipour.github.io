@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
 
 const title = "ساخت دموی سایت";
-const description = "دموی سایت رستوران، کلینیک، فروشگاه، املاک، هتل یا آموزشگاهت را بساز؛ رنگ، عکس، لوگو و متن را عوض کن و نتیجه را همان لحظه ببین.";
+const description = "دموی سایت رستوران، کلینیک، فروشگاه، املاک، هتل یا آموزشگاهت را ببین؛ برای هر کسب‌وکار سه طراحی متفاوت، با اسم خودت و زنده روی گوشی و کامپیوتر.";
 
 export const metadata: Metadata = {
   title,

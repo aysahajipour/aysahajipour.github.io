@@ -8,7 +8,7 @@
   const AUTH_KEY = "__AISA_AUTH_KEY__";
   const BUCKET = "demos";
   const slug = document.documentElement.getAttribute("data-demo") || "";
-  const next = encodeURIComponent(location.pathname);
+  const next = encodeURIComponent(location.pathname + location.search);
   // Each upload has its own name, so a page and its demo always belong to the same deploy.
   const file = document.documentElement.getAttribute("data-demo-file") || slug + ".html";
   const inFrame = window.top !== window.self;
@@ -57,11 +57,16 @@
     else document.addEventListener("DOMContentLoaded", done, { once: true });
   });
 
+  // While it downloads, the blurred picture is of the look that was asked for.
+  const look = (location.search.match(/[?&]look=([123])(?!\d)/) || [])[1];
+  if (look) parsed.then(() => { const p = document.querySelector(".demo-poster"); if (p) p.style.backgroundImage = 'url("../previews/' + slug + "-look-" + look + '.webp")'; });
+
   async function card(title, body, actions) {
     await parsed;
     const box = document.querySelector(".demo-gate") || document.createElement("div");
     box.className = "demo-gate";
     box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", title);
     box.innerHTML = '<div class="demo-gate-card" dir="' + t[5] + '" lang="' + lang + '"><strong></strong><p></p><div></div></div>';
     box.querySelector("strong").textContent = title;
@@ -76,17 +81,25 @@
     back.className = "demo-gate-back"; back.href = (lang === "fa" ? "/" : "/" + lang + "/") + "#work"; back.textContent = t[4];
     box.querySelector(".demo-gate-card").append(back);
     document.body.append(box);
+    const main = row.querySelector("a");
+    if (main) main.focus({ preventScroll: true });
     document.documentElement.classList.remove("demo-loading");
   }
 
+  /* In the builder's frame the page around it shows the message. */
+  function tell(type) {
+    document.documentElement.classList.remove("demo-loading");
+    window.parent.postMessage({ type }, location.origin);
+  }
+
   function locked() {
-    if (inFrame) return document.documentElement.classList.remove("demo-loading");
+    if (inFrame) return tell("aisa-locked");
     card(t[0], t[1], [[t[2], "/account/?signup=1&next=" + next, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
   }
 
   function failed() {
-    if (inFrame) return document.documentElement.classList.remove("demo-loading");
-    card(t[6], t[7], [[t[8], location.pathname, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
+    if (inFrame) return tell("aisa-failed");
+    card(t[6], t[7], [[t[8], location.pathname + location.search, "demo-gate-main"], [t[3], "/account/?next=" + next, "demo-gate-alt"]]);
   }
 
   /* Only a refused session means "sign in again"; a dropped connection means "try again". */

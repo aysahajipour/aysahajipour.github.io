@@ -1163,6 +1163,120 @@
 
   /* ---------- Start ---------- */
 
+/* ---------- Look 1: a real desert night, from sunset to dawn ---------- */
+
+  function night() {
+    const canvas = $("night"), hero = document.querySelector(".hero"), slider = $("clock"), label = $("clock-now");
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
+    const say = () => {
+      const h = +slider.value / 100, minutes = Math.round((18.5 + h * 11) * 4) * 15 % 1440;
+      label.textContent = "ساعت " + num(Math.floor(minutes / 60)) + ":" + num(minutes % 60).padStart(2, num(0));
+      hero.style.setProperty("--dark", Math.min(1, Math.sin(Math.PI * Math.min(1, Math.max(0, h * 1.04))) * 1.5).toFixed(3));
+    };
+    say();
+    if (!gl) { slider.addEventListener("input", say); return; }
+    const FRAG = `precision highp float;uniform vec2 size,look;uniform float t,h;
+      float R(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(R(i),R(i+vec2(1,0)),f.x),mix(R(i+vec2(0,1)),R(i+vec2(1,1)),f.x),f.y);}
+      float F(vec2 p){return N(p)*.5+N(p*2.1+3.)*.26+N(p*4.3+7.)*.14+N(p*8.7)*.1;}
+      vec3 stars(vec2 p,float k,float cut){vec2 g=floor(p*k),f=fract(p*k)-.5;float r=R(g);vec2 o=vec2(R(g+4.),R(g+9.))-.5;float d=length(f-o*.7);
+        float b=step(cut,r)*smoothstep(.13,.0,d)*(.6+.4*sin(t*(1.+r*3.)+r*60.));return b*mix(vec3(.7,.82,1.),vec3(1.,.86,.68),R(g+2.));}
+      float dune(float x,float a,float b,float c){return a+b*sin(x*1.3+c)+b*.55*sin(x*2.9+c*2.3)+b*.12*sin(x*8.+c);}
+      void main(){vec2 u=gl_FragCoord.xy/size;vec2 p=vec2((u.x-.5)*size.x/size.y,u.y);
+        float dusk=1.-smoothstep(0.,.3,h),dawn=smoothstep(.76,1.,h),night=(1.-dusk)*(1.-dawn);
+        vec3 top=mix(vec3(.02,.03,.1),vec3(.13,.13,.34),dusk);top=mix(top,vec3(.2,.32,.56),dawn);
+        vec3 mid=mix(vec3(.05,.08,.2),vec3(.72,.3,.36),dusk);mid=mix(mid,vec3(.68,.58,.68),dawn);
+        vec3 low=mix(vec3(.12,.16,.31),vec3(1.,.6,.28),dusk);low=mix(low,vec3(1.,.8,.6),dawn);
+        vec3 c=mix(low,mid,smoothstep(.2,.5,u.y));c=mix(c,top,smoothstep(.42,.98,u.y));
+        vec2 q=p+look*.02;float a=-.75+t*.004;vec2 s=mat2(cos(a),-sin(a),sin(a),cos(a))*(q-vec2(.1,.3));
+        float band=exp(-s.y*s.y*13.)*(.35+.95*F(s*vec2(2.6,5.)+5.));float dust=smoothstep(.42,.75,F(s*vec2(4.,9.)+11.))*exp(-s.y*s.y*70.);
+        c+=night*band*mix(vec3(.2,.24,.5),vec3(.62,.42,.5),F(s*3.))*.85*(1.-dust*.85);
+        c+=night*(stars(s,34.,.86)+stars(s+3.,70.,.8)*.6+stars(s+7.,130.,.76)*(.3+band));
+        float w=fract(t*.085),k=floor(t*.085);vec2 m=vec2(mix(-.7,.6,R(vec2(k,1.))),.95)+vec2(-.8,-.4)*w*6.;vec2 e=p-m;vec2 v=normalize(vec2(-.8,-.4));float l=dot(e,-v),x=length(e+v*l);
+        if(w<.2)c+=night*smoothstep(.0035,.0,x)*step(0.,l)*smoothstep(.34,0.,l)*1.6;
+        float sun=length(p-vec2(.38+look.x*.01,.25-h*.9));c+=dusk*(vec3(1.,.5,.2)*.24/(sun*3.+.18)+vec3(1.,.86,.6)*smoothstep(.062,.055,sun));
+        for(int i=0;i<4;i++){float f=float(i),px=p.x*(1.1+f*.2)+look.x*(.01+f*.014);float y=dune(px+f*2.7,.325-f*.075,.028+f*.008,f*1.9+.4);
+          if(u.y<y){float sl=dune(px+.02+f*2.7,.325-f*.075,.028+f*.008,f*1.9+.4)-y;float lit=clamp(.45+sl*42.,0.,1.);
+            vec3 sand=mix(vec3(.09,.1,.2),vec3(.72,.35,.23),dusk);sand=mix(sand,vec3(.62,.44,.4),dawn);
+            c=mix(low*.55+sand*.3,sand,.45+f*.18)*(.42+.62*lit)*(1.-f*.12);c+=night*vec3(.1,.13,.25)*lit*.35;c+=(F(vec2(p.x*60.+f*9.,(y-u.y)*260.))-.5)*.035;}}
+        gl_FragColor=vec4(c+(R(gl_FragCoord.xy+fract(t))-.5)*.018,1.);}`;
+    const program = gl.createProgram();
+    [[gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"], [gl.FRAGMENT_SHADER, FRAG]].forEach(([type, text]) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s); });
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(program, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const at = (n) => gl.getUniformLocation(program, n), U = { size: at("size"), look: at("look"), t: at("t"), h: at("h") };
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let hour = still ? 0.46 : 0.02, target = 0.46, x = 0, y = 0, toX = 0, toY = 0, on = true, asked = false, scale = Math.min(1, 1500 / innerWidth), frames = 0, spent = 0, before = 0;
+    const draw = (now) => { gl.uniform1f(U.t, now / 1000 + 20); gl.uniform1f(U.h, hour); gl.uniform2f(U.look, x, y); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const fit = () => { canvas.width = Math.round(canvas.clientWidth * scale); canvas.height = Math.round(canvas.clientHeight * scale); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(U.size, canvas.width, canvas.height); draw(performance.now()); };
+    const step = (now) => {
+      asked = false;
+      if (!on || document.hidden) { before = 0; return; }
+      if (before) { spent += now - before; frames++; }
+      before = now;
+      if (frames === 40) { if (spent / frames > 30 && scale > 0.3) { scale *= 0.65; fit(); } frames = spent = 0; }
+      hour += (target - hour) * 0.022; x += (toX - x) * 0.04; y += (toY - y) * 0.04;
+      draw(now); again();
+    };
+    const again = () => { if (!asked && !still) { asked = true; requestAnimationFrame(step); } };
+    slider.addEventListener("input", () => { target = +slider.value / 100; say(); if (still) { hour = target; draw(0); } });
+    new ResizeObserver(fit).observe(canvas);
+    hero.addEventListener("pointermove", (e) => { toX = e.clientX / innerWidth * 2 - 1; toY = 1 - e.clientY / innerHeight * 2; }, { passive: true });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) again(); }).observe(hero);
+    document.addEventListener("visibilitychange", again);
+    again();
+  }
+
+  /* ---------- Look 2: five doors with coloured glass, a room behind each ---------- */
+
+  function doors() {
+    const box = $("doors"), wood = "#5b2413";
+    const GLASS = [["#e4322b", "#ffc02e", "#fff3d6"], ["#1c57c9", "#21b5b0", "#ffc02e"], ["#0c8f6a", "#ffc02e", "#e4322b"], ["#e4322b", "#1c57c9", "#ffc02e"], ["#7b2fbf", "#ff7a45", "#21b5b0"]];
+    const leaf = (tones, k) => {
+      let glass = "";
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) {
+        const x = 12.5 + c * 25, y = 14 + r * 25, tone = tones[(r + c + k) % 3], other = tones[(r * 2 + c + 1) % 3];
+        glass += `<path d="M${x} ${y - 12.5}L${x + 12.5} ${y}L${x} ${y + 12.5}L${x - 12.5} ${y}Z" fill="${tone}"/><path d="M${x + 12.5} ${y}L${x + 25} ${y + 12.5}L${x + 12.5} ${y + 25}L${x} ${y + 12.5}Z" fill="${other}"/>`;
+      }
+      return `<svg viewBox="0 0 100 330" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="330" fill="${wood}"/><svg x="8" y="8" width="84" height="222" viewBox="0 0 100 226" preserveAspectRatio="none"><rect width="100" height="226" fill="${tones[1]}"/><g stroke="${wood}" stroke-width="2.6">${glass}</g></svg><rect x="12" y="242" width="76" height="76" fill="none" stroke="#8a4424" stroke-width="5"/><path d="M50 250L80 280L50 310L20 280Z" fill="#8a4424"/></svg>`;
+    };
+    const all = ROOMS.map((room, i) => {
+      const item = el("div", "door"), open = el("button", "door-way");
+      open.type = "button"; open.setAttribute("aria-label", "باز کردن در " + room.name);
+      const photo = roomImage(room, "door-photo"); photo.loading = "eager";
+      const right = el("span", "leaf leaf-r"), left = el("span", "leaf leaf-l");
+      right.innerHTML = leaf(GLASS[i], 0); left.innerHTML = leaf(GLASS[i], 1);
+      open.append(photo, right, left);
+      const more = el("button", "door-more", "دیدن اتاق");
+      more.type = "button"; more.addEventListener("click", () => openRoomDialog(room.id));
+      item.append(open, el("strong", "door-name", room.name), el("span", "door-price num", "شبی " + toman(room.price)), more);
+      open.addEventListener("click", () => { clearInterval(tour); if (item.classList.contains("is-open")) openRoomDialog(room.id); else show(i); });
+      open.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { clearInterval(tour); show(i); } });
+      box.append(item);
+      return item;
+    });
+    let now = -1;
+    const show = (i) => { now = i; all.forEach((d, k) => d.classList.toggle("is-open", k === i)); };
+    const tour = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2) show((now + 1) % all.length); }, 3200);
+    setTimeout(() => show(0), 700);
+  }
+
+  /* ---------- Look 3: the arch grows until the desert fills the screen ---------- */
+
+  function arch() {
+    const hero = document.querySelector(".hero");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    hero.classList.add("grows");
+    let asked = false;
+    const set = () => { asked = false; hero.style.setProperty("--p", Math.min(1, Math.max(0, (scrollY - hero.offsetTop) / (hero.offsetHeight - innerHeight + 60))).toFixed(4)); };
+    addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(set); } }, { passive: true });
+    set();
+  }
+
   function init() {
     initSky();
     initNavEscape();
@@ -1172,6 +1286,7 @@
     initGallery();
     initMap();
     refresh();
+    ({ 1: night, 2: doors, 3: arch })[document.documentElement.dataset.look || 1]();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

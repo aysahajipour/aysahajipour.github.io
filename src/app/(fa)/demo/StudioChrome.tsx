@@ -8,7 +8,7 @@ import type { Business } from "./demoContent";
 export type Step = "pick" | "edit" | "order";
 const steps: { id: Step; n: string; label: string }[] = [
   { id: "pick", n: "۱", label: "انتخاب" },
-  { id: "edit", n: "۲", label: "ظاهر" },
+  { id: "edit", n: "۲", label: "سبک" },
   { id: "order", n: "۳", label: "سفارش" },
 ];
 
@@ -43,6 +43,6 @@ export function TemplateGrid({ current, onPick }: { current?: Business; onPick?:
 export function PickIntro() {
   return <header className="studio-title">
     <h1>کسب‌وکارت <em>کدام</em> است؟</h1>
-    <p>یکی را انتخاب کن. در مرحله‌ی بعد اسم و رنگ خودت را می‌گذاری و سایتت را می‌بینی.</p>
+    <p>برای هر کدام سه طراحی کاملاً متفاوت آماده است. یکی را انتخاب کن تا هر سه را زنده ببینی.</p>
   </header>;
 }
