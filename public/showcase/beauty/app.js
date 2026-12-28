@@ -6,7 +6,7 @@
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
   const nf = new Intl.NumberFormat("fa-IR");
   const fa = (n) => nf.format(n);
-  const toman = (n) => fa(n) + " تومان";
+  const toman = (n) => `${fa(n)} تومان`;
   const TZ = "Asia/Tehran";
 
   const CATS = [
@@ -101,9 +101,9 @@
 
   function duration(min) {
     const h = Math.floor(min / 60), m = min % 60;
-    if (!h) return fa(m) + " دقیقه";
-    if (!m) return fa(h) + " ساعت";
-    return fa(h) + " ساعت و " + fa(m) + " دقیقه";
+    if (!h) return `${fa(m)} دقیقه`;
+    if (!m) return `${fa(h)} ساعت`;
+    return `${fa(h)} ساعت و ${fa(m)} دقیقه`;
   }
 
   const timeLabel = (mins) => {
@@ -144,7 +144,7 @@
       tab.tabIndex = i === 0 ? 0 : -1;
       tab.append(el("span", null, cat.name));
       const count = SERVICES.filter((s) => s.cat === cat.id).length;
-      tab.append(el("span", "tab-count num", fa(count) + " خدمت"));
+      tab.append(el("span", "tab-count num", `${fa(count)} خدمت`));
       tab.addEventListener("click", () => selectTab(cat.id));
       tabsEl.append(tab);
 
@@ -235,7 +235,7 @@
       body.append(el("p", "member-role", m.role), el("h3", "member-name", m.name), el("p", "member-bio", m.bio));
       const tags = el("ul", "member-tags num");
       m.tags.forEach((t) => tags.append(el("li", null, t)));
-      const btn = el("button", "member-book", "نوبت با " + m.short);
+      const btn = el("button", "member-book", `نوبت با ${m.short}`);
       btn.type = "button";
       btn.addEventListener("click", () => bookWith(m.id));
       body.append(tags, btn);
@@ -457,7 +457,7 @@
     }
     const d = days[state.day];
     const need = totalMinutes() || 30;
-    head.textContent = fmtFull.format(d.date) + (state.selected.size ? " · ساعت‌هایی که " + duration(need) + " وقت آزاد دارند" : " · ساعت شروع");
+    head.textContent = fmtFull.format(d.date) + (state.selected.size ? ` · ساعت‌هایی که ${duration(need)} وقت آزاد دارند` : " · ساعت شروع");
     let any = false;
     for (let t = OPEN; t + need <= d.close; t += 30) {
       const pastToday = d.today && t < now.mins + 60;
@@ -467,7 +467,7 @@
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", String(state.time === t));
       b.disabled = !free;
-      b.setAttribute("aria-label", "ساعت " + timeLabel(t) + (free ? "" : "، پر"));
+      b.setAttribute("aria-label", `ساعت ${timeLabel(t)}${free ? "" : "، پر"}`);
       b.addEventListener("click", () => {
         state.time = t;
         $("#time-error").textContent = "";
@@ -479,7 +479,7 @@
     if (!any) {
       const longest = Math.max(...days.filter((x) => !x.closed).map((x) => x.close - OPEN));
       wrap.replaceChildren(el("p", "slots-empty", need > longest
-        ? "این مجموعه خدمات (" + duration(need) + ") در یک روز کاری جا نمی‌شود؛ چند خدمت را بردارید یا دو نوبت جدا بگیرید."
+        ? `این مجموعه خدمات (${duration(need)}) در یک روز کاری جا نمی‌شود؛ چند خدمت را بردارید یا دو نوبت جدا بگیرید.`
         : "در این روز زمان آزادی به این اندازه نمانده؛ روز دیگری را امتحان کنید."));
     }
     const enabled = $$(".slot:not(:disabled)", wrap);
@@ -503,7 +503,7 @@
     if (state.day == null) return null;
     const date = fmtFull.format(days[state.day].date);
     if (state.time == null) return date;
-    return date + "، ساعت " + timeLabel(state.time);
+    return `${date}، ساعت ${timeLabel(state.time)}`;
   }
 
   function staffText() {
@@ -511,7 +511,7 @@
       const cats = selectedCats();
       if (cats.length === 1) {
         const m = STAFF.find((s) => s.cats.includes(cats[0]) && (state.day == null || state.time == null || !busy(s.id, state.day, state.time)));
-        return m ? m.name + " (اولین متخصص آزاد)" : "اولین متخصص آزاد";
+        return m ? `${m.name} (اولین متخصص آزاد)` : "اولین متخصص آزاد";
       }
       return cats.length ? "متخصص هر بخش" : "فرقی نمی‌کند";
     }
@@ -541,7 +541,7 @@
     $("#r-duration").textContent = items.length ? duration(totalMinutes()) : "—";
     $("#r-total").textContent = toman(totalPrice());
     $(".receipt").classList.toggle("is-empty", !items.length);
-    $(".receipt-total span").dataset.mobile = items.length ? fa(items.length) + " خدمت · " + duration(totalMinutes()) : "خدمتی انتخاب نشده";
+    $(".receipt-total span").dataset.mobile = items.length ? `${fa(items.length)} خدمت · ${duration(totalMinutes())}` : "خدمتی انتخاب نشده";
   }
 
   function refreshAll() {
@@ -612,12 +612,12 @@
     }
 
     const items = selectedServices();
-    $("#s-title").textContent = $("#c-name").value.trim() + "، منتظرتان هستیم";
+    $("#s-title").textContent = `${$("#c-name").value.trim()}، منتظرتان هستیم`;
     $("#s-code").textContent = bookingCode();
     $("#s-when").textContent = whenText();
     $("#s-staff").textContent = staffText();
     $("#s-services").textContent = items.map((s) => s.name).join("، ");
-    $("#s-duration").textContent = duration(totalMinutes()) + " (تا ساعت " + timeLabel(state.time + totalMinutes()) + ")";
+    $("#s-duration").textContent = `${duration(totalMinutes())} (تا ساعت ${timeLabel(state.time + totalMinutes())})`;
     $("#s-total").textContent = toman(totalPrice());
 
     $("#book-form").hidden = true;
@@ -684,8 +684,8 @@
       if (r !== "custom") return "";
       const n = amountValue();
       if (!n) return "مبلغ دلخواه را بنویسید.";
-      if (n < MIN) return "کمترین مبلغ " + toman(MIN) + " است.";
-      if (n > MAX) return "بیشترین مبلغ " + toman(MAX) + " است.";
+      if (n < MIN) return `کمترین مبلغ ${toman(MIN)} است.`;
+      if (n > MAX) return `بیشترین مبلغ ${toman(MAX)} است.`;
       if (n % 50000) return "مبلغ باید مضربی از ۵۰ هزار تومان باشد.";
       return "";
     }
@@ -695,9 +695,9 @@
       $("#gc-amount").replaceChildren(document.createTextNode((amt ? fa(amt) : "—") + " "), el("small", null, "تومان"));
       $("#gc-to").textContent = $("#g-to").value.trim() || "نام گیرنده";
       $("#gc-msg").textContent = $("#g-msg").value.trim() || "پیام شما اینجا نوشته می‌شود.";
-      $("#gc-from").textContent = "از طرف: " + ($("#g-from").value.trim() || "—");
+      $("#gc-from").textContent = `از طرف: ${$("#g-from").value.trim() || "—"}`;
       card.dataset.theme = form.querySelector('input[name="theme"]:checked').value;
-      $("#g-msg-count").textContent = fa($("#g-msg").value.length) + " از ۱۱۰";
+      $("#g-msg-count").textContent = `${fa($("#g-msg").value.length)} از ۱۱۰`;
       $("#custom-amount").hidden = form.querySelector('input[name="amount"]:checked').value !== "custom";
     }
 
@@ -843,7 +843,7 @@
       b.style.setProperty("--p", s.tone);
       b.innerHTML = '<i class="polish-cap"></i><i class="polish-glass"></i>';
       b.append(el("span", null, s.name));
-      b.setAttribute("aria-label", "لاک " + s.name);
+      b.setAttribute("aria-label", `لاک ${s.name}`);
       b.addEventListener("click", () => { clearInterval(tour); wear(i, b); });
       box.append(b);
       return b;

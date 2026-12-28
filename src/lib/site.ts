@@ -1,6 +1,7 @@
 export const site = {
   name: "آیسا حاجی‌پور",
   nameEn: "Aisa Hajipour",
+  nameAr: "آيسا حاجي بور",
   shortName: "limestack.dev",
   description:
     "طراحی سایت اختصاصی و وب‌اپلیکیشن با React و Next.js؛ توسعهٔ API، اتصال هوش مصنوعی، بهینه‌سازی سرعت و سئوی فنی برای کسب‌وکارها.",

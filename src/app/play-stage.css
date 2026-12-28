@@ -195,7 +195,7 @@ html .studio-home .ps-lock,.ps-lock{display:flex;align-items:center;gap:8px;marg
   .ps-reel-box{margin:8px 0 34px}
   .ps-reel{--w:min(54cqw,92cqh);perspective:1300px}
   .ps-thing{--d:max(var(--p),-1*var(--p));position:relative;z-index:calc(9 - var(--d)*5)}
-  .ps-thing img{transform:translateX(calc(var(--p)*-32%)) translateY(calc(var(--d)*5%)) rotateY(calc(var(--p)*44deg)) scale(calc(1.02 - var(--d)*.4));opacity:calc(1.1 - var(--d)*.45);filter:drop-shadow(0 26px 22px #0a082070) blur(calc(var(--d)*2px - .4px))}
+  .ps-thing img{/* keep-side: --p is measured from the left in every language */transform:translateX(calc(var(--p)*-32%)) translateY(calc(var(--d)*5%)) rotateY(calc(var(--p)*44deg)) scale(calc(1.02 - var(--d)*.4));opacity:calc(1.1 - var(--d)*.45);filter:drop-shadow(0 26px 22px #0a082070) blur(calc(var(--d)*2px - .4px))}
   .ps-pages{position:absolute;inset:auto 0 -16px;z-index:2;display:flex;justify-content:center;gap:2px}
   .ps-pages i{width:34px;padding:9px 3px;cursor:pointer}
   .ps-pages i::before{content:"";display:block;height:5px;border-radius:9px;background:linear-gradient(var(--ink),var(--ink)) 100% 0/0 100% no-repeat color-mix(in srgb,var(--ink) 24%,transparent)}

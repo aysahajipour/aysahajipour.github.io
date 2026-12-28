@@ -13,7 +13,7 @@ import type { Locale } from "@/i18n";
 
 export type PackageLocale = Locale;
 
-/** Exchange rate used to show dollar prices (Toman per 1 USD). */
+/** Exchange rate used to show dollar prices (Toman per 1 USD). The budgets in src/i18n/words/panel.json name them too (a test compares). */
 export const TOMAN_PER_USD = 300_000;
 
 export type Currency = "usd" | "irt";
@@ -78,6 +78,9 @@ export function formatToman(id: PackageId, lang: Locale): string {
   const n = (tierPrices[id] / 1_000_000).toLocaleString(numLocale(lang), { maximumFractionDigits: 1 });
   return { fa: `${n} میلیون تومان`, en: `${n} million Toman`, fr: `${n} millions de tomans`, ar: `${n} مليون تومان` }[lang];
 }
+
+/** The starting price as a visitor in this language counts: Toman in Persian, dollars elsewhere. */
+export const startingPrice = (id: PackageId, lang: Locale) => (lang === "fa" ? formatToman(id, lang) : formatUsd(usdOf(id)));
 
 export const packages: Record<PackageLocale, PackagesCopy> = {
   fa: {

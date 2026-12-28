@@ -301,7 +301,7 @@ function toLatinDigits(value) {
   return String(value)
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[٬,،\s]/g, "")
+    .replace(/,(?=\d\d?$)/, ".").replace(/[٬,،\s]/g, "")
     .replace(/٫/g, ".");
 }
 
@@ -332,14 +332,14 @@ function priceParts(l) {
     label: "قیمت کل",
     main: nf1.format(l.price),
     unit: "میلیارد تومان",
-    sub: "متری " + millions((l.price * 1000) / l.area)
+    sub: `متری ${millions((l.price * 1000) / l.area)}`
   };
 }
 
 function priceText(l) {
   const p = priceParts(l);
   return l.deal === "rent"
-    ? "رهن " + billions(l.price) + "، اجاره‌ی ماهانه " + millions(l.rent)
+    ? `رهن ${billions(l.price)}، اجاره‌ی ماهانه ${millions(l.rent)}`
     : billions(l.price) + " (" + p.sub + ")";
 }
 
@@ -537,7 +537,7 @@ function specLine(l) {
   const bits = [nf0.format(l.area) + " متر"];
   if (l.rooms > 0) bits.push(nf0.format(l.rooms) + (l.type === "office" ? " اتاق" : " خواب"));
   if (l.parking > 0) bits.push(nf0.format(l.parking) + " پارکینگ");
-  if (l.built) bits.push("ساخت " + nf0.format(l.built).replace(/٬/g, ""));
+  if (l.built) bits.push(`ساخت ${window.fa.year(l.built)}`);
   return bits;
 }
 
@@ -545,7 +545,7 @@ function rowHtml(l) {
   const p = priceParts(l);
   const saved = favs.has(l.id);
   const specs = specLine(l).map((b) => `<li>${esc(b)}</li>`).join("");
-  const perUnit = l.deal === "rent" ? "اجاره " + nf0.format(l.rent) + " میلیون" : p.sub;
+  const perUnit = l.deal === "rent" ? `اجاره ${nf0.format(l.rent)} میلیون` : p.sub;
   return `<li class="card" data-id="${l.id}">
     <div class="card-media">
       ${photoHtml(l, "", false)}
@@ -581,7 +581,7 @@ function render() {
   const dealWord = filters.deal === "rent" ? "برای رهن و اجاره" : "برای خرید";
   countEl.textContent = items.length === 0
     ? "ملکی پیدا نشد"
-    : nf0.format(items.length) + " ملک " + dealWord + " پیدا شد";
+    : `${nf0.format(items.length)} ملک ${dealWord} پیدا شد`;
 
   if (items.length === 0) {
     const noSaved = filters.favsOnly && favs.size === 0;
@@ -653,7 +653,7 @@ function openDetail(id, opener) {
   const specs = [["متراژ", nf0.format(l.area) + " متر"]];
   if (l.rooms > 0) specs.push([l.type === "office" ? "تعداد اتاق" : "اتاق خواب", nf0.format(l.rooms)]);
   if (l.parking > 0) specs.push(["پارکینگ", nf0.format(l.parking)]);
-  if (l.built) specs.push(["سال ساخت", nf0.format(l.built).replace(/٬/g, "")]);
+  if (l.built) specs.push(["سال ساخت", window.fa.year(l.built)]);
   l.extra.forEach((pair) => specs.push(pair));
   $("#detail-specs").innerHTML = specs
     .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd class="num">${esc(v)}</dd></div>`)
@@ -750,7 +750,7 @@ contactForm.addEventListener("submit", (event) => {
   const l = byId(currentId);
   const title = l ? l.title : "ملک";
   closeDetail();
-  window.toast("درخواست بازدید برای «" + title + "» ثبت شد. مشاور به‌زودی تماس می‌گیرد.");
+  window.toast(`درخواست بازدید برای «${title}» ثبت شد. مشاور به‌زودی تماس می‌گیرد.`);
 });
 
 /* ---------- hero ---------- */
@@ -861,7 +861,7 @@ function calculate() {
   calcEls.donut.setAttribute("stroke-dasharray", pct.toFixed(1) + " " + (100 - pct).toFixed(1));
   calcEls.pct.textContent = nf0.format(Math.round(pct)) + "٪";
   calcEls.count.textContent = nf0.format(years * 12) + " قسط";
-  calcEls.share.textContent = nf0.format(Math.round((down / price) * 100)) + "٪ از قیمت ملک";
+  calcEls.share.textContent = `${nf0.format(Math.round((down / price) * 100))}٪ از قیمت ملک`;
 }
 
 function groupInput(input) {
@@ -982,7 +982,7 @@ function tower() {
   const show = (i) => {
     now = i;
     const area = i === FLOORS - 1 ? 310 : 185, meter = 118 + i * 9;
-    card.innerHTML = `<p class="lift-floor">${i === FLOORS - 1 ? "پنت‌هاوس" : "طبقه‌ی " + nf0.format(i + 1)}</p><p>${nf0.format(area)} متر، ${nf0.format(i === FLOORS - 1 ? 4 : 3)} خواب، رو به ${views[i]}</p><p class="lift-price num">${nf0.format(Math.round(area * meter / 1000))} میلیارد تومان</p>`;
+    card.innerHTML = `<p class="lift-floor">${i === FLOORS - 1 ? "پنت‌هاوس" : `طبقه‌ی ${nf0.format(i + 1)}`}</p><p>${nf0.format(area)} متر، ${nf0.format(i === FLOORS - 1 ? 4 : 3)} خواب، رو به ${views[i]}</p><p class="lift-price num">${nf0.format(Math.round(area * meter / 1000))} میلیارد تومان</p>`;
     $$("button", buttons).forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.floor) === i)));
     if (stage && stage.still) stage.draw();
   };
@@ -1034,7 +1034,7 @@ function cityMap() {
     const buy = all.filter((l) => l.deal === "buy").map((l) => l.price), b = document.createElement("button");
     b.type = "button"; b.className = "pin"; b.dataset.hood = hood;
     b.style.cssText = `left:${PLACES[hood][0]}%;top:${PLACES[hood][1]}%;--d:${i * 0.09}s`;
-    b.innerHTML = `<b>${esc(hood)}</b><span class="num">${buy.length ? "از " + nf1.format(Math.min(...buy)) + " میلیارد" : "رهن و اجاره"}</span>`;
+    b.innerHTML = `<b>${esc(hood)}</b><span class="num">${buy.length ? `از ${nf1.format(Math.min(...buy))} میلیارد` : "رهن و اجاره"}</span>`;
     b.addEventListener("click", () => pick(hood));
     pins.push(b); box.append(b);
   });

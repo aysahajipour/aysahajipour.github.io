@@ -21,3 +21,4 @@ body { background: #1d0d16; }
 :root { --mark: #c9371f; } .quiz__box { background: #1d0d16; } .calc__result { background: #4a1420; color: #fff3ee; } .section--coral .section-lead { color: #1d0d16; }
 @media (max-width: 760px) { .hero__copy { min-height: 830px; } }
 .site-footer__links .site-footer__cta { background: #fff; color: #16181d; }
+@media (min-width: 900px) { :lang(fr) .hero__title { max-width: 7.4em; font-size: clamp(2.9rem, min(1rem + 4.6vw, 13svh), 6rem); } }

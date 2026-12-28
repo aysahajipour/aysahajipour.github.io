@@ -84,7 +84,7 @@ function rpc(fn: string, body: Record<string, unknown>) {
 function shouldSkip(path: string): boolean {
   // Not in development either: React runs effects twice there, and local testing is not a visit.
   if (!supabaseUrl || !anonKey || process.env.NODE_ENV !== "production") return true;
-  if (/^\/(admin|account)(\/|$)/.test(path)) return true;
+  if (/^(\/\w\w)?\/(admin|account)(\/|$)/.test(path)) return true;
   if ((navigator as Navigator & { webdriver?: boolean }).webdriver) return true;
   try { if (window.localStorage.getItem(NO_TRACK_KEY) === "1") return true; } catch { /* ignore */ }
   return false;

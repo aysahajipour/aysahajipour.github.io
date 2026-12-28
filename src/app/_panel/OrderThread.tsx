@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import type { Backend, Message } from "@/lib/panel/types";
 import { errorMessage, fmtDate } from "./ui";
+import { NUMBERS } from "@/i18n/edition";
 
 /** Conversation about one order, shared by the customer and admin panels. */
 export default function OrderThread({ api, orderId, asAdmin, closed, onSent }: {
@@ -32,7 +33,7 @@ export default function OrderThread({ api, orderId, asAdmin, closed, onSent }: {
       known.current = new Set(list.map(m => m.id));
       setMessages(list);
       setError("");
-      if (incoming) setAnnounce(`${incoming.toLocaleString("fa-IR")} پیام تازه از ${asAdmin ? "مشتری" : "آیسا حاجی‌پور"}`);
+      if (incoming) setAnnounce(`${incoming.toLocaleString(NUMBERS)} پیام تازه از ${asAdmin ? "مشتری" : "آیسا حاجی‌پور"}`);
     } catch (e) { setError(errorMessage(e)); }
   }, [api, orderId, asAdmin]);
 

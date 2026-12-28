@@ -4,38 +4,43 @@ import { useCallback, useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import type { Backend, VisitStats } from "@/lib/panel/types";
 import { Empty, errorMessage, usePolling } from "@/app/_panel/ui";
+import { nr, NUMBERS, percent } from "@/i18n/edition";
 
-const fa = (n: number) => Math.round(n).toLocaleString("fa-IR");
+const count = (n: number) => nr(Math.round(n));
 const ranges = [{ days: 1, label: "امروز" }, { days: 7, label: "۷ روز" }, { days: 30, label: "۳۰ روز" }, { days: 90, label: "۹۰ روز" }] as const;
 
-/** 135 → «۲ دقیقه و ۱۵ ثانیه». */
+/** 135 → "2 minutes and 15 seconds". */
 export function fmtDuration(total: number): string {
   const s = Math.max(0, Math.round(total));
-  if (s < 60) return `${fa(s)} ثانیه`;
+  if (s < 60) return `${count(s)} ثانیه`;
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-  if (h) return m ? `${fa(h)} ساعت و ${fa(m)} دقیقه` : `${fa(h)} ساعت`;
-  return sec ? `${fa(m)} دقیقه و ${fa(sec)} ثانیه` : `${fa(m)} دقیقه`;
+  if (h) return m ? `${count(h)} ساعت و ${count(m)} دقیقه` : `${count(h)} ساعت`;
+  return sec ? `${count(m)} دقیقه و ${count(sec)} ثانیه` : `${count(m)} دقیقه`;
 }
 
 const langNames: Record<string, string> = { fa: "فارسی", en: "انگلیسی", fr: "فرانسوی", ar: "عربی" };
 const deviceNames: Record<string, string> = { mobile: "موبایل", tablet: "تبلت", desktop: "کامپیوتر" };
-const pageNames: Record<string, string> = { "": "صفحه‌ی اصلی", "demo": "دموساز", "privacy": "حریم خصوصی", "terms": "شرایط استفاده" };
+const pageNames: Record<string, string> = { "": "صفحه‌ی اصلی", "demo": "دموساز", "privacy": "حریم خصوصی", "terms": "شرایط استفاده", "free": "چیت‌شیت‌ها", "price": "محاسبه‌ی هزینه", "website": "راهنمای کسب‌وکارها", "code": "کد ریل‌ها", "challenges": "چالش‌ها" };
 
-/** "/en/work/shop/" → «نمونه‌کار: shop (انگلیسی)». */
+/** "/en/work/shop/" → "Work: shop (English)". */
 export function pageLabel(path: string): string {
   const parts = path.split("/").filter(Boolean);
   let lang = "";
   if (parts[0] && parts[0] in langNames && parts[0] !== "fa") lang = langNames[parts.shift()!];
+  // The samples carry their language at the end of their folder: showcase/clinic-en.
+  const sample = parts[0] === "showcase" && /^(.+)-(en|fr|ar)$/.exec(parts[1] ?? "");
+  if (sample) { parts[1] = sample[1]; lang = langNames[sample[2]]; }
   const rest = parts.join("/");
   let name = pageNames[rest];
   if (!name && parts[0] === "work") name = `نمونه‌کار: ${parts.slice(1).join("/")}`;
-  if (!name && parts[0] === "showcase") name = `دموی ${parts.slice(1).join("/")}`;
+  if (!name && parts[0] === "showcase") name = `دموی ${parts[1] ?? ""}`;
+  if (!name && parts[0] === "website") name = `راهنمای سایت: ${parts[1]}`;
   if (!name) name = path;
   return lang ? `${name} (${lang})` : name;
 }
 
 function dayLabel(day: string) {
-  return new Date(`${day}T12:00:00Z`).toLocaleDateString("fa-IR", { month: "short", day: "numeric", timeZone: "Asia/Tehran" });
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString(NUMBERS, { month: "short", day: "numeric", timeZone: "Asia/Tehran" });
 }
 
 export default function VisitStatsView({ api }: { api: Backend }) {
@@ -70,27 +75,27 @@ export default function VisitStatsView({ api }: { api: Backend }) {
       <div className="p-chips" role="group" aria-label="بازه‌ی زمانی">
         {ranges.map(r => <button key={r.days} type="button" className={days === r.days ? "on" : ""} aria-pressed={days === r.days} onClick={() => setDays(r.days)}>{r.label}</button>)}
       </div>
-      {stats && <span className="p-live" role="status"><i aria-hidden="true" /> الان {fa(stats.online_now)} نفر در سایت</span>}
+      {stats && <span className="p-live" role="status"><i aria-hidden="true" /> الان {count(stats.online_now)} نفر در سایت</span>}
     </div>
     {error && <p className="p-error" role="alert">{error}</p>}
     {stats === undefined ? <p className="p-muted">در حال بارگذاری…</p> : <>
       <div className="p-stats p-visit-stats">
-        <div className="accent"><small>بازدیدکننده</small><strong>{fa(stats.visitors)}</strong><span>{fa(stats.new_visitors)} نفر بار اول</span></div>
-        <div><small>دفعات بازدید</small><strong>{fa(stats.sessions)}</strong><span>هر بار آمدن به سایت</span></div>
-        <div><small>صفحه‌های دیده‌شده</small><strong>{fa(stats.views)}</strong><span>{stats.pages_per_session.toLocaleString("fa-IR")} صفحه در هر بازدید</span></div>
+        <div className="accent"><small>بازدیدکننده</small><strong>{count(stats.visitors)}</strong><span>{count(stats.new_visitors)} نفر بار اول</span></div>
+        <div><small>دفعات بازدید</small><strong>{count(stats.sessions)}</strong><span>هر بار آمدن به سایت</span></div>
+        <div><small>صفحه‌های دیده‌شده</small><strong>{count(stats.views)}</strong><span>{nr(stats.pages_per_session)} صفحه در هر بازدید</span></div>
         <div><small>میانگین ماندن در سایت</small><strong className="p-stat-time">{fmtDuration(stats.avg_session_seconds)}</strong><span>جمعاً {fmtDuration(stats.total_seconds)}</span></div>
-        <div><small>رفتن با یک صفحه</small><strong>٪{fa(stats.bounce_rate)}</strong><span>بازدیدهایی که فقط یک صفحه دیدند</span></div>
+        <div><small>رفتن با یک صفحه</small><strong>{percent(Math.round(stats.bounce_rate))}</strong><span>بازدیدهایی که فقط یک صفحه دیدند</span></div>
       </div>
 
       {stats.days > 1 && <section className="p-card">
-        <div className="p-card-head"><h2>بازدیدکننده در هر روز</h2><small className="p-muted">امروز {fa(stats.today_visitors)} نفر</small></div>
+        <div className="p-card-head"><h2>بازدیدکننده در هر روز</h2><small className="p-muted">امروز {count(stats.today_visitors)} نفر</small></div>
         <div className={`p-daily${stats.daily.length > 40 ? " dense" : ""}`} role="list" aria-label="بازدیدکننده در هر روز">
-          {stats.daily.map(d => <div key={d.day} role="listitem" tabIndex={0} className="p-daily-col" aria-label={`${dayLabel(d.day)}: ${fa(d.visitors)} بازدیدکننده، ${fa(d.views)} صفحه`}>
-            <span className="p-daily-tip" aria-hidden="true"><b>{dayLabel(d.day)}</b>{fa(d.visitors)} بازدیدکننده · {fa(d.views)} صفحه</span>
+          {stats.daily.map(d => <div key={d.day} role="listitem" tabIndex={0} className="p-daily-col" aria-label={`${dayLabel(d.day)}: ${count(d.visitors)} بازدیدکننده، ${count(d.views)} صفحه`}>
+            <span className="p-daily-tip" aria-hidden="true"><b>{dayLabel(d.day)}</b>{count(d.visitors)} بازدیدکننده · {count(d.views)} صفحه</span>
             <i style={{ height: `${(d.visitors / maxDaily) * 100}%` }} className={d.visitors ? "" : "zero"} />
           </div>)}
         </div>
-        <div className="p-daily-axis" aria-hidden="true"><span>{dayLabel(stats.daily[0]?.day ?? "")}</span><span>بیشترین: {fa(maxDaily)} نفر</span><span>{dayLabel(stats.daily[stats.daily.length - 1]?.day ?? "")}</span></div>
+        <div className="p-daily-axis" aria-hidden="true"><span>{dayLabel(stats.daily[0]?.day ?? "")}</span><span>بیشترین: {count(maxDaily)} نفر</span><span>{dayLabel(stats.daily[stats.daily.length - 1]?.day ?? "")}</span></div>
       </section>}
 
       <section className="p-card">
@@ -100,8 +105,8 @@ export default function VisitStatsView({ api }: { api: Backend }) {
             <thead><tr><th>صفحه</th><th>دفعات دیدن</th><th>بازدیدکننده</th><th>میانگین ماندن</th></tr></thead>
             <tbody>{stats.pages.map(p => <tr key={p.path}>
               <td><strong>{pageLabel(p.path)}</strong><small><bdi dir="ltr">{p.path}</bdi></small></td>
-              <td data-label="دفعات دیدن">{fa(p.views)}</td>
-              <td data-label="بازدیدکننده">{fa(p.visitors)}</td>
+              <td data-label="دفعات دیدن">{count(p.views)}</td>
+              <td data-label="بازدیدکننده">{count(p.visitors)}</td>
               <td data-label="میانگین ماندن">{p.path.startsWith("/showcase/") ? <span className="p-muted">—</span> : fmtDuration(p.avg_seconds)}</td>
             </tr>)}</tbody>
           </table></div>}
@@ -131,7 +136,7 @@ function Shares({ rows, total }: { rows: { key: string; label: string; value: nu
     return <li key={r.key}>
       <span dir={r.ltr ? "ltr" : undefined}>{r.label}</span>
       <i><em style={{ width: `${pct}%` }} /></i>
-      <b>{fa(r.value)} <small>(٪{fa(pct)})</small></b>
+      <b>{count(r.value)} <small>({percent(Math.round(pct))})</small></b>
     </li>;
   })}</ul>;
 }

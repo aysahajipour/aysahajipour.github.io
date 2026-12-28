@@ -22,7 +22,6 @@ const fr: Dictionary = {
     menuReady: "Un projet en tête ?",
     language: "Langue",
     chooseLanguage: "Choisir la langue",
-    persianOnly: "en persan",
   },
   nav: { projects: "Réalisations", demos: "Démos", pixelLab: "Labo pixel", services: "Services", capabilities: "Compétences", approach: "Méthode", about: "À propos", contact: "Contact", start: "Commander un projet" },
   hero: {
@@ -69,7 +68,6 @@ const fr: Dictionary = {
   showcase: {
     concept: "CONCEPT",
     eyebrows: ["RESTAURATION / RÉSERVATION", "SANTÉ / CONFIANCE", "COMMERCE / PRODUIT", "IMMOBILIER / RECHERCHE", "VOYAGE / RÉSERVATION", "SPORT / COACHING", "BEAUTÉ / RENDEZ-VOUS", "DROIT / CONSULTATION", "INTÉRIEUR / PORTFOLIO", "FORMATION / INSCRIPTION"],
-    demoLanguageNote: "Les sites d’exemple et le studio de démo sont en persan. Un compte gratuit est nécessaire pour les voir (formulaire en persan).",
     items: [
       { label: "Restaurant", brand: "Toranj", title: "De la carte à la table réservée.", text: "Montrez l’ambiance, présentez une carte lisible et rapprochez les réservations d’un pas.", action: "Voir la carte", tags: ["Carte", "Réservation", "Adresse"] },
       { label: "Clinique", brand: "Susan Clinic", title: "La confiance, avant la première visite.", text: "Réunissez services, médecins et prise de rendez-vous, dans un cadre calme et clair.", action: "Prendre rendez-vous", tags: ["Services", "Médecins", "Rendez-vous"] },

@@ -26,3 +26,6 @@
 @media (min-width: 960px) { .team-grid { grid-template-columns: 1fr 1fr; } .lawyer { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 34px; padding: 34px; } .lawyer > :is(h3, .role, .role-sub) { grid-column: 1; } .lawyer > .bio { grid-column: 1; } .lawyer > dl { grid-column: 2; grid-row: 1 / 5; align-content: center; } }
 .practice-card:hover { background: #0f1f3d; color: #fff; --ink-soft: #c5d1e6; --navy: #fff; } .practice-card { transition: background .3s, color .3s; }
 .section.articles { padding-top: var(--section-y); }
+/* Latin words run longer than Persian ones. */
+@media (min-width: 900px) { :is(:lang(en), :lang(fr)) .hero-title { max-width: 9em; font-size: clamp(2.7rem, min(1rem + 4.2vw, 11svh), 5.2rem); } }
+@media (max-width: 760px) { :is(:lang(en), :lang(fr)) .hero-title { font-size: 2.3rem; } :is(:lang(en), :lang(fr)) .hero-lead { font-size: 1.04rem; line-height: 1.7; } :is(:lang(en), :lang(fr)) .hero .btn { padding-inline: 16px; font-size: .92rem; } }

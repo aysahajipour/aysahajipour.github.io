@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { Check, X } from "lucide-react";
 import type { Challenge } from "@/lib/challenges";
+import { nr } from "@/i18n/edition";
 
-const fa = (n: number) => n.toLocaleString("fa-IR");
 const isFa = (s: string) => /[\u0600-\u06FF]/.test(s);
 
 export default function ChallengeList({ challenges }: { challenges: Challenge[] }) {
@@ -15,7 +15,7 @@ export default function ChallengeList({ challenges }: { challenges: Challenge[] 
   return (
     <>
       <div className={`chl-score${done ? " is-on" : ""}`} aria-live="polite">
-        {done === 0 ? "روی گزینه‌ای که فکر می‌کنی درست است بزن." : `${fa(right)} درست از ${fa(done)} جواب`}
+        {done === 0 ? "روی گزینه‌ای که فکر می‌کنی درست است بزن." : `${nr(right)} درست از ${nr(done)} جواب`}
         {done === challenges.length && <b> · {right === done ? "همه را درست گفتی!" : "تمام شد"}</b>}
       </div>
       <ol className="chl-list">
@@ -25,12 +25,12 @@ export default function ChallengeList({ challenges }: { challenges: Challenge[] 
           return (
             <li key={c.id} id={c.id} className="chl-card">
               <div className="chl-top">
-                <span className="chl-num">{fa(i + 1)}</span>
+                <span className="chl-num">{nr(i + 1)}</span>
                 <span className="free-tag" dir="ltr">{c.lang}</span>
                 <a className="chl-link" href={`#${c.id}`} aria-label="لینک این چالش">#</a>
               </div>
               <h2>{c.title}</h2>
-              <pre className="chl-code" dir="ltr" tabIndex={0} aria-label={`کد چالش ${fa(i + 1)}`}><code>{c.code}</code></pre>
+              <pre className="chl-code" dir="ltr" tabIndex={0} aria-label={`کد چالش ${nr(i + 1)}`}><code>{c.code}</code></pre>
               <div className="chl-opts" role="group" aria-label="گزینه‌ها">
                 {c.options.map((o, j) => {
                   const state = !shown ? "" : j === c.answer ? "ok" : j === p ? "no" : "dim";

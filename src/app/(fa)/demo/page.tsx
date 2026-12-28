@@ -1,25 +1,17 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import DemoBuilder from "./DemoBuilder";
 import DemoGate from "./DemoGate";
-import { breadcrumb, graph, personRef } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { address, breadcrumb, graph, pageMetadata, personRef } from "@/lib/seo";
 import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
+import { BCP47 } from "@/i18n/edition";
 
 const title = "ساخت دموی سایت";
 const description = "دموی سایت رستوران، کلینیک، فروشگاه، املاک، هتل یا آموزشگاهت را ببین؛ برای هر کسب‌وکار سه طراحی متفاوت، با اسم خودت و زنده روی گوشی و کامپیوتر.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/demo/" },
-  openGraph: { type: "website", locale: "fa_IR", url: "/demo/", title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata({ path: "/demo/", title, description });
 
 const jsonLd = graph(
-  { "@type": "WebApplication", "@id": `${site.url}/demo/#app`, name: title, description, url: `${site.url}/demo/`, inLanguage: "fa-IR", applicationCategory: "DesignApplication", operatingSystem: "Web", isAccessibleForFree: true, author: personRef },
+  { "@type": "WebApplication", "@id": `${address("/demo/")}#app`, name: title, description, url: address("/demo/"), inLanguage: BCP47, applicationCategory: "DesignApplication", operatingSystem: "Web", isAccessibleForFree: true, author: personRef },
   breadcrumb([title, "/demo/"]),
 );
 

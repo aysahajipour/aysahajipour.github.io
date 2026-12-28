@@ -6,7 +6,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const faDigits = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
   const num = (n) => (window.fa ? window.fa.num(n) : faDigits(n));
-  const toman = (n) => num(n) + " تومان";
+  const toman = (n) => `${num(n)} تومان`;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollTo = (el) => el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 
@@ -50,9 +50,9 @@
     c.weeks = Math.ceil(c.sessions / c.days.length);
   });
 
-  const daysText = (c) => c.days.map((d) => DAY_NAMES[d]).join(c.days.length > 2 ? "، " : " و ").replace(/، ([^،]+)$/, " و $1");
+  const daysText = (c) => c.days.map((d, i) => (i === 0 ? "" : i === c.days.length - 1 ? " و " : "، ") + DAY_NAMES[d]).join("");
   const iso = (t) => "\u2068" + faDigits(t) + "\u2069";
-  const timeText = (c) => iso(c.from) + " تا " + iso(c.to);
+  const timeText = (c) => `${iso(c.from)} تا ${iso(c.to)}`;
 
   const ICON = {
     cal: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
@@ -62,7 +62,7 @@
     screen: '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 21h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     pin: '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>',
   };
-  const modeTag = (c) => '<span class="mode-tag">' + (c.mode === "online" ? ICON.screen + "آنلاین" : ICON.pin + "حضوری") + "</span>";
+  const modeTag = (c) => '<span class="mode-tag">' + (c.mode === "online" ? `${ICON.screen}آنلاین` : `${ICON.pin}حضوری`) + "</span>";
 
   /* ---------- Catalogue ---------- */
   const grid = $("#course-grid");
@@ -76,27 +76,11 @@
     const taken = CAPACITY - c.seats;
     let dots = "";
     for (let i = 0; i < CAPACITY; i++) dots += i < taken ? "<i></i>" : '<i class="free"></i>';
-    const seatsText = full ? "ظرفیت تکمیل" : c.seats <= 2 ? '<span class="low">فقط ' + num(c.seats) + " جای خالی</span>" : num(c.seats) + " جای خالی";
+    const seatsText = full ? "ظرفیت تکمیل" : c.seats <= 2 ? `<span class="low">فقط ${num(c.seats)} جای خالی</span>` : `${num(c.seats)} جای خالی`;
     const isAge = c.subject === "kids";
-    return '<li class="course' + (full ? " is-full" : "") + '" data-subject="' + c.subject + '">' +
-      '<div class="course-top"><span class="course-subject">' + SUBJECT_LABEL[c.subject] + "</span>" + (full ? '<span class="full-badge">تکمیل شد</span>' : "") + modeTag(c) + "</div>" +
-      '<div class="course-body">' +
-        '<h3 class="course-title">' + c.title + "</h3>" +
-        '<div class="course-level"><span class="level-chip">' + LEVEL_LABEL[c.level] + "</span>" +
-          '<span class="level-chip"' + (isAge ? "" : ' dir="ltr"') + ">" + c.cefr + "</span></div>" +
-        '<dl class="course-facts">' +
-          "<div>" + ICON.cal + "<dt>روزها</dt><dd>" + daysText(c) + "</dd></div>" +
-          "<div>" + ICON.clock + "<dt>ساعت و جلسه</dt><dd>" + timeText(c) + " · " + num(c.sessions) + " جلسه</dd></div>" +
-          "<div>" + ICON.flag + "<dt>شروع</dt><dd>شروع " + fmtWeekdayLong.format(c.start) + "</dd></div>" +
-          "<div>" + ICON.user + "<dt>استاد</dt><dd>" + c.teacher + "</dd></div>" +
-        "</dl>" +
-        '<div class="seats"><div class="seats-row"><span>ظرفیت ' + num(CAPACITY) + " نفر</span>" + seatsText + '</div><div class="seat-dots" aria-hidden="true">' + dots + "</div></div>" +
-        '<div class="course-foot"><p class="price"><small>شهریهٔ کل دوره</small><strong>' + toman(c.price) + "</strong></p>" +
-          (full
-            ? '<button type="button" class="btn btn-ghost" data-wait="' + c.id + '">لیست انتظار</button>'
-            : '<button type="button" class="btn btn-primary" data-enroll="' + c.id + '" aria-label="ثبت‌نام در ' + c.title + '">ثبت‌نام</button>') +
-        "</div>" +
-      "</div></li>";
+    return `<li class="course${full ? " is-full" : ""}" data-subject="${c.subject}"><div class="course-top"><span class="course-subject">${SUBJECT_LABEL[c.subject]}</span>${full ? '<span class="full-badge">تکمیل شد</span>' : ""}${modeTag(c)}</div><div class="course-body"><h3 class="course-title">${c.title}</h3><div class="course-level"><span class="level-chip">${LEVEL_LABEL[c.level]}</span><span class="level-chip"${isAge ? "" : ' dir="ltr"'}>${c.cefr}</span></div><dl class="course-facts"><div>${ICON.cal}<dt>روزها</dt><dd>${daysText(c)}</dd></div><div>${ICON.clock}<dt>ساعت و جلسه</dt><dd>${timeText(c)} · ${num(c.sessions)} جلسه</dd></div><div>${ICON.flag}<dt>شروع</dt><dd>شروع ${fmtWeekdayLong.format(c.start)}</dd></div><div>${ICON.user}<dt>استاد</dt><dd>${c.teacher}</dd></div></dl><div class="seats"><div class="seats-row"><span>ظرفیت ${num(CAPACITY)} نفر</span>${seatsText}</div><div class="seat-dots" aria-hidden="true">${dots}</div></div><div class="course-foot"><p class="price"><small>شهریهٔ کل دوره</small><strong>${toman(c.price)}</strong></p>${full
+            ? `<button type="button" class="btn btn-ghost" data-wait="${c.id}">لیست انتظار</button>`
+            : `<button type="button" class="btn btn-primary" data-enroll="${c.id}" aria-label="ثبت‌نام در ${c.title}">ثبت‌نام</button>`}</div></div></li>`;
   }
 
   function renderCourses() {
@@ -106,7 +90,7 @@
       (filter.level === "all" || c.level === filter.level));
     grid.innerHTML = list.map(card).join("");
     empty.hidden = list.length > 0;
-    countEl.textContent = list.length ? num(list.length) + " دوره پیدا شد" : "دوره‌ای پیدا نشد";
+    countEl.textContent = list.length ? `${num(list.length)} دوره پیدا شد` : "دوره‌ای پیدا نشد";
   }
 
   function setSubject(s) {
@@ -133,7 +117,7 @@
     const en = e.target.closest("[data-enroll]");
     if (en) { pickCourse(en.dataset.enroll, true); return; }
     const w = e.target.closest("[data-wait]");
-    if (w && window.toast) window.toast("در لیست انتظار «" + byId(w.dataset.wait).title + "» قرار گرفتید (نمایشی).");
+    if (w && window.toast) window.toast(`در لیست انتظار «${byId(w.dataset.wait).title}» قرار گرفتید (نمایشی).`);
   });
 
   /* ---------- Placement test ---------- */
@@ -164,14 +148,13 @@
 
   function showQuestion(focus) {
     const Q = QUESTIONS[qi];
-    qStep.textContent = "سؤال " + num(qi + 1) + " از " + num(QUESTIONS.length);
+    qStep.textContent = `سؤال ${num(qi + 1)} از ${num(QUESTIONS.length)}`;
     qBar.style.width = ((qi) / QUESTIONS.length) * 100 + "%";
     qLegend.textContent = "جای خالی را با گزینهٔ درست پر کنید";
     if (qi === 6) qLegend.textContent = "نزدیک‌ترین معنی را انتخاب کنید";
     qPrompt.innerHTML = escapeHtml(Q.q).replace("___", '<mark>_____</mark>');
-    qOpts.innerHTML = Q.o.map((o, i) =>
-      '<label class="opt" lang="en"><input type="radio" name="ans" value="' + i + '"' + (answers[qi] === i ? " checked" : "") + "><span>" + escapeHtml(o) + "</span></label>").join("") +
-      '<label class="opt opt-idk"><input type="radio" name="ans" value="idk"' + (answers[qi] === "idk" ? " checked" : "") + "><span>نمی‌دانم</span></label>";
+    qOpts.innerHTML = `${Q.o.map((o, i) =>
+      '<label class="opt" lang="en"><input type="radio" name="ans" value="' + i + '"' + (answers[qi] === i ? " checked" : "") + "><span>" + escapeHtml(o) + "</span></label>").join("")}<label class="opt opt-idk"><input type="radio" name="ans" value="idk"${answers[qi] === "idk" ? " checked" : ""}><span>نمی‌دانم</span></label>`;
     qErr.textContent = "";
     qBack.disabled = qi === 0;
     qNext.textContent = qi === QUESTIONS.length - 1 ? "دیدن نتیجه" : "بعدی";
@@ -204,14 +187,13 @@
     const L = LEVELS[lv];
     const c = byId(L.rec);
     $("#result-level").textContent = lv;
-    $("#result-name").textContent = "سطح " + L.name;
-    $("#result-score").textContent = num(score) + " پاسخ درست از " + num(QUESTIONS.length);
+    $("#result-name").textContent = `سطح ${L.name}`;
+    $("#result-score").textContent = `${num(score)} پاسخ درست از ${num(QUESTIONS.length)}`;
     $("#result-desc").textContent = L.desc;
     $$("#result-scale span").forEach((s) => s.classList.toggle("on", s.textContent === lv));
     $$(".cefr li").forEach((li) => li.classList.toggle("on", li.dataset.lv === lv));
     $("#result-rec").innerHTML =
-      '<span class="rec-icon">' + ICON.flag + "</span><span><span class=\"rec-k\">دورهٔ پیشنهادی</span><br><span class=\"rec-t\">" + c.title + "</span><br>" +
-      '<span class="rec-m">' + daysText(c) + " · " + timeText(c) + " · " + (c.mode === "online" ? "آنلاین" : "حضوری") + "</span></span>";
+      `<span class="rec-icon">${ICON.flag}</span><span><span class="rec-k">دورهٔ پیشنهادی</span><br><span class="rec-t">${c.title}</span><br><span class="rec-m">${daysText(c)} · ${timeText(c)} · ${c.mode === "online" ? "آنلاین" : "حضوری"}</span></span>`;
     qBar.style.width = "100%";
     qRun.hidden = true; qResult.hidden = false;
     qResult.focus({ preventScroll: true });
@@ -259,7 +241,7 @@
   function renderTimetable() {
     const ws = addDays(termStart, week * 7);
     const we = addDays(ws, 6);
-    weekLabel.innerHTML = "هفتهٔ " + num(week + 1) + " ترم<small>" + fmtDayMonth.format(ws) + " تا " + fmtDayMonth.format(we) + "</small>";
+    weekLabel.innerHTML = `هفتهٔ ${num(week + 1)} ترم<small>${fmtDayMonth.format(ws)} تا ${fmtDayMonth.format(we)}</small>`;
     weekPrev.disabled = week === 0;
     weekNext.disabled = week === MAX_WEEK;
 
@@ -284,7 +266,7 @@
     for (let d = 0; d < 7; d++) {
       const date = addDays(ws, d);
       const n = d === 6 ? 0 : sessionsOn(d).length;
-      tabs += '<button type="button" role="tab" class="day-tab' + (sameDay(date, today) ? " today" : "") + '" id="day-tab-' + d + '" aria-selected="' + (d === selDay) + '" tabindex="' + (d === selDay ? 0 : -1) + '" data-day="' + d + '" aria-label="' + fmtWeekdayLong.format(date) + "، " + (n ? num(n) + " کلاس" : "بدون کلاس") + '">' +
+      tabs += '<button type="button" role="tab" class="day-tab' + (sameDay(date, today) ? " today" : "") + '" id="day-tab-' + d + '" aria-selected="' + (d === selDay) + '" tabindex="' + (d === selDay ? 0 : -1) + '" data-day="' + d + '" aria-label="' + fmtWeekdayLong.format(date) + "، " + (n ? `${num(n)} کلاس` : "بدون کلاس") + '">' +
         "<b>" + DAY_SHORT[d] + "</b><span>" + fmtDayNum.format(date) + '</span><i class="count' + (n ? "" : " none") + '"></i></button>';
     }
     ttDays.innerHTML = tabs;
@@ -325,7 +307,7 @@
     const s = e.target.closest("[data-pick]");
     if (!s) return;
     const c = byId(s.dataset.pick);
-    if (c.seats === 0) { if (window.toast) window.toast("«" + c.title + "» ظرفیتش تکمیل است؛ از کاتالوگ به لیست انتظار بپیوندید."); return; }
+    if (c.seats === 0) { if (window.toast) window.toast(`«${c.title}» ظرفیتش تکمیل است؛ از کاتالوگ به لیست انتظار بپیوندید.`); return; }
     pickCourse(c.id, true);
   });
 
@@ -336,12 +318,11 @@
   const enrollGrid = $(".enroll-grid");
   const success = $("#success");
 
-  courseSel.innerHTML = '<option value="">یک دوره انتخاب کنید</option>' +
-    Object.keys(SUBJECT_LABEL).map((s) =>
+  courseSel.innerHTML = `<option value="">یک دوره انتخاب کنید</option>${Object.keys(SUBJECT_LABEL).map((s) =>
       '<optgroup label="' + SUBJECT_LABEL[s] + '">' +
       COURSES.filter((c) => c.subject === s).map((c) =>
         '<option value="' + c.id + '"' + (c.seats === 0 ? " disabled" : "") + ">" + c.title + " · " + (c.mode === "online" ? "آنلاین" : "حضوری") + (c.seats === 0 ? " (تکمیل)" : "") + "</option>").join("") +
-      "</optgroup>").join("");
+      "</optgroup>").join("")}`;
 
   const round = (n) => Math.round(n / 1000) * 1000;
 
@@ -363,24 +344,17 @@
       return;
     }
     const p = plan();
-    let h = '<p class="sum-course">' + c.title + "</p>" +
-      '<p class="sum-meta">' + daysText(c) + " · " + timeText(c) + " · " + (c.mode === "online" ? "آنلاین" : "حضوری") + "</p>" +
-      '<dl class="sum-rows">' +
-        "<div><dt>شروع</dt><dd>" + fmtWeekdayLong.format(c.start) + "</dd></div>" +
-        "<div><dt>تعداد جلسه</dt><dd>" + num(c.sessions) + " جلسهٔ " + num(minutes(c)) + " دقیقه‌ای</dd></div>" +
-        "<div><dt>شهریهٔ دوره</dt><dd>" + toman(c.price) + "</dd></div>";
+    let h = `<p class="sum-course">${c.title}</p><p class="sum-meta">${daysText(c)} · ${timeText(c)} · ${c.mode === "online" ? "آنلاین" : "حضوری"}</p><dl class="sum-rows"><div><dt>شروع</dt><dd>${fmtWeekdayLong.format(c.start)}</dd></div><div><dt>تعداد جلسه</dt><dd>${num(c.sessions)} جلسهٔ ${num(minutes(c))} دقیقه‌ای</dd></div><div><dt>شهریهٔ دوره</dt><dd>${toman(c.price)}</dd></div>`;
     if (p === "full") {
       const off = round(c.price * 0.05);
-      h += '<div class="discount"><dt>تخفیف پرداخت یکجا</dt><dd>− ' + toman(off) + "</dd></div></dl>" +
-        '<div class="sum-total"><span>قابل پرداخت</span><strong>' + toman(c.price - off) + "</strong></div>";
+      h += `<div class="discount"><dt>تخفیف پرداخت یکجا</dt><dd>− ${toman(off)}</dd></div></dl><div class="sum-total"><span>قابل پرداخت</span><strong>${toman(c.price - off)}</strong></div>`;
     } else if (p === "install") {
-      h += "</dl><div class=\"installments\">" + installments(c).map((i) =>
-        '<div class="inst' + (i.n === 1 ? " now" : "") + '"><span class="n">' + num(i.n) + '</span><span class="d"><b>قسط ' + ["اول", "دوم", "سوم"][i.n - 1] + "</b>" + (i.label || fmtDayMonth.format(i.date)) + '</span><span class="a">' + toman(i.amount) + "</span></div>").join("") +
-        '</div><div class="sum-total"><span>جمع، بدون کارمزد</span><strong>' + toman(c.price) + "</strong></div>";
+      h += `</dl><div class="installments">${installments(c).map((i) =>
+        `<div class="inst${i.n === 1 ? " now" : ""}"><span class="n">${num(i.n)}</span><span class="d"><b>قسط ${["اول", "دوم", "سوم"][i.n - 1]}</b>${i.label || fmtDayMonth.format(i.date)}</span><span class="a">${toman(i.amount)}</span></div>`).join("")}</div><div class="sum-total"><span>جمع، بدون کارمزد</span><strong>${toman(c.price)}</strong></div>`;
     } else {
       h += "</dl><p class=\"sum-empty\">روش پرداخت را انتخاب کنید: یکجا با ۵٪ تخفیف یا سه قسط.</p>";
     }
-    if (c.seats <= 2) h += '<p class="sum-seats">فقط ' + num(c.seats) + " جای خالی مانده</p>";
+    if (c.seats <= 2) h += `<p class="sum-seats">فقط ${num(c.seats)} جای خالی مانده</p>`;
     summaryBody.innerHTML = h;
   }
 
@@ -395,8 +369,7 @@
     const rec = byId(LEVELS[resultLevel].rec);
     const c = byId(courseSel.value);
     note.hidden = false;
-    note.innerHTML = "سطح تو در تست: <b>" + resultLevel + "</b>" +
-      (c && c.subject !== "kids" && c.id !== rec.id ? " · دورهٔ پیشنهادی برای این سطح «" + rec.title + "» است." : c && c.id === rec.id ? " · این دوره با سطحت جور است." : "");
+    note.innerHTML = `سطح تو در تست: <b>${resultLevel}</b>${c && c.subject !== "kids" && c.id !== rec.id ? ` · دورهٔ پیشنهادی برای این سطح «${rec.title}» است.` : c && c.id === rec.id ? " · این دوره با سطحت جور است." : ""}`;
   }
 
   function pickCourse(id, go) {
@@ -447,12 +420,7 @@
     const code = "PY-" + faDigits(String(Math.floor(100000 + Math.random() * 900000)));
     const pay = p === "full" ? c.price - round(c.price * 0.05) : installments(c)[0].amount;
     $("#success-list").innerHTML =
-      "<div><dt>کد پیگیری</dt><dd dir=\"ltr\">" + code + "</dd></div>" +
-      "<div><dt>زبان‌آموز</dt><dd>" + escapeHtml(n) + "</dd></div>" +
-      "<div><dt>دوره</dt><dd>" + c.title + "</dd></div>" +
-      "<div><dt>جلسهٔ اول</dt><dd>" + fmtWeekdayLong.format(c.start) + "، ساعت " + faDigits(c.from) + "</dd></div>" +
-      "<div><dt>روش پرداخت</dt><dd>" + (p === "full" ? "یکجا با ۵٪ تخفیف" : "سه قسط بدون کارمزد") + "</dd></div>" +
-      "<div><dt>" + (p === "full" ? "مبلغ پرداخت" : "قسط اول") + "</dt><dd>" + toman(pay) + "</dd></div>";
+      `<div><dt>کد پیگیری</dt><dd dir="ltr">${code}</dd></div><div><dt>زبان‌آموز</dt><dd>${escapeHtml(n)}</dd></div><div><dt>دوره</dt><dd>${c.title}</dd></div><div><dt>جلسهٔ اول</dt><dd>${fmtWeekdayLong.format(c.start)}، ساعت ${faDigits(c.from)}</dd></div><div><dt>روش پرداخت</dt><dd>${p === "full" ? "یکجا با ۵٪ تخفیف" : "سه قسط بدون کارمزد"}</dd></div><div><dt>${p === "full" ? "مبلغ پرداخت" : "قسط اول"}</dt><dd>${toman(pay)}</dd></div>`;
     $("#success-pay").textContent = p === "full" ? "کل شهریه" : "قسط اول";
     enrollGrid.classList.add("done");
     success.hidden = false;
@@ -483,7 +451,7 @@
       { label: "انگلیسی", hello: "Hello!", dir: "ltr", glyphs: "ABCDEFGHIJKLMNOPQRSTUVWXYZabdeghkmnqrty&?!".split("") },
       { label: "آلمانی", hello: "Hallo!", dir: "ltr", glyphs: "ÄÖÜßAEIKLMNRSTWZäöüßder die das ein ich und wir".split(/(?=[A-ZÄÖÜäöüß])| /).filter(Boolean) },
       { label: "کدنویسی", hello: "<hi/>", dir: "ltr", glyphs: ["{", "}", "<", ">", "/", "( )", "[ ]", "=", "+", "#", "0", "1", "if", "for", ";", "=>", "&&", "*", "%", "var"] },
-      { label: "فارسی", hello: "سلام!", dir: "rtl", glyphs: "ا ب پ ت ج چ ح خ د ر ز ژ س ش ص ط ع غ ف ق ک گ ل م ن و ه ی".split(" ") },
+      { label: "فارسی", hello: "سلام!", dir: "auto", glyphs: "ا ب پ ت ج چ ح خ د ر ز ژ س ش ص ط ع غ ف ق ک گ ل م ن و ه ی".split(" ") },
     ];
     const N = 190, points = [], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     for (let i = 0; i < N; i++) { const y = 1 - (2 * i + 1) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; points.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
@@ -560,7 +528,7 @@
         return;
       }
       acts.hidden = false;
-      left.textContent = num(at + 1) + " از " + num(WORDS.length);
+      left.textContent = `${num(at + 1)} از ${num(WORDS.length)}`;
       for (let k = Math.min(2, WORDS.length - 1 - at); k >= 0; k--) {
         const [w, fa, lang, level] = WORDS[at + k], c = document.createElement("button");
         c.type = "button"; c.className = "flash-card"; c.style.setProperty("--k", k); c.dataset.tone = (at + k) % 3;

@@ -4,13 +4,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bot, Building2, CalendarDays, Coffee, CreditCard, FilePenLine, Languages, MapPin, Scissors, Search, ShoppingBag, Sparkles, UserRound, Zap, type LucideIcon } from "lucide-react";
 import { saveBriefDraft } from "@/lib/leads";
-import { packages, formatToman, type PackageId } from "@/lib/packages";
+import { packages, startingPrice, type PackageId } from "@/lib/packages";
+import { LANG, listed, nr, to } from "@/i18n/edition";
 
 /** What the order form calls the project (same labels as its own choices). */
 function projectTypeFor(kind: string, goal: Goal, picked: Extra[]) {
   if (goal === "online") return kind === "shop" ? "فروشگاه آنلاین" : "وب‌اپلیکیشن یا پنل";
   return picked.includes("ai") ? "دستیار هوش مصنوعی" : "سایت معرفی";
 }
+/** The first line of the order form. */
+const goalText = (goal: string, kind: string) => (kind === "other" ? goal : kind === "personal" ? `${goal} برای سایت شخصی یا نمونه‌کار` : `${goal} برای ${kinds.find(k => k.id === kind)!.label}`);
 /** Answers stay for this visit, so coming back from the order form does not start over. */
 const KEPT = "price-answers";
 
@@ -77,7 +80,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
   const answered = [kind, goal, speed].filter(Boolean).length;
   const missing = !kind ? "نوع کسب‌وکار را بزن." : !goal ? "حالا بگو سایت چه کاری بکند." : !speed ? "فقط مانده بگویی کی آماده باشد." : "قیمتت آماده است.";
   const tier = goal ? tierFor(goal, picked) : null;
-  const pkg = tier ? packages.fa.items.find(i => i.id === tier)! : null;
+  const pkg = tier ? packages[LANG].items.find(i => i.id === tier)! : null;
   const toggle = (e: Extra) => setPicked(p => (p.includes(e) ? p.filter(x => x !== e) : [...p, e]));
 
   const summary = done && pkg
@@ -85,9 +88,9 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
         "سلام، از صفحه‌ی محاسبه‌ی هزینه می‌آیم.",
         `کسب‌وکار: ${kinds.find(k => k.id === kind)!.label}`,
         `نیاز: ${goals.find(g => g.id === goal)!.label}`,
-        picked.length ? `امکانات: ${picked.map(e => extras.find(x => x.id === e)!.label).join("، ")}` : "",
+        picked.length ? `امکانات: ${listed(picked.map(e => extras.find(x => x.id === e)!.label))}` : "",
         `زمان: ${speeds.find(s => s.id === speed)!.label}`,
-        `بسته‌ی پیشنهادی: ${pkg.name} (از ${formatToman(pkg.id, "fa")})`,
+        `بسته‌ی پیشنهادی: ${pkg.name} (از ${startingPrice(pkg.id, LANG)})`,
       ].filter(Boolean).join("\n")
     : "";
   const waHref = whatsapp ? `${whatsapp}${whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent(summary)}` : "";
@@ -96,7 +99,7 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
     <div className="calc">
       <div className="calc-progress" role="status">
         <i style={{ transform: `scaleX(${answered / 3})` }} aria-hidden="true"/>
-        <span>{missing}</span>{!done && <small>{answered.toLocaleString("fa-IR")} از ۳</small>}{done && <a href="#calc-result">دیدن قیمت ↓</a>}
+        <span>{missing}</span>{!done && <small>{nr(answered)} از ۳</small>}{done && <a href="#calc-result">دیدن قیمت ↓</a>}
       </div>
       <fieldset className="calc-step">
         <legend><span>۱</span> چه کسب‌وکاری داری؟</legend>
@@ -139,15 +142,15 @@ export default function PriceCalculator({ whatsapp, instagram }: { whatsapp: str
           <>
             <span className="free-kicker">بسته‌ی مناسب تو</span>
             <h2>{pkg.name}</h2>
-            <p className="calc-price">از <strong>{formatToman(pkg.id, "fa")}</strong></p>
+            <p className="calc-price">از <strong>{startingPrice(pkg.id, LANG)}</strong></p>
             <p className="calc-time">{pkg.time}{speed === "rush" ? " (برای تحویل زودتر، زمان‌بندی دقیق را با هم می‌چینیم)" : ""}</p>
             <p>{pkg.summary}</p>
             <ul>{pkg.base && <li><b>{pkg.base}</b></li>}{pkg.includes.map(i => <li key={i}>{i}</li>)}</ul>
             <p className="calc-note">این قیمت شروع بسته است. قیمت قطعی پیش از شروع کار، کتبی اعلام می‌شود. {pkg.id === "platform" && "اگر کارت از این بزرگ‌تر است، رایگان بررسی‌اش می‌کنم."}</p>
             <div className="free-cta-row">
-              <a className="free-btn" href="/#project-brief" onClick={() => saveBriefDraft({ pkg: pkg.name, notes: summary.split("\n").slice(1, -1).join("\n"), goal: `${goals.find(g => g.id === goal)!.label}${kind === "other" ? "" : kind === "personal" ? " برای سایت شخصی یا نمونه‌کار" : ` برای ${kinds.find(k => k.id === kind)!.label}`}`, projectType: projectTypeFor(kind, goal, picked) })}>ثبت سفارش با همین انتخاب‌ها</a>
+              <a className="free-btn" href={to("/#project-brief")} onClick={() => saveBriefDraft({ pkg: pkg.name, notes: summary.split("\n").slice(1, -1).join("\n"), goal: goalText(goals.find(g => g.id === goal)!.label, kind), projectType: projectTypeFor(kind, goal, picked) })}>ثبت سفارش با همین انتخاب‌ها</a>
               {waHref && <a className="free-btn free-btn-ghost" href={waHref} target="_blank" rel="noopener noreferrer">ارسال همین خلاصه در واتساپ</a>}
-              <Link prefetch={false} className="free-btn free-btn-ghost" href="/demo/">اول دموی رایگان سایتت را ببین</Link>
+              <Link prefetch={false} className="free-btn free-btn-ghost" href={to("/demo/")}>اول دموی رایگان سایتت را ببین</Link>
               <a className="free-btn free-btn-ghost" href={instagram} target="_blank" rel="noopener noreferrer">دایرکت اینستاگرام</a>
             </div>
           </>

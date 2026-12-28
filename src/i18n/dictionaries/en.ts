@@ -22,7 +22,6 @@ const en: Dictionary = {
     menuReady: "Have a project in mind?",
     language: "Language",
     chooseLanguage: "Choose language",
-    persianOnly: "in Persian",
   },
   nav: { projects: "Work", demos: "Demos", pixelLab: "Pixel lab", services: "Services", capabilities: "Skills", approach: "Process", about: "About", contact: "Contact", start: "Start a project" },
   hero: {
@@ -69,7 +68,6 @@ const en: Dictionary = {
   showcase: {
     concept: "CONCEPT",
     eyebrows: ["FOOD / RESERVATION", "HEALTH / TRUST", "COMMERCE / PRODUCT", "PROPERTY / DISCOVERY", "TRAVEL / BOOKING", "FITNESS / COACHING", "BEAUTY / BOOKING", "LAW / CONSULTATION", "INTERIOR / PORTFOLIO", "EDUCATION / ENROLMENT"],
-    demoLanguageNote: "The sample sites and the demo studio are in Persian. Viewing them needs a free account (sign-up form in Persian).",
     items: [
       { label: "Restaurant", brand: "Toranj", title: "From the menu to a booked table.", text: "Show the atmosphere, lay out a readable menu and bring reservations one step closer.", action: "See the menu", tags: ["Menu", "Booking", "Location"] },
       { label: "Clinic", brand: "Susan Clinic", title: "Trust, before the first visit.", text: "Put services, doctors and the way to book an appointment side by side, calmly and clearly.", action: "Book a visit", tags: ["Services", "Doctors", "Appointments"] },

@@ -1,5 +1,7 @@
+import type { Business } from "@/lib/demos";
+
 /** The ten kinds of business in the demo builder (the slugs of src/lib/demos.ts): how the order names each one, and the made-up name its sample carries. */
-export type Business = "restaurant" | "clinic" | "shop" | "realestate" | "hotel" | "fitness" | "beauty" | "law" | "interior" | "education";
+export type { Business };
 
 export const businesses: Record<Business, { label: string; name: string }> = {
   restaurant: { label: "رستوران و کافه", name: "ترنج" },

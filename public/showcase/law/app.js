@@ -7,7 +7,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const nf = new Intl.NumberFormat("fa-IR");
   const n = (x) => nf.format(x);
-  const toman = (x) => nf.format(x) + " تومان";
+  const toman = (x) => `${nf.format(x)} تومان`;
   const icon = (id, size = 28, cls = "ic") =>
     `<svg class="${cls}" width="${size}" height="${size}" aria-hidden="true" focusable="false"><use href="#${id}"/></svg>`;
 
@@ -169,11 +169,11 @@
   const state = { step: 1, caseId: null, urgency: null, mode: null, day: null, time: null };
   const TOTAL = 5;
 
-  $("#case-choices").innerHTML = CASES.map((c) => `
+  $("#case-choices").innerHTML = `${CASES.map((c) => `
     <label class="choice">
       <input type="radio" name="case" value="${c.id}">
       <span class="choice-body">${icon(c.icon, 30)}<span><strong>${c.label}</strong><small>${c.desc}</small></span></span>
-    </label>`).join("") + `
+    </label>`).join("")}
     <label class="choice">
       <input type="radio" name="case" value="unsure">
       <span class="choice-body">${icon("i-scale", 30)}<span><strong>مطمئن نیستم</strong><small>در جلسه حوزه را با هم مشخص می‌کنیم</small></span></span>
@@ -415,7 +415,7 @@
 
     const y = jYear.format(new Date(base)).replace(/\D/g, "");
     const rnd = String(Math.floor(1000 + Math.random() * 9000));
-    $("#tracking-code").textContent = "DA-" + n(+y).replace(/٬/g, "") + "-" + rnd.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    $("#tracking-code").textContent = "DA-" + n(+y).replace(/[٬,\s]/g, "") + "-" + rnd.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
     const m = MODES.find((x) => x.id === state.mode);
     const firstName = fields.name.el.value.trim().split(/\s+/)[0];
     $("#success-lead").textContent =
@@ -502,7 +502,7 @@
     $("#est-time-unit").textContent = months ? "ماه" : "هفته";
 
     const fill = $("#est-bar-fill");
-    fill.style.right = (fMin / SCALE_MAX * 100).toFixed(1) + "%";
+    fill.style.insetInlineStart = (fMin / SCALE_MAX * 100).toFixed(1) + "%";
     fill.style.width = (Math.max(1.5, (fMax - fMin) / SCALE_MAX * 100)).toFixed(1) + "%";
     $("#est-bar-cap").textContent = `جایگاه این بازه روی مقیاس ۰ تا ${n(SCALE_MAX)} میلیون تومان؛ حق‌الوکاله بخش‌بندی و مرحله‌به‌مرحله پرداخت می‌شود.`;
 
@@ -587,7 +587,7 @@
     const row = el("div", "proofs-row");
     const say = () => {
       const have = PROOFS.filter((p) => p.on).length, next = PROOFS.filter((p) => !p.on).sort((a, b) => b.w - a.w)[0];
-      text.innerHTML = `<strong>${n(have)} از ${n(PROOFS.length)}</strong> ${next ? "اگر داری، این را هم بیاور: " + next.tip : "با همین‌ها جلسه‌ی اول کامل جلو می‌رود."}`;
+      text.innerHTML = `<strong>${n(have)} از ${n(PROOFS.length)}</strong> ${next ? `اگر داری، این را هم بیاور: ${next.tip}` : "با همین‌ها جلسه‌ی اول کامل جلو می‌رود."}`;
       if (stage && stage.still) stage.draw();
     };
     PROOFS.forEach((p) => {

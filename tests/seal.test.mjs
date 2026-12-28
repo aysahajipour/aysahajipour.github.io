@@ -34,7 +34,7 @@ async function seal({ leaky = false } = {}) {
   const code = await new Promise(done => spawn(process.execPath, [path.resolve("scripts/seal-demos.mjs")], { cwd: dir, env }).on("close", done));
   server.close();
   const files = (await readdir(out, { recursive: true })).map(f => f.replaceAll("\\", "/"));
-  const pages = await Promise.all(files.filter(f => /^[a-z]+\/index\.html$/.test(f)).map(f => readFile(path.join(out, f), "utf8")));
+  const pages = await Promise.all(files.filter(f => /^[a-z-]+\/index\.html$/.test(f)).map(f => readFile(path.join(out, f), "utf8")));
   await rm(dir, { recursive: true });
   return { code, files, pages, stored, users };
 }
@@ -42,11 +42,11 @@ async function seal({ leaky = false } = {}) {
 test("sealed samples leave only the loader on the site", async () => {
   const { code, files, pages, stored, users } = await seal();
   assert.equal(code, 0);
-  assert.equal(pages.length, 10);
-  assert.equal(stored.size, 10);
+  assert.equal(pages.length, 40, "ten samples in four languages");
+  assert.equal(stored.size, 40);
   assert.equal(users.size, 0, "the test user is removed again");
-  assert.deepEqual(files.filter(f => /^[a-z]+\/(app\.js|style\.css|look-\d\.css)$/.test(f)), []);
-  for (const page of pages) { assert.match(page, /data-demo-file="[a-z]+\.[0-9a-f]{12}\.html"/); assert.ok(!page.includes(SECRET)); }
+  assert.deepEqual(files.filter(f => /^[a-z-]+\/(app\.js|style\.css|look-\d\.css)$/.test(f)), []);
+  for (const page of pages) { assert.match(page, /data-demo-file="[a-z-]+\.[0-9a-f]{12}\.html"/); assert.ok(!page.includes(SECRET)); }
 });
 
 test("the release stops when a sample can be read without an account", async () => {

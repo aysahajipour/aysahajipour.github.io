@@ -5,20 +5,21 @@ import { demoBySlug } from "@/lib/demos";
 import { ArrowUpLeft, Palette } from "lucide-react";
 import type { DemoDesign } from "@/lib/panel/types";
 import { Empty, fmtDay } from "./ui";
+import { to } from "@/i18n/edition";
 
-/** Persian names of the demo builder's business types (kept here so the panels don't load the builder). */
+/** Names of the demo builder's business types (kept here so the panels don't load the builder). */
 export const businessLabels: Record<string, string> = {
   restaurant: "رستوران", clinic: "کلینیک", shop: "فروشگاه", realestate: "املاک", hotel: "هتل",
   fitness: "ورزش و مربیگری", beauty: "سالن زیبایی", law: "دفتر وکالت", interior: "طراحی داخلی", education: "آموزشگاه",
 };
 
 /** Opens the design again in the builder with the same settings. */
-export const designHref = (d: DemoDesign) => `/demo/?${new URLSearchParams({ ...d.settings, business: d.business }).toString()}`;
+export const designHref = (d: DemoDesign) => to(`/demo/?${new URLSearchParams({ ...d.settings, business: d.business }).toString()}`);
 
 export function DesignList({ designs, admin = false }: { designs: DemoDesign[] | null; admin?: boolean }) {
   if (!designs) return <p className="p-muted">در حال بارگذاری…</p>;
   if (designs.length === 0) return <Empty title={admin ? "هنوز طرحی ذخیره نشده" : "هنوز طرحی نساخته‌ای"} text={admin ? "وقتی کاربرها در دموساز طرح بسازند، اینجا می‌آید." : "در دموساز یکی از سه طراحی را انتخاب کن و اسمت را رویش ببین؛ خودکار اینجا ذخیره می‌شود."}
-    action={admin ? undefined : <Link prefetch={false} href="/demo/" className="p-btn p-btn-primary"><Palette size={17} /> رفتن به دموساز</Link>} />;
+    action={admin ? undefined : <Link prefetch={false} href={to("/demo/")} className="p-btn p-btn-primary"><Palette size={17} /> رفتن به دموساز</Link>} />;
   return <ul className="p-designs">{designs.map(d => {
     const look = demoBySlug(d.business)?.looks[(Number(d.settings?.look) || 1) - 1];
     return <li key={`${d.user_id}-${d.business}`}>

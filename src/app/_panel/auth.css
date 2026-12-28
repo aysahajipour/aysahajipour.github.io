@@ -1,7 +1,7 @@
 /* Sign in, sign up, new password: on /account/, on /admin/ and in the window over the site (AuthForm.tsx).
    The form stands on plain ground; next to it the sample sites drift by. */
 .au-page{position:relative;display:grid;min-height:100dvh;background:var(--p-bg)}
-.au-head{position:absolute;z-index:2;top:clamp(14px,3vh,34px);right:clamp(18px,3vw,52px)}.au-logo{min-height:44px}
+.au-head{display:flex;align-items:center;gap:12px;position:absolute;z-index:2;top:clamp(14px,3vh,34px);right:clamp(18px,3vw,52px)}.au-logo{min-height:44px}
 .au-card{display:grid;grid-template-columns:minmax(430px,38%) minmax(0,1fr);min-width:0;background:var(--p-bg)}
 
 .au-form{display:grid;align-items:center;min-width:0;padding:88px clamp(24px,4vw,72px) 40px}
@@ -24,7 +24,7 @@ html:root .au-input input{width:100%;min-height:52px;padding:8px 2px;border:0;bo
 html:root .au-input input[aria-invalid=true]{border-color:var(--p-pink)}
 .au-input input::placeholder{color:var(--p-muted);opacity:.5}
 .au-input input:-webkit-autofill{-webkit-text-fill-color:var(--p-ink);box-shadow:inset 0 0 0 60px var(--p-bg)!important;caret-color:var(--p-ink)}
-.au-input button{position:absolute;right:0;top:4px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:11px;background:none;color:var(--p-muted)}
+.au-input button{/* keep-side: what is typed here runs left to right in every language */position:absolute;right:0;top:4px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:11px;background:none;color:var(--p-muted)}
 .au-input button:hover{color:var(--p-ink)}
 html:root .au-input:has(button) input{padding-right:50px}
 .au-forgot{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--p-muted);font-size:15px}.au-forgot:hover{color:var(--p-ink)}

@@ -78,3 +78,6 @@ body { background: #f4f1f2; }
 .newsletter { padding-inline: 0; border-width: 1px 0; border-color: #ffffff40; background: none; }
 .newsletter__title { font-size: clamp(1.8rem, 3vw, 2.8rem); }
 .routines { padding-block-start: var(--section-y); }
+/* Latin words run longer than Persian ones. */
+@media (min-width: 900px) { :is(:lang(en), :lang(fr)) .hero__title { max-width: 10em; font-size: clamp(2.7rem, min(.8rem + 4.2vw, 11svh), 5rem); } }
+@media (max-aspect-ratio: 1/1) { :is(:lang(en), :lang(fr)) .hero__title { font-size: 2.3rem; line-height: 1.25; } :is(:lang(en), :lang(fr)) .hero__photo img { height: 56%; } :is(:lang(en), :lang(fr)) .hero__photo::after { background: linear-gradient(0deg, #f4e2d8 45%, #f4e2d800 74%); } }

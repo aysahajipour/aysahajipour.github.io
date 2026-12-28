@@ -46,3 +46,5 @@ body { background: #0e0504; }
 .mx-story { --mx-ground: #120503 !important; --mx-tone: #ff8a3a !important; }
 .hero__name { margin-bottom: .3em; }
 @media (min-width: 760px) { .hero__name { font-size: min(4rem + 20vw, 44svh, 25rem); } }
+/* Latin words run longer than Persian ones. */
+@media (max-width: 760px) { :is(:lang(en), :lang(fr)) .hero__name { font-size: 28vw; } }

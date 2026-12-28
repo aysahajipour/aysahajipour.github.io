@@ -3,6 +3,8 @@
  * Each one has a stable anchor on /code/ (e.g. /code/#bfs), which is the link the DM sends.
  * The Python listings run as they are and print exactly what `output` says.
  */
+import { DIR, LANG } from "@/i18n/edition";
+
 export type CodeFile = { name: string; code: string };
 export type ReelCode = {
   id: string; keyword: string; title: string; summary: string;
@@ -131,7 +133,7 @@ print(" > ".join(path))` }],
     ],
     files: [
       { name: "index.html", code: `<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="${LANG}" dir="${DIR}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

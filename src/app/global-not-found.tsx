@@ -29,8 +29,7 @@ export default function GlobalNotFound() {
           <p>{t.body}</p>
           <div className="not-found-actions">
             <a href={localePath(lang, "/")} className="v2-primary">{t.home}</a>
-            {/* The demo studio is Persian-only, so other languages get a small "in Persian" note. */}
-            <a href="/demo/" hrefLang="fa" className="v2-ghost not-found-demo">{t.demo}{lang !== "fa" && <small> ({getDictionary(lang).common.persianOnly})</small>}</a>
+            <a href={localePath(lang, "/demo/")} className="v2-ghost not-found-demo">{t.demo}</a>
           </div>
         </section>; })}
       </div>

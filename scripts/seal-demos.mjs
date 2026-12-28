@@ -94,6 +94,12 @@ const baseJs = await readFile(path.join(root, "base.js"), "utf8");
 const motionJs = await readFile(path.join(root, "motion.js"), "utf8");
 const solidJs = await readFile(path.join(root, "solid.js"), "utf8");
 const demos = [];
+const NEEDS_SCRIPT = {
+  fa: ["برای دیدن این نمونه، جاوااسکریپت مرورگر را روشن کن.", "/website/", "معرفی نمونه‌ها"],
+  en: ["Turn on JavaScript in your browser to see this sample.", "/en/website/", "About the samples"],
+  fr: ["Activez JavaScript dans votre navigateur pour voir cet exemple.", "/fr/website/", "Présentation des exemples"],
+  ar: ["فعّل جافاسكربت في متصفحك لرؤية هذا النموذج.", "/ar/website/", "عن النماذج"],
+};
 for (const entry of await readdir(root, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
   const dir = path.join(root, entry.name);
@@ -134,10 +140,11 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     .replace(APP_JS_RE, "")
     .replace(MOTION_JS_RE, "")
     .replace(/<html([^>]*)>/i, `<html$1 data-demo="${entry.name}" data-demo-file="${file}" class="demo-loading">`);
+  const [ask, guide, guideName] = NEEDS_SCRIPT[html.match(/<html[^>]*\slang="(\w+)"/)?.[1]] ?? NEEDS_SCRIPT.fa;
   const stub = `${head}</head><body>` +
     `<div class="demo-poster" style="background-image:url('../previews/${entry.name}-design-1.webp')" aria-hidden="true"></div>` +
     `<div class="demo-spinner" role="status" aria-label="loading"></div>` +
-    `<noscript><style>.demo-spinner{display:none!important}</style><p class="demo-noscript">برای دیدن این نمونه، جاوااسکریپت مرورگر را روشن کن. <a href="/website/">معرفی نمونه‌ها</a></p></noscript></body></html>`;
+    `<noscript><style>.demo-spinner{display:none!important}</style><p class="demo-noscript">${ask} <a href="${guide}">${guideName}</a></p></noscript></body></html>`;
   demos.push({ slug: entry.name, file, dir, bundle, stub, looks: [...looks.keys()] });
 }
 if (!demos.length) { console.log("seal-demos: no demos found"); process.exit(0); }

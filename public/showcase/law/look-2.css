@@ -29,3 +29,4 @@
 @media (min-width: 960px) { .article-grid { grid-template-columns: 1fr; gap: 12px; } .article { display: grid; grid-template-columns: 220px 1fr; align-items: center; } .article .img-box { aspect-ratio: auto; height: 150px; } .article-body { padding: 20px 34px; } .article h3 { font-size: 1.5rem; } }
 @media (min-width: 960px) { .ethics-list { grid-template-columns: repeat(6, 1fr); } .ethics-list li { grid-column: span 2; } .ethics-list li:nth-child(n + 4) { grid-column: span 3; } }
 .blank b { background: #ffe14d; color: #15161a; } .team { background: #f1f0ec; }
+@media (max-width: 760px) { :is(:lang(en), :lang(fr)) .say-line { font-size: 1.38rem; } }

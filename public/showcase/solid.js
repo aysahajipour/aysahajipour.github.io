@@ -92,6 +92,9 @@
   }
   const rgb = (c) => (typeof c === "string" ? [1, 3, 5].map((i) => Math.pow(parseInt(c.slice(i, i + 2), 16) / 255, 1.15)) : c);
 
+  /** Scenes stand beside text that is read from the right; from the left, they change sides. */
+  const SIDE = document.documentElement.dir === "ltr" ? -1 : 1;
+
   /** Without 3D: a picture of the same object. */
   function picture(host) {
     const slug = (location.pathname.match(/showcase\/([a-z]+)/) || [])[1], img = new Image();
@@ -130,7 +133,7 @@
     }
     function draw(time = 0) {
       if (scene.frame) scene.frame(time / 1000, api);
-      const vp = camera(api.eye, api.look, api.zoom, canvas.width / canvas.height, api.shift);
+      const vp = camera(api.eye, api.look, api.zoom, canvas.width / canvas.height, [api.shift[0] * SIDE, api.shift[1]]);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.useProgram(shade.p); gl.uniformMatrix4fv(shade.u.vp, false, vp); gl.depthMask(false);
       for (const [x, y, z, r, dark] of api.shadows) { gl.uniform4f(shade.u.at, x, y, z, r); gl.uniform1f(shade.u.dark, dark); gl.drawArrays(gl.TRIANGLES, 0, attach(flat)); }

@@ -209,6 +209,7 @@ em.p-status-new,em.p-status-reviewing,em.p-status-quoted,em.p-status-in_progress
   .p-packages,.p-two-col{grid-template-columns:1fr}
   .p-top-user small{display:none}
 }
+@media(max-width:480px){.p-top-user>.p-avatar+span{display:none}.p-top-user>.p-avatar{flex:none}.p-top-user{gap:6px}.p-top-user .lang-switch summary{padding:0}.p-top-user .lang-switch summary span{display:none}}
 @media (max-width:540px){
   .p-facts dl{grid-template-columns:1fr}
   .p-track span{font-size:.64rem}
