@@ -63,7 +63,7 @@ html.mm-locked .studio-home>:not(.sp-backdrop) *,html.mm-locked .studio-home>:no
   .studio-home>:is(.v2-work,.capabilities,.v2-packages,.brief-simple,.v2-faq){content-visibility:auto;contain-intrinsic-size:auto var(--tall,1200px)}
   .studio-home>.v2-work{--tall:2170px}.studio-home>.v2-packages{--tall:1770px}.studio-home>.brief-simple{--tall:1930px}.studio-home>.v2-faq{--tall:770px}
 }
-/* The two products that are online today, right under the first buttons. */
+/* The products that are online today, right under the first buttons. */
 html .studio-home .v2-hero-live{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
 html .studio-home .v2-hero-live a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ct-line);border-radius:12px;background:color-mix(in srgb,var(--ct-panel) 60%,transparent);color:var(--ct-text);font-size:15px;text-decoration:none}
 html .studio-home .v2-hero-live a:hover{border-color:var(--ct-lime)}
