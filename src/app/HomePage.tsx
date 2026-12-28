@@ -38,6 +38,7 @@ import "./home-layout.css";
 import "./scroll-motion.css";
 import "./studio-effects.css";
 import "./phone.css";
+import "./polish.css";
 
 /** `opening` and `stage` exist only on the Persian page. They come in from (fa)/page.tsx, so the scripts and styles of
  *  the sample-site stage are not downloaded on the English, French and Arabic pages, which never show them. */
