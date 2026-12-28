@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { graph } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { languageAlternates, localeMeta, localePath, type Locale } from "@/i18n";
 import { legal, legalUi, type LegalKind } from "./content";
@@ -20,8 +21,14 @@ export function legalMetadata(kind: LegalKind, lang: Locale): Metadata {
 export default function LegalPage({ kind, lang = "fa" }: { kind: LegalKind; lang?: Locale }) {
   const doc = legal[kind][lang];
   const ui = legalUi[lang];
+  const url = `${site.url}${localePath(lang, `/${kind}/`)}`;
+  const jsonLd = graph(
+    { "@type": "WebPage", "@id": `${url}#page`, url, name: doc.title, description: doc.description, inLanguage: localeMeta[lang].bcp47 },
+    { "@type": "BreadcrumbList", itemListElement: [[site.shortName, localePath(lang, "/")], [doc.title, localePath(lang, `/${kind}/`)]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site.url}${path}` })) },
+  );
   return (
     <main className="legal" dir={localeMeta[lang].dir} lang={localeMeta[lang].bcp47}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }}/>
       <div className="legal-top"><Link prefetch={false} href={localePath(lang, "/")} className="legal-brand" aria-label="limestack.dev"><i aria-hidden="true">&lt;/&gt;</i><span>limestack<b>.dev</b></span></Link><ThemeToggle lang={lang}/></div>
       <nav aria-label={ui.home}>
         <Link prefetch={false} href={localePath(lang, "/")}>{ui.home}</Link>

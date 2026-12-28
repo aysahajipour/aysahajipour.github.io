@@ -862,6 +862,9 @@ p { text-wrap: pretty; }
 @media (min-width: 1021px) {
   .hero-shade { background: linear-gradient(270deg, rgba(21,32,58,.96) 0%, rgba(21,32,58,.9) 48%, rgba(21,32,58,.3) 66%, rgba(21,32,58,0) 80%), linear-gradient(0deg, rgba(21,32,58,.85) 0%, rgba(21,32,58,0) 32%); }
 }
+@media (min-width: 721px) and (max-width: 1020px) {
+  .hero-shade { background: linear-gradient(270deg, rgba(21,32,58,.95) 0%, rgba(21,32,58,.86) 58%, rgba(21,32,58,.35) 80%, rgba(21,32,58,.1) 100%), linear-gradient(0deg, rgba(21,32,58,.85) 0%, rgba(21,32,58,0) 32%); }
+}
 .article .art-hero-crop { object-position: 22% 55%; scale: 1.5; transform-origin: 20% 60%; }
 
 /* Phones: solid header, and fixes from the tap-through on small screens. */

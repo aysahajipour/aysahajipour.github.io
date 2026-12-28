@@ -114,7 +114,7 @@ export function useHashView<T extends string>(fallback: T, views: readonly T[]):
     // Move keyboard/screen-reader focus to the new view's heading (every view has exactly one h1;
     // while a view is still loading, to the main region instead).
     window.setTimeout(() => {
-      const h = document.querySelector<HTMLElement>(".p-main h1") ?? document.querySelector<HTMLElement>(".p-main");
+      const h = document.querySelector<HTMLElement>(".p-main h1:not([hidden] *)") ?? document.querySelector<HTMLElement>(".p-main");
       if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
     }, 60);
   }, []);
@@ -147,7 +147,7 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
     window.scrollTo({ top: 0, behavior: "instant" });
     const t = window.setTimeout(() => {
       if (document.activeElement && document.activeElement !== document.body) return;
-      const h = document.querySelector<HTMLElement>(".p-main h1") ?? document.querySelector<HTMLElement>(".p-main");
+      const h = document.querySelector<HTMLElement>(".p-main h1:not([hidden] *)") ?? document.querySelector<HTMLElement>(".p-main");
       if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
     }, 60);
     return () => window.clearTimeout(t);

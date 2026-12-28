@@ -16,7 +16,7 @@ export const legal: Record<LegalKind, Record<Locale, LegalDoc>> = {
   privacy: {
     fa: {
       metaTitle: "حریم خصوصی", title: "سیاست حریم خصوصی",
-      description: "چه اطلاعاتی در سایت آیسا حاجی‌پور ذخیره می‌شود و چطور از آن استفاده می‌شود.",
+      description: "چه اطلاعاتی در سایت آیسا حاجی‌پور ذخیره می‌شود، برای چه کاری استفاده می‌شود، کجا نگه داشته می‌شود و چطور می‌توانی حذفش کنی.",
       intro: "این سایت متعلق به آیسا حاجی‌پور، طراح و توسعه‌دهنده‌ی مستقل وب، است. این صفحه توضیح می‌دهد هنگام بازدید، ساختن حساب یا ثبت سفارش چه اطلاعاتی نگه داشته می‌شود.",
       blocks: [
         { h: "چه اطلاعاتی جمع می‌شود", ul: ["نام، ایمیل و (اگر وارد کنید) شماره‌ی تماس، هنگام ثبت‌نام.", "اگر با گوگل وارد شوید: فقط نام، ایمیل و تصویر پروفایل حساب گوگل شما. به هیچ داده‌ی دیگری از حساب گوگل شما دسترسی ندارم.", "جزئیات سفارش‌ها و پیام‌هایی که در پنل می‌نویسید.", "اگر فرم سفارش سایت را بدون حساب بفرستید: نام، راه تماس و توضیحی که در فرم می‌نویسید. برای جلوگیری از ارسال انبوه، یک اثر رمزشده از آی‌پی هم برای مدت کوتاه نگه داشته می‌شود؛ خود آی‌پی ذخیره نمی‌شود.", "وقتی با شماره‌ی موبایل وارد می‌شوید: برای جلوگیری از حدس زدن رمز، شماره‌ای که می‌نویسید و یک اثر رمزشده از آی‌پی حدود یک روز نگه داشته می‌شود؛ خود آی‌پی ذخیره نمی‌شود.", "آمار بی‌نام بازدید: صفحه‌هایی که باز می‌کنید، مدت ماندن روی هر صفحه، نوع دستگاه، زبان و نام سایتی که از آن آمده‌اید، همراه یک شناسه‌ی تصادفی که در مرورگر خودتان نگه داشته می‌شود. نشانی IP، کوکی و نام شما ذخیره نمی‌شود و این آمار فقط برای دیدن تعداد بازدیدها استفاده می‌شود."] },
@@ -26,8 +26,8 @@ export const legal: Record<LegalKind, Record<Locale, LegalDoc>> = {
       ],
     },
     en: {
-      metaTitle: "Privacy", title: "Privacy policy",
-      description: "What information the Aisa Hajipour website stores and how it is used.",
+      metaTitle: "Privacy policy and your data", title: "Privacy policy",
+      description: "What information the Aisa Hajipour website stores, what it is used for, where it is kept and how to have it deleted.",
       intro: "This website belongs to Aisa Hajipour, an independent web designer and developer. This page explains what information is kept when you create an account or place an order.",
       blocks: [
         { h: "What is collected", ul: ["Your name, email and (if you enter it) phone number when you sign up.", "If you sign in with Google: only your Google account’s name, email and profile picture. I have no access to any other data in your Google account.", "The details of your orders and the messages you write in the panel.", "If you send the order form without an account: the name, contact details and description you enter in it. To stop mass sending, a one-way hash of your IP address is also kept for a short time; the address itself is not stored.", "When you sign in with a phone number: to stop password guessing, the number you typed and a one-way hash of your IP address are kept for about a day; the address itself is not stored.", "Anonymous visit statistics: the pages you open, how long each stays on screen, device type, language and the name of the site you came from, with a random id kept in your own browser. No IP address, cookie or name is stored, and these statistics are used only to count visits."] },
@@ -49,7 +49,7 @@ export const legal: Record<LegalKind, Record<Locale, LegalDoc>> = {
     },
     ar: {
       metaTitle: "الخصوصية", title: "سياسة الخصوصية",
-      description: "ما المعلومات التي يحفظها موقع آيسا حاجي بور وكيف تُستخدم.",
+      description: "ما المعلومات التي يحفظها موقع آيسا حاجي بور، ولماذا تُستخدم، وأين تُحفظ، وكيف يمكنك طلب حذفها.",
       intro: "هذا الموقع ملك لآيسا حاجي بور، مصمّمة ومطوّرة ويب مستقلة. توضّح هذه الصفحة ما المعلومات التي تُحفظ عند إنشاء حساب أو تقديم طلب.",
       blocks: [
         { h: "ما المعلومات التي تُجمع", ul: ["الاسم والبريد الإلكتروني و(إن أدخلته) رقم الهاتف عند التسجيل.", "إذا سجّلت الدخول بحساب Google: الاسم والبريد الإلكتروني وصورة الملف الشخصي لحسابك فقط. لا أصل إلى أي بيانات أخرى في حسابك على Google.", "تفاصيل الطلبات والرسائل التي تكتبها في اللوحة.", "إذا أرسلت نموذج الطلب دون حساب: الاسم ووسيلة التواصل والوصف الذي تكتبه فيه. ولمنع الإرسال الجماعي تُحفظ لمدة قصيرة بصمة غير قابلة للعكس لعنوان IP؛ أما العنوان نفسه فلا يُخزَّن.", "عند تسجيل الدخول برقم الهاتف: لمنع تخمين كلمات المرور، يُحفظ الرقم الذي تكتبه وبصمة غير قابلة للعكس لعنوان IP نحو يوم واحد؛ أما العنوان نفسه فلا يُخزَّن.", "إحصاءات زيارة مجهولة الهوية: الصفحات التي تفتحها، ومدة بقاء كل صفحة على الشاشة، ونوع الجهاز، واللغة، واسم الموقع الذي أتيت منه، مع معرّف عشوائي يُحفظ في متصفحك أنت. لا يُخزَّن عنوان IP ولا ملفات تعريف الارتباط ولا اسمك، وتُستخدم هذه الإحصاءات لعدّ الزيارات فقط."] },
@@ -62,7 +62,7 @@ export const legal: Record<LegalKind, Record<Locale, LegalDoc>> = {
   terms: {
     fa: {
       metaTitle: "شرایط استفاده", title: "شرایط استفاده",
-      description: "شرایط استفاده از سایت و پنل سفارش آیسا حاجی‌پور.",
+      description: "شرایط استفاده از سایت و پنل سفارش آیسا حاجی‌پور: ثبت سفارش، حساب کاربری، محتوا و مالکیت، و تغییر شرایط به زبان ساده.",
       intro: "با ساخت حساب یا ثبت سفارش در این سایت، این شرایط را می‌پذیرید.",
       blocks: [
         { h: "ثبت سفارش", p: "ثبت سفارش در پنل یک درخواست است و تعهدی ایجاد نمی‌کند. قیمت و زمان تحویل بعد از بررسی اعلام می‌شود و کار فقط پس از تأیید شما شروع می‌شود." },
@@ -73,7 +73,7 @@ export const legal: Record<LegalKind, Record<Locale, LegalDoc>> = {
     },
     en: {
       metaTitle: "Terms of use", title: "Terms of use",
-      description: "Terms of use for Aisa Hajipour’s website and order panel.",
+      description: "Terms of use for Aisa Hajipour’s website and order panel: placing an order, your account, content and ownership, and changes, in plain words.",
       intro: "By creating an account or placing an order on this website, you accept these terms.",
       blocks: [
         { h: "Placing an order", p: "An order placed in the panel is a request and creates no obligation. The price and delivery time are given after review, and work starts only once you approve them." },
@@ -95,7 +95,7 @@ export const legal: Record<LegalKind, Record<Locale, LegalDoc>> = {
     },
     ar: {
       metaTitle: "شروط الاستخدام", title: "شروط الاستخدام",
-      description: "شروط استخدام موقع آيسا حاجي بور ولوحة الطلبات.",
+      description: "شروط استخدام موقع آيسا حاجي بور ولوحة الطلبات: تقديم الطلب والحساب والمحتوى والملكية وتغيير الشروط بلغة بسيطة.",
       intro: "بإنشاء حساب أو تقديم طلب في هذا الموقع، فإنك توافق على هذه الشروط.",
       blocks: [
         { h: "تقديم الطلب", p: "تقديم الطلب في اللوحة هو مجرد طلب ولا يُنشئ أي التزام. يُعلَن السعر وموعد التسليم بعد المراجعة، ولا يبدأ العمل إلا بعد موافقتك." },

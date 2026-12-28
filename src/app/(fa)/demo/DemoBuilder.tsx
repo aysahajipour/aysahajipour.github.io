@@ -80,14 +80,22 @@ export default function DemoBuilder() {
   useEffect(() => {
     if (place !== "view") return;
     document.documentElement.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") go("edit"); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeView(); };
     window.addEventListener("keydown", onKey);
     return () => { document.documentElement.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [place]);
+  const openedHere = useRef(false);
   function go(next: Place) {
     if (next === place) return;
+    if (next === "view") openedHere.current = true;
     window.history.pushState(window.history.state, "", `#${next}`);
     setPlace(next);
+  }
+  /** Closing is the same step back as the phone's own button, so Back afterwards does not open the preview again. */
+  function closeView() {
+    if (openedHere.current) { openedHere.current = false; window.history.back(); return; }
+    window.history.replaceState(window.history.state, "", "#edit");
+    setPlace("edit");
   }
 
   useEffect(() => () => { if (customImage) URL.revokeObjectURL(customImage.url); }, [customImage]);
@@ -229,7 +237,7 @@ export default function DemoBuilder() {
           </div>
           <div className="studio-tools studio-full-toggle">
             {place === "view"
-              ? <button type="button" onClick={() => go("edit")}><X size={17} aria-hidden="true" />بستن</button>
+              ? <button type="button" onClick={closeView}><X size={17} aria-hidden="true" />بستن</button>
               : <button type="button" onClick={() => go("view")}><Maximize2 size={16} aria-hidden="true" />تمام‌صفحه</button>}
           </div>
         </div>

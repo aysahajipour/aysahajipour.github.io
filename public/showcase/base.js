@@ -190,9 +190,13 @@
     try { if (sessionStorage.getItem("aisa-nudge")) return; } catch (e) { /* storage blocked */ }
     const parts = location.pathname.split("/");
     const slug = parts[parts.indexOf("showcase") + 1] || "";
-    let shown = false;
+    let shown = false, late = false;
     const show = () => {
       if (shown) return;
+      // Never over the full-screen scene: its words and dots sit where the card opens.
+      const scene = document.querySelector(".mx-on .mx-story");
+      const box = scene && scene.getBoundingClientRect();
+      if (box && box.top < innerHeight * 0.6 && box.bottom > innerHeight * 0.4) { late = true; return; }
       shown = true;
       removeEventListener("scroll", onScroll);
       try { sessionStorage.setItem("aisa-nudge", "1"); } catch (e) { /* storage blocked */ }
@@ -210,7 +214,7 @@
     };
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
-      if (max > 0 && scrollY / max > 0.6) show();
+      if (late || (max > 0 && scrollY / max > 0.6)) show();
     };
     addEventListener("scroll", onScroll, { passive: true });
     setTimeout(show, 35000);

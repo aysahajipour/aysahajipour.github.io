@@ -184,7 +184,11 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
     return () => clearTimeout(wait);
   }, [picked.length]);
 
-  function restart() { setStep(-1); setPicked([]); setLine(""); }
+  function restart() {
+    setStep(-1); setPicked([]); setLine("");
+    // The button that was pressed goes away with the scene; the keyboard goes on from the stage.
+    requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(".ps-buy button")?.focus({ preventScroll: true }));
+  }
 
   const [a, b] = tones[item.tone];
   const done = step === demo.steps.length - 1;

@@ -143,8 +143,8 @@ export default function ProjectBrief({ demoSummary, initialSelectedTech = emptyT
     setter(current.includes(value) ? current.filter(item => item !== value) : [...current, value]);
   }
   const checks: Record<FieldId, () => string | undefined> = {
-    "brief-goal": () => goal.trim().length < 10 ? t.errors.goal : undefined,
-    "brief-name": () => name.trim().length < 2 ? t.errors.name : undefined,
+    "brief-goal": () => goal.trim().length < 10 || (goal.match(/\p{L}/gu)?.length ?? 0) < 5 ? t.errors.goal : undefined,
+    "brief-name": () => (name.match(/\p{L}/gu)?.length ?? 0) < 2 ? t.errors.name : undefined,
     "brief-contact": () => !contactOk(contact) ? t.errors.contact : undefined,
     "brief-url": () => existingUrl.trim() && !/^https?:\/\/[^\s.]+\.\S+$/i.test(existingUrl.trim()) ? t.errors.url : undefined,
   };
