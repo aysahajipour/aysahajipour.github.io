@@ -10,7 +10,7 @@ import { playBySlug, playDemos, playPic, tones, type PlayDemo, type PlayItem } f
 import { num } from "@/lib/skills";
 import { toons, type ToonName } from "@/lib/toons";
 import { fastLine, mayFetchAhead, warmDemo } from "@/lib/warmDemo";
-import { DemoFace } from "./DemoCover";
+import { coverColours } from "./DemoCover";
 import Pic from "./Pic";
 import "./play-stage.css";
 
@@ -21,6 +21,9 @@ const STEP_AT = [0, 3400, 7000];
 
 /** On a wide screen the show turns its own pages until someone takes over. */
 const TURN_EVERY = 4200;
+
+/** How long one kind of site stays before the next one takes the stage by itself, in ms. */
+const TOUR_EVERY = 4200;
 
 const light = (src: string) => src.replace(/webp$/, "avif");
 const figurePic = (slug: string) => playPic(slug, "self");
@@ -40,7 +43,7 @@ function fetchPic(src: string) {
  * The first look at a sample site: flick through what the business offers, choose, and watch what happens next.
  * A click on the picture opens the real sample site; "I want this one" plays what a customer would see.
  */
-function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: string; site?: string; locked?: boolean; onEnter?: () => void }) {
+function Stage({ demo, name, site, locked, quiet, onEnter }: { demo: PlayDemo; name: string; site?: string; locked?: boolean; quiet?: boolean; onEnter?: () => void }) {
   const { slug, items } = demo;
   const reel = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -119,7 +122,7 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
     box.addEventListener("pointermove", lean, { passive: true });
     return () => { eye.disconnect(); cancelAnimationFrame(frame); kinds.forEach(k => box.removeEventListener(k, take)); box.removeEventListener("pointermove", lean); };
   }, []);
-  const turning = auto && step < 0 && !picked.length;
+  const turning = auto && !quiet && step < 0 && !picked.length;
   useEffect(() => {
     if (!turning) return;
     const timer = setTimeout(function next() {
@@ -197,7 +200,7 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
   return <div ref={root} className="ps-stage" style={{ "--a": a, "--b": b } as CSSProperties} onKeyDown={onKey}>
     <span className="ps-air" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i key={i}/>)}</span>
     <div className={`ps-main${site ? " is-door" : ""}`} inert={step >= 0} onClick={enter}>
-      <p className="ps-sign" dir="auto">{name || demo.brand}</p>
+      <p className="ps-sign" dir="auto">{site && <small>سایت {demo.tab}</small>}{name || demo.brand}</p>
       <div className="ps-reel-box">
         <div className="ps-reel" ref={reel} tabIndex={-1}>
           {items.map((x, i) => <button key={x.id} type="button" className="ps-thing" tabIndex={-1} aria-label={site ? `باز کردن سایت کامل: ${x.name}` : x.name} onClick={() => { if (i !== at) go(i); else if (site) onEnter?.(); else choose(i); }}>
@@ -208,7 +211,7 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
         <button type="button" className="ps-nav ps-prev" aria-label="قبلی" disabled={at === 0} onClick={() => go(at - 1)}><ChevronRight size={24} aria-hidden="true"/></button>
         <button type="button" className="ps-nav ps-next" aria-label="بعدی" disabled={at === items.length - 1} onClick={() => go(at + 1)}><ChevronLeft size={24} aria-hidden="true"/></button>
       </div>
-      <div className="ps-say" key={item.id} aria-live={turning ? "off" : "polite"}>
+      <div className="ps-say" key={item.id} aria-live={turning || quiet ? "off" : "polite"}>
         <h3>{item.name}</h3>
         <p>{item.desc}</p>
       </div>
@@ -260,6 +263,9 @@ export default function PlayStage({ only }: { only?: string }) {
   const [locked, setLocked] = useState(false);
   const [near, setNear] = useState(false);
   const [opening, setOpening] = useState(false);
+  /** The ten kinds take the stage in turn until the visitor picks something. */
+  const [tour, setTour] = useState(!only);
+  const [seen, setSeen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const check = () => setLocked(!hasDemoSession());
@@ -287,7 +293,8 @@ export default function PlayStage({ only }: { only?: string }) {
     void (async () => {
       const now = playBySlug(slug);
       await Promise.all(now.items.slice(0, 2).map(i => fetchPic(playPic(slug, i.id))));
-      if (stop) return;
+      // A kind that only passes by is not fetched any further.
+      if (stop || (tour && slug !== playDemos[0].slug)) return;
       await warmDemo(slug);
       for (const i of now.items.slice(2)) if (!stop) await fetchPic(playPic(slug, i.id));
       // Then the first picture of every other business, so that changing tabs shows it at once.
@@ -295,7 +302,35 @@ export default function PlayStage({ only }: { only?: string }) {
       for (const d of playDemos) if (!stop && d.slug !== slug) await Promise.all([fetchPic(playPic(d.slug, d.items[0].id)), fetchPic(figurePic(d.slug))]);
     })();
     return () => { stop = true; };
-  }, [near, slug, only]);
+  }, [near, slug, only, tour]);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!tour || !el || calm()) return;
+    const eye = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: "-35% 0px" });
+    eye.observe(el);
+    const stop = (e: Event) => { if (e.isTrusted) setTour(false); };
+    // Swiping through the things is a choice too; scrolling the page past them is not.
+    let x = 0, y = 0;
+    const down = (e: TouchEvent) => { x = e.touches[0].clientX; y = e.touches[0].clientY; };
+    const move = (e: TouchEvent) => { const dx = Math.abs(e.touches[0].clientX - x); if (dx > 12 && dx > Math.abs(e.touches[0].clientY - y)) setTour(false); };
+    el.addEventListener("click", stop); el.addEventListener("keydown", stop);
+    el.addEventListener("touchstart", down, { passive: true }); el.addEventListener("touchmove", move, { passive: true });
+    return () => { eye.disconnect(); el.removeEventListener("click", stop); el.removeEventListener("keydown", stop); el.removeEventListener("touchstart", down); el.removeEventListener("touchmove", move); };
+  }, [tour]);
+  useEffect(() => {
+    if (!tour || !seen || !near || !mayFetchAhead()) return;
+    const next = playDemos[(playDemos.findIndex(d => d.slug === slug) + 1) % playDemos.length];
+    let over = false, timer: ReturnType<typeof setTimeout>;
+    const ready = Promise.all([fetchPic(playPic(next.slug, next.items[0].id)), fetchPic(figurePic(next.slug))]);
+    const go = async () => {
+      if (document.hidden || box.current?.querySelector(".ps-stage button:hover,:focus-visible")) { timer = setTimeout(go, 900); return; }
+      await ready;
+      if (!over) setSlug(next.slug);
+    };
+    timer = setTimeout(go, TOUR_EVERY);
+    return () => { over = true; clearTimeout(timer); };
+  }, [tour, seen, near, slug]);
   const demo = playBySlug(only ?? slug);
   const name = brand.trim();
 
@@ -319,15 +354,22 @@ export default function PlayStage({ only }: { only?: string }) {
     if (ask()) e.preventDefault(); else setOpening(true);
   }}>
     {opening && <p className="ps-opening" role="status"><i aria-hidden="true"/>سایت {demo.tab} دارد باز می‌شود…</p>}
-    <div className="ps-tabs" role="tablist" aria-label="کسب‌وکار">
+    <p className="ps-count"><strong>{num(playDemos.length, "fa")} نوع سایت،</strong> هر کدام با ظاهر و امکانات خودش. کسب‌وکار خودت را بزن.</p>
+    <div className={`ps-tabs${tour && seen ? " is-touring" : ""}`} role="tablist" aria-label="نوع سایت">
       {playDemos.map(d => <button key={d.slug} id={`ps-tab-${d.slug}`} type="button" role="tab" aria-selected={d === demo} aria-controls="ps-panel" tabIndex={d === demo ? 0 : -1} onKeyDown={onTab}
-        onClick={e => { setSlug(d.slug); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" }); }}><DemoFace slug={d.slug}/><span>{d.tab}</span></button>)}
+        onClick={e => { setSlug(d.slug); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" }); }}>
+        <span className="ps-kind" aria-hidden="true" style={coverColours(d.slug)}>
+          <span className="ps-kind-site"><i/><Pic src={`/showcase/previews/${d.slug}-top.webp`} alt="" width={400} height={620} loading="lazy" decoding="async"/></span>
+          <Pic className="ps-kind-who" src={`/toons/${d.slug}-0-s.webp`} alt="" width={toons[d.slug as ToonName].layers[0].w} height={toons[d.slug as ToonName].layers[0].h} loading="lazy" decoding="async"/>
+        </span>
+        <span className="ps-kind-name"><b>{d.tab}</b><small>{d.does}</small></span></button>)}
     </div>
     <div className="ps-way">
-      <p>نمایش کوتاه<span>، نه خود سایت</span></p>
+      <p><b>نوع {num(playDemos.indexOf(demo) + 1, "fa")} از {num(playDemos.length, "fa")}: سایت {demo.tab}</b><span>این یک نمایش کوتاه است، نه خود سایت</span></p>
+      <button type="button" onClick={() => setSlug(playDemos[(playDemos.indexOf(demo) + 1) % playDemos.length].slug)}>نوع بعدی <ChevronLeft size={17} aria-hidden="true"/></button>
       <a href={demoSite(demo.slug)}>باز کردن سایت کامل <ArrowUpLeft size={16} aria-hidden="true"/></a>
     </div>
-    <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name} site={demoSite(demo.slug)} locked={locked} onEnter={() => { if (!ask()) { setOpening(true); location.assign(demoSite(demo.slug)); } }}/></div>
+    <div id="ps-panel" role="tabpanel" aria-labelledby={`ps-tab-${demo.slug}`} className="ps-panel"><Stage key={demo.slug} demo={demo} name={name} quiet={tour} site={demoSite(demo.slug)} locked={locked} onEnter={() => { if (!ask()) { setOpening(true); location.assign(demoSite(demo.slug)); } }}/></div>
     {/* The stage is only a taste. This card shows the finished site itself, as a page in a browser, with the way in. */}
     <section className="ps-site" aria-labelledby="ps-site-title">
       <div className="ps-site-words">

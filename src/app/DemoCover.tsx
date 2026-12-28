@@ -19,6 +19,9 @@ const covers = {
 
 const cover = (slug: string) => (slug in covers ? slug : "restaurant") as keyof typeof covers;
 
+/** The two colours behind a sample site's character, as CSS variables. */
+export const coverColours = (slug: string) => ({ "--a": covers[cover(slug)][0], "--b": covers[cover(slug)][1] }) as CSSProperties;
+
 /** The head of the same character, for small round pictures such as the tabs. */
 export function DemoFace({ slug }: { slug: string }) {
   const name = cover(slug);

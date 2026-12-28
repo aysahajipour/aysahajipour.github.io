@@ -8,6 +8,8 @@ export type PlayItem = { id: string; name: string; desc: string; price?: number;
 export type PlayDemo = {
   slug: string;
   tab: string;
+  /** What this kind of site does for its visitors, in two or three words. */
+  does: string;
   brand: string;
   /** Adds the thing in the middle. */
   add: string;
@@ -37,7 +39,7 @@ export type Tone = keyof typeof tones;
 
 export const playDemos: PlayDemo[] = [
   {
-    slug: "clinic", tab: "کلینیک", brand: "سوسن", add: "همین را می‌خواهم", send: "نوبت بگیر",
+    slug: "clinic", tab: "کلینیک", does: "نوبت آنلاین", brand: "سوسن", add: "همین را می‌خواهم", send: "نوبت بگیر",
     items: [
       { id: "heart", name: "نوار قلب و ویزیت", desc: "متخصص قلب، با جواب در همان جلسه.", price: 1250000, tone: "rose", line: "بگذار ببینم دلت برای چه کسی تندتر می‌زند!" },
       { id: "tooth", name: "جرم‌گیری دندان", desc: "تمیز، آرام و بدون درد.", price: 900000, tone: "ice", line: "قول می‌دهم فقط صدایش ترسناک است." },
@@ -53,7 +55,7 @@ export const playDemos: PlayDemo[] = [
     owner: "نوبت تازه ثبت شد",
   },
   {
-    slug: "shop", tab: "فروشگاه", brand: "آبسنگ", add: "بنداز توی سبد", send: "خرید کن", many: true, unit: "کالا",
+    slug: "shop", tab: "فروشگاه", does: "سبد خرید", brand: "آبسنگ", add: "بنداز توی سبد", send: "خرید کن", many: true, unit: "کالا",
     items: [
       { id: "serum", name: "سرم هیالورونیک", desc: "سه‌وزنه، برای پوست تشنه.", price: 760000, tone: "ice", line: "دو قطره کافی است. نه، دو قطره، نه نصف شیشه!" },
       { id: "cream", name: "کرم آبرسان روزانه", desc: "سبک، با SPF ۳۰.", price: 1150000, tone: "pink", line: "صبح که بزنی، آینه هم سلام می‌کند." },
@@ -69,7 +71,7 @@ export const playDemos: PlayDemo[] = [
     owner: "یک خرید تازه داری",
   },
   {
-    slug: "beauty", tab: "سالن زیبایی", brand: "ماه‌بانو", add: "همین را می‌خواهم", send: "نوبت بگیر", many: true, unit: "خدمت",
+    slug: "beauty", tab: "سالن زیبایی", does: "رزرو نوبت", brand: "ماه‌بانو", add: "همین را می‌خواهم", send: "نوبت بگیر", many: true, unit: "خدمت",
     items: [
       { id: "hair", name: "بالیاژ و لایت", desc: "رنگ نرم و طبیعی، بدون عجله.", price: 4800000, tone: "violet", line: "موهایم را ببین؛ من تبلیغ متحرک خودم هستم!" },
       { id: "nails", name: "لاک ژل دست", desc: "ژل ماندگار با رنگ‌های نود و گلی.", price: 650000, tone: "rose", line: "تا دو هفته ظرف‌ها با کس دیگری است." },
@@ -85,7 +87,7 @@ export const playDemos: PlayDemo[] = [
     owner: "نوبت تازه ثبت شد",
   },
   {
-    slug: "restaurant", tab: "رستوران", brand: "ترنج", add: "بگذار توی سینی", send: "سفارش بده", many: true, unit: "قلم",
+    slug: "restaurant", tab: "رستوران", does: "منو و سفارش", brand: "ترنج", add: "بگذار توی سینی", send: "سفارش بده", many: true, unit: "قلم",
     items: [
       { id: "kebab", name: "چلوکباب ترنج", desc: "کوبیده روی زغال، پلوی زعفرانی و گوجه‌ی کبابی.", price: 485000, tone: "rose", line: "این یکی امضای من است. سبیلم را هم با همین پُز می‌دهم!" },
       { id: "fesenjan", name: "فسنجان گیلانی", desc: "مرغ در سس گردو و رب انار.", price: 520000, tone: "violet", line: "چهار ساعت آرام پخته. گردو عجله دوست ندارد." },
@@ -103,7 +105,7 @@ export const playDemos: PlayDemo[] = [
     owner: "سفارش تازه رسید",
   },
   {
-    slug: "realestate", tab: "املاک", brand: "بام‌نگار", add: "این را نشانم بده", send: "وقت بازدید بگیر",
+    slug: "realestate", tab: "املاک", does: "جست‌وجوی ملک", brand: "بام‌نگار", add: "این را نشانم بده", send: "وقت بازدید بگیر",
     items: [
       { id: "tower", name: "آپارتمان برج‌باغ", desc: "۱۸۰ متر، طبقه‌ی دهم.", tone: "blue", line: "از پنجره‌اش ترافیک هم قشنگ است!" },
       { id: "villa", name: "ویلای ساحلی", desc: "سنگ و چوب، میان درختان زیتون.", tone: "ice", line: "صدای موج رایگان است، روی قیمت نیست." },
@@ -119,7 +121,7 @@ export const playDemos: PlayDemo[] = [
     owner: "یک نفر بازدید می‌خواهد",
   },
   {
-    slug: "hotel", tab: "هتل", brand: "بادگیر", add: "همین اتاق", send: "رزرو کن",
+    slug: "hotel", tab: "هتل", does: "رزرو اتاق", brand: "بادگیر", add: "همین اتاق", send: "رزرو کن",
     items: [
       { id: "clay", name: "حجره‌ی کاهگلی", desc: "خنک، ساده و آرام؛ هر شب.", price: 3800000, tone: "rose", line: "دیوارش کاهگل است، خوابش مخمل." },
       { id: "orosi", name: "اتاق ارسی", desc: "نور رنگی پنجره‌ها؛ هر شب.", price: 4900000, tone: "violet", line: "صبح با رنگین‌کمان بیدار می‌شوی." },
@@ -135,7 +137,7 @@ export const playDemos: PlayDemo[] = [
     owner: "یک رزرو تازه داری",
   },
   {
-    slug: "fitness", tab: "باشگاه", brand: "تمپو", add: "همین هدف من است", send: "برنامه‌ام را بساز",
+    slug: "fitness", tab: "باشگاه", does: "برنامه‌ی تمرین", brand: "تمپو", add: "همین هدف من است", send: "برنامه‌ام را بساز",
     items: [
       { id: "power", name: "برنامه‌ی قدرت", desc: "پایین‌تنه و بالاتنه، سه روز در هفته.", tone: "violet", line: "این دمبل‌ها سبک‌اند. برای من!" },
       { id: "run", name: "برنامه‌ی استقامت", desc: "دویدن آرام تا دویدن بلند.", tone: "ice", line: "آهسته شروع کن. خیلی آهسته. حالا بدو!" },
@@ -151,7 +153,7 @@ export const playDemos: PlayDemo[] = [
     owner: "شاگرد تازه داری",
   },
   {
-    slug: "law", tab: "وکالت", brand: "دادآور", add: "موضوع من همین است", send: "وقت مشاوره بگیر",
+    slug: "law", tab: "وکالت", does: "وقت مشاوره", brand: "دادآور", add: "موضوع من همین است", send: "وقت مشاوره بگیر",
     items: [
       { id: "property", name: "دعوای ملکی", desc: "سند، تخلیه و اجاره‌بها.", tone: "blue", line: "اول امضا نکن. دوم هم امضا نکن!" },
       { id: "contract", name: "قرارداد و تجارت", desc: "تنظیم یا بازبینی، پیش از امضا.", tone: "violet", line: "ریزنوشته‌ها را من می‌خوانم. با لذت." },
@@ -167,7 +169,7 @@ export const playDemos: PlayDemo[] = [
     owner: "درخواست مشاوره‌ی تازه",
   },
   {
-    slug: "interior", tab: "طراحی داخلی", brand: "کاشانه", add: "این سبک من است", send: "برآورد بگیر",
+    slug: "interior", tab: "طراحی داخلی", does: "برآورد هزینه", brand: "کاشانه", add: "این سبک من است", send: "برآورد بگیر",
     items: [
       { id: "minimal", name: "مینیمال گرم", desc: "چوب روشن، نور نرم و جای خالی.", tone: "pink", line: "وسایل کم، نفس بیشتر." },
       { id: "earth", name: "مدیترانه‌ای خاکی", desc: "طاق، گچ و سفال.", tone: "rose", line: "یک گلدان این گوشه... آهان، همان جا!" },
@@ -183,7 +185,7 @@ export const playDemos: PlayDemo[] = [
     owner: "درخواست برآورد تازه",
   },
   {
-    slug: "education", tab: "آموزشگاه", brand: "پویش", add: "این دوره را می‌خواهم", send: "ثبت‌نام کن",
+    slug: "education", tab: "آموزشگاه", does: "ثبت‌نام دوره", brand: "پویش", add: "این دوره را می‌خواهم", send: "ثبت‌نام کن",
     items: [
       { id: "english", name: "مکالمه‌ی انگلیسی", desc: "کلاس هشت‌نفره، سطح متوسط.", price: 5200000, tone: "ice", line: "اشتباه کن! بلند هم اشتباه کن!" },
       { id: "ielts", name: "آیلتس فشرده", desc: "آکادمیک، با آزمون آزمایشی.", price: 9800000, tone: "violet", line: "سوار شو، می‌رویم نمره‌ی هفت." },
