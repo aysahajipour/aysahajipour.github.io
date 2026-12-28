@@ -5,5 +5,5 @@ import type { Locale } from "@/i18n/config";
 export const woodzy: { name: string; url: string; note: Record<Locale, string> } = {
   name: "Woodzy Home",
   url: "https://woodzyhome.ir/",
-  note: { fa: "فروشگاه مبلمان چوبی", en: "wooden furniture shop", fr: "meubles en bois", ar: "متجر أثاث خشبي" },
+  note: { fa: "کنسول، میز و دکور چوبی", en: "wooden consoles and tables", fr: "meubles en bois", ar: "كونسولات وطاولات خشبية" },
 };
