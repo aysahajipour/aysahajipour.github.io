@@ -23,3 +23,4 @@ body { background: #0d1030; }
 @media (min-width: 960px) { .around-grid { grid-template-columns: 1fr 1fr; gap: 70px; } }
 .mx-story { --mx-ground: #0a0c26 !important; --mx-tone: #ffcb8b !important; }
 .date-value, .stepper-value { color: var(--ink); } .link-btn { color: #ffcb8b; }
+@media (min-width: 900px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }

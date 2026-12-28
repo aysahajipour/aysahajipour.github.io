@@ -1,21 +1,10 @@
 import type { CSSProperties } from "react";
+import { demoColours } from "@/lib/demoColours";
 import { toons, type ToonName } from "@/lib/toons";
 import Pic from "./Pic";
 import ToonArt from "./ToonArt";
 
-/** Each sample site has its own pair of the site's colours behind its character, so neighbouring cards never look alike. */
-const covers = {
-  restaurant: ["#ff7ac3", "#7c4dff"],
-  clinic: ["#5ad7ff", "#4c63ff"],
-  shop: ["#6ff2c0", "#2f8fe0"],
-  beauty: ["#c77dff", "#e0409a"],
-  realestate: ["#8ea2ff", "#1fa9d6"],
-  education: ["#5ad7ff", "#9a4dff"],
-  hotel: ["#ff9ed4", "#5b6bff"],
-  fitness: ["#6ff2c0", "#6a5cff"],
-  law: ["#b794ff", "#3d6bff"],
-  interior: ["#ff7ac3", "#3aa0f0"],
-} satisfies Partial<Record<ToonName, [string, string]>>;
+const covers = demoColours satisfies Partial<Record<ToonName, readonly [string, string]>>;
 
 const cover = (slug: string) => (slug in covers ? slug : "restaurant") as keyof typeof covers;
 

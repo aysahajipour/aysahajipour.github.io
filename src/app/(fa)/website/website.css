@@ -41,7 +41,7 @@
   .site-body{gap:34px}
   .site-cards{gap:12px}
   .site-cards li:not(.site-other) a{display:grid;grid-template-columns:104px minmax(0,1fr);align-content:center;border-radius:18px}
-  .site-cards .site-cover{grid-row:1/3;height:100%;min-height:104px;aspect-ratio:auto}
+  .site-cards .site-cover{grid-row:1/3;height:100%;min-height:128px;aspect-ratio:auto}
   .site-cards h2{align-self:end;margin:12px 14px 0;font-size:1rem;line-height:1.6}
   .site-cards p{display:-webkit-box;overflow:hidden;margin:2px 14px 12px;font-size:.875rem;line-height:1.7;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
 }

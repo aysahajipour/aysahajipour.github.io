@@ -26,3 +26,4 @@ body { background: #fff; }
 .mx-story { --mx-ground: #2b1c12 !important; --mx-tone: #e9dcc3 !important; }
 .door-name, .door-price { color: #2b1c12; }
 .fact:nth-child(2) :is(dt, dd) { color: #fff; }
+@media (min-width: 700px) { .g-f { grid-column: 1 / -1; } }
