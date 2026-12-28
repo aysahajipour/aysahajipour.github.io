@@ -25,9 +25,11 @@
   <link rel="stylesheet" href="../fonts/noto-naskh-arabic.css">
   <link rel="stylesheet" href="../fonts/aref-ruqaa.css">
   <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
   <script src="../base.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="../motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">پرش به محتوا</a>
@@ -166,7 +168,25 @@
         </div>
       </section>
 
-      <section class="team" id="team" aria-labelledby="team-title">
+      <section class="mx-story" data-open="arch" style="--mx-ground:#3a2a2e;--mx-tone:#e7d3ad" aria-label="بنشین. بقیه‌اش با ما">
+      <div class="mx-pin">
+        <figure class="mx-shot">
+          <img src="../../demos/photo/beauty-hero.webp" srcset="../../demos/photo/beauty-hero-800.webp 800w, ../../demos/photo/beauty-hero.webp 1600w" sizes="(max-width: 799px) 130vw, 110vw" width="1600" height="900" loading="lazy" decoding="async" alt="عکس صندلی مخملی روبه‌روی آینه‌ی گرد">
+          <figcaption><strong>بنشین. بقیه‌اش با ما</strong><span>نور گرم، چای تازه و کسی که عجله ندارد.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/beauty-2.webp" srcset="../../demos/photo/beauty-2-800.webp 800w, ../../demos/photo/beauty-2.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس اتاق اسپا با شمع و حوله">
+          <figcaption><strong>اتاقی که صدایش را می‌شنوی</strong><span>ماساژ در اتاق ته راهرو؛ جایی که سشوار هم به آن نمی‌رسد.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/beauty-3.webp" srcset="../../demos/photo/beauty-3-800.webp 800w, ../../demos/photo/beauty-3.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس ردیف لاک‌های صورتی روی سینی طلایی">
+          <figcaption><strong>رنگی که تا هفته‌ها می‌ماند</strong><span>ابزار ضدعفونی‌شده جلوی خودت باز می‌شود.</span></figcaption>
+        </figure>
+        <ol class="mx-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+      </div>
+    </section>
+
+    <section class="team" id="team" aria-labelledby="team-title">
         <div class="wrap">
           <div class="section-head">
             <p class="eyebrow">متخصصان</p>

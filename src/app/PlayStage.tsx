@@ -19,6 +19,9 @@ const calm = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 /** When each step of the closing scene starts, in ms. */
 const STEP_AT = [0, 3400, 7000];
 
+/** On a wide screen the show turns its own pages until someone takes over. */
+const TURN_EVERY = 4200;
+
 const light = (src: string) => src.replace(/webp$/, "avif");
 const figurePic = (slug: string) => playPic(slug, "self");
 
@@ -47,6 +50,8 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
   const [line, setLine] = useState("");
   const [hops, setHops] = useState(0);
   const [step, setStep] = useState(-1);
+  const [auto, setAuto] = useState(false);
+  const taken = useRef(false);
   const item = items[at];
   const total = picked.reduce((sum, i) => sum + (i.price ?? 0), 0);
   const figure = toons[slug as ToonName].layers[0];
@@ -92,6 +97,40 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
     box.scrollBy({ left: to - from, behavior: calm() ? "auto" : "smooth" });
   }
 
+  // Wide screens: pages turn by themselves while the show is in view, and rest while the mouse is on a button.
+  useEffect(() => {
+    const box = root.current;
+    if (!box || calm() || !matchMedia("(min-width:900px)").matches) return;
+    const eye = new IntersectionObserver(([e]) => setAuto(e.isIntersecting && !taken.current), { threshold: 0.45 });
+    eye.observe(box);
+    const take = (e: Event) => { if (e.isTrusted) { taken.current = true; setAuto(false); } };
+    const kinds = ["pointerdown", "keydown", "touchstart"] as const;
+    kinds.forEach(k => box.addEventListener(k, take, { passive: true }));
+    // Everything on the stage leans a little with the mouse, near things more than far ones.
+    let frame = 0;
+    const lean = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const b = box.getBoundingClientRect();
+        box.style.setProperty("--mx", ((e.clientX - b.left) / b.width * 2 - 1).toFixed(3));
+        box.style.setProperty("--my", ((e.clientY - b.top) / b.height * 2 - 1).toFixed(3));
+      });
+    };
+    box.addEventListener("pointermove", lean, { passive: true });
+    return () => { eye.disconnect(); cancelAnimationFrame(frame); kinds.forEach(k => box.removeEventListener(k, take)); box.removeEventListener("pointermove", lean); };
+  }, []);
+  const turning = auto && step < 0 && !picked.length;
+  useEffect(() => {
+    if (!turning) return;
+    const timer = setTimeout(function next() {
+      if (document.hidden || root.current?.querySelector("button:hover,button:focus-visible")) { again = setTimeout(next, 900); return; }
+      go((at + 1) % items.length);
+    }, TURN_EVERY);
+    let again: ReturnType<typeof setTimeout> | undefined;
+    return () => { clearTimeout(timer); clearTimeout(again); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new page starts a new wait
+  }, [turning, at]);
+
   function choose(i: number) {
     const chosen = items[i];
     setLine(demo.cheers[picked.length % 2]);
@@ -120,7 +159,7 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
 
   /** Anywhere on the picture except its own buttons leads into the real site. */
   function enter(event: MouseEvent) {
-    if (!site || step >= 0 || (event.target as Element).closest("button,a")) return;
+    if (!site || step >= 0 || (event.target as Element).closest("button,a,.ps-pages")) return;
     onEnter?.();
   }
 
@@ -152,6 +191,7 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
   const summary = demo.many ? `${num(picked.length, "fa")} ${demo.unit}${total ? `، ${toman(total)}` : ""}` : picked[0]?.name;
 
   return <div ref={root} className="ps-stage" style={{ "--a": a, "--b": b } as CSSProperties} onKeyDown={onKey}>
+    <span className="ps-air" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i key={i}/>)}</span>
     <div className={`ps-main${site ? " is-door" : ""}`} inert={step >= 0} onClick={enter}>
       <p className="ps-sign" dir="auto">{name || demo.brand}</p>
       <div className="ps-reel-box">
@@ -160,10 +200,11 @@ function Stage({ demo, name, site, locked, onEnter }: { demo: PlayDemo; name: st
             <Pic src={playPic(slug, x.id)} alt="" width={560} height={560} decoding="async" loading="lazy" draggable={false}/>
           </button>)}
         </div>
+        <span className={`ps-pages${turning ? " is-turning" : ""}`} aria-hidden="true">{items.map((x, i) => <i key={x.id} className={i === at ? "is-now" : ""} onClick={() => go(i)}/>)}</span>
         <button type="button" className="ps-nav ps-prev" aria-label="قبلی" disabled={at === 0} onClick={() => go(at - 1)}><ChevronRight size={24} aria-hidden="true"/></button>
         <button type="button" className="ps-nav ps-next" aria-label="بعدی" disabled={at === items.length - 1} onClick={() => go(at + 1)}><ChevronLeft size={24} aria-hidden="true"/></button>
       </div>
-      <div className="ps-say" key={item.id} aria-live="polite">
+      <div className="ps-say" key={item.id} aria-live={turning ? "off" : "polite"}>
         <h3>{item.name}</h3>
         <p>{item.desc}</p>
       </div>
@@ -293,8 +334,7 @@ export default function PlayStage({ only }: { only?: string }) {
       </div>
       <a href={demoSite(demo.slug)} className="ps-window" tabIndex={-1} aria-hidden="true">
         <span className="ps-window-bar"><i/><i/><i/><b>{demo.brand}</b></span>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={demo.slug} src={`/showcase/previews/${demo.slug}.webp`} alt="" width={800} height={500} loading="lazy" decoding="async"/>
+        <Pic key={demo.slug} src={`/showcase/previews/${demo.slug}-page.webp`} alt="" width={800} height={2600} loading="lazy" decoding="async"/>
       </a>
     </section>
     <div className="ps-foot">

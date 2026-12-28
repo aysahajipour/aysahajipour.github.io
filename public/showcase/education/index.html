@@ -23,9 +23,11 @@
   <link rel="preload" as="image" href="../../demos/photo/education-hero.webp" imagesrcset="../../demos/photo/education-hero-800.webp 800w, ../../demos/photo/education-hero-1100.webp 1100w, ../../demos/photo/education-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/lalezar.css">
   <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
   <script src="../base.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="../motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">پرش به محتوا</a>
@@ -155,6 +157,24 @@
     </section>
 
     <!-- PLACEMENT TEST -->
+    <section class="mx-story" data-open="dots" style="--mx-ground:#0b3a45;--mx-tone:#e9b130" aria-label="هشت نفر، یک میز، همه حرف می‌زنند">
+      <div class="mx-pin">
+        <figure class="mx-shot">
+          <img src="../../demos/photo/education-2.webp" srcset="../../demos/photo/education-2-800.webp 800w, ../../demos/photo/education-2.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس کلاس کوچک با مدرس و تخته">
+          <figcaption><strong>هشت نفر، یک میز، همه حرف می‌زنند</strong><span>کسی ته کلاس گم نمی‌شود، چون کلاس ته ندارد.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/education-3.webp" srcset="../../demos/photo/education-3-800.webp 800w, ../../demos/photo/education-3.webp 1200w" sizes="(max-width: 799px) 130vw, 110vw" width="1200" height="900" loading="lazy" decoding="async" alt="عکس دفترچه و تبلت روی میز">
+          <figcaption><strong>هر هفته می‌دانی کجای راهی</strong><span>برنامه‌ی هفتگی، تمرین کوتاه و نموداری که بالا می‌رود.</span></figcaption>
+        </figure>
+        <figure class="mx-shot">
+          <img src="../../demos/photo/education-hero.webp" srcset="../../demos/photo/education-hero-800.webp 800w, ../../demos/photo/education-hero.webp 1600w" sizes="(max-width: 799px) 130vw, 110vw" width="1600" height="900" loading="lazy" decoding="async" alt="عکس زبان‌آموز با هدفون پشت لپ‌تاپ">
+          <figcaption><strong>یک روز می‌بینی داری فکر هم می‌کنی</strong><span>به همان زبانی که از آن می‌ترسیدی.</span></figcaption>
+        </figure>
+        <ol class="mx-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+      </div>
+    </section>
+
     <section class="placement section" id="placement" aria-labelledby="placement-title">
       <div class="wrap placement-grid">
         <div class="placement-intro">

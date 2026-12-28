@@ -101,7 +101,7 @@ html .studio-home .ps-site h3,.ps-site h3{margin:0;color:var(--ct-text);font-siz
 html .studio-home .ps-site-words>p:not(.ps-lock),.ps-site-words>p:not(.ps-lock){margin:0;color:var(--ct-muted);font-size:16px;line-height:1.9;text-wrap:pretty}
 .ps-site .ps-open{margin-top:4px;min-height:56px;font-size:17px}
 .ps-window{display:block;height:190px;overflow:hidden;border:1px solid var(--ct-line);border-bottom:0;border-radius:14px 14px 0 0;background:#fff;box-shadow:0 -8px 40px #0a082040}
-.ps-window-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:#20233a;direction:ltr}
+.ps-window-bar{position:relative;z-index:1;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:#20233a;direction:ltr}
 .ps-window-bar i{width:9px;height:9px;border-radius:50%;background:#ff7ac3}.ps-window-bar i+i{background:#b794ff}.ps-window-bar i+i+i{background:#5ad7ff}
 .ps-window-bar b{flex:1;max-width:260px;margin:0 auto;padding:1px 10px;border-radius:7px;background:#ffffff1c;color:#eef0ff;font-size:13px;font-weight:600;line-height:1.6;text-align:center}
 .ps-window img{display:block;width:100%;height:auto}
@@ -157,4 +157,46 @@ html .studio-home .ps-lock,.ps-lock{display:flex;align-items:center;gap:8px;marg
   @keyframes ps-enter{from{transform:translateX(110%)}}
   @keyframes ps-ride{to{transform:translateY(-1.4%) rotate(-.7deg)}}
   @keyframes ps-road{from{transform:translateX(-100px)}to{transform:translateX(1300px)}}
+}
+
+/* Wide screens: a show that moves by itself. Things stand in a ring, lean with the mouse and turn their own pages. */
+.ps-air,.ps-pages{display:none}
+@media(min-width:900px){
+  .ps-stage{--mx:0;--my:0;height:612px}
+  .ps-main{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr)}
+  .ps-reel-box{margin:8px 0 34px}
+  .ps-reel{--w:min(54cqw,92cqh);perspective:1300px}
+  .ps-thing{--d:max(var(--p),-1*var(--p));position:relative;z-index:calc(9 - var(--d)*5)}
+  .ps-thing img{transform:translateX(calc(var(--p)*-32%)) translateY(calc(var(--d)*5%)) rotateY(calc(var(--p)*44deg)) scale(calc(1.02 - var(--d)*.4));opacity:calc(1.1 - var(--d)*.45);filter:drop-shadow(0 26px 22px #0a082070) blur(calc(var(--d)*2px - .4px))}
+  .ps-pages{position:absolute;inset:auto 0 -16px;z-index:2;display:flex;justify-content:center;gap:2px}
+  .ps-pages i{width:34px;padding:9px 3px;cursor:pointer}
+  .ps-pages i::before{content:"";display:block;height:5px;border-radius:9px;background:linear-gradient(var(--ink),var(--ink)) 100% 0/0 100% no-repeat color-mix(in srgb,var(--ink) 24%,transparent)}
+  .ps-pages .is-now::before{background-size:100% 100%}
+  .ps-nav{width:52px;height:52px}
+}
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){
+  .ps-reel-box,.ps-who,.ps-sign,.ps-say{transition:translate .7s cubic-bezier(.2,.8,.2,1)}
+  .ps-reel-box{translate:calc(var(--mx)*-16px) calc(var(--my)*-10px);animation:ps-land .9s cubic-bezier(.2,1.3,.4,1)}
+  .ps-who{translate:calc(var(--mx)*22px) calc(var(--my)*8px);animation:ps-come .9s .12s cubic-bezier(.2,1.1,.4,1) backwards}
+  .ps-say{translate:calc(var(--mx)*7px) calc(var(--my)*4px);animation:none}
+  .ps-say h3{animation:ps-word .65s cubic-bezier(.16,1,.3,1)}.ps-say p{animation:ps-word .65s .09s cubic-bezier(.16,1,.3,1) backwards}
+  .ps-thing picture{display:block;height:100%;animation:ps-float 3.8s ease-in-out infinite alternate}
+  .ps-reel-box::after{content:"";position:absolute;left:50%;top:50%;width:min(62cqw,100cqh);aspect-ratio:1;border:2px solid color-mix(in srgb,var(--ink) 42%,transparent);border-radius:50%;translate:-50% -50%;opacity:0;pointer-events:none;animation:ps-ring 4.2s ease-out infinite}
+  .ps-pages.is-turning .is-now::before{animation:ps-fill 4.2s linear}
+  .ps-tabs button:hover .dc-face{translate:0 -6px;scale:1.1}.ps-tabs .dc-face{transition:box-shadow .2s,scale .35s cubic-bezier(.2,1.8,.4,1),translate .35s cubic-bezier(.2,1.8,.4,1)}
+  .ps-buy button,.ps-nav{transition:scale .25s cubic-bezier(.2,1.8,.4,1),opacity .2s}.ps-buy button:hover,.ps-nav:hover{scale:1.07}
+  .ps-air{position:absolute;inset:-60px;z-index:-1;display:block;overflow:hidden;translate:calc(var(--mx)*34px) calc(var(--my)*20px);transition:translate 1s cubic-bezier(.2,.8,.2,1)}
+  .ps-air i{--s:16px;position:absolute;left:calc(var(--i)*6.4%);bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,color-mix(in srgb,var(--a) 70%,#fff) 45%,color-mix(in srgb,var(--b) 70%,transparent));opacity:.6;animation:ps-up 11s linear infinite;animation-delay:calc(var(--i)*-2.7s)}
+  .ps-air i:nth-child(1){--i:0}.ps-air i:nth-child(2){--i:7}.ps-air i:nth-child(3){--i:14}.ps-air i:nth-child(4){--i:5}.ps-air i:nth-child(5){--i:12}.ps-air i:nth-child(6){--i:3}.ps-air i:nth-child(7){--i:10}.ps-air i:nth-child(8){--i:1}.ps-air i:nth-child(9){--i:8}.ps-air i:nth-child(10){--i:15}.ps-air i:nth-child(11){--i:6}.ps-air i:nth-child(12){--i:13}.ps-air i:nth-child(13){--i:4}.ps-air i:nth-child(14){--i:11}.ps-air i:nth-child(15){--i:2}.ps-air i:nth-child(16){--i:9}
+  .ps-air i:nth-child(3n){--s:34px;animation-duration:16s}.ps-air i:nth-child(4n+1){--s:9px;animation-duration:8s}.ps-air i:nth-child(5n){--s:58px;opacity:.4;filter:blur(3px);animation-duration:21s}
+  /* The page in the window scrolls down and back up by itself. */
+  .ps-window img{height:auto;animation:ps-rise .45s cubic-bezier(.2,.9,.3,1.1),ps-tour 26s 1.4s ease-in-out infinite alternate}
+  @keyframes ps-tour{0%,6%{translate:0 0}30%,36%{translate:0 -30%}60%,66%{translate:0 -58%}94%,to{translate:0 calc(-100% + 240px)}}
+  @keyframes ps-land{from{opacity:0;transform:scale(.7) translateY(50px)}}
+  @keyframes ps-come{from{opacity:0;transform:translateX(-120px) rotate(-7deg)}}
+  @keyframes ps-word{from{opacity:0;transform:translateX(44px);filter:blur(8px)}}
+  @keyframes ps-float{from{transform:translateY(7px) rotate(-1.4deg)}to{transform:translateY(-9px) rotate(1.4deg)}}
+  @keyframes ps-ring{0%{opacity:.7;scale:.72}70%,to{opacity:0;scale:1.24}}
+  @keyframes ps-fill{from{background-size:0 100%}to{background-size:100% 100%}}
+  @keyframes ps-up{from{transform:translateY(0)}50%{transform:translate(26px,-340px)}to{transform:translate(-10px,-720px)}}
 }

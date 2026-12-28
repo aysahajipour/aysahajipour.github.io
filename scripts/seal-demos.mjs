@@ -8,7 +8,7 @@
 //   3. checks with a throw-away test user that a signed-in user can read it and an anonymous one cannot,
 //   4. only then replaces the public page with a small loader (public/showcase/loader.js) and deletes
 //      the demo's own style.css and app.js from the published site.
-// Pictures, fonts and the shared base.css/base.js stay public; they are not the demo on their own.
+// Pictures, fonts and the shared base and motion files stay public; they are not the demo on their own.
 //
 // Needs NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and the secret SUPABASE_SERVICE_ROLE_KEY
 // (GitHub → Settings → Secrets and variables → Actions → Secrets). Without the secret nothing is changed and the
@@ -45,6 +45,7 @@ const safeScript = (js) => js.replace(/<\/script/gi, "<\\/script").replace(/<!--
 const CSP_RE = /<meta http-equiv="Content-Security-Policy"[^>]*>/i;
 const STYLE_RE = /<link rel="stylesheet" href="style\.css"[^>]*>/;
 const BASE_JS_RE = /<script src="\.\.\/base\.js"[^>]*><\/script>/;
+const MOTION_JS_RE = /<script src="\.\.\/motion\.js"[^>]*><\/script>/;
 const APP_JS_RE = /<script src="app\.js"[^>]*><\/script>/;
 
 /** New-style keys (sb_secret_…, sb_publishable_…) go only in the apikey header; legacy JWT keys also as Bearer. */
@@ -85,6 +86,7 @@ async function inlineSharedCss(html) {
 
 // 1. Bundle every demo.
 const baseJs = await readFile(path.join(root, "base.js"), "utf8");
+const motionJs = await readFile(path.join(root, "motion.js"), "utf8");
 const demos = [];
 for (const entry of await readdir(root, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
@@ -93,19 +95,20 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   try {
     [html, css, app] = await Promise.all(["index.html", "style.css", "app.js"].map(f => readFile(path.join(dir, f), "utf8")));
   } catch { continue; } // fonts/, previews/
-  if (!CSP_RE.test(html) || !STYLE_RE.test(html) || !BASE_JS_RE.test(html) || !APP_JS_RE.test(html) || !html.includes("</body>")) {
+  if (!CSP_RE.test(html) || !STYLE_RE.test(html) || !BASE_JS_RE.test(html) || !APP_JS_RE.test(html) || !MOTION_JS_RE.test(html) || !html.includes("</body>")) {
     stop(`showcase/${entry.name}/index.html has an unexpected layout`);
   }
   html = await inlineSharedCss(html);
   const csp = html.match(CSP_RE)[0];
-  const scripts = [safeScript(baseJs), safeScript(app)];
+  const scripts = [safeScript(baseJs), safeScript(app), safeScript(motionJs)];
   const bundle = html
     .replace(CSP_RE, "")
     .replace(STYLE_RE, () => `<style>${css}</style>`)
     .replace(BASE_JS_RE, "")
     .replace(APP_JS_RE, "")
+    .replace(MOTION_JS_RE, "")
     .replace("</body>", () => scripts.map(s => `<script>${s}</script>`).join("") + "</body>");
-  // The loader page keeps the demo's own policy, plus Supabase for the download and the demo's two inline scripts.
+  // The loader page keeps the demo's own policy, plus Supabase for the download and the demo's inline scripts.
   const stubCsp = csp
     .replace("script-src 'self'", `script-src 'self' ${[loaderJs, ...scripts].map(sha).join(" ")}`)
     .replace("connect-src 'self'", `connect-src 'self' ${url}`);
@@ -117,6 +120,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     .replace(STYLE_RE, "")
     .replace(BASE_JS_RE, "")
     .replace(APP_JS_RE, "")
+    .replace(MOTION_JS_RE, "")
     .replace(/<html([^>]*)>/i, `<html$1 data-demo="${entry.name}" data-demo-file="${file}" class="demo-loading">`);
   const stub = `${head}</head><body>` +
     `<div class="demo-poster" style="background-image:url('../previews/${entry.name}.webp')" aria-hidden="true"></div>` +
