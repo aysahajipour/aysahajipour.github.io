@@ -9,3 +9,10 @@
 .demo-lock-card>a{display:flex!important;width:100%}
 .demo-lock-card>a+a{margin-top:10px}
 .demo-lock .studio-textlink{margin-top:12px}
+/* The three real designs of the chosen sample; opening one asks for the free account. */
+.lock-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.lock-looks a{display:block;color:inherit;text-align:center;text-decoration:none}
+.lock-looks strong{display:block;margin-top:9px;font-size:15px;line-height:1.5}
+.lock-looks a:focus-visible{outline:3px solid var(--ct-lime);outline-offset:4px;border-radius:14px}
+.demo-lock-card+*{margin-top:18px}
+@media(hover:hover){.lock-looks a:hover img{transform:scale(1.04)}}

@@ -288,6 +288,54 @@
       setTimeout(reach);
       // A new filter starts from the first card again.
       new MutationObserver(() => { row.scrollLeft = 0; reach(); }).observe(row, { childList: true, attributes: true, attributeFilter: ["data-filter", "data-count"] });
+      if (phone) swipeCount(row);
+    });
+  }
+  /** "2 of 9" under a row of cards, so a visitor knows that there are more. */
+  function swipeCount(row) {
+    const note = document.createElement("p");
+    note.className = "swipe-count";
+    note.setAttribute("aria-hidden", "true");
+    row.after(note);
+    const count = () => {
+      const cards = [...row.children].filter((card) => card.offsetWidth);
+      note.hidden = cards.length < 2 || row.scrollWidth <= row.clientWidth + 4;
+      if (note.hidden) return;
+      const edge = row.getBoundingClientRect().right, start = parseFloat(getComputedStyle(row).paddingInlineStart) || 0;
+      const atEnd = Math.abs(row.scrollLeft) >= row.scrollWidth - row.clientWidth - 4;
+      const passed = cards.filter((card) => card.getBoundingClientRect().right > edge - start + card.offsetWidth / 2).length;
+      const now = atEnd ? cards.length : Math.min(passed + 1, cards.length);
+      const text = now.toLocaleString("fa-IR") + " از " + cards.length.toLocaleString("fa-IR");
+      if (note.textContent !== text) note.textContent = text;
+    };
+    let waiting = 0;
+    const later = () => { if (!waiting) waiting = requestAnimationFrame(() => { waiting = 0; count(); }); };
+    row.addEventListener("scroll", later, { passive: true });
+    new ResizeObserver(later).observe(row);
+    new MutationObserver(later).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-filter"] });
+  }
+
+  /* On phones a long list shows its first items and a button for the rest (data-more="4"). */
+  function moreLists() {
+    document.querySelectorAll("[data-more]").forEach((list) => {
+      const first = Number(list.dataset.more), button = document.createElement("button");
+      button.type = "button";
+      button.className = "more-button";
+      list.after(button);
+      const fit = () => {
+        [...list.children].forEach((item, i) => item.classList.toggle("is-more", i >= first));
+        button.hidden = list.hasAttribute("data-all") || list.children.length <= first + 1;
+        list.toggleAttribute("data-short", !button.hidden);
+        button.textContent = "نمایش هر " + list.children.length.toLocaleString("fa-IR") + " مورد";
+      };
+      button.addEventListener("click", () => {
+        list.setAttribute("data-all", "");
+        fit();
+        const next = list.children[first] && list.children[first].querySelector("a[href],button");
+        if (next) next.focus({ preventScroll: true });
+      });
+      fit();
+      new MutationObserver(fit).observe(list, { childList: true });
     });
   }
 
@@ -439,6 +487,7 @@
 
     flow();
     swipeRows();
+    moreLists();
     lookBar();
     if (open) otherLooks();
     listenForName();
