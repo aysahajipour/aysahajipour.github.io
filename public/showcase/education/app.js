@@ -475,4 +475,115 @@
   renderCourses();
   renderTimetable();
   renderSummary();
+
+  /* ---------- Look 1: a globe made of letters ---------- */
+
+  function globe() {
+    const box = $("#globe"), canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
+    const SETS = [
+      { label: "انگلیسی", hello: "Hello!", dir: "ltr", glyphs: "ABCDEFGHIJKLMNOPQRSTUVWXYZabdeghkmnqrty&?!".split("") },
+      { label: "آلمانی", hello: "Hallo!", dir: "ltr", glyphs: "ÄÖÜßAEIKLMNRSTWZäöüßder die das ein ich und wir".split(/(?=[A-ZÄÖÜäöüß])| /).filter(Boolean) },
+      { label: "کدنویسی", hello: "<hi/>", dir: "ltr", glyphs: ["{", "}", "<", ">", "/", "( )", "[ ]", "=", "+", "#", "0", "1", "if", "for", ";", "=>", "&&", "*", "%", "var"] },
+      { label: "فارسی", hello: "سلام!", dir: "rtl", glyphs: "ا ب پ ت ج چ ح خ د ر ز ژ س ش ص ط ع غ ف ق ک گ ل م ن و ه ی".split(" ") },
+    ];
+    const N = 190, points = [], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (let i = 0; i < N; i++) { const y = 1 - (2 * i + 1) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; points.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+    canvas.setAttribute("aria-hidden", "true");
+    const word = document.createElement("p"), tabs = document.createElement("div");
+    word.className = "globe-word"; tabs.className = "globe-tabs"; tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "زبان");
+    box.append(canvas, word, tabs);
+    let set = 0, sprites = [], turn = 0.4, tilt = -0.25, speed = 0.004, burst = 0, drag = null, on = true, asked = false, side = 0, ratio = 1;
+    const paint = (i) => {
+      sprites = SETS[i].glyphs.map((g, k) => {
+        const c = document.createElement("canvas"), x = c.getContext("2d");
+        c.width = c.height = 96;
+        x.font = `800 ${g.length > 1 ? 40 : 60}px Vazirmatn, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = k % 5 === 0 ? "#ffb08f" : k % 7 === 0 ? "#ffe38a" : "#f3fff8";
+        x.fillText(g, 48, 52);
+        return c;
+      });
+    };
+    const draw = () => {
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, side, side);
+      const R = side * 0.4 * (1 + burst * 0.5), cy = Math.cos(turn), sy = Math.sin(turn), cx = Math.cos(tilt), sx = Math.sin(tilt);
+      points.map(([x, y, z], i) => { const a = x * cy + z * sy, b = z * cy - x * sy; return [a, y * cx - b * sx, y * sx + b * cx, i]; })
+        .sort((a, b) => a[2] - b[2])
+        .forEach(([x, y, z, i]) => {
+          const near = (z + 1) / 2, size = side * (0.028 + 0.075 * near * near);
+          ctx.globalAlpha = 0.12 + 0.88 * near * near;
+          ctx.drawImage(sprites[i % sprites.length], side / 2 + x * R * (1 + near * 0.12) - size / 2, side / 2 + y * R * (1 + near * 0.12) - size / 2, size, size);
+        });
+    };
+    const step = () => {
+      asked = false;
+      if (!on || document.hidden) return;
+      if (!drag) { turn += speed; speed += (0.004 - speed) * 0.03; tilt += (-0.25 - tilt) * 0.02; }
+      burst *= 0.93;
+      draw(); again();
+    };
+    const again = () => { if (!asked && !still) { asked = true; requestAnimationFrame(step); } };
+    const show = (i) => {
+      set = i; paint(i); burst = still ? 0 : 1; speed = 0.09;
+      word.textContent = SETS[i].hello; word.dir = SETS[i].dir;
+      word.animate && !still && word.animate([{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,1.5,.4,1)" });
+      [...tabs.children].forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      draw(); again();
+    };
+    SETS.forEach((s, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s.label; b.addEventListener("click", () => { clearInterval(tour); show(i); }); tabs.append(b); });
+    new ResizeObserver(() => { side = canvas.clientWidth; ratio = Math.min(2, devicePixelRatio || 1); canvas.width = canvas.height = Math.round(side * ratio); draw(); }).observe(canvas);
+    canvas.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; });
+    addEventListener("pointermove", (e) => { if (!drag) return; speed = (e.clientX - drag[0]) * 0.006; turn += speed; tilt = Math.max(-1, Math.min(1, tilt + (e.clientY - drag[1]) * 0.004)); drag = [e.clientX, e.clientY]; if (still) draw(); }, { passive: true });
+    ["pointerup", "pointercancel"].forEach((n) => addEventListener(n, () => { drag = null; }));
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) again(); }).observe(box);
+    document.addEventListener("visibilitychange", again);
+    const tour = still ? 0 : setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2) show((set + 1) % SETS.length); }, 4600);
+    paint(0);
+    (document.fonts ? document.fonts.load("800 60px Vazirmatn") : Promise.resolve()).finally(() => show(0));
+  }
+
+  /* ---------- Look 2: flash cards to play with, right in the opening ---------- */
+
+  function flashCards() {
+    const box = $("#flash");
+    const WORDS = [["curious", "کنجکاو", "en", "A2"], ["to look forward to", "مشتاقِ چیزی بودن", "en", "B1"], ["der Bahnhof", "ایستگاه قطار", "de", "A1"], ["nevertheless", "با این حال", "en", "B2"], ["gemütlich", "دنج و راحت", "de", "A2"], ["thorough", "دقیق و کامل", "en", "B2"]];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let at = 0, known = 0;
+    const deck = document.createElement("div"), acts = document.createElement("div");
+    deck.className = "flash-deck"; acts.className = "flash-acts";
+    const yes = document.createElement("button"), no = document.createElement("button"), left = document.createElement("p");
+    yes.type = no.type = "button"; yes.className = "flash-yes"; no.className = "flash-no"; yes.textContent = "بلد بودم"; no.textContent = "بلد نبودم"; left.className = "flash-left"; left.setAttribute("aria-live", "polite");
+    acts.append(yes, left, no); box.append(deck, acts);
+    const fill = () => {
+      deck.innerHTML = "";
+      if (at >= WORDS.length) {
+        deck.innerHTML = `<div class="flash-end"><strong class="num">${num(known)} از ${num(WORDS.length)}</strong><p>${known > 4 ? "عالی! احتمالاً B2 به بالا هستی." : known > 2 ? "خوب است؛ حدود B1." : "از پایه شروع کنیم، زود راه می‌افتی."}</p><a class="btn btn-primary" href="#placement">تست کامل سطح</a><button type="button" class="btn btn-ghost">دوباره</button></div>`;
+        $("button", deck).addEventListener("click", () => { at = known = 0; fill(); });
+        acts.hidden = true;
+        return;
+      }
+      acts.hidden = false;
+      left.textContent = num(at + 1) + " از " + num(WORDS.length);
+      for (let k = Math.min(2, WORDS.length - 1 - at); k >= 0; k--) {
+        const [w, fa, lang, level] = WORDS[at + k], c = document.createElement("button");
+        c.type = "button"; c.className = "flash-card"; c.style.setProperty("--k", k); c.dataset.tone = (at + k) % 3;
+        c.innerHTML = `<span class="flash-in"><span class="flash-front"><i>${level}</i><b lang="${lang}" dir="ltr">${w}</b><small>بزن تا معنی را ببینی</small></span><span class="flash-back"><b>${fa}</b></span></span>`;
+        if (k) { c.tabIndex = -1; c.setAttribute("aria-hidden", "true"); }
+        c.addEventListener("click", () => c.classList.toggle("is-open"));
+        deck.append(c);
+      }
+    };
+    const answer = (ok) => {
+      const c = deck.lastElementChild;
+      if (ok) known++;
+      at++;
+      if (still || !c.animate) return fill();
+      yes.disabled = no.disabled = true;
+      c.animate([{ transform: "none" }, { transform: `translate(${ok ? 130 : -130}%, 10%) rotate(${ok ? 24 : -24}deg)` }], { duration: 420, easing: "cubic-bezier(.5,0,.8,.5)", fill: "forwards" }).onfinish = () => { yes.disabled = no.disabled = false; fill(); };
+    };
+    yes.addEventListener("click", () => answer(true));
+    no.addEventListener("click", () => answer(false));
+    fill();
+  }
+
+  if (document.documentElement.dataset.look === "1") globe();
+  if (document.documentElement.dataset.look === "2") flashCards();
 })();
