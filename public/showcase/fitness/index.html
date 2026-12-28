@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-looks="هالتر|تایمر|مجله" data-look="1">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
@@ -20,12 +20,13 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/lalezar-arabic-400.woff2" crossorigin>
-  <link rel="preload" as="image" href="../../demos/photo/fitness-hero-m.webp" media="(max-width: 600px)" fetchpriority="high">
-  <link rel="preload" as="image" href="../../demos/photo/fitness-hero.webp" imagesrcset="../../demos/photo/fitness-hero-800.webp 800w, ../../demos/photo/fitness-hero-1100.webp 1100w, ../../demos/photo/fitness-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/lalezar.css">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="look-1.css" data-look-sheet="1">
+  <link rel="stylesheet" href="look-2.css" data-look-sheet="2" media="not all">
+  <link rel="stylesheet" href="look-3.css" data-look-sheet="3" media="not all">
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوای اصلی</a>
@@ -64,32 +65,27 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <picture><source media="(max-width: 600px)" srcset="../../demos/photo/fitness-hero-m.webp" width="720" height="900"><img
-        class="hero__art"
-        src="../../demos/photo/fitness-hero.webp" srcset="../../demos/photo/fitness-hero-800.webp 800w, ../../demos/photo/fitness-hero-1100.webp 1100w, ../../demos/photo/fitness-hero.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw"
-        width="1600"
-        height="900"
-        alt="عکس زن ورزشکار با پوشش ورزشی و حجاب در حالت استارت دویدن در باشگاه"
-        fetchpriority="high"></picture>
-      <div class="hero__copy wrap">
-        <h1 class="hero__title" id="hero-title">ریتم خودت <span class="keep">را پیدا کن</span></h1>
-        <p class="hero__lead">
-          مربیگری آنلاین با برنامهٔ هفتگی روشن، بازخورد روی تمرین‌های واقعی‌ات و تغذیه‌ای که به زندگی‌ات می‌خورد.
-          نه نسخهٔ کپی‌شدهٔ برنامهٔ دیگران، نه وعدهٔ تغییر در یک هفته.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#quiz">مسیرم را پیدا کن</a>
-          <a class="btn btn--ghost" href="#program">برنامهٔ هفتگی را ببین</a>
+        <div class="gym only-1" id="gym" aria-hidden="true"></div>
+        <figure class="hero__photo only-3">
+        <img loading="lazy" fetchpriority="high" src="../../demos/photo/fitness-hero.webp" srcset="../../demos/photo/fitness-hero-800.webp 800w, ../../demos/photo/fitness-hero-1100.webp 1100w, ../../demos/photo/fitness-hero.webp 1600w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" width="1600" height="900" alt="عکس زن ورزشکار با پوشش ورزشی و حجاب در حالت استارت دویدن در باشگاه">
+      </figure>
+        <div class="hero__copy wrap">
+          <div class="hero__text">
+            <h1 class="hero__title" id="hero-title">ریتم خودت <span class="keep">را پیدا کن</span></h1>
+            <p class="hero__lead">مربیگری آنلاین با برنامهٔ هفتگی روشن، بازخورد روی تمرین‌های واقعی‌ات و تغذیه‌ای که به زندگی‌ات می‌خورد.</p>
+            <div class="hero__actions"><a class="btn btn--primary" href="#quiz">مسیرم را پیدا کن</a><a class="btn btn--ghost" href="#program">برنامهٔ هفتگی را ببین</a></div>
+          </div>
+          <div class="load only-1" id="load" role="group" aria-label="وزن روی میله"></div>
+          <div class="timer only-2" id="timer"></div>
         </div>
-        <ul class="hero__proof">
+      </section>
+      <ul class="hero__proof wrap">
           <li><strong>۴۲۰+</strong> شاگرد فعال</li>
           <li><strong>۹ سال</strong> تجربهٔ مربیگری</li>
           <li><strong>۴٫۹ از ۵</strong> رضایت شاگردها</li>
         </ul>
-      </div>
-    </section>
 
-    <div class="lane" aria-hidden="true"></div>
+    
 
     <section class="section method" id="method" aria-labelledby="method-title">
       <div class="wrap method__grid">
@@ -290,7 +286,6 @@
         </figure>
 
         <div class="coach__body">
-          <p class="eyebrow">مربی تو</p>
           <h2 class="section-title" id="coach-title">سارا نیک‌پی</h2>
           <ul class="creds" aria-label="مدارک و سوابق">
             <li>مربی درجهٔ یک بدنسازی فدراسیون</li>
@@ -453,6 +448,7 @@
   </footer>
 
   <script src="../base.js"></script>
+  <script src="../solid.js"></script>
   <script src="app.js"></script>
   <script src="../motion.js" defer></script>
 </body>

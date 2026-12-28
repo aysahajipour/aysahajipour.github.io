@@ -12,7 +12,7 @@
     realestate: { air: "lights", tint: "255,206,130", words: "rise", cycle: true, looks: [{ cards: "zoom" }, { air: "", words: "slam", cards: "pop" }, { air: "", words: "rise", cards: "calm" }] },
     education: { air: "signs", tint: "255,255,255", words: "pop", looks: [{ air: "", words: "glow", cards: "zoom" }, { air: "", words: "slam", cards: "turn" }, { air: "", words: "rise", cards: "calm" }] },
     hotel: { air: "stars", tint: "255,236,200", words: "blur", looks: [{ air: "", words: "glow", cards: "zoom" }, { air: "", words: "pop", cards: "turn" }, { air: "", words: "drop", cards: "calm", cycle: true }] },
-    fitness: { air: "speed", tint: "255,120,100", words: "slam" },
+    fitness: { air: "speed", tint: "255,120,100", words: "slam", looks: [{ air: "", words: "slam", cards: "zoom" }, { air: "", words: "pop", cards: "pop" }, { words: "slam", cards: "slide" }] },
     law: { air: "dust", tint: "240,206,140", words: "rise" },
     interior: { air: "dust", tint: "255,240,210", words: "drop" },
   };
