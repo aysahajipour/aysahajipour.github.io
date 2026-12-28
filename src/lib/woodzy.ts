@@ -8,7 +8,7 @@ export const woodzy: {
   note: Record<Locale, string>;
   /** What it is, for search and AI engines. */
   kind: Record<Locale, string>;
-  /** The card in the projects section. The picture, public/work/woodzyhome-1000, is the opening of the shop's new look. */
+  /** The card in the projects section. The pictures, public/work/woodzyhome-*, are the shop's own pages: its opening, and its colour studio on a phone. */
   card: Record<Locale, { text: string; offers: string[]; cta: string }>;
 } = {
   name: "Woodzy Home",

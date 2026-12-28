@@ -9,7 +9,18 @@ import Pic from "./Pic";
 import ToonArt from "./ToonArt";
 import "./work.css";
 
-const shots: Record<string, string> = { asllmarket: "/work/asllmarket-1000.webp", woodzyhome: "/work/woodzyhome-1000.webp" };
+const shots: Record<string, { src: string; width: number; height: number }> = {
+  asllmarket: { src: "/work/asllmarket-1000.webp", width: 1000, height: 625 },
+  woodzyhome: { src: "/work/woodzyhome-shop.webp", width: 1100, height: 688 },
+};
+
+/** The furniture shop on a phone, at its colour studio: the same table goes through three finishes, as visitors can do there. */
+function ShopPhone() {
+  return <div className="rp-phone">
+    <Pic src="/work/woodzyhome-phone.webp" alt="" width={360} height={738} loading="lazy" decoding="async"/>
+    {["oak", "olive"].map(finish => <Pic key={finish} src={`/work/woodzyhome-phone-${finish}.webp`} alt="" width={360} height={526} loading="lazy" decoding="async"/>)}
+  </div>;
+}
 
 /** A picture of the site where there is one; otherwise the parts of the system, one after another. */
 function ProjectPicture({ slug, host, parts }: { slug: string; host?: string; parts?: string[] }) {
@@ -17,10 +28,11 @@ function ProjectPicture({ slug, host, parts }: { slug: string; host?: string; pa
     <div className="rp-window">
       <div className="rp-bar" dir="ltr"><i/><i/><i/><span>{host}</span></div>
       {shots[slug]
-        ? <Pic src={shots[slug]} alt="" width={1000} height={625} loading="lazy" decoding="async"/>
+        ? <Pic {...shots[slug]} alt="" loading="lazy" decoding="async"/>
         : <ol>{parts?.map(part => <li key={part}>{part}</li>)}</ol>}
     </div>
     {slug === "vitmeet" && <div className="rp-toon"><ToonArt name="robot" sizes="(max-width:760px) 50vw, 340px"/></div>}
+    {slug === "woodzyhome" && <ShopPhone/>}
   </div>;
 }
 
