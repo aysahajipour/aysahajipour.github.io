@@ -266,6 +266,8 @@ export default function PlayStage({ only }: { only?: string }) {
   /** The ten kinds take the stage in turn until the visitor picks something. */
   const [tour, setTour] = useState(!only);
   const [seen, setSeen] = useState(false);
+  /** On stage only because it is its turn: the small picture of the site, which its card has already fetched, will do. */
+  const passing = tour && !only && slug !== playDemos[0].slug;
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const check = () => setLocked(!hasDemoSession());
@@ -294,7 +296,7 @@ export default function PlayStage({ only }: { only?: string }) {
       const now = playBySlug(slug);
       await Promise.all(now.items.slice(0, 2).map(i => fetchPic(playPic(slug, i.id))));
       // A kind that only passes by is not fetched any further.
-      if (stop || (tour && slug !== playDemos[0].slug)) return;
+      if (stop || passing) return;
       await warmDemo(slug);
       for (const i of now.items.slice(2)) if (!stop) await fetchPic(playPic(slug, i.id));
       // Then the first picture of every other business, so that changing tabs shows it at once.
@@ -302,7 +304,7 @@ export default function PlayStage({ only }: { only?: string }) {
       for (const d of playDemos) if (!stop && d.slug !== slug) await Promise.all([fetchPic(playPic(d.slug, d.items[0].id)), fetchPic(figurePic(d.slug))]);
     })();
     return () => { stop = true; };
-  }, [near, slug, only, tour]);
+  }, [near, slug, only, passing]);
 
   useEffect(() => {
     const el = box.current;
@@ -359,8 +361,8 @@ export default function PlayStage({ only }: { only?: string }) {
       {playDemos.map(d => <button key={d.slug} id={`ps-tab-${d.slug}`} type="button" role="tab" aria-selected={d === demo} aria-controls="ps-panel" tabIndex={d === demo ? 0 : -1} onKeyDown={onTab}
         onClick={e => { setSlug(d.slug); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: calm() ? "auto" : "smooth" }); }}>
         <span className="ps-kind" aria-hidden="true" style={coverColours(d.slug)}>
-          <span className="ps-kind-site"><i/><Pic src={`/showcase/previews/${d.slug}-top.webp`} alt="" width={400} height={620} loading="lazy" decoding="async"/></span>
-          <Pic className="ps-kind-who" src={`/toons/${d.slug}-0-s.webp`} alt="" width={toons[d.slug as ToonName].layers[0].w} height={toons[d.slug as ToonName].layers[0].h} loading="lazy" decoding="async"/>
+          <span className="ps-kind-site"><i/><Pic src={`/showcase/previews/${d.slug}-top.webp`} srcSet={`/showcase/previews/${d.slug}-top-s.webp 200w, /showcase/previews/${d.slug}-top.webp 400w`} sizes="(max-width:639px) 56px, 190px" alt="" width={400} height={620} loading="lazy" decoding="async"/></span>
+          <Pic className="ps-kind-who" src={`/toons/${d.slug}-0-s.webp`} srcSet={`/toons/${d.slug}-0-xs.webp ${Math.floor(toons[d.slug as ToonName].layers[0].w / 4)}w, /toons/${d.slug}-0-s.webp ${Math.floor(toons[d.slug as ToonName].layers[0].w / 2)}w`} sizes="(max-width:639px) 50px, 110px" alt="" width={toons[d.slug as ToonName].layers[0].w} height={toons[d.slug as ToonName].layers[0].h} loading="lazy" decoding="async"/>
         </span>
         <span className="ps-kind-name"><b>{d.tab}</b><small>{d.does}</small></span></button>)}
     </div>
@@ -380,7 +382,7 @@ export default function PlayStage({ only }: { only?: string }) {
       </div>
       <a href={demoSite(demo.slug)} className="ps-window" tabIndex={-1} aria-hidden="true">
         <span className="ps-window-bar"><i/><i/><i/><b>{demo.brand}</b></span>
-        <Pic key={demo.slug} src={`/showcase/previews/${demo.slug}-page.webp`} alt="" width={800} height={2600} loading="lazy" decoding="async"/>
+        <Pic key={demo.slug} src={`/showcase/previews/${demo.slug}-${passing ? "top" : "page"}.webp`} alt="" width={800} height={2600} loading="lazy" decoding="async"/>
       </a>
     </section>
     <div className="ps-foot">

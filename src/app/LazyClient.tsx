@@ -48,12 +48,26 @@ export function HashLanding() {
 export function RestAway() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-    const watch = new IntersectionObserver(entries => { for (const e of entries) e.target.toggleAttribute("data-away", !e.isIntersecting); }, { rootMargin: "300px 0px" });
+    const watch = new IntersectionObserver(entries => { for (const e of entries) e.target.toggleAttribute("data-away", !e.isIntersecting); }, { rootMargin: "40px 0px" });
     // The page is complete by now, but the parts below the opening can still be swapped in; look once more when it has settled.
-    const look = () => document.querySelectorAll(".studio-home>:is(section,div,footer),.v2-hero,.fx-marquee").forEach(el => watch.observe(el));
+    const look = () => document.querySelectorAll(".studio-home>:is(section,div,footer),.v2-hero,.fx-marquee,.ps-tabs,.ps-panel,.ps-window,.rp-toon,.nb-scene").forEach(el => watch.observe(el));
     look();
     const id = window.setTimeout(look, 2500);
-    return () => { window.clearTimeout(id); watch.disconnect(); };
+
+    // Phones skip the layout of the parts below at first (polish.css). Once the page is quiet they are laid out one by one,
+    // so that jumps inside the page land right; a jump before that lays out the rest at once.
+    const later = [...document.querySelectorAll<HTMLElement>(".studio-home>section")];
+    const lay = (el?: HTMLElement) => { if (el) el.style.contentVisibility = "visible"; };
+    let turn = 0;
+    const next = () => { lay(later.shift()); if (later.length) turn = window.setTimeout(next, 120); };
+    const start = () => { turn = window.setTimeout(next, 1500); };
+    const jump = (e: Event) => { if ((e.target as Element).closest?.("a[href*='#']")) later.splice(0).forEach(lay); };
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+    document.addEventListener("click", jump, true);
+    return () => {
+      window.clearTimeout(id); window.clearTimeout(turn); watch.disconnect();
+      window.removeEventListener("load", start); document.removeEventListener("click", jump, true);
+    };
   }, []);
   return null;
 }

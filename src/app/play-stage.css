@@ -159,7 +159,7 @@ html .studio-home .ps-lock,.ps-lock{display:flex;align-items:center;gap:8px;marg
   .ps-window img{animation:ps-rise .45s cubic-bezier(.2,.9,.3,1.1)}
   @media(hover:hover){.ps-site:has(a:hover) .ps-window{translate:0 -10px}}
   /* The one on stage moves in its card: the site scrolls and its person hops. */
-  .ps-kind-who{animation:ps-sway 3.4s ease-in-out infinite alternate}.ps-tabs button:nth-child(3n+2) .ps-kind-who{animation-delay:-1.3s}.ps-tabs button:nth-child(3n) .ps-kind-who{animation-delay:-2.4s}
+  @media(hover:hover){.ps-tabs button:hover .ps-kind-who{animation:ps-sway .9s ease-in-out infinite alternate}}
   .ps-tabs [aria-selected=true] .ps-kind-who{animation:ps-hop .7s cubic-bezier(.3,.8,.4,1),ps-sway 3.4s .7s ease-in-out infinite alternate}
   .ps-kind-site img{transition:translate 1s ease-out}
   .ps-tabs [aria-selected=true] .ps-kind-site img{translate:0 -58%;transition:translate 3.4s .4s ease-in-out}
