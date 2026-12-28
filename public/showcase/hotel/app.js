@@ -32,9 +32,9 @@
       bed: "یک تخت دونفره",
       view: "حیاط",
       amenities: ["صبحانهٔ سنتی", "کولر گازی بی‌صدا", "حمام با آب گرم", "پتوی پشمی بافت محلی", "چای‌ساز و سماور", "اینترنت پرسرعت"],
-      img: "../../demos/photo/hotel-2.webp",
-      pos: "28% 62%",
-      zoom: 1.25,
+      img: "../../demos/photo/hotel-room-1.webp",
+      pos: "60% 60%",
+      zoom: 1,
     },
     {
       id: "arsi",
@@ -49,9 +49,9 @@
       bed: "یک تخت دونفره و یک تخت تک‌نفره",
       view: "ایوان و باغچه",
       amenities: ["صبحانهٔ سنتی", "کولر گازی بی‌صدا", "نشیمن کوچک", "ایوان خصوصی", "حمام با آب گرم", "اینترنت پرسرعت"],
-      img: "../../demos/photo/hotel-2.webp",
-      pos: "86% 45%",
-      zoom: 1.5,
+      img: "../../demos/photo/hotel-room-2.webp",
+      pos: "45% 50%",
+      zoom: 1,
     },
     {
       id: "badgir",
@@ -66,9 +66,9 @@
       bed: "یک تخت کینگ و یک نیمکت‌تخت‌شو",
       view: "برج باد و کوه",
       amenities: ["صبحانهٔ سنتی", "تهویهٔ بادگیر", "کولر گازی بی‌صدا", "وان سنگی", "فانوس و پشتی برای ایوان", "اینترنت پرسرعت"],
-      img: "../../demos/photo/hotel-hero.webp",
-      pos: "22% 18%",
-      zoom: 1.7,
+      img: "../../demos/photo/hotel-room-3.webp",
+      pos: "50% 60%",
+      zoom: 1,
     },
     {
       id: "hayat",
@@ -83,9 +83,9 @@
       bed: "یک تخت دونفره و دو تخت تک‌نفره",
       view: "استخر",
       amenities: ["صبحانهٔ سنتی", "دسترسی مستقیم به استخر", "دو اتاق خواب", "کولر گازی بی‌صدا", "نشیمن با فرش دست‌باف", "اینترنت پرسرعت"],
-      img: "../../demos/photo/hotel-hero.webp",
-      pos: "30% 88%",
-      zoom: 1.45,
+      img: "../../demos/photo/hotel-room-4.webp",
+      pos: "50% 50%",
+      zoom: 1,
     },
     {
       id: "eyvan",
@@ -100,9 +100,9 @@
       bed: "سه تخت دونفره",
       view: "کوه و غروب",
       amenities: ["صبحانهٔ سنتی", "ایوان خصوصی", "آشپزخانهٔ کوچک", "سه حمام", "کولر گازی بی‌صدا", "اینترنت پرسرعت"],
-      img: "../../demos/photo/hotel-3.webp",
-      pos: "36% 62%",
-      zoom: 1.35,
+      img: "../../demos/photo/hotel-room-5.webp",
+      pos: "55% 50%",
+      zoom: 1,
     },
   ];
 
@@ -639,7 +639,7 @@
 
   function roomImage(room, className) {
     const img = el("img", className);
-    img.src = room.img;
+    img.src = room.img.replace(".webp", "-800.webp");
     img.alt = "";
     img.width = 300;
     img.height = 400;

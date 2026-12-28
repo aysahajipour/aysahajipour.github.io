@@ -88,5 +88,3 @@ h2 { font-size: clamp(2.8rem, 1.6rem + 4.6vw, 6rem); }
 .mx-story { --mx-ground: #14271c !important; --mx-tone: #dfe8cf !important; }
 .mx-shot em { border-radius: 2px; }
 .site-footer .brand-mark path:last-child { stroke: currentColor; }
-/* A drawn portrait stays small on phones, a photo may fill the card again. */
-@media (max-width: 760px) { .doctor-photo { display: flex; align-items: center; gap: 16px; aspect-ratio: auto; margin-bottom: 16px; } .doctor-photo > :is(svg, img) { position: static; flex: none; width: 96px; height: 96px; border-radius: 50%; } .doctor-titles { position: static; } .doctor-titles h3 { font-size: 1.6rem; } }

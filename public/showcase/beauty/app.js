@@ -41,25 +41,25 @@
       id: "negar", name: "نگار صدری", short: "نگار", role: "رنگ و فرم مو", cats: ["hair"],
       bio: "دوازده سال کار روی رنگ و بالیاژ؛ رنگ را با پوست و فرم صورت هماهنگ می‌کند.",
       tags: ["۱۲ سال سابقه", "دورهٔ رنگ‌شناسی", "بالیاژ دستی"],
-      look: { frame: "#e9cfc6", skin: "#f1d3bf", shade: "#dfb79f", hair: "#3b2622", scarf: "#c58e8c", edge: "#b07775", top: "#7d4a52", earring: "#c9a15f" },
+      look: { frame: "#e9cfc6" },
     },
     {
       id: "mahsa", name: "مهسا ایزدی", short: "مهسا", role: "پوست، مژه و ابرو", cats: ["skin"],
       bio: "کارشناس مراقبت پوست؛ برای هر فیشیال اول نوع پوست را می‌سنجد و بعد محصول را انتخاب می‌کند.",
       tags: ["۸ سال سابقه", "مدرک مراقبت پوست", "لیفت مژه"],
-      look: { frame: "#dfe8e1", skin: "#e8c0a4", shade: "#d3a587", hair: "#1f1615", scarf: "#f3e6d6", edge: "#e3cfb8", top: "#5b7666", earring: "transparent" },
+      look: { frame: "#dfe8e1" },
     },
     {
       id: "elahe", name: "الهه کاظمی", short: "الهه", role: "ناخن و دست", cats: ["nails"],
       bio: "دقیق و آرام؛ فرم ناخن را با دست شما می‌سنجد و روی بهداشت ابزار سخت‌گیر است.",
       tags: ["۶ سال سابقه", "مانیکور روسی", "طراحی مینیمال"],
-      look: { frame: "#f1e2c4", skin: "#f3dac8", shade: "#e2bfa8", hair: "#6b3f2c", scarf: "#d9b9a9", edge: "#c9a493", top: "#8c4a53", earring: "#b99157" },
+      look: { frame: "#f1e2c4" },
     },
     {
       id: "taraneh", name: "ترانه بهاری", short: "ترانه", role: "اسپا، ماساژ و پوست", cats: ["spa", "skin"],
       bio: "ماساژ درمانی و سنگ داغ؛ فشار و روغن را پیش از شروع با شما هماهنگ می‌کند.",
       tags: ["۱۰ سال سابقه", "ماساژ درمانی", "ماساژ بارداری"],
-      look: { frame: "#e6c9c0", skin: "#d9ad8f", shade: "#c39374", hair: "#2a1c19", scarf: "#8aa597", edge: "#76917f", top: "#3d5649", earring: "#e0c48e" },
+      look: { frame: "#e6c9c0" },
     },
   ];
 
@@ -89,11 +89,14 @@
   }
 
   function portrait(member) {
-    const svg = svgUse("portrait", 200, 240, "0 0 200 240");
-    svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
-    const l = member.look;
-    svg.style.cssText = `--skin:${l.skin};--skin-shade:${l.shade};--hair:${l.hair};--scarf:${l.scarf};--scarf-edge:${l.edge};--top:${l.top};--earring:${l.earring}`;
-    return svg;
+    const img = el("img");
+    img.src = "../../demos/photo/beauty-" + member.id + ".webp";
+    img.alt = "";
+    img.width = 600;
+    img.height = 750;
+    img.loading = "lazy";
+    img.decoding = "async";
+    return img;
   }
 
   function duration(min) {

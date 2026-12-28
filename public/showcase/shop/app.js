@@ -41,23 +41,23 @@
       blurb: "کرم غنی برای پوست خشک و حساس؛ سرامید و کره‌ی شیا لایه‌ی محافظ را تقویت می‌کند.",
       inci: "سرامید، کره‌ی شیا، اسکوالان، روغن زیتون" },
     { id: "p06", sizes: [50, 100], unit: "ml", name: "ماسک شبانه‌ی ترمیمی", cat: "cream", price: 1420000, order: 7, badge: "new", rating: 4.7, reviews: 64,
-      art: { img: "shop-3", cx: 0.49, cy: 0.45, z: 2.6 },
+      art: { img: "shop-night" },
       blurb: "لایه‌ی ضخیم‌تر قبل از خواب؛ صبح پوست نرم و آرام‌تر است.",
       inci: "پپتید، پانتنول، اسکوالان، عصاره‌ی گل ختمی" },
     { id: "p07", sizes: [15], unit: "g", name: "بالم صورتی لب و گونه", cat: "body", price: 340000, order: 6, rating: 4.5, reviews: 97,
-      art: { img: "shop-3", cx: 0.27, cy: 0.58, z: 3.0 },
+      art: { img: "shop-balm" },
       blurb: "یک بالم کوچک برای کیف دستی؛ لب و پوست خشک را در سرما نرم نگه می‌دارد.",
       inci: "موم زنبور، کره‌ی کاکائو، روغن بادام، عصاره‌ی گل‌سرخ" },
     { id: "p08", sizes: [15, 30], unit: "ml", name: "کرم دور چشم کافئین", cat: "cream", price: 980000, order: 5, rating: 4.4, reviews: 58,
-      art: { img: "shop-3", cx: 0.73, cy: 0.38, z: 3.2 },
+      art: { img: "shop-eye" },
       blurb: "پف صبحگاهی و تیرگی دور چشم را کمتر نشان می‌دهد؛ بافتی سبک زیر کانسیلر.",
       inci: "کافئین، پپتید، نیاسینامید، عصاره‌ی خیار" },
     { id: "p09", sizes: [100, 200], unit: "g", name: "کره‌ی بدن شیا و بادام", cat: "body", price: 690000, order: 4, rating: 4.8, reviews: 143,
-      art: { img: "shop-3", cx: 0.26, cy: 0.22, z: 2.6 },
+      art: { img: "shop-butter" },
       blurb: "کره‌ی غلیظ برای بعد از حمام؛ زانو و آرنج خشک را تا فردا نرم نگه می‌دارد.",
       inci: "کره‌ی شیا، روغن بادام شیرین، ویتامین E، گلیسرین" },
     { id: "p10", sizes: [100, 200], unit: "ml", name: "میست گلاب و آلوئه", cat: "cleanser", price: 450000, order: 3, rating: 4.6, reviews: 189,
-      art: { img: "shop-2", cx: 0.26, cy: 0.22, z: 2.6 },
+      art: { img: "shop-mist" },
       blurb: "مه‌ی خنک برای میانه‌ی روز یا قبل از سرم؛ بوی ملایم گلاب کاشان.",
       inci: "گلاب، آلوئه‌ورا، گلیسرین، عصاره‌ی خیار" },
     { id: "p11", sizes: [1], unit: "set", name: "ست روتین سه‌مرحله‌ای", cat: "set", price: 2350000, order: 2, badge: "gift", rating: 4.9, reviews: 72,
@@ -65,7 +65,7 @@
       blurb: "ژل شست‌وشو، سرم نیاسینامید و کرم سرامید در جعبه‌ی هدیه؛ یک روتین کامل.",
       inci: "شامل سه محصول کامل؛ فهرست مواد هر کدام در صفحه‌ی خودش" },
     { id: "p12", sizes: [50], unit: "g", name: "ماسک زعفران و گلاب", cat: "cream", price: 870000, order: 1, badge: "new", rating: 4.7, reviews: 41,
-      art: { img: "shop-3", cx: 0.13, cy: 0.84, z: 3.6 },
+      art: { img: "shop-saffron" },
       blurb: "ماسک پودری که با گلاب فعال می‌شود؛ ده دقیقه برای پوستی روشن‌تر و شاداب.",
       inci: "زعفران قائنات، خاک رس سفید، پودر جو، گلاب" },
   ];
@@ -113,6 +113,8 @@
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
   function artStyle(art) {
+    // A photo of this one product fills the frame; the others are cut out of a picture of several.
+    if (!art.z) return `--art:url("${ART_PATH}${art.img}.webp");--art-size:cover;--art-pos:50% 50%`;
     const r = ART_RATIO[art.img];
     const z = art.z;
     const px = clamp01((art.cx * z - 0.5) / (z - 1));

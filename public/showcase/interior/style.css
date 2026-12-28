@@ -601,11 +601,11 @@ textarea.field-input { resize: vertical; min-height: 6rem; }
 
 /* Gallery tiles cropped from the illustrations (zoom uses `scale`, so the hover transform still works) */
 /* Portfolio crops from the studio's other project illustrations */
-.crop-x-cafe { object-position: 45% 60%; }
-.crop-x-garden { object-position: 38% 70%; }
-.crop-x-boutique { object-position: 22% 45%; }
-.crop-x-traditional { object-position: 35% 60%; }
-.crop-x-penthouse { object-position: 45% 60%; }
+.crop-x-cafe { object-position: 55% 50%; }
+.crop-x-garden { object-position: 55% 50%; }
+.crop-x-boutique { object-position: 50% 50%; }
+.crop-x-traditional { object-position: 60% 50%; }
+.crop-x-penthouse { object-position: 55% 45%; }
 .crop-x-lobby { object-position: 55% 55%; }
 .crop-z-stools { object-position: 30% 90%; scale: 1.5; transform-origin: 30% 85%; }
 .crop-z-swatches { object-position: 10% 30%; scale: 1.7; transform-origin: 8% 22%; }
