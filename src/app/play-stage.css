@@ -69,7 +69,9 @@ html .studio-home .ps-way p,.ps-way p{margin:0;color:var(--ct-muted);font-size:1
 .ps-way :is(a,button):hover{border-color:var(--ct-lime)}
 .ps-way button{border-color:transparent;background:color-mix(in srgb,var(--ct-lime) 14%,transparent);font-family:inherit;cursor:pointer}
 .ps-way p{margin-inline-end:auto!important}.ps-way b{display:block;color:var(--ct-text);font-size:18px;font-weight:900}.ps-way span{display:block;font-size:14px;font-weight:500}
-@media(max-width:639px){.ps-way a,.ps-way span{display:none}}
+@media(max-width:639px){.ps-way a,.ps-way span{display:none}.ps-way b{font-size:clamp(14px,4.3vw,17px);white-space:nowrap}.ps-way button{padding:0 10px}
+  /* The kinds change by themselves, so a longer name must not push the page. */
+  html .studio-home .ps-site h3{white-space:nowrap}}
 
 .ps-sign small{display:block;margin-bottom:-6px;font-size:13px;font-weight:700;opacity:.75}
 
