@@ -17,10 +17,6 @@ h1, h2, h3 { font-weight: var(--head-w, 800); line-height: 1.3; text-wrap: balan
 h2 { font-family: var(--font-head, inherit); font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.6rem); }
 p { text-wrap: pretty; }
 
-:root[data-look="1"] :is(.only-2, .only-3),
-:root[data-look="2"] :is(.only-1, .only-3),
-:root[data-look="3"] :is(.only-1, .only-2) { display: none !important; }
-
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;

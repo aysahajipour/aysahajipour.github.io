@@ -737,10 +737,140 @@
     });
   }
 
+  /* ---------- Look 1: a charcoal fire along the floor of the opening ---------- */
+
+  function initFire() {
+    const canvas = document.getElementById("fire"), hero = canvas.parentElement;
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
+    if (!gl) return;
+    const FRAG = `precision highp float;uniform vec2 size,hand;uniform float t,wide;
+      float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
+      void main(){vec2 q=gl_FragCoord.xy/size.y;float x=q.x/wide;
+        float lean=(hand.x-x)*exp(-pow((hand.x-x)*3.,2.))*.35;
+        vec2 p=vec2(q.x*2.1+lean*q.y,q.y*1.5-t*.62);
+        vec2 w=vec2(fbm(p+vec2(0.,t*.15)),fbm(p*1.1+vec2(5.2,-t*.22)));
+        float f=fbm(p*1.35+w*1.7);
+        float side=mix(.62,smoothstep(1.02,.12,x)*1.25,step(1.1,wide));
+        float tall=(.34+.62*fbm(vec2(q.x*1.35+9.,t*.24)))*side+.2*exp(-pow((hand.x-x)*5.,2.))*hand.y;
+        float v=f*1.5-q.y/max(tall,.05)*.92+.12;
+        v=max(v,0.);
+        vec3 c=vec3(1.45,.42,.09)*pow(v,1.35)+vec3(1.,.72,.28)*pow(v,3.3)*1.9+vec3(1.,.95,.8)*pow(v,7.)*1.4;
+        float bed=smoothstep(.09,.0,q.y-.02*n(vec2(q.x*26.,3.)));float coal=n(vec2(q.x*30.,q.y*34.));
+        c=mix(c,vec3(.05,.015,.01)+vec3(1.5,.35,.05)*pow(coal,3.)*(1.1+.5*sin(t*1.7+coal*20.)),bed);
+        c+=vec3(.32,.07,.02)*exp(-q.y*2.2)*(.7+.25*side);
+        for(int i=0;i<16;i++){float k=float(i),s=h(vec2(k,7.)),y=fract(s*7.+t*(.07+.1*s));vec2 e=vec2(fract(s*13.7)*wide+.05*sin(t*1.3+k*2.)+.03*sin(t*3.+k),y*1.05);float d=length(q-e);c+=vec3(1.4,.55,.13)*(.0000085*(1.+s*3.))/(d*d+.0000032)*(1.-y)*smoothstep(0.,.1,y);}
+        gl_FragColor=vec4(vec3(.055,.02,.016)+c,1.);}`;
+    const program = gl.createProgram();
+    for (const [type, text] of [[gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"], [gl.FRAGMENT_SHADER, FRAG]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(program, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const at = (name) => gl.getUniformLocation(program, name), size = at("size"), wide = at("wide"), t = at("t"), hand = at("hand");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let on = true, asked = false, x = 0.3, y = 0, toX = 0.3, toY = 0, frames = 0, spent = 0, before = 0, scale = 0.6;
+    const draw = (now) => { gl.uniform1f(t, now / 1000 + 20); gl.uniform2f(hand, x, y); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const fit = () => {
+      // Fire is soft: a smaller picture, stretched, looks the same and costs far less.
+      canvas.width = Math.round(hero.clientWidth * scale); canvas.height = Math.round(hero.clientHeight * scale);
+      gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(size, canvas.width, canvas.height); gl.uniform1f(wide, canvas.width / canvas.height);
+      draw(performance.now());
+    };
+    const step = (now) => {
+      asked = false;
+      if (!on || document.hidden) { before = 0; return; }
+      if (before) { spent += now - before; frames++; }
+      before = now;
+      if (frames === 40) { if (spent / frames > 30 && scale > 0.25) { scale *= 0.65; fit(); } frames = spent = 0; }
+      x += (toX - x) * 0.05; y += (toY - y) * 0.05; toY *= 0.985;
+      draw(now); again();
+    };
+    const again = () => { if (!asked) { asked = true; requestAnimationFrame(step); } };
+    new ResizeObserver(fit).observe(hero);
+    if (still) return;
+    hero.addEventListener("pointermove", (e) => { toX = e.clientX / innerWidth; toY = 1; }, { passive: true });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) again(); }).observe(hero);
+    document.addEventListener("visibilitychange", again);
+  }
+
+  /* ---------- Look 2: a round table that turns; the dish in front tells about itself ---------- */
+
+  const TABLE = [
+    ["kebab", "چلوکباب ترنج", "کوبیده و برگ روی زغال، پلوی زعفرانی و گوجه‌ی کبابی.", 920000],
+    ["fesenjan", "فسنجان گیلانی", "مرغ در سس گردوی تفت‌داده و رب انار.", 520000],
+    ["tahchin", "ته‌چین مرغ", "برنج زعفرانی، ماست و مرغ؛ طلایی و ترد.", 460000],
+    ["salad", "سالاد شیرازی خرد", "خیار و گوجه‌ی ریز، پیاز سفید و آب‌غوره.", 165000],
+    ["icecream", "بستنی زعفرانی", "شیر محلی، زعفران قائنات، خامه و پسته.", 195000],
+    ["doogh", "دوغ محلی", "با نعنای تازه و گل‌محمدی.", 75000],
+  ];
+
+  function initTable() {
+    const host = document.getElementById("table"), n = TABLE.length;
+    const disc = el("div", "table__disc"), card = el("div", "table__card");
+    const name = el("strong"), desc = el("p"), price = el("span", "num");
+    card.setAttribute("aria-live", "polite"); card.append(name, desc, price);
+    const buttons = TABLE.map(([id, title], i) => {
+      const b = el("button", "table__dish"); b.type = "button"; b.style.setProperty("--i", i); b.setAttribute("aria-label", title);
+      const img = el("img"); img.src = "../../toons/play/restaurant/" + id + ".webp"; img.alt = ""; img.width = 360; img.height = 360;
+      b.append(img); b.addEventListener("click", () => { if (!moved) { stop(); turn(i); } }); disc.append(b);
+      return b;
+    });
+    host.append(disc, card);
+    let now = 0, angle = 0, from = null, start = 0, moved = false;
+    const set = (deg) => { angle = deg; host.style.setProperty("--turn", deg + "deg"); };
+    function turn(i) {
+      now = ((i % n) + n) % n;
+      const goal = -now * (360 / n);
+      set(goal + Math.round((angle - goal) / 360) * 360);
+      buttons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === now)));
+      const [, title, text, cost] = TABLE[now];
+      name.textContent = title; desc.textContent = text; price.textContent = window.fa.toman(cost);
+      if (card.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) card.animate([{ transform: "scale(.86)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,1.6,.4,1)" });
+    }
+    host.addEventListener("pointerdown", (e) => { from = e.clientX; start = angle; moved = false; });
+    addEventListener("pointermove", (e) => { if (from === null) return; const d = e.clientX - from; if (Math.abs(d) > 8 && !moved) { moved = true; stop(); host.classList.add("is-held"); } if (moved) set(start - d * 0.3); });
+    const drop = () => { if (from === null) return; from = null; host.classList.remove("is-held"); if (moved) turn(Math.round(-angle / (360 / n))); };
+    addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+    const timer = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2) { card.setAttribute("aria-live", "off"); turn(now + 1); } }, 3800);
+    function stop() { clearInterval(timer); card.setAttribute("aria-live", "polite"); }
+    turn(0);
+  }
+
+  /* ---------- Look 3: the photo of a section follows the mouse over its dishes ---------- */
+
+  function initPeek() {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const peek = el("div", "peek"); peek.setAttribute("aria-hidden", "true"); document.body.append(peek);
+    let x = 0, y = 0, toX = 0, toY = 0, on = false;
+    const spots = ["30% 40%", "62% 30%", "46% 74%", "78% 62%", "18% 80%", "88% 18%"];
+    document.querySelectorAll(".tabs__panel").forEach((panel) => {
+      const media = panel.querySelector(".feature__media");
+      panel.querySelectorAll(".dish").forEach((dish, i) => dish.addEventListener("pointerenter", () => {
+        peek.style.backgroundImage = media.style.getPropertyValue("--img"); peek.style.backgroundPosition = spots[i % spots.length];
+        if (!on) { on = true; x = toX; y = toY; requestAnimationFrame(follow); }
+        peek.classList.add("is-on");
+      }));
+      panel.querySelector(".dishes").addEventListener("pointerleave", () => { on = false; peek.classList.remove("is-on"); });
+    });
+    addEventListener("pointermove", (e) => { toX = e.clientX; toY = e.clientY; }, { passive: true });
+    function follow() { if (!on) return; x += (toX - x) * 0.14; y += (toY - y) * 0.14; peek.style.transform = `translate(${x}px, ${y}px) rotate(${Math.max(-10, Math.min(10, (toX - x) * 0.08))}deg)`; requestAnimationFrame(follow); }
+  }
+
   /* ---------- Start ---------- */
+
+  const look = document.documentElement.dataset.look;
 
   initTabs();
   initHours();
   initBooking();
   initNavEscape();
+  if (look === "1") initFire();
+  if (look === "2") initTable();
+  if (look === "3") initPeek();
 })();

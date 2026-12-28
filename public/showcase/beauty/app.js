@@ -771,4 +771,97 @@
     refreshAll();
     initGift();
   });
+
+  /* ---------- Look 1: folds of silk that follow the hand ---------- */
+
+  function silk() {
+    const canvas = $("#silk"), hero = canvas.parentElement;
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
+    if (!gl) return;
+    const FRAG = `precision highp float;uniform vec2 size,hand;uniform float t,press;
+      float cloth(vec2 p){float a=t*.16;vec2 q=p;
+        q+=.42*vec2(sin(q.y*1.7+a*1.9),cos(q.x*1.4-a*1.3));q+=.26*vec2(sin(q.y*3.1-a*2.1+1.3),cos(q.x*2.7+a*1.6));
+        float d=length(p-hand);q+=(p-hand)*press*.5*exp(-d*d*3.2);
+        return .5*sin(q.x*3.1+q.y*2.2+a)+.27*sin(q.x*6.3-q.y*3.4-a*1.4)+.13*sin(q.x*12.5+q.y*7.+a*1.1);}
+      void main(){vec2 p=(gl_FragCoord.xy-.5*size)/size.y*1.25;float e=.012;
+        float h=cloth(p);vec3 n=normalize(vec3(h-cloth(p+vec2(e,0.)),h-cloth(p+vec2(0.,e)),e*2.6));
+        vec3 l=normalize(vec3(-.45,.6,.62)),v=vec3(0.,0.,1.);
+        float diff=max(dot(n,l),0.),sheen=pow(max(dot(n,normalize(l+v)),0.),26.),rim=pow(1.-max(n.z,0.),2.2);
+        vec3 deep=vec3(.16,.02,.075),rose=vec3(.74,.23,.33),pale=vec3(1.,.72,.68);
+        vec3 c=mix(deep,rose,diff*.95+h*.12);c+=pale*sheen*.62;c+=vec3(.75,.24,.42)*rim*.22;
+        gl_FragColor=vec4(c+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)*.018,1.);}`;
+    const program = gl.createProgram();
+    for (const [type, text] of [[gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"], [gl.FRAGMENT_SHADER, FRAG]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(program, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const at = (n) => gl.getUniformLocation(program, n), U = { size: at("size"), hand: at("hand"), t: at("t"), press: at("press") };
+    let x = 0, y = 0, toX = -0.4, toY = 0, press = 0, toPress = 0, on = true, asked = false, scale = 0.7, frames = 0, spent = 0, before = 0;
+    const draw = (now) => { gl.uniform1f(U.t, now / 1000 + 30); gl.uniform2f(U.hand, x, y); gl.uniform1f(U.press, press); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const fit = () => { canvas.width = Math.round(hero.clientWidth * scale); canvas.height = Math.round(hero.clientHeight * scale); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(U.size, canvas.width, canvas.height); draw(performance.now()); };
+    const step = (now) => {
+      asked = false;
+      if (!on || document.hidden) { before = 0; return; }
+      if (before) { spent += now - before; frames++; }
+      before = now;
+      if (frames === 40) { if (spent / frames > 30 && scale > 0.25) { scale *= 0.65; fit(); } frames = spent = 0; }
+      x += (toX - x) * 0.05; y += (toY - y) * 0.05; press += (toPress - press) * 0.05; toPress *= 0.98;
+      draw(now); again();
+    };
+    const again = () => { if (!asked) { asked = true; requestAnimationFrame(step); } };
+    new ResizeObserver(fit).observe(hero);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    hero.addEventListener("pointermove", (e) => { const b = hero.getBoundingClientRect(); toX = (e.clientX - b.left - b.width / 2) / b.height * 1.25; toY = -(e.clientY - b.top - b.height / 2) / b.height * 1.25; toPress = 1; }, { passive: true });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) again(); }).observe(hero);
+    document.addEventListener("visibilitychange", again);
+  }
+
+  /* ---------- Look 2: pick a polish and the whole site wears it ---------- */
+
+  const SHADES = [
+    { name: "انار", tone: "#d31f3f", pale: "#ffd9dc", on: "#fff" },
+    { name: "هلو", tone: "#ff8a5c", pale: "#ffe6d8", on: "#3a1206" },
+    { name: "یاس", tone: "#9a6cf0", pale: "#eadfff", on: "#fff" },
+    { name: "فیروزه", tone: "#0a8f95", pale: "#cdf3f1", on: "#fff" },
+    { name: "خردل", tone: "#efb01c", pale: "#fff0c4", on: "#332200" },
+    { name: "شکلات", tone: "#6b3324", pale: "#f0ddd4", on: "#fff" },
+  ];
+
+  function shades() {
+    const box = $("#shades"), root = document.documentElement;
+    const bottles = SHADES.map((s, i) => {
+      const b = el("button", "polish");
+      b.type = "button";
+      b.style.setProperty("--p", s.tone);
+      b.innerHTML = '<i class="polish-cap"></i><i class="polish-glass"></i>';
+      b.append(el("span", null, s.name));
+      b.setAttribute("aria-label", "لاک " + s.name);
+      b.addEventListener("click", () => { clearInterval(tour); wear(i, b); });
+      box.append(b);
+      return b;
+    });
+    let now = -1;
+    function wear(i, from) {
+      now = i;
+      const s = SHADES[i];
+      bottles.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      root.style.setProperty("--tone", s.tone); root.style.setProperty("--pale", s.pale); root.style.setProperty("--on-tone", s.on);
+      if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // A drop of the colour spreads from the bottle over the opening.
+      const hero = $(".hero"), h = hero.getBoundingClientRect(), r = from.getBoundingClientRect(), drop = el("i", "spill");
+      drop.style.cssText = `left:${r.left - h.left + r.width / 2}px;top:${r.top - h.top + r.height * 0.6}px;background:${s.pale}`;
+      hero.prepend(drop);
+      drop.animate([{ transform: "scale(0)" }, { transform: `scale(${Math.hypot(h.width, h.height) / 20})` }], { duration: 900, easing: "cubic-bezier(.3,.6,.2,1)", fill: "forwards" }).onfinish = () => { hero.style.background = s.pale; drop.remove(); };
+    }
+    const tour = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2) wear((now + 1) % SHADES.length, bottles[(now + 1) % SHADES.length]); }, 4200);
+    wear(0);
+  }
+
+  if (document.documentElement.dataset.look === "1") silk();
+  if (document.documentElement.dataset.look === "2") shades();
 })();

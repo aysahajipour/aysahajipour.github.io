@@ -6,9 +6,9 @@
   const slug = (location.pathname.match(/showcase\/([a-z]+)/) || [])[1];
   const SITES = {
     clinic: { air: "dust", tint: "255,255,255", words: "rise", looks: [{}, { air: "", words: "pop", cards: "pop" }, { words: "blur", cards: "calm" }] },
-    shop: { air: "petals", tint: "226,132,130", words: "drop" },
-    beauty: { air: "petals", tint: "214,140,146", words: "blur" },
-    restaurant: { air: "embers", tint: "255,176,72", words: "glow" },
+    shop: { air: "petals", tint: "226,132,130", words: "drop", looks: [{ air: "" , cards: "turn" }, { air: "", words: "pop", cards: "pop" }, { words: "blur", cards: "calm" }] },
+    beauty: { air: "petals", tint: "214,140,146", words: "blur", looks: [{ air: "", cards: "zoom" }, { air: "", words: "pop", cards: "pop" }, { words: "rise", cards: "calm" }] },
+    restaurant: { air: "", tint: "255,176,72", words: "glow", looks: [{ cards: "slide" }, { words: "drop", cards: "pop" }, { words: "blur", cards: "calm" }] },
     realestate: { air: "lights", tint: "255,206,130", words: "rise", cycle: true },
     education: { air: "signs", tint: "255,255,255", words: "pop" },
     hotel: { air: "stars", tint: "255,236,200", words: "blur", cycle: true },

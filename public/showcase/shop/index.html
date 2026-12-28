@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-looks="سنگ و آب|قفسه‌ی رنگی|مجله" data-look="1">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
@@ -20,12 +20,15 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/lalezar-arabic-400.woff2" crossorigin>
-  <link rel="preload" as="image" href="../../demos/photo/shop-hero.webp" imagesrcset="../../demos/photo/shop-hero-800.webp 800w, ../../demos/photo/shop-hero-1100.webp 1100w, ../../demos/photo/shop-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 69vw" fetchpriority="high">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232a1a10'/%3E%3Cpath d='M6 26V20h6v-5h6v-5h8v16z' fill='%23d9c2a0'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../fonts/lalezar.css">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../fonts/noto-naskh-arabic.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="look-1.css" data-look-sheet="1">
+  <link rel="stylesheet" href="look-2.css" data-look-sheet="2" media="not all">
+  <link rel="stylesheet" href="look-3.css" data-look-sheet="3" media="not all">
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوای اصلی</a>
@@ -68,6 +71,10 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <figure class="hero__photo only-3">
+        <img loading="lazy" fetchpriority="high" src="../../demos/photo/shop-hero.webp" srcset="../../demos/photo/shop-hero-800.webp 800w, ../../demos/photo/shop-hero-1100.webp 1100w, ../../demos/photo/shop-hero.webp 1600w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" width="1600" height="900" alt="عکس بطری‌های سرم و کرم بدون برچسب روی سنگ با گل رز و برگ">
+      </figure>
+      <div class="hero__stage only-1" id="stage" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__copy">
           <h1 class="hero__title" id="hero-title">پوستت را نرم کن،<br>مثل سنگ زیر آب.</h1>
@@ -79,33 +86,22 @@
             <a class="btn btn--solid" href="#shelf">دیدن قفسه</a>
             <a class="btn btn--text" href="#routines">روتین صبح و شب</a>
           </div>
-          <ul class="hero__facts" aria-label="مزایای خرید">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>ارسال رایگان بالای <span class="num">۱٬۵۰۰٬۰۰۰</span> تومان</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>تحویل تهران در <span class="num">۲۴</span> ساعت</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg><span>بازگشت کالا تا <span class="num">۷</span> روز</span></li>
-          </ul>
         </div>
-
-        <figure class="hero__figure">
-          <figcaption class="hero__badge">
-            <strong>پرفروش این ماه</strong>
-            <span>سرم نیاسینامید ۱۰٪</span>
-          </figcaption>
-          <img
-            src="../../demos/photo/shop-hero.webp" srcset="../../demos/photo/shop-hero-800.webp 800w, ../../demos/photo/shop-hero-1100.webp 1100w, ../../demos/photo/shop-hero.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 69vw"
-            width="1600"
-            height="900"
-            fetchpriority="high"
-            alt="عکس بطری‌های سرم و کرم بدون برچسب روی سنگ با گل رز و برگ">
-        </figure>
+        <div class="pick only-1" id="pick" role="group" aria-label="محصول روی سنگ"></div>
       </div>
+      <div class="rail only-2" id="rail" role="group" aria-label="پرفروش‌ها" tabindex="0"></div>
     </section>
+
+    <ul class="perks" aria-label="مزایای خرید">
+      <li>ارسال رایگان بالای <span class="num">۱٬۵۰۰٬۰۰۰</span> تومان</li>
+      <li>تحویل تهران در <span class="num">۲۴</span> ساعت</li>
+      <li>بازگشت کالا تا <span class="num">۷</span> روز</li>
+    </ul>
 
     <section class="shelf" id="shelf" aria-labelledby="shelf-title">
       <div class="container">
         <div class="shelf__head">
           <div>
-            <p class="eyebrow">فروشگاه</p>
             <h2 class="section-title" id="shelf-title">قفسه‌ی آبسنگ</h2>
           </div>
           <p class="shelf__note">دوازده محصول؛ هر کدام با یک کار مشخص و فهرست کوتاه مواد.</p>
@@ -177,7 +173,6 @@
 
     <section class="routines" id="routines" aria-labelledby="routines-title">
       <div class="container">
-        <p class="eyebrow eyebrow--light">ساده و کافی</p>
         <h2 class="section-title" id="routines-title">دو روتین، بیشتر از این لازم نیست</h2>
 
         <div class="routines__grid">
@@ -215,7 +210,6 @@
     <section class="promise" id="promise" aria-labelledby="promise-title">
       <div class="container">
         <div class="promise__head">
-          <p class="eyebrow">قول ما</p>
           <h2 class="section-title" id="promise-title">سه قولی که پایش می‌ایستیم</h2>
           <p class="promise__lede">از فرمول تا در خانه‌ی شما؛ چیزی را پنهان نمی‌کنیم و اگر راضی نبودید، راه برگشت ساده است.</p>
         </div>
@@ -415,6 +409,7 @@
   </dialog>
 
   <script src="../base.js"></script>
+  <script src="../solid.js"></script>
   <script src="app.js"></script>
   <script src="../motion.js" defer></script>
 </body>

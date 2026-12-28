@@ -614,6 +614,103 @@
     });
   }
 
+  /* ---------- Look 1: three products in 3D on a stone, one on stage at a time ---------- */
+
+  const STAGE = [
+    { id: "p01", label: "سرم" },
+    { id: "p05", label: "کرم" },
+    { id: "p04", label: "شوینده" },
+  ];
+
+  function bindStage() {
+    const pick = $("#pick"), box = $("#stage");
+    const { smooth } = window.solid;
+    let now = 0, since = 0;
+    const glass = { rough: 0.05, alpha: 0.93 };
+    const groups = STAGE.map(() => ({ at: [0, 0, 0], turn: [0, 0, 0], size: 1 }));
+    const [serum, cream, wash] = groups;
+    const parts = [
+      // The stones.
+      { lathe: smooth([[0, 0.02], [1.5, 0], [1.95, -0.2], [1.8, -0.5], [0.9, -0.62], [0, -0.62]]), color: "#d9b697", rough: 0.95, size: [1, 1, 0.8] },
+      { lathe: smooth([[0, 0.02], [1.8, 0], [2.6, -0.3], [2.4, -0.75], [1.2, -0.9], [0, -0.9]]), color: "#b98d6f", rough: 1, at: [0.35, -0.58, -0.1], size: [1, 1, 0.8] },
+      // Serum: amber glass, a collar and the rubber of the dropper.
+      { in: serum, lathe: [[0, 0.02], [0.62, 0.02], [0.68, 0.08], [0.68, 1.5], ...smooth([[0.68, 1.5], [0.6, 1.72], [0.3, 1.86], [0.27, 2]])], color: "#a4501a", ...glass },
+      { in: serum, lathe: [[0.33, 1.94], [0.35, 1.96], [0.35, 2.34], [0.32, 2.38], [0, 2.38]], color: "#e8c08e", rough: 0.22, metal: 0.9 },
+      { in: serum, lathe: smooth([[0.2, 2.36], [0.23, 2.55], [0.2, 2.9], [0.1, 3.02], [0, 3.04]]), color: "#2b2320", rough: 0.55 },
+      { in: serum, lathe: [[0.688, 0.42], [0.69, 0.42], [0.69, 1.2], [0.688, 1.2]], color: "#f6ead9", rough: 0.8, band: [0.72, 0.78], tint: "#a4501a" },
+      // Cream jar with its lid leaning beside it.
+      { in: cream, lathe: [[0, 0.02], [0.95, 0.02], [1.02, 0.1], [1.02, 0.86], [0.96, 0.94], [0.86, 0.94], [0.86, 0.84]], color: "#f0d9cf", rough: 0.16 },
+      { in: cream, lathe: smooth([[0.88, 0.86], [0.66, 0.96], [0.42, 0.9], [0.2, 1.12], [0.06, 1.2], [0, 1.27]]), color: "#fff8ee", rough: 0.5 },
+      { in: cream, lathe: [[0, 0], [0.98, 0], [1.04, 0.05], [1.04, 0.34], [0.98, 0.4], [0, 0.4]], color: "#e3b07b", rough: 0.2, metal: 0.9, at: [1.2, 0.86, 0.35], turn: [0.1, 0, 1.12] },
+      // Cleanser: a tall pump bottle.
+      { in: wash, lathe: [[0, 0.02], [0.66, 0.02], [0.74, 0.1], ...smooth([[0.74, 1.9], [0.7, 2.1], [0.4, 2.26], [0.24, 2.3], [0.24, 2.42]])], color: "#e39b94", rough: 0.14 },
+      { in: wash, lathe: [[0.3, 2.36], [0.3, 2.6], [0.12, 2.62], [0.12, 2.92], [0.24, 2.94], [0.24, 3.06], [0, 3.08]], color: "#fbf1ea", rough: 0.3 },
+      { in: wash, tube: [[0, 3, 0], [0.34, 3.01, 0], [0.56, 2.96, 0], [0.62, 2.86, 0]], r: 0.065, color: "#fbf1ea", rough: 0.3 },
+      { in: wash, lathe: [[0.746, 0.5], [0.75, 0.5], [0.75, 1.5], [0.746, 1.5]], color: "#fff3ee", rough: 0.8, band: [0.86, 0.92], tint: "#c9574f" },
+    ];
+    // Pebbles and drops floating around.
+    for (let i = 0; i < 9; i++) parts.push({ lathe: smooth([[0, -0.1], [0.09, -0.06], [0.11, 0.02], [0.06, 0.09], [0, 0.11]]), color: "#fff3e6", rough: 0.02, alpha: 0.35, size: 0.7 + (i % 3) * 0.5, drop: i });
+    const out = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 4);
+    const stage = window.solid(box, {
+      parts, eye: [0, 2.2, 9], look: [0, 1.05, 0], sky: "#fff0e2", floor: "#b77a5c", key: "#ffe9cf", shadows: [[0.3, -1.44, 0, 4.2, 0.35], [0, 0.03, 0, 1.2, 0.3]],
+      fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.9 : Math.min(2.7, 3.4 * (w / h)); s.shift = wide ? [-0.44, -0.02] : [0, -0.42]; },
+      frame(t, s) {
+        since = since || t;
+        const p = s.still ? 1 : out((t - since) / 1.3);
+        groups.forEach((g, i) => {
+          const on = i === now, leaving = i === (now + groups.length - 1) % groups.length && !on;
+          g.size = on ? 0.2 + 0.8 * p : leaving ? Math.max(0.001, 1 - p * 1.6) : 0.001;
+          g.at = [0, on ? (1 - p) * 2.4 : 0, 0];
+          g.turn = [0, (s.spin || 0) + t * 0.35 + (on ? (1 - p) * 5 : 0) + s.x * 0.6, on ? (1 - p) * 0.5 : 0];
+        });
+        s.eye = [s.x * 1.1, 2.2 - s.y * 0.8, 9];
+        for (const d of parts) if (d.drop !== undefined) { const a = d.drop * 2.4 + t * 0.12; d.at = [Math.cos(a) * (2.2 + (d.drop % 3) * 0.4), 0.5 + ((d.drop * 0.61 + t * 0.07) % 1) * 3.2, Math.sin(a) * 1.4]; }
+      },
+    });
+    const show = (i) => {
+      now = i; since = 0;
+      $$("button", pick).forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      const p = productById(STAGE[i].id);
+      $("#pick-name").textContent = p.name;
+      $("#pick-price").textContent = toman(p.price);
+      if (stage && stage.still) stage.draw();
+    };
+    const tabs = el("div", "pick__tabs");
+    STAGE.forEach((item, i) => { const b = el("button", null, item.label); b.type = "button"; b.addEventListener("click", () => { clearInterval(tour); show(i); }); tabs.append(b); });
+    const info = el("p", "pick__info"), name = el("strong"), price = el("span", "num");
+    name.id = "pick-name"; price.id = "pick-price"; info.append(name, price);
+    const add = el("button", "btn btn--solid", "افزودن به سبد");
+    add.type = "button";
+    add.addEventListener("click", () => { const p = productById(STAGE[now].id); addToCart(p.id, p.sizes[0]); bumpCart(); if (window.toast) window.toast(`«${p.name}» به سبد اضافه شد`); });
+    pick.append(tabs, info, add);
+    const tour = stage && !stage.still ? setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2) show((now + 1) % STAGE.length); }, 6500) : 0;
+    show(0);
+  }
+
+  /* ---------- Look 2: a shelf that is pulled sideways ---------- */
+
+  function bindRail() {
+    const rail = $("#rail");
+    PRODUCTS.forEach((p) => rail.append(productCard(p)));
+    rail.querySelectorAll(".product").forEach((card) => { const box = el("div", "product"); box.dataset.cat = card.dataset.cat; box.append(...card.childNodes); card.replaceWith(box); });
+    let from = null, start = 0, moved = false;
+    rail.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { from = e.clientX; start = rail.scrollLeft; moved = false; } });
+    addEventListener("pointermove", (e) => { if (from === null) return; if (Math.abs(e.clientX - from) > 5) { moved = true; rail.classList.add("is-held"); } rail.scrollLeft = start - (e.clientX - from); });
+    addEventListener("pointerup", () => { from = null; rail.classList.remove("is-held"); });
+    rail.addEventListener("click", (e) => {
+      if (moved) return;
+      const add = e.target.closest("[data-add]"), open = e.target.closest("[data-open]");
+      if (add) { const p = productById(add.dataset.add); addToCart(p.id, p.sizes[0]); flashAdded(add); bumpCart(); if (window.toast) window.toast(`«${p.name}» به سبد اضافه شد`); }
+      else if (open) openQuickView(open.dataset.open, open);
+    });
+    // It drifts by itself until someone touches it.
+    if (reducedMotion()) return;
+    let going = true, seen = true, at = 0;
+    for (const n of ["pointerdown", "pointerenter", "touchstart", "focusin", "wheel"]) rail.addEventListener(n, () => { going = false; }, { passive: true });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && going) requestAnimationFrame(drift); }).observe(rail);
+    function drift() { if (!going || !seen) return; at -= 0.6; rail.scrollLeft = at; requestAnimationFrame(drift); }
+  }
+
   /* ---------- Init ---------- */
 
   function bindNavEscape() {
@@ -636,6 +733,8 @@
     bindCart();
     renderGrid();
     renderCart();
+    if (document.documentElement.dataset.look === "1") bindStage();
+    if (document.documentElement.dataset.look === "2") bindRail();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
