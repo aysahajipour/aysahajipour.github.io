@@ -25,9 +25,21 @@ html[data-theme=light] .rp-window{box-shadow:0 26px 50px -24px #2b1c6b80}
 .rp-window:has(img)::after{content:"";position:absolute;inset:32px 0 0;pointer-events:none;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,#7c4dff 34%,transparent) 55%,color-mix(in srgb,var(--ct-panel) 80%,transparent));mix-blend-mode:multiply}
 html:not([data-theme=light]) .rp-window img{filter:brightness(.72) contrast(1.05)}
 html[data-theme=light] .rp-window:has(img)::after{opacity:.35}
-/* The furniture shop is a photo in warm tones, not a white page: it keeps its own colours. */
-html:not([data-theme=light]) .real-project-card:nth-child(3) .rp-window img{filter:brightness(.88)}
-html .real-project-card:nth-child(3) .rp-window::after{opacity:.18}
+/* The furniture shop is soft rose, sage and walnut, not a white page: it keeps its own colours, and the ground behind it goes from its rose to our violet. */
+.real-project-card:nth-child(3) .rp-pic{background:radial-gradient(70% 80% at 12% 100%,#a9b89a59,transparent 70%),linear-gradient(135deg,#c98f80 -10%,#8a5f9c 48%,#4b35a3)}
+html[data-theme=light] .real-project-card:nth-child(3) .rp-pic{background:radial-gradient(70% 80% at 12% 100%,#cfd6c3,transparent 70%),linear-gradient(135deg,#f0d9cf,#e4d3ee 55%,#cfc4fb)}
+html:not([data-theme=light]) .real-project-card:nth-child(3) .rp-window img{filter:brightness(.92)}
+html .real-project-card:nth-child(3) .rp-window::after{display:none}
+.real-project-card:nth-child(3) .rp-window{left:74px;right:26px}
+.rp-phone{position:absolute;left:24px;top:44px;width:98px;overflow:hidden;border:4px solid #17131f;border-radius:18px;background:#d3d4c4;box-shadow:0 22px 40px -12px #1a0f2ab3}
+.rp-phone .pic{display:block}
+.rp-phone img{display:block;width:100%;height:auto}
+.rp-phone .pic+.pic{position:absolute;inset:8.13% 0 auto;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .rp-phone .pic+.pic{animation:rp-finish 12s linear 2s infinite}
+  .rp-phone .pic+.pic+.pic{animation-delay:6s}
+}
+@keyframes rp-finish{0%,38%,100%{opacity:0}5%,33%{opacity:1}}
 .studio-home[dir=rtl] .real-project-card ul:not([dir]),[dir=rtl] .studio-home .real-project-card ul:not([dir]){justify-content:flex-start}
 html .studio-home .rp-window ol{background:radial-gradient(60% 80% at 50% 45%,color-mix(in srgb,var(--c) 26%,transparent),transparent);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px;min-height:240px;margin:0;padding:20px 26px;list-style:none}
 html .studio-home .rp-window li{position:relative;display:flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--ct-panel));color:var(--ct-text);font:600 14px var(--font-body)}
@@ -43,6 +55,8 @@ html body .studio-home .real-project-card h3{margin:0;font-size:clamp(28px,2.6vw
   html .studio-home .real-project-card>.rp-pic{grid-area:1/1/-1/2;height:auto;margin:0}
   html .studio-home .real-project-card>.real-project-top{grid-row:2}html .studio-home .real-project-card>h3{grid-row:3}html .studio-home .real-project-card>p{grid-row:4}html .studio-home .real-project-card>ul{grid-row:5}html .studio-home .real-project-card>.real-project-more{grid-row:6}
   .rp-window{inset:64px 48px auto}
+  .real-project-card:nth-child(3) .rp-window{left:128px;right:36px}
+  .rp-phone{left:44px;top:auto;bottom:36px;width:clamp(150px,13vw,184px);border-width:6px;border-radius:28px}
   html .studio-home .rp-window ol{min-height:400px;gap:14px}
   .rp-toon{height:80%}
   html body .studio-home .real-project-card h3{font-size:clamp(40px,4vw,60px)!important}
