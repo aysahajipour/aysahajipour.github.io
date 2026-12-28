@@ -73,10 +73,11 @@ export function usePanel() {
   const refresh = useCallback(async () => {
     try { const b = await getBackend(); setApi(b); setProfile(await b.getProfile()); setOffline(false); } catch { setOffline(true); }
     setLoading(false);
-    delete document.documentElement.dataset.member;
   }, []);
 
   useEffect(() => { void refresh(); }, [refresh]);
+  // After the answer is on screen, not before: otherwise a member can see the sign-in form for a moment.
+  useEffect(() => { if (!loading) delete document.documentElement.dataset.member; }, [loading]);
   // Follows `api`, so it also starts when the server was reached only at the second try.
   useEffect(() => api?.onAuthChange(() => void refresh()), [api, refresh]);
 

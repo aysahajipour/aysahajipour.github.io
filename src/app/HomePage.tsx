@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, MessageCircle, Send, UserRound } from "lucide-react";
 import { sameAs, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
-import { HashLanding, LazyStudioEffects } from "./LazyClient";
+import { HashLanding, LazyStudioEffects, RestAway } from "./LazyClient";
 import ProjectBrief from "./ProjectBrief";
 import HeroBuild from "./HeroBuild";
 import RealProjects from "./RealProjects";
@@ -109,6 +109,7 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
     <Suspense><section className="v2-contact v2-contact-slim" id="contact" aria-label={t.nav.contact}><div className="v2-wrap"><div className="v2-contact-info"><a href={`mailto:${site.email}`}>{site.email} <ArrowUpLeft size={17}/></a><a href={`tel:${site.phoneIntl}`} dir="ltr">{lang === "fa" ? site.phone : site.phoneIntl}</a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{fa ? "واتساپ" : "WhatsApp"} <MessageCircle size={16}/></a>{site.telegram && <a href={site.telegram} target="_blank" rel="noopener noreferrer">{fa ? "تلگرام" : "Telegram"} <Send size={16}/></a>}<a href={site.instagram} target="_blank" rel="noopener noreferrer">{fa ? "اینستاگرام" : "Instagram"} <ExternalLink size={16}/></a><a href={site.github} target="_blank" rel="noopener noreferrer">{fa ? "گیت‌هاب" : "GitHub"} <ExternalLink size={16}/></a>{site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer">{fa ? "لینکدین" : "LinkedIn"} <ExternalLink size={16}/></a>}{lang === "fa" && <a href={site.karlancer} target="_blank" rel="noopener noreferrer">کارلنسر <ExternalLink size={16}/></a>}</div></div></section></Suspense>
     <Suspense><footer className="v2-footer"><div className="v2-wrap"><Link prefetch={false} href={localePath(lang, "/")} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span className="v2-logo-text" aria-hidden="true">limestack<b>.dev</b></span><span className="sr-only">{t.common.homeAria}</span></Link><span>© {new Date().getFullYear()} {t.footer.rights}</span><Link prefetch={false} href={legal("/privacy/")}>{t.footer.privacy}</Link><Link prefetch={false} href={legal("/terms/")}>{t.footer.terms}</Link><a href="#top">{t.footer.top}</a></div></footer></Suspense>
     <HashLanding/>
+    <RestAway/>
     <LazyStudioEffects/>
   </main>;
 }

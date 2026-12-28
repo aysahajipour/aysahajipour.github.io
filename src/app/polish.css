@@ -39,3 +39,7 @@ html .studio-home .v2-cur-toggle button{border-radius:10px}
 
 /* A finger leaves :hover behind on the last thing it touched; the button must not stay filled. */
 @media(hover:none){html .studio-home .v2-package:not(.v2-package-featured) .v2-package-cta:hover{background:transparent;color:var(--ct-text)}}
+
+/* Nothing moves where nobody looks: parts far from the screen (RestAway) and the page behind the menu or the sign-up window. */
+.studio-home [data-away],.studio-home [data-away] :is(*,::before,::after),.studio-home[data-away],
+html.mm-locked .studio-home>:not(.sp-backdrop) :is(*,::before,::after){animation-play-state:paused!important}

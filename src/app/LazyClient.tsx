@@ -40,6 +40,23 @@ export function HashLanding() {
   return null;
 }
 
+/**
+ * Marks the parts of the home page that are far from the screen, so their endless movements stop (polish.css).
+ * Browsers skip drawing them there, but still work out every step, which keeps a weak phone busy all the time.
+ */
+export function RestAway() {
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const watch = new IntersectionObserver(entries => { for (const e of entries) e.target.toggleAttribute("data-away", !e.isIntersecting); }, { rootMargin: "300px 0px" });
+    // The page is complete by now, but the parts below the opening can still be swapped in; look once more when it has settled.
+    const look = () => document.querySelectorAll(".studio-home>:is(section,div,footer),.v2-hero,.fx-marquee").forEach(el => watch.observe(el));
+    look();
+    const id = window.setTimeout(look, 2500);
+    return () => { window.clearTimeout(id); watch.disconnect(); };
+  }, []);
+  return null;
+}
+
 /** Turns true once the browser is idle and the media query matches, so decoration never delays the first paint. */
 function useIdleMatch(query: string) {
   const [ok, setOk] = useState(false);
