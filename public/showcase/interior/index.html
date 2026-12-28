@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-looks="اتاق من|جعبه‌ی نمونه|از خط تا خانه" data-look="1">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
@@ -20,12 +20,15 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/markazi-text-arabic-500.woff2" crossorigin>
-  <link rel="preload" as="image" href="../../demos/photo/interior-hero.webp" imagesrcset="../../demos/photo/interior-hero-800.webp 800w, ../../demos/photo/interior-hero-1100.webp 1100w, ../../demos/photo/interior-hero.webp 1600w" imagesizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="../fonts/markazi-text.css">
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="look-1.css" data-look-sheet="1">
+  <link rel="stylesheet" href="look-2.css" data-look-sheet="2" media="not all">
+  <link rel="stylesheet" href="look-3.css" data-look-sheet="3" media="not all">
   <script src="../base.js" defer></script>
+  <script src="../solid.js" defer></script>
   <script src="app.js" defer></script>
   <script src="../motion.js" defer></script>
 </head>
@@ -69,37 +72,29 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-media">
-        <img src="../../demos/photo/interior-hero.webp" srcset="../../demos/photo/interior-hero-800.webp 800w, ../../demos/photo/interior-hero-1100.webp 1100w, ../../demos/photo/interior-hero.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 100vw" width="1600" height="900" fetchpriority="high"
-             alt="عکس نشیمنی مدرن با کاناپهٔ منحنی سفالی، میز گرد تراورتن، درخت زیتون در گلدان و درگاه قوسی در نور آفتاب">
-      </div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span>استودیو معماری و طراحی داخلی · تهران</p>
-          <h1 class="hero-title" id="hero-title">خانه‌ای که شبیه <em>زندگیِ شما</em> باشد</h1>
-          <p class="hero-lead">کاشانه فضاهای مسکونی و تجاری را از نخستین خط نقشه تا آخرین دستگیره طراحی و اجرا می‌کند؛ با نور طبیعی، متریال صادق و جزئیاتی که سال‌ها درست کار می‌کنند.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#consult">رزرو جلسهٔ مشاوره</a>
-            <a class="btn btn-line" href="#style">سبک من چیست؟</a>
-          </div>
+        <div class="room only-1" id="room" aria-hidden="true"></div>
+        <div class="draft only-3" id="draft">
+          <img src="../../demos/photo/interior-hero.webp" srcset="../../demos/photo/interior-hero-800.webp 800w, ../../demos/photo/interior-hero-1100.webp 1100w, ../../demos/photo/interior-hero.webp 1600w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" width="1600" height="900" loading="lazy" fetchpriority="high" alt="نشیمن با کاناپه‌ی سفالی، میز تراورتن و درخت زیتون">
+          <img class="draft-lines" src="../../demos/photo/interior-sketch.webp" srcset="../../demos/photo/interior-sketch-800.webp 800w, ../../demos/photo/interior-sketch.webp 1600w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" width="1600" height="900" loading="lazy" alt="">
         </div>
-      </div>
-      <div class="wrap">
-        <ul class="hero-facts" aria-label="کاشانه در چند عدد">
-          <li><span class="fact-num num">۶۰</span><span class="fact-label">دقیقه جلسهٔ اول، بدون هزینه</span></li>
-          <li><span class="fact-num num">۵</span><span class="fact-label">مرحلهٔ کار، هر کدام با تأیید شما</span></li>
-          <li><span class="fact-num num">۳</span><span class="fact-label">هفته تا تحویل طرح مفهومی</span></li>
-          <li><span class="fact-num num">۱۲</span><span class="fact-label">ماه پشتیبانی پس از تحویل</span></li>
-        </ul>
-      </div>
-    </section>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="hero-title"><span class="only-1">رنگ خانه‌ات را همین‌جا امتحان کن</span><span class="only-2">سه نمونه بردار، خانه‌ات را بساز</span><span class="only-3">از خط تا خانه</span></h1>
+            <p class="hero-lead only-1">دیوار، مبل و نور را عوض کن و اتاق را بچرخان. جلسه‌ی اول را از همین اتاق شروع می‌کنیم.</p>
+            <p class="hero-lead only-3">خط را بکش و ببین یک طرح روی کاغذ چطور خانه می‌شود.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="#consult">رزرو جلسه‌ی مشاوره</a><a class="btn btn-line not-2" href="#projects">پروژه‌ها</a></div>
+          </div>
+          <div class="paint only-1" id="paint"></div>
+          <div class="mix only-2" id="mix"></div>
+        </div>
+      </section>
+      <div class="wrap"><ul class="hero-facts" aria-label="کاشانه در چند عدد"><li><strong>۶۰ دقیقه</strong>جلسه‌ی اول، بدون هزینه</li><li><strong>۵ مرحله</strong>هر کدام با تأیید شما</li><li><strong>۳ هفته</strong>تا تحویل طرح مفهومی</li><li><strong>۱۲ ماه</strong>پشتیبانی پس از تحویل</li></ul></div>
 
     <!-- Projects -->
     <section class="section projects" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow"><span class="eyebrow-num num">۰۱</span>پروژه‌های منتخب</p>
             <h2 class="section-title" id="projects-title">هر فضا از یک پرسش ساده شروع می‌شود: اینجا چطور زندگی می‌کنید؟</h2>
           </div>
           <div class="filter" role="group" aria-label="فیلتر پروژه‌ها">
@@ -254,7 +249,6 @@
     <section class="section quiz-section" id="style" aria-labelledby="style-title">
       <div class="wrap quiz-layout">
         <div class="quiz-intro">
-          <p class="eyebrow"><span class="eyebrow-num num">۰۲</span>سبک‌یاب</p>
           <h2 class="section-title" id="style-title">پنج انتخاب تصویری، یک شناسنامهٔ سبک</h2>
           <p class="section-lead">لازم نیست اسم سبک‌ها را بدانید. فقط چیزی را که به چشمتان خوشایندتر است انتخاب کنید؛ در پایان پالت رنگ و متریال پیشنهادی خانه‌تان را می‌بینید.</p>
           <ol class="quiz-steps" aria-hidden="true" data-quiz-dots></ol>
@@ -302,7 +296,6 @@
     <section class="section estimate" id="estimate" aria-labelledby="estimate-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow-num num">۰۳</span>برآورد هزینه</p>
           <h2 class="section-title" id="estimate-title">پیش از جلسهٔ اول، حدود هزینه و زمان را بدانید</h2>
         </div>
 
@@ -374,7 +367,6 @@
       <div class="wrap">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow"><span class="eyebrow-num num">۰۴</span>خدمات و روند کار</p>
             <h2 class="section-title" id="services-title">سه شکل همکاری، یک روند شفاف</h2>
           </div>
           <p class="section-lead">هر بسته قرارداد مرحله‌ای دارد؛ پرداخت هر مرحله بعد از تأیید همان مرحله است و نقشه‌ها در هر حال مال شماست.</p>
@@ -448,7 +440,6 @@
       <div class="wrap">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow"><span class="eyebrow-num num">۰۵</span>کتابخانهٔ متریال</p>
             <h2 class="section-title" id="materials-title">متریال‌هایی که بیشتر با آن‌ها کار می‌کنیم</h2>
           </div>
           <div class="strip-controls">
@@ -477,7 +468,6 @@
     <section class="section consult" id="consult" aria-labelledby="consult-title">
       <div class="wrap consult-grid">
         <div class="consult-aside">
-          <p class="eyebrow"><span class="eyebrow-num num">۰۶</span>درخواست مشاوره</p>
           <h2 class="section-title" id="consult-title">یک جلسهٔ ۶۰ دقیقه‌ای، در استودیو یا محل پروژه</h2>
           <p class="section-lead">زمان دلخواهتان را انتخاب کنید؛ هماهنگ‌کنندهٔ استودیو برای تأیید وقت تماس می‌گیرد. جلسهٔ اول هزینه‌ای ندارد.</p>
           <figure class="consult-media tint-oak">
@@ -574,7 +564,6 @@
     <section class="section faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div>
-          <p class="eyebrow"><span class="eyebrow-num num">۰۷</span>پرسش‌های پرتکرار</p>
           <h2 class="section-title" id="faq-title">پیش از شروع، این‌ها را معمولاً می‌پرسند</h2>
           <p class="section-lead">جواب سؤالتان اینجا نیست؟ در جلسهٔ مشاوره بپرسید.</p>
         </div>

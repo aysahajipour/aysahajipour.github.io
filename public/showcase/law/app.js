@@ -534,4 +534,126 @@
     const s = SERVICES.find((x) => x.id === sel.value);
     if (s) preselectCase(s.group);
   });
+
+  /* ---------- Three designs, three openings ---------- */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  ({ 1: scale, 2: sentence, 3: clauses })[document.documentElement.dataset.look || 1]();
+
+  /* ترازو: every paper the visitor owns becomes a brass weight on a real 3D balance. */
+  function scale() {
+    const box = $("#scale"), list = $("#proofs"), side = Math.PI / 2;
+    const PROOFS = [
+      { t: "قرارداد کتبی", w: 3, tip: "متن قرارداد، حتی اگر دست‌نویس است" }, { t: "رسید پرداخت", w: 2, tip: "رسید بانکی یا تصویر چک" },
+      { t: "پیامک‌ها", w: 1, tip: "پیامک‌ها، با شماره و تاریخ" }, { t: "شاهد", w: 2, tip: "نام و شماره‌ی کسی که در جریان بوده" }, { t: "ابلاغیه‌ها", w: 1, tip: "هر برگه‌ای که از دادگاه رسیده" },
+    ];
+    const brass = { metal: 0.96, rough: 0.2, color: "#e2b65a" }, dark = { metal: 0.1, rough: 0.28, color: "#0f1f3d" };
+    const beam = { at: [0, 1.62, 0], turn: [0, 0, 0] }, lean = { in: beam, at: [0, 0, 0], turn: [0, 0, 0] }, pans = [{ at: [-2.1, 0, 0], turn: [0, 0, 0] }, { at: [2.1, 0, 0], turn: [0, 0, 0] }];
+    const parts = [
+      { lathe: [[0, -2.2], [1.25, -2.2], [1.3, -2.14], [1.25, -2.06], [0.9, -1.98], [0.5, -1.9], [0.28, -1.76], [0, -1.76]], ...dark },
+      { lathe: [[0.27, -1.78], [0.3, -1.7], [0.16, -1.56], [0.11, -1.3], [0.1, -0.1], [0.16, 0], [0.19, 0.08], [0.16, 0.16], [0.09, 0.28], [0.075, 1.5], [0.14, 1.6], [0.17, 1.7], [0.13, 1.84], [0.05, 1.92], [0.035, 2.02], [0.08, 2.1], [0, 2.18]], ...brass },
+      { in: lean, tube: Array.from({ length: 25 }, (_, i) => { const x = -2.1 + i * 0.175; return [x, 0.15 * Math.cos(x * 1.5), 0]; }), r: 0.055, ...brass },
+      { in: lean, lathe: [[0, -0.12], [0.16, -0.1], [0.2, 0], [0.16, 0.1], [0, 0.12]], turn: [side, 0, 0], ...brass },
+    ];
+    pans.forEach((pan) => {
+      parts.push({ in: pan, lathe: [[0, -0.05], [0.07, -0.02], [0.07, 0.05], [0, 0.09]], ...brass });
+      for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2 + 0.5; parts.push({ in: pan, tube: [[0, 0, 0], [Math.cos(a) * 0.4, -0.8, Math.sin(a) * 0.4], [Math.cos(a) * 0.8, -1.6, Math.sin(a) * 0.8]], r: 0.013, ...brass }); }
+      parts.push({ in: pan, lathe: [[0, -1.82], [0.4, -1.8], [0.7, -1.7], [0.86, -1.58], [0.89, -1.57], [0.86, -1.55], [0.68, -1.66], [0.4, -1.75], [0, -1.77]], ...brass });
+    });
+    const block = { in: pans[1], lathe: [[0, -1.76], [0.44, -1.76], [0.47, -1.72], [0.47, -1.06], [0.42, -1.0], [0.14, -0.97], [0.1, -0.86], [0.16, -0.76], [0, -0.7]], ...dark };
+    parts.push(block);
+    const SPOT = [[-0.02, 0.05, 0.3], [0.4, 0.2, 0.2], [-0.42, 0.22, 0.17], [0.14, -0.42, 0.2], [-0.32, -0.3, 0.17]];
+    PROOFS.forEach((p, i) => {
+      const [x, z, r] = SPOT[i], h = r * 1.7;
+      p.group = { in: pans[0], at: [x, 3, z], turn: [0, 0, 0], size: 0.001 }; p.y = 2.6;
+      parts.push({ in: p.group, lathe: [[0, 0], [r, 0], [r * 1.05, 0.03], [r * 1.05, h * 0.75], [r * 0.9, h * 0.85], [r * 0.25, h * 0.92], [r * 0.2, h * 1.1], [r * 0.36, h * 1.28], [0, h * 1.42]], metal: 0.5, rough: 0.3, color: ["#c8453a", "#f0c667", "#7fa4d8", "#f3ead6", "#2f63b8"][i] });
+    });
+    let tilt = 0, speed = 0;
+    const stage = window.solid(box, {
+      parts, eye: [0, 0.7, 10], look: [0, 0, 0], sky: "#f7faff", floor: "#8fa3bf", key: "#fffaf0", shadows: [[0, -2.2, 0, 2.6, 0.3]],
+      fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.75 : 1.26; s.shift = wide ? [-0.4, 0] : [0, -0.1]; },
+      frame(t, s) {
+        const mine = PROOFS.reduce((n, p) => n + (p.on ? p.w : 0), 0), goal = (mine - 5) * 0.052 * -1;
+        if (s.still) tilt = goal; else { speed = (speed + (goal - tilt) * 0.022) * 0.94; tilt += speed; }
+        const turn = -0.32 + s.x * 0.3 + (s.spin || 0) * 0.5;
+        const c = Math.cos(-tilt), n = Math.sin(-tilt);
+        pans.forEach((p, i) => { const d = i ? 1 : -1, x = 2.1 * d * c; p.at = [x * Math.cos(turn), 1.6 + 2.1 * d * n, -x * Math.sin(turn)]; p.turn = [Math.sin(t * 1.1 + i) * 0.012, turn, speed * 3]; });
+        beam.turn = [0, turn, 0]; lean.turn = [0, 0, -tilt];
+        PROOFS.forEach((p) => { p.y += ((p.on ? 0 : 2.6) - p.y) * (s.still ? 1 : 0.13); p.group.at = [p.group.at[0], -1.75 + p.y, p.group.at[2]]; p.group.size = p.y > 2.3 ? 0.001 : 1; });
+        s.eye = [s.x * 0.7, 0.9 - s.y * 0.7, 10];
+      },
+    });
+    const text = el("p", "proofs-say"); text.setAttribute("aria-live", "polite");
+    const row = el("div", "proofs-row");
+    const say = () => {
+      const have = PROOFS.filter((p) => p.on).length, next = PROOFS.filter((p) => !p.on).sort((a, b) => b.w - a.w)[0];
+      text.innerHTML = `<strong>${n(have)} از ${n(PROOFS.length)}</strong> ${next ? "اگر داری، این را هم بیاور: " + next.tip : "با همین‌ها جلسه‌ی اول کامل جلو می‌رود."}`;
+      if (stage && stage.still) stage.draw();
+    };
+    PROOFS.forEach((p) => {
+      p.b = el("button", null, p.t); p.b.type = "button"; p.b.setAttribute("aria-pressed", "false");
+      p.set = (on) => { p.on = on; p.b.setAttribute("aria-pressed", String(on)); say(); };
+      p.b.addEventListener("click", () => { clearInterval(tour); p.set(!p.on); });
+      row.append(p.b);
+    });
+    list.append(row, text);
+    let i = 0;
+    PROOFS[0].set(true);
+    const tour = calm ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight / 2) return; i = (i + 1) % 10; const p = PROOFS[i % 5]; p.set(i < 5); }, 2000);
+  }
+
+  /* یک جمله: the visitor finishes one sentence and gets the lawyer, the time and the cost. */
+  function sentence() {
+    const box = $("#say"), pick = { s: SERVICES[0].id, c: 0, m: "online" };
+    const TOON = { family: "family", property: "property", commercial: "contract", criminal: "act", company: "company", immigration: "win" };
+    const select = (label, options, now, on) => {
+      const wrap = el("span", "blank"), s = el("select"); s.setAttribute("aria-label", label);
+      options.forEach(([v, t]) => s.add(new Option(t, v, false, String(v) === String(now))));
+      const show = el("b"); const sync = () => { show.textContent = s.selectedOptions[0].text; };
+      s.addEventListener("change", () => { sync(); on(s.value); draw(); }); sync(); wrap.append(show, s); return wrap;
+    };
+    const line = el("p", "say-line");
+    line.append("موضوع من ", select("موضوع", SERVICES.map((s) => [s.id, s.name]), pick.s, (v) => { pick.s = v; }), " است، ", select("مدارک", [[0, "مدارکم کامل است"], [1, "بخشی از مدارک را ندارم"], [2, "پرونده‌ی قبلی هم دارم"]], 0, (v) => { pick.c = +v; }),
+      " و می‌خواهم ", select("شیوه‌ی جلسه", [["online", "آنلاین"], ["inperson", "حضوری"], ["phone", "تلفنی"]], pick.m, (v) => { pick.m = v; }), " حرف بزنم.");
+    const out = el("div", "say-out"); out.setAttribute("aria-live", "polite");
+    box.append(line, out);
+    function draw() {
+      const s = SERVICES.find((x) => x.id === pick.s), c = CASES.find((x) => x.id === s.group), l = LAWYERS[c.lawyer], k = COMPLEX[pick.c];
+      const w = s.steps.reduce((a, x) => [a[0] + x.w[0] * k.time, a[1] + x.w[1] * k.time], [0, 0]);
+      out.innerHTML = `<img src="../../toons/play/law/${TOON[s.group]}.webp" width="400" height="300" alt="">
+        <dl><div><dt>وکیل تو</dt><dd>${l.name}</dd></div><div><dt>زمان معمول</dt><dd>${durText(w)}</dd></div><div><dt>حق‌الوکاله</dt><dd>${n(roundFee(s.fee[0] * k.fee))} تا ${n(roundFee(s.fee[1] * k.fee))} میلیون تومان</dd></div></dl>`;
+      const go = el("a", "btn btn-gold btn-lg", "با همین جمله وقت بگیر"); go.href = "#consult";
+      go.addEventListener("click", () => { preselectCase(s.group); const m = $(`input[name="mode"][value="${pick.m}"]`); if (m) { m.checked = true; m.dispatchEvent(new Event("change", { bubbles: true })); } });
+      out.append(go);
+    }
+    draw();
+  }
+
+  /* بند به بند: a sale contract on the desk; each risky phrase opens the lawyer's note in red. */
+  function clauses() {
+    const sheet = $("#sheet");
+    const LINES = [
+      ["فروشنده متعهد است ملک را ", "در زمان مناسب", " به خریدار تحویل دهد.", "تاریخ ندارد. روز تحویل و جریمه‌ی هر روز تأخیر را بنویسید."],
+      ["خریدار ", "هفتاد درصد مبلغ را هنگام امضا", " پرداخت می‌کند.", "بخش بزرگ پول باید به روز سند گره بخورد، نه به امضا."],
+      ["فروشنده اعلام می‌کند ملک ", "مشکل خاصی ندارد", ".", "بنویسید در رهن و بازداشت نیست، با تاریخ استعلام ثبتی."],
+      ["اختلاف‌ها ", "با توافق دوستانه", " حل می‌شود.", "اگر توافق نشد چه؟ داور یا دادگاه را نام ببرید."],
+    ];
+    const top = el("header", "sheet-top"), count = el("span", "sheet-count"), ol = el("ol", "sheet-list"), seen = new Set();
+    count.setAttribute("aria-live", "polite"); top.append(el("strong", null, "مبایعه‌نامه"), count);
+    const open = LINES.map(([a, risk, b, note], i) => {
+      const li = el("li"), p = el("p"), key = el("button", "risk", risk), memo = el("p", "memo", note);
+      key.type = "button"; key.setAttribute("aria-expanded", "false"); memo.id = "memo-" + i; memo.hidden = true; key.setAttribute("aria-controls", memo.id);
+      p.append(a, key, b); li.append(p, memo); ol.append(li);
+      const show = (on) => {
+        key.setAttribute("aria-expanded", String(on)); memo.hidden = !on; li.classList.toggle("is-open", on);
+        if (on) seen.add(i);
+        count.textContent = seen.size === LINES.length ? "همه‌ی ایرادها پیدا شد" : `${n(seen.size)} از ${n(LINES.length)} ایراد`;
+      };
+      key.addEventListener("click", () => { clearInterval(tour); const on = key.getAttribute("aria-expanded") !== "true"; open.forEach((o) => o(false)); show(on); });
+      return show;
+    });
+    sheet.append(top, ol);
+    let at = 0; open[0](true);
+    const tour = calm ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight / 2 || sheet.contains(document.activeElement)) return; open[at](false); at = (at + 1) % LINES.length; open[at](true); if (at === LINES.length - 1) clearInterval(tour); }, 3200);
+  }
 })();

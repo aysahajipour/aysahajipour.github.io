@@ -1,0 +1,22 @@
+/* Look 1, ترازو: a brass balance in a bright blue-grey studio; the visitor's papers are the weights. */
+:root { --navy: #0f1f3d; --navy-2: #182c52; --navy-3: #3c5583; --walnut: #2456a6; --walnut-2: #2456a6; --gold: #2456a6; --gold-2: #dfb155; --gold-soft: #b9cbe6; --gold-pale: #e3ebf7; --paper: #eef2f7; --paper-2: #dfe7f0; --card: #fff; --ink: #0f1f3d; --ink-soft: #4a5974; --line: #c3cfde; --focus: #2456a6; --font-head: "Vazirmatn", Tahoma, sans-serif; --font-num: "Vazirmatn", Tahoma, sans-serif; --radius: 22px; --radius-sm: 16px; --radius-xs: 12px; }
+.btn { border-radius: 99px; } .btn-gold { background: #dfb155; border-color: #dfb155; color: #0f1f3d; } .btn-gold:hover { background: #edc573; }
+.site-header { background: #cdd9e7; } .nav-cta { border-radius: 99px; } .brand-name { font-weight: 800; }
+.section-title { font-size: clamp(1.9rem, 1.1rem + 2.8vw, 3.7rem); font-weight: 800; line-height: 1.38; letter-spacing: -.015em; }
+.hero { background: radial-gradient(70% 90% at 28% 42%, #f7fafd, #cdd9e7 62%, #b2c3d7); } .scale { position: absolute; inset: 0; cursor: grab; }
+.hero-inner { display: grid; align-content: space-between; gap: 30px; min-height: calc(100svh - 116px); padding-block: clamp(26px, 7vh, 80px) 30px; pointer-events: none; } .hero-inner :is(a, button) { pointer-events: auto; }
+.hero-title { font-size: clamp(2.7rem, min(1rem + 5.4vw, 15svh), 6.8rem); font-weight: 900; line-height: 1.24; letter-spacing: -.025em; } .hero-lead { max-width: 25em; margin-top: 16px; font-size: 1.12rem; line-height: 2; }
+.proofs { display: grid; gap: 14px; max-width: 560px; } .proofs-row { display: flex; flex-wrap: wrap; gap: 8px; } .proofs button { min-height: 48px; padding: 0 20px; border: 2px solid #0f1f3d; border-radius: 99px; background: rgb(255 255 255 / .55); color: #0f1f3d; font: inherit; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, translate .2s; } .proofs button:hover { translate: 0 -2px; } .proofs button[aria-pressed="true"] { background: #0f1f3d; color: #fff; }
+.proofs-say { display: flex; flex-wrap: wrap; gap: 4px 12px; min-height: 3.6em; line-height: 1.8; } .proofs-say strong { color: #1c478d; }
+@media (max-width: 760px) { .hero-inner { min-height: 860px; } .proofs button { min-height: 44px; padding: 0 15px; } }
+.practice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; } .practice-card { padding: 28px; border-radius: 26px; background: #fff; } .practice-card h3 { font-weight: 800; } .p-icon { margin-bottom: 14px; }
+.office { background: #0f1f3d; --navy: #fff; --ink-soft: #b9c7de; color: #fff; } .office-points svg { color: #dfb155; } .office-grid { display: grid; gap: 36px; align-items: center; } .office-figure .img-box { aspect-ratio: auto; height: clamp(320px, 52vw, 640px); border-radius: 28px; }
+@media (min-width: 960px) { .office-grid { grid-template-columns: 1fr 1fr; gap: 80px; } }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; } .lawyer { padding: 26px; border-radius: 26px; background: #fff; } .lawyer .seal { display: none; } .lawyer h3 { font-size: 1.7rem; font-weight: 800; } .lawyer .role { color: #1c478d; }
+.process-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0; } .process-list li { padding: 20px 0 0; border-top: 3px solid var(--navy); padding-inline-end: 26px; } .pr-no { font-size: 2.6rem; font-weight: 800; color: #2456a6; line-height: 1.4; } .process .section-head { text-align: start; }
+.ethics { background: #dfb155; --ink-soft: #46391a; } .ethics-grid { display: grid; gap: 40px; } .ethics-figure { margin-top: 28px; } .ethics-figure .img-box { border-radius: 26px; } .ethics-list li { padding-block: 20px; border-top: 2px solid #0f1f3d; } @media (min-width: 960px) { .ethics-grid { grid-template-columns: 1fr 1fr; gap: 80px; } }
+.article-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 24px; } .article .img-box { border-radius: 24px; } .article h3 { font-weight: 700; }
+.cta-band { background: #2456a6; color: #fff; } .cta-band h2 { font-weight: 900; } .faq-list { border-color: var(--line); }
+.site-footer { background: #0f1f3d; } .mx-story { --mx-ground: #0f1f3d !important; --mx-tone: #dfb155 !important; }
+.seg input:checked + span { color: #fff; } .summary { --gold: #dfb155; }
+@media (max-width: 760px) { .hero-inner { min-height: 940px; } }

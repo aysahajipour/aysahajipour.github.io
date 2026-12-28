@@ -11,7 +11,7 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   /* Shared state the form can attach */
-  const attachments = { style: null, estimate: null };
+  const attachments = { style: null, estimate: null, mix: null };
 
   /* ================= Projects: filter + lightbox ================= */
   const PROJECTS = {
@@ -519,10 +519,135 @@
     form.reset();
     Object.keys(validators).forEach((k) => setError(k, ""));
     dayHint.textContent = "";
-    attachments.style = attachments.estimate = null;
+    attachments.style = attachments.estimate = attachments.mix = null;
     renderAttachments();
     done.hidden = true; form.hidden = false;
     form.elements.name.focus({ preventScroll: true });
     window.reveal(form);
   });
+
+  /* ---------- Three designs, three openings ---------- */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ({ 1: room, 2: samples, 3: draft })[document.documentElement.dataset.look || 1]();
+
+  /* اتاق من: a small room in real 3D; the visitor paints the wall, picks the sofa and turns the light on. */
+  function room() {
+    const box = $("#room"), panel = $("#paint"), side = Math.PI / 2;
+    const WALLS = [["سبز سدری", "#a9c3ae"], ["آجری", "#d98a68"], ["زرد خردلی", "#e6b952"], ["آبی مه", "#a9c0d6"], ["سفید گچی", "#ece8e0"]];
+    const SOFAS = [["نارنجی", "#e2622b"], ["سبز تیره", "#2c5a48"], ["سرمه‌ای", "#2c3f6b"], ["کرم", "#eadfce"], ["ارغوانی", "#7a3350"]];
+    const lin = (hex) => [1, 3, 5].map((i) => Math.pow(parseInt(hex.slice(i, i + 2), 16) / 255, 1.15));
+    const paint = (hex) => ({ now: lin(hex), goal: lin(hex) });
+    const wall = paint(WALLS[0][1]), sofa = paint(SOFAS[0][1]), sun = { now: 1, goal: 1 };
+    const all = { at: [0, 0, 0], turn: [0, 0, 0] }, F = -1.5;
+    const W = { in: all, rough: 0.95 }, S = { in: all, rough: 0.85 }, wood = { in: all, color: "#9a6a42", rough: 0.55 }, brass = { in: all, color: "#dba94f", metal: 0.95, rough: 0.22 };
+    const back = { ...W, box: [6.6, 3.9, 0.14], r: 0.03, at: [0, F + 1.95, -2.2] }, left = { ...W, box: [0.14, 3.9, 4.6], r: 0.03, at: [-3.3, F + 1.95, 0] };
+    const pane = { in: all, box: [1.5, 1.9, 0.06], r: 0.02, at: [-1.55, F + 2.35, -2.1], color: "#fff6dc", glow: 0.75, rough: 1 };
+    const patch = { in: all, box: [1.5, 0.012, 1.9], r: 0.005, at: [-0.7, F + 0.085, 0.1], turn: [0, 0.3, 0], color: "#fff0c4", glow: 0.5, alpha: 0.42, rough: 1 };
+    const seat = [{ ...S, box: [2.7, 0.5, 1.1], r: 0.2, at: [0.75, F + 0.42, -1.15] }, { ...S, box: [2.7, 0.85, 0.42], r: 0.2, at: [0.75, F + 0.85, -1.62] }, { ...S, box: [0.42, 0.72, 1.12], r: 0.2, at: [-0.72, F + 0.52, -1.13] }, { ...S, box: [0.42, 0.72, 1.12], r: 0.2, at: [2.22, F + 0.52, -1.13] }];
+    const ball = (r, k = 1) => Array.from({ length: 15 }, (_, i) => { const a = -side + (i / 14) * Math.PI; return [r * Math.cos(a), r * k * Math.sin(a)]; });
+    const bulb = { in: all, lathe: ball(0.13), at: [0.9, F + 2.42, 0.35], color: "#fff3cf", glow: 0.2, rough: 1 };
+    const parts = [
+      { in: all, box: [6.6, 0.14, 4.6], r: 0.03, at: [0, F, 0], color: "#d9b88e", rough: 0.6 }, back, left, pane, patch, ...seat, bulb,
+      { in: all, box: [1.72, 0.1, 0.12], r: 0.02, at: [-1.55, F + 1.36, -2.08], color: "#fffaf0", rough: 0.7 }, { in: all, box: [1.72, 0.1, 0.12], r: 0.02, at: [-1.55, F + 3.34, -2.08], color: "#fffaf0", rough: 0.7 },
+      ...[-2.36, -1.55, -0.74].map((x) => ({ in: all, box: [0.09, 2, 0.12], r: 0.02, at: [x, F + 2.35, -2.08], color: "#fffaf0", rough: 0.7 })), { in: all, box: [1.6, 0.07, 0.1], r: 0.02, at: [-1.55, F + 2.55, -2.07], color: "#fffaf0", rough: 0.7 },
+      { in: all, lathe: [[0, 0], [1.55, 0], [1.58, 0.015], [1.55, 0.03], [0, 0.03]], at: [0.7, F + 0.08, 0.35], color: "#f6efe2", rough: 1 }, { in: all, lathe: [[1.22, 0], [1.3, 0.004]], at: [0.7, F + 0.112, 0.35], color: "#e2622b", rough: 1 },
+      { ...wood, lathe: [[0, 0.44], [0.68, 0.44], [0.72, 0.48], [0.72, 0.52], [0.68, 0.56], [0, 0.56]], at: [0.75, F + 0.1, 0.3] }, { ...wood, lathe: [[0.34, 0], [0.24, 0.1], [0.2, 0.44]], at: [0.75, F + 0.1, 0.3] },
+      { in: all, lathe: [[0, 0], [0.1, 0], [0.15, 0.1], [0.12, 0.22], [0.07, 0.28], [0.08, 0.32]], at: [0.95, F + 0.66, 0.2], color: "#2c5a48", rough: 0.3 }, { in: all, box: [0.42, 0.06, 0.3], r: 0.02, at: [0.52, F + 0.69, 0.42], turn: [0, 0.4, 0], color: "#fff", rough: 0.8 },
+      { ...brass, tube: [[0.9, F + 3.9, 0.35], [0.9, F + 2.7, 0.35]], r: 0.014 }, { ...brass, lathe: [[0.05, 0.34], [0.12, 0.3], [0.34, 0.14], [0.44, 0], [0.42, 0], [0.32, 0.12], [0.1, 0.27]], at: [0.9, F + 2.4, 0.35] },
+      { in: all, lathe: [[0, 0], [0.24, 0], [0.36, 0.3], [0.34, 0.56], [0.26, 0.66], [0.22, 0.62], [0, 0.6]], at: [-2.35, F + 0.08, -1.3], color: "#fff7ec", rough: 0.5 },
+      { ...wood, box: [1.5, 0.07, 0.3], r: 0.02, at: [1.5, F + 2.55, -1.98] }, { ...wood, box: [1.5, 0.07, 0.3], r: 0.02, at: [1.5, F + 3.1, -1.98] },
+      ...["#e2622b", "#2c5a48", "#f3e6cf", "#2c3f6b", "#e6b952"].map((c, i) => ({ in: all, box: [0.08, 0.3 + (i % 3) * 0.05, 0.2], r: 0.01, at: [0.95 + i * 0.1, F + 2.75 + (i % 3) * 0.025, -1.96], color: c, rough: 0.8 })), { in: all, lathe: [[0, 0], [0.1, 0], [0.16, 0.12], [0.08, 0.24], [0.1, 0.3]], at: [1.95, F + 2.58, -1.96], color: "#e2622b", rough: 0.35 },
+      { in: all, box: [0.52, 0.42, 0.2], r: 0.09, at: [0.05, F + 0.92, -1.28], turn: [-0.3, 0.25, 0.12], color: "#f6e7c8", rough: 1 }, { in: all, box: [0.5, 0.4, 0.2], r: 0.09, at: [1.6, F + 0.9, -1.28], turn: [-0.3, -0.2, -0.1], color: "#2c5a48", rough: 1 },
+    ];
+    // Soft contact shadows, then the plant.
+    [[0.75, -1.1, 1.75, 0.8], [0.75, 0.3, 0.8, 1], [-2.35, -1.3, 0.55, 1]].forEach(([x, z, r, k]) => [1, 0.8, 0.6].forEach((q, i) => parts.push({ in: all, lathe: [[0, 0], [r * q, 0]], size: [1, 1, k], at: [x, F + 0.118 + i * 0.003, z], color: "#20150c", alpha: 0.13, rough: 1 })));
+    const leaves = [];
+    for (let i = 0; i < 16; i++) {
+      const a = i * 2.4, up = 0.55 + (i / 16) * 1.25, out = 0.42 - (i / 16) * 0.12, x = Math.cos(a) * out, z = Math.sin(a) * out;
+      parts.push({ in: all, tube: [[-2.35, F + 0.6, -1.3], [-2.35 + x * 0.35, F + 0.6 + up * 0.7, -1.3 + z * 0.35], [-2.35 + x, F + 0.7 + up, -1.3 + z]], r: 0.014, color: "#57793f", rough: 0.8 });
+      const leaf = { in: all, lathe: ball(0.24), size: [1, 0.12, 0.5], at: [-2.35 + x * 1.2, F + 0.72 + up, -1.3 + z * 1.2], turn: [0, -a, 0.35], color: i % 3 ? "#3d7a4b" : "#5c9a57", rough: 0.55, base: 0.35 };
+      leaves.push(leaf); parts.push(leaf);
+    }
+    let own;
+    const stage = window.solid(box, {
+      parts, eye: [0, 1.5, 11], look: [0, 0.2, 0], sky: "#ffffff", floor: "#c8b8a4", key: "#fff3df", shadows: [[0, F - 0.1, 0, 5, 0.28]],
+      fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.75 : 1.36; s.shift = wide ? [-0.42, 0] : [0, -0.1]; },
+      frame(t, s) {
+        // The scene keeps its own copy of every part: work on those.
+        if (!own) own = Object.fromEntries(Object.entries({ back, left, pane, patch, bulb }).map(([k, p]) => [k, s.parts[parts.indexOf(p)]])), own.seat = seat.map((p) => s.parts[parts.indexOf(p)]), own.leaves = leaves.map((p) => s.parts[parts.indexOf(p)]);
+        const k = s.still ? 1 : 0.09;
+        [wall, sofa].forEach((c) => { c.now = c.now.map((v, i) => v + (c.goal[i] - v) * k); });
+        sun.now += (sun.goal - sun.now) * k;
+        const d = sun.now, mix = (a, b) => a.map((v, i) => b[i] + (v - b[i]) * d);
+        own.back.color = wall.now; own.left.color = wall.now.map((v) => v * 0.93); own.seat.forEach((p) => { p.color = sofa.now; });
+        own.pane.color = mix([1, 0.95, 0.82], [0.1, 0.14, 0.32]); own.pane.glow = 0.25 + d * 0.5; own.patch.alpha = 0.02 + d * 0.4; own.bulb.glow = 0.15 + (1 - d) * 1.6;
+        s.sky = mix([1, 1, 1], [0.42, 0.36, 0.42]); s.floor = mix([0.76, 0.68, 0.58], [0.2, 0.14, 0.13]); s.key = mix([1, 0.93, 0.83], [0.62, 0.4, 0.2]);
+        all.turn = [0, -0.5 + Math.sin(t * 0.3) * 0.12 + s.x * 0.28 + (s.spin || 0) * 0.45, 0];
+        own.leaves.forEach((l, i) => { l.turn = [0, l.turn[1], l.base + Math.sin(t * 1.3 + i) * 0.05]; });
+        s.eye = [s.x * 0.5, 2.6 - s.y * 0.6, 11];
+      },
+    });
+    const draw = () => { if (stage && stage.still) stage.draw(); };
+    const hero = $(".hero"), note = el("p", "paint-note"); note.setAttribute("aria-live", "polite");
+    let w = 0, c = 0, day = true;
+    const say = () => { note.textContent = `دیوار ${WALLS[w][0]}، مبل ${SOFAS[c][0]}، ${day ? "نور روز" : "نور شب"}`; attachments.mix = "اتاق من: " + note.textContent; renderAttachments(); };
+    const row = (label, list, pick) => {
+      const g = el("div", "paint-row"), keys = list.map(([name, hex], i) => { const b = el("button"); b.type = "button"; b.style.setProperty("--c", hex); b.setAttribute("aria-label", label + " " + name); b.addEventListener("click", () => { clearInterval(tour); set(i); }); return b; });
+      const set = (i) => { keys.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); pick(i); say(); draw(); };
+      g.append(el("span", null, label), ...keys); panel.append(g); return set;
+    };
+    const setWall = row("دیوار", WALLS, (i) => { w = i; wall.goal = lin(WALLS[i][1]); hero.style.setProperty("--wall", WALLS[i][1]); });
+    const setSofa = row("مبل", SOFAS, (i) => { c = i; sofa.goal = lin(SOFAS[i][1]); });
+    const lamp = el("button", "paint-lamp", "چراغ را روشن کن"); lamp.type = "button"; lamp.setAttribute("aria-pressed", "false");
+    lamp.addEventListener("click", () => { clearInterval(tour); day = !day; sun.goal = day ? 1 : 0; hero.classList.toggle("is-night", !day); lamp.textContent = day ? "چراغ را روشن کن" : "پرده را کنار بزن"; lamp.setAttribute("aria-pressed", String(!day)); say(); draw(); });
+    const foot = el("div", "paint-foot"); foot.append(lamp, note); panel.append(foot);
+    let step = 0;
+    const tour = calm ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight / 2) return; step++; if (step % 2) setWall(((step + 1) / 2) % 5); else setSofa((step / 2) % 5); }, 3000);
+    setWall(0); setSofa(0);
+  }
+
+  /* جعبه‌ی نمونه: three tall samples side by side; every tap changes one, and the box says what the room becomes. */
+  function samples() {
+    const box = $("#mix");
+    const SET = [
+      { t: "کف", list: [["oak", "بلوط روشن", 2], ["travertine", "سنگ تراورتن", 1], ["terrazzo", "ترازو", 0], ["walnut", "گردو", 3], ["micro", "میکروسمنت", 0]] },
+      { t: "دیوار", list: [["plaster", "گچ زیتونی", 2], ["tile", "کاشی سفالی", 3], ["linen", "پارچه‌ی کتان", 1], ["micro", "میکروسمنت", 0]] },
+      { t: "جزئیات", list: [["brass", "برنج مات", 3], ["rattan", "حصیر", 2], ["linen", "کتان طبیعی", 1], ["walnut", "گردو", 3]] },
+    ];
+    const MOOD = [["ساده و خنک", "برای خانه‌ای کم‌وسیله و پر از نور", "minimal"], ["روشن و آرام", "برای خانه‌ی کوچک یا کم‌نور", "earth"], ["گرم و خانگی", "برای نشیمنی که همه در آن جمع می‌شوند", "classic"], ["پررنگ و اصیل", "برای کسی که خانه‌ی ایرانی را دوست دارد", "persian"]];
+    const wrap = el("div", "mix-tiles"), out = el("div", "mix-out"), at = [0, 0, 0]; out.setAttribute("aria-live", "polite");
+    const tiles = SET.map((s, i) => {
+      const b = el("button", "mix-tile"); b.type = "button"; b.addEventListener("click", () => { clearInterval(tour); turn(i, at[i] + 1); });
+      const name = el("span", "mix-name"); b.append(name); wrap.append(b); return { b, name };
+    });
+    function turn(i, to) {
+      const s = SET[i], n = (to + s.list.length) % s.list.length, [id, title] = s.list[n], face = el("span", "mix-face sw-" + id), old = $$(".mix-face", tiles[i].b); at[i] = n;
+      face.setAttribute("aria-hidden", "true"); tiles[i].b.prepend(face); if (old.length > 1) old.slice(1).forEach((o) => o.remove());
+      if (old[0]) { if (calm) old[0].remove(); else { old[0].classList.add("is-off"); setTimeout(() => old[0].remove(), 620); } }
+      tiles[i].name.innerHTML = `<small>${s.t}</small>${title}`;
+      say();
+    }
+    function say() {
+      const mean = Math.round(SET.reduce((a, s, i) => a + s.list[at[i]][2], 0) / 3), [name, why, toon] = MOOD[mean], list = SET.map((s, i) => s.list[at[i]][1]).join("، ");
+      out.innerHTML = `<img src="../../toons/play/interior/${toon}.webp" width="400" height="300" alt=""><p><strong>${name}</strong>${why}</p>`;
+      const go = el("a", "btn btn-primary", "با همین سه نمونه وقت بگیر"), mix = el("button", "btn btn-line", "قاطی کن"); go.href = "#consult"; mix.type = "button";
+      mix.addEventListener("click", () => { clearInterval(tour); SET.forEach((s, i) => setTimeout(() => turn(i, at[i] + 1 + Math.floor(Math.random() * (s.list.length - 1))), calm ? 0 : i * 130)); });
+      out.append(go, mix); attachments.mix = "نمونه‌ها: " + list; renderAttachments();
+    }
+    box.append(wrap, out); SET.forEach((s, i) => turn(i, 0));
+    let k = 0; const tour = calm ? 0 : setInterval(() => { if (document.hidden || scrollY > innerHeight / 2 || box.contains(document.activeElement)) return; turn(k % 3, at[k % 3] + 1); k++; }, 2300);
+  }
+
+  /* از خط تا خانه: the finished room under its own pencil drawing; the visitor pulls the line. */
+  function draft() {
+    const box = $("#draft"), range = el("input", "draft-range"), knob = el("span", "draft-knob");
+    range.type = "range"; range.min = 0; range.max = 100; range.setAttribute("aria-label", "از طرح تا خانه‌ی ساخته‌شده"); range.dir = "ltr"; knob.setAttribute("aria-hidden", "true");
+    let touched = false;
+    const set = (v) => { range.value = v; box.style.setProperty("--cut", v + "%"); };
+    range.addEventListener("input", () => { touched = true; set(range.value); });
+    box.append(knob, range); set(calm ? 42 : 4);
+    if (calm) return;
+    const from = performance.now();
+    (function run(now) { if (touched) return; const t = Math.min(1, Math.max(0, now - from - 700) / 2600), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; set(4 + e * 38); if (t < 1) requestAnimationFrame(run); })(from);
+  }
 })();
