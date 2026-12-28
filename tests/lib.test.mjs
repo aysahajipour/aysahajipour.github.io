@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import test from "node:test";
+import vm from "node:vm";
 
 // The site's own short addresses ("@/lib/site") and imports without an ending, as the bundler reads them.
 registerHooks({
@@ -21,6 +22,7 @@ const { playDemos } = await import("../src/lib/playDemos.ts");
 const { safeDemoPath } = await import("../src/lib/safePath.ts");
 const { orderBudgets } = await import("../src/lib/panel/orderOptions.ts");
 const { usdOf } = await import("../src/lib/packages.ts");
+const { themeScript } = await import("../src/app/theme.ts");
 
 test("after sign-in only the site's own sample pages can open", () => {
   for (const good of ["/demo/", "/demo/?business=clinic&look=2", "/showcase/law/index.html", "/showcase/clinic/?look=3", "/en/demo/?business=law", "/showcase/clinic-ar/index.html"]) assert.equal(safeDemoPath(good), good);
@@ -68,4 +70,15 @@ test("translations keep the values of the sentence and no Persian letters", () =
 test("budgets in dollars follow the prices of the packages", () => {
   const [low, middle, high] = ["landing", "business", "platform"].map(usdOf);
   assert.deepEqual(orderBudgets.slice(1).map(b => book[b][0]), [`Under $${low}`, `$${low} to $${middle}`, `$${middle} to $${high}`, `Over $${high}`]);
+});
+
+test("coming back from Google goes on to the panel in the visitor's language", () => {
+  for (const [lang, expected] of [["en", ["stop", "/en/account/?code=1"]], ["fa", []], ["//evil", []]]) {
+    const steps = [];
+    const location = { pathname: "/account/", href: "https://site/account/?code=1", search: "?code=1", hash: "", replace: to => steps.push(to) };
+    const page = { location, localStorage: { getItem: key => (key === "aysa-auth-lang" ? lang : null) }, stop: () => steps.push("stop") };
+    // Without a page around it the rest of the script (day and night) ends in an error, which is not what is tested here.
+    try { vm.runInNewContext(themeScript, page); } catch { /* see above */ }
+    assert.deepEqual(steps, expected, lang);
+  }
 });
