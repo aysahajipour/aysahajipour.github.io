@@ -61,9 +61,9 @@ export const rootViewport: Viewport = { width: "device-width", initialScale: 1, 
 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   // Persian and Arabic pages need the Estedad Arabic-script file for their first paint; React emits one <link rel=preload>.
-  if (localeMeta[lang].dir === "rtl") preload("/fonts/estedad-arabic.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  if (localeMeta[lang].dir === "rtl") preload("/fonts/estedad-arabic-2.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   // English and French text is set in Manrope; preloading its Latin file avoids a late swap that reflows the text.
-  else preload("/fonts/manrope-latin-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  else preload("/fonts/manrope-latin-2.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang={lang} dir={localeMeta[lang].dir} suppressHydrationWarning>
       <head>

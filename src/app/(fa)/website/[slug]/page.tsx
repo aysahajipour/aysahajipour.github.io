@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = businessPage((await params).slug);
   if (!b) return {};
   const { title } = b;
-  const description = withDesigns(b);
+  // Search results cut a description at about 160 characters: the designs are named only where they fit.
+  const long = withDesigns(b), description = long.length <= 160 ? long : b.description;
   const url = `/website/${b.slug}/`;
   return {
     title,

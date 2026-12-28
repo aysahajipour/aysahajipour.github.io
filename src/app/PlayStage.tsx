@@ -45,7 +45,6 @@ function LookPic({ slug, look }: { slug: string; look: number }) {
   return <picture className="pic">
     <source media={narrow} srcSet={light(phone)} type="image/avif" width={390} height={700}/><source media={narrow} srcSet={phone} width={390} height={700}/>
     <source srcSet={light(wide)} type="image/avif"/>
-    {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={wide} alt="" width={800} height={480} loading="lazy" decoding="async"/>
   </picture>;
 }

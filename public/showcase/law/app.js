@@ -426,7 +426,7 @@
     s.hidden = false;
     s.focus({ preventScroll: true });
     window.reveal(s);
-    window.toast && window.toast("درخواست مشاوره ثبت شد (نمایشی)");
+    if (window.toast) window.toast("درخواست مشاوره ثبت شد (نمایشی)");
   });
 
   $("#btn-restart").addEventListener("click", () => {

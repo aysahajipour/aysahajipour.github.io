@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowDownLeft, ArrowUpLeft, Check, ExternalLink, Github, MessageCircle, Send, UserRound } from "lucide-react";
+import { ArrowDownLeft, ArrowUpLeft, ExternalLink, MessageCircle, Send, UserRound } from "lucide-react";
 import { sameAs, site } from "@/lib/site";
 import { getDictionary, localeMeta, localePath, type Locale } from "@/i18n";
 import { HashLanding, LazyStudioEffects, RestAway } from "./LazyClient";
@@ -13,10 +13,9 @@ import Capabilities from "./Capabilities";
 import Testimonials from "./Testimonials";
 import { businessPages } from "@/lib/businessPages";
 import { packagesFor, tierPrices, usdOf } from "@/lib/packages";
-import { allSkills, num, pick } from "@/lib/skills";
+import { allSkills, num } from "@/lib/skills";
 import { homeUi, sectionKickers, type SectionKey } from "@/lib/sections";
 import { testimonials } from "@/lib/testimonials";
-import { resumeUi } from "@/lib/resume";
 import { panelEnabled } from "@/lib/panel/backend";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
@@ -72,7 +71,6 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
   // Every "order a project" button leads to the brief form on this page; the Persian panel stays one tap away.
   const orderHref = "#project-brief";
   const accountHref = panelEnabled && lang === "fa" ? "/account/" : undefined;
-  const demoNote = t.common.persianOnly ? <span className="fa-badge" title={t.common.persianOnly} aria-label={`(${t.common.persianOnly})`}>FA</span> : null;
   // Everything below the hero sits in its own <Suspense> boundary: the HTML is complete, but React hydrates
   // those boundaries after the header and hero, in short low-priority slices instead of one long task.
   return <main className="studio-home" id="top">

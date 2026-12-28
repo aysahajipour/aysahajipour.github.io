@@ -19,9 +19,8 @@ export default function LivePreview({ slug, look, brand, title, phone, full, onE
   const [trouble, setTrouble] = useState<{ src: string; kind: "failed" | "locked" } | null>(null);
   const [tries, setTries] = useState(0);
   const escape = useRef(onEscape);
-  escape.current = onEscape;
   const name = useRef(brand);
-  name.current = brand;
+  useEffect(() => { escape.current = onEscape; name.current = brand; });
 
   useEffect(() => {
     const el = stage.current;

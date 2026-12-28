@@ -574,7 +574,8 @@
       fit(s, w, h) { const wide = w / h > 1.1; s.zoom = wide ? 2.75 : 1.36; s.shift = wide ? [-0.47, 0] : [0, -0.1]; },
       frame(t, s) {
         // The scene keeps its own copy of every part: work on those.
-        if (!own) own = Object.fromEntries(Object.entries({ back, left, pane, patch, bulb }).map(([k, p]) => [k, s.parts[parts.indexOf(p)]])), own.seat = seat.map((p) => s.parts[parts.indexOf(p)]), own.leaves = leaves.map((p) => s.parts[parts.indexOf(p)]);
+        const ours = (p) => s.parts[parts.indexOf(p)];
+        if (!own) own = { back: ours(back), left: ours(left), pane: ours(pane), patch: ours(patch), bulb: ours(bulb), seat: seat.map(ours), leaves: leaves.map(ours) };
         const k = s.still ? 1 : 0.09;
         [wall, sofa].forEach((c) => { c.now = c.now.map((v, i) => v + (c.goal[i] - v) * k); });
         sun.now += (sun.goal - sun.now) * k;

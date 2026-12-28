@@ -23,7 +23,7 @@ const columns = [0, 3, 6].map(from => Array.from({ length: 6 }, (_, i) => demos[
 /** What the account opens: the sample sites themselves, drifting slowly behind the form. */
 function SiteWall({ admin }: { admin: boolean }) {
   return <div className="au-wall">
-    <div className="au-sites" aria-hidden="true">{columns.map((slugs, k) => <div key={k}>{slugs.map(slug => <Pic key={slug} src={`/demos/wall/${slug}-site.webp`} alt="" width={640} height={400} decoding="async" />)}</div>)}</div>
+    <div className="au-sites" aria-hidden="true">{columns.map((slugs, k) => <div key={k}>{slugs.map(slug => <Pic key={slug} src={`/demos/wall/${slug}-site.webp`} srcSet={`/demos/wall/${slug}-site-s.webp 360w, /demos/wall/${slug}-site.webp 640w`} sizes="(max-width:820px) 120px, 330px" alt="" width={640} height={400} decoding="async" />)}</div>)}</div>
     <p>{admin ? "سفارش‌ها، پیام‌ها و آمار سایت" : "۱۰ سایت نمونه، آماده‌ی گشتن"}</p>
   </div>;
 }
