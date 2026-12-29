@@ -5,7 +5,6 @@ import { businessPages } from "@/lib/businessPages";
 import { guides } from "@/lib/guides";
 import { address, breadcrumb, faqSchema, graph, bylineOf, guidePage, guidesRead, pageMetadata, personRef } from "@/lib/seo";
 import { site } from "@/lib/site";
-import FreeNav from "../../free/FreeNav";
 import GuideLinks from "../GuideLinks";
 import "../../free/free.css";
 import "../../website/website.css";
@@ -36,9 +35,6 @@ export default async function GuidePage({ params }: Props) {
   return (
     <main className="free" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <FreeNav>
-        <Link prefetch={false} href={to("/guide/")}>همه‌ی راهنماها</Link>
-      </FreeNav>
       <header className="free-head"><h1 className="site-title">{g.h1[0]} <em>{g.h1[1]}</em></h1></header>
       <article className="site-body">
         <section>

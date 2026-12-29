@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { graph } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { getDictionary, languageAlternates, localeMeta, localePath, type Locale } from "@/i18n";
+import { languageAlternates, localeMeta, localePath, type Locale } from "@/i18n";
 import { legal, legalUi, type LegalKind } from "./content";
-import LanguageSwitcher from "../LanguageSwitcher";
-import ThemeToggle from "../ThemeToggle";
 import "./legal.css";
 
 export function legalMetadata(kind: LegalKind, lang: Locale): Metadata {
@@ -30,7 +28,6 @@ export default function LegalPage({ kind, lang = "fa" }: { kind: LegalKind; lang
   return (
     <main className="legal" dir={localeMeta[lang].dir} lang={localeMeta[lang].bcp47}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }}/>
-      <div className="legal-top"><Link prefetch={false} href={localePath(lang, "/")} className="legal-brand" aria-label="limestack.dev"><i aria-hidden="true">&lt;/&gt;</i><span>limestack<b>.dev</b></span></Link><span className="legal-tools"><LanguageSwitcher lang={lang} path={`/${kind}/`} label={getDictionary(lang).common.chooseLanguage}/><ThemeToggle lang={lang}/></span></div>
       <nav aria-label={ui.home}>
         <Link prefetch={false} href={localePath(lang, "/")}>{ui.home}</Link>
         <Link prefetch={false} href={localePath(lang, "/privacy/")} aria-current={kind === "privacy" ? "page" : undefined}>{ui.privacy}</Link>

@@ -17,6 +17,9 @@ import LocalePreference from "./LocalePreference";
 import VisitTracker from "./VisitTracker";
 import { LazyDeskMotion, LazyPixelCursor } from "./LazyClient";
 import PhoneNav from "./PhoneNav";
+import ShowOn from "./ShowOn";
+import SiteFooter from "./SiteFooter";
+import SiteHeader from "./SiteHeader";
 import HistoryFix from "./HistoryFix";
 import KeepFiles from "./KeepFiles";
 import { THEME_BAR, themeScript } from "./theme";
@@ -73,7 +76,7 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy(process.env.NODE_ENV === "development")} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
       </head>
-      <body>{lang === "fa" && <LocalePreference/>}{children}<PhoneNav lang={lang}/><HistoryFix/><KeepFiles/><LazyPixelCursor/><LazyDeskMotion/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
+      <body>{lang === "fa" && <LocalePreference/>}<ShowOn part="header"><SiteHeader lang={lang}/></ShowOn>{children}<ShowOn part="footer"><SiteFooter lang={lang}/></ShowOn><PhoneNav lang={lang}/><HistoryFix/><KeepFiles/><LazyPixelCursor/><LazyDeskMotion/><DetailsAutoClose/><VisitTracker lang={lang}/></body>
     </html>
   );
 }

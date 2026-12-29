@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { address, breadcrumb, graph, pageMetadata, personRef } from "@/lib/seo";
-import { site } from "@/lib/site";
 import { reelCodes, type ReelCode } from "@/lib/reelCodes";
 import CopyButton from "./CopyButton";
-import FreeNav from "../free/FreeNav";
 import "../free/free.css";
 import "./code.css";
 import { BCP47, DIR, LANG, to } from "@/i18n/edition";
@@ -38,10 +36,6 @@ export default function CodePage() {
   return (
     <main className="free code" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <FreeNav>
-        <Link prefetch={false} href={to("/free/")}>چیت‌شیت‌ها</Link>
-        {site.instagram && <a className="free-nav-extra" href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
-      </FreeNav>
       <header className="free-head">
         <span className="free-kicker">رایگان · آماده‌ی کپی</span>
         <h1>کد کامل <em>ریل‌ها</em></h1>

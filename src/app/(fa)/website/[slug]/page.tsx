@@ -8,7 +8,6 @@ import { site } from "@/lib/site";
 import Pic from "../../../Pic";
 import OrderLink from "../OrderLink";
 import PackageTable from "../PackageTable";
-import FreeNav from "../../free/FreeNav";
 import GuideLinks from "../../guide/GuideLinks";
 import "../../free/free.css";
 import "../website.css";
@@ -54,9 +53,6 @@ export default async function BusinessWebsitePage({ params }: Props) {
   return (
     <main className="free" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <FreeNav>
-        <Link prefetch={false} href={to("/website/")}>همه‌ی کسب‌وکارها</Link>
-      </FreeNav>
       <header className="free-head"><h1 className="site-title">{b.h1[0]}{BETWEEN}<em>{b.h1[1]}</em></h1></header>
       <div className="site-body">
         <section>

@@ -1,3 +1,4 @@
+import { brandName } from "@/lib/brand";
 /**
  * Persian (default) dictionary. Every other locale must match this shape:
  * the `Dictionary` type below is derived from it.
@@ -5,7 +6,7 @@
  */
 const fa = {
   meta: {
-    name: "limestack.dev",
+    name: brandName,
     titleSuffix: "طراحی سایت اختصاصی و فروشگاهی",
     description: "طراحی سایت اختصاصی و وب‌اپلیکیشن با React و Next.js؛ ۳۰ طرح آماده برای ۱۰ کسب‌وکار، اتصال هوش مصنوعی، سرعت بالا و سئوی فنی.",
     jobTitle: "توسعه‌دهندهٔ فول‌استک وب و هوش مصنوعی",
@@ -15,7 +16,7 @@ const fa = {
   },
   common: {
     skip: "رفتن به محتوا",
-    homeAria: "limestack.dev – صفحه‌ی اصلی",
+    homeAria: "limestack – صفحه‌ی اصلی",
     mainNav: "ناوبری اصلی",
     mobileNav: "ناوبری موبایل",
     openMenu: "بازکردن فهرست",

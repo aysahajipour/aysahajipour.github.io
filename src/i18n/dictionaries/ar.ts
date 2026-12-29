@@ -1,8 +1,9 @@
+import { brandName } from "@/lib/brand";
 import type { Dictionary } from "./fa";
 
 const ar: Dictionary = {
   meta: {
-    name: "limestack.dev",
+    name: brandName,
     titleSuffix: "تصميم وتطوير المواقع",
     description: "مواقع وتطبيقات ويب مخصصة بـ React وNext.js: تطوير واجهات API ودمج الذكاء الاصطناعي وتحسين الأداء وتحسين محركات البحث التقني للشركات.",
     jobTitle: "مطورة ويب متكاملة (Full-stack) ومطورة ذكاء اصطناعي",
@@ -12,7 +13,7 @@ const ar: Dictionary = {
   },
   common: {
     skip: "تخطَّ إلى المحتوى",
-    homeAria: "limestack.dev – الصفحة الرئيسية",
+    homeAria: "limestack – الصفحة الرئيسية",
     mainNav: "التنقل الرئيسي",
     mobileNav: "التنقل في الجوال",
     openMenu: "فتح القائمة",
