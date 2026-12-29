@@ -12,7 +12,7 @@ import { usePathname } from "next/navigation";
  * names: the referrer is reduced to its host name. Calls go straight to two database functions with
  * fetch, so the Supabase SDK is not loaded on public pages.
  *
- * Not counted: the panels (/admin, /account), browsers driven by automation, and the site owner's own
+ * Not counted: the panels (/admin, /account), search engines and other robots, browsers driven by automation, and the site owner's own
  * browser once it has opened the admin panel (NO_TRACK_KEY, set by AdminApp, which also has its earlier visits left out).
  */
 export const NO_TRACK_KEY = "aysa-no-track";
@@ -81,11 +81,14 @@ function rpc(fn: string, body: Record<string, unknown>) {
   }).catch(() => { /* statistics are best-effort */ });
 }
 
+/** Google and others open the pages like a visitor when they index them. (Cubot is a phone brand.) */
+const isRobot = (agent: string) => /bot\b|crawl|spider|slurp|google-inspectiontool|googleother|lighthouse|headless/i.test(agent.replace(/cubot/gi, ""));
+
 function shouldSkip(path: string): boolean {
   // Not in development either: React runs effects twice there, and local testing is not a visit.
   if (!supabaseUrl || !anonKey || process.env.NODE_ENV !== "production") return true;
   if (/^(\/\w\w)?\/(admin|account)(\/|$)/.test(path)) return true;
-  if ((navigator as Navigator & { webdriver?: boolean }).webdriver) return true;
+  if ((navigator as Navigator & { webdriver?: boolean }).webdriver || isRobot(navigator.userAgent)) return true;
   try { if (window.localStorage.getItem(NO_TRACK_KEY) === "1") return true; } catch { /* ignore */ }
   return false;
 }
