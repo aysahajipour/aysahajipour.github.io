@@ -30,9 +30,9 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
-          # After connecting a custom domain, set the repository variable SITE_URL
-          # (Settings → Secrets and variables → Actions → Variables), e.g. https://example.ir
-          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://aysahajipour.github.io' }}
+          # The site lives on limestack.ir. To move it, set the repository variable SITE_URL
+          # (Settings → Secrets and variables → Actions → Variables)
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://limestack.ir' }}
           NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
           # Customer/admin panels backend (Supabase project "aisa-site"). Both values are public by design;
@@ -105,7 +105,7 @@ jobs:
       - name: IndexNow
         continue-on-error: true
         env:
-          SITE: ${{ vars.SITE_URL || 'https://aysahajipour.github.io' }}
+          SITE: ${{ vars.SITE_URL || 'https://limestack.ir' }}
           KEY: 5bb58bcf3e16e9b5e96b402eac982ba2
         run: |
           curl -sf "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' |

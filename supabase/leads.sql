@@ -92,7 +92,7 @@ begin
     body := jsonb_build_object('chat_id', chat, 'disable_web_page_preview', true,
       'text', '📩 درخواست تازه از سایت: ' || new.name || E'\n' || new.contact || E'\n'
         || new.project_type || case when new.package <> '' then ' · ' || new.package else '' end
-        || E'\n' || new.goal || E'\nhttps://aysahajipour.github.io/admin/#leads'),
+        || E'\n' || new.goal || E'\nhttps://limestack.ir/admin/#leads'),
     headers := '{"Content-Type": "application/json"}'::jsonb
   );
   return new;

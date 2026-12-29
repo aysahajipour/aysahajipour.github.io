@@ -38,18 +38,18 @@ begin
     else
       return new;
     end if;
-    msg := msg || E'\nhttps://aysahajipour.github.io/admin/#order/' || new.id;
+    msg := msg || E'\nhttps://limestack.ir/admin/#order/' || new.id;
   elsif tg_table_name = 'orders' then
     select coalesce(nullif(full_name, ''), email) || coalesce(' · ' || nullif(phone, ''), '') into who
       from public.profiles where id = new.user_id;
     msg := '🆕 سفارش تازه: ' || new.title || E'\n' || coalesce(who, '') || E'\n'
         || coalesce(nullif(new.project_type, ''), '') || ' · ' || coalesce(nullif(new.budget, ''), '—')
-        || E'\nhttps://aysahajipour.github.io/admin/#order/' || new.id;
+        || E'\nhttps://limestack.ir/admin/#order/' || new.id;
   else
     if new.from_admin then return new; end if; -- only customer messages
     select coalesce(nullif(p.full_name, ''), p.email) into who from public.profiles p where p.id = new.sender_id;
     msg := '💬 پیام از ' || coalesce(who, 'مشتری') || ':' || E'\n' || left(new.body, 500)
-        || E'\nhttps://aysahajipour.github.io/admin/#order/' || new.order_id;
+        || E'\nhttps://limestack.ir/admin/#order/' || new.order_id;
   end if;
 
   perform net.http_post(
