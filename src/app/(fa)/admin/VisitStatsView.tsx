@@ -124,7 +124,10 @@ export default function VisitStatsView({ api }: { api: Backend }) {
           <Shares rows={stats.languages.map(l => ({ key: l.lang, label: langNames[l.lang] ?? l.lang, value: l.visitors }))} total={sumBy(stats.languages, l => l.visitors)} />
         </section>
       </div>
-      <p className="p-muted p-visit-note">بازدیدهای خودت از همین مرورگر شمرده نمی‌شوند. زمان ماندن فقط وقتی حساب می‌شود که صفحه واقعاً روی صفحه‌نمایش باز باشد. نام، IP و کوکی ذخیره نمی‌شود.</p>
+      <p className="p-muted p-visit-note">{stats.own_browsers !== undefined
+        ? <>بازدیدهای خودت در این آمار نیست ({count(stats.own_browsers)} مرورگر کنار گذاشته شده). مرورگر یا گوشی دیگری هم داری؟ یک بار در آن وارد همین پنل شو تا بازدیدهای قبلی‌اش هم حذف شود.</>
+        : <>بازدیدهای تازه‌ی خودت از همین مرورگر شمرده نمی‌شوند.</>}</p>
+      <p className="p-muted p-visit-note">زمان ماندن فقط وقتی حساب می‌شود که صفحه واقعاً روی صفحه‌نمایش باز باشد. نام، IP و کوکی ذخیره نمی‌شود.</p>
     </>}
   </>;
 }

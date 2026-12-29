@@ -65,6 +65,26 @@ revoke all on function public.track_time(uuid, uuid, integer) from public;
 grant execute on function public.track_view(uuid, uuid, uuid, text, text, text, text) to anon, authenticated;
 grant execute on function public.track_time(uuid, uuid, integer) to anon, authenticated;
 
+-- The owner's own browsers. The admin panel adds the browser it is opened in; their visits, earlier ones too, are left out of
+-- the totals. The visits themselves are kept, so removing a row from this table counts them again.
+create table if not exists public.own_visitors (
+  visitor_id uuid primary key,
+  added_at timestamptz not null default now()
+);
+alter table public.own_visitors enable row level security;
+revoke all on public.own_visitors from anon, authenticated;
+
+create or replace function public.admin_own_visitor(p_visitor uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.is_admin() then raise exception 'Not allowed'; end if;
+  if p_visitor is null then return; end if;
+  insert into public.own_visitors (visitor_id) values (p_visitor) on conflict (visitor_id) do nothing;
+end $$;
+revoke all on function public.admin_own_visitor(uuid) from public;
+revoke all on function public.admin_own_visitor(uuid) from anon;
+grant execute on function public.admin_own_visitor(uuid) to authenticated;
+
 -- Totals for the admin panel over the last p_days days (Tehran calendar days, today included).
 create or replace function public.admin_visit_stats(p_days integer default 30) returns jsonb
 language plpgsql security definer set search_path = '' as $$
@@ -78,7 +98,10 @@ begin
   if not public.is_admin() then raise exception 'Not allowed'; end if;
   delete from public.page_views where created_at < now() - interval '13 months';
 
-  with v as (select * from public.page_views where created_at >= v_since),
+  with v as (
+    select * from public.page_views pv where created_at >= v_since
+       and not exists (select 1 from public.own_visitors o where o.visitor_id = pv.visitor_id)
+  ),
   s as (
     select session_id, count(*) as pages, sum(active_seconds) as seconds
       from v group by session_id
@@ -97,9 +120,13 @@ begin
     'total_seconds', coalesce((select sum(seconds) from s), 0),
     'pages_per_session', coalesce((select round(avg(pages), 1) from s), 0),
     'bounce_rate', coalesce((select round(100.0 * count(*) filter (where pages = 1) / nullif(count(*), 0)) from s), 0),
-    'online_now', (select count(distinct visitor_id) from public.page_views where last_seen_at > now() - interval '5 minutes'),
-    'today_visitors', (select count(distinct visitor_id) from public.page_views
-                        where created_at >= (v_today::timestamp at time zone v_tz)),
+    'online_now', (select count(distinct visitor_id) from public.page_views pv
+                    where last_seen_at > now() - interval '5 minutes'
+                      and not exists (select 1 from public.own_visitors o where o.visitor_id = pv.visitor_id)),
+    'own_browsers', (select count(*) from public.own_visitors),
+    'today_visitors', (select count(distinct visitor_id) from public.page_views pv
+                        where created_at >= (v_today::timestamp at time zone v_tz)
+                          and not exists (select 1 from public.own_visitors o where o.visitor_id = pv.visitor_id)),
     'daily', coalesce((
       select jsonb_agg(jsonb_build_object('day', d.day::date, 'visitors', coalesce(x.visitors, 0), 'views', coalesce(x.views, 0)) order by d.day)
         from generate_series((v_today - (v_days - 1))::timestamp, v_today::timestamp, interval '1 day') as d(day)
