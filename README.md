@@ -29,13 +29,13 @@ npm run dev
 
 ## انتشار روی GitHub Pages
 
-این سایت در مخزن مستقل `aysahajipour/aysahajipour.github.io` منتشر می‌شود و به مخزن `mobina-coach` دست نمی‌زند. با هر push به شاخهٔ `main`، گردش‌کار `.github/workflows/deploy.yml` خروجی ایستای Next.js را می‌سازد و در `https://aysahajipour.github.io/` قرار می‌دهد. مقدار `NEXT_PUBLIC_SITE_URL` در زمان ساخت روی همین آدرس تنظیم می‌شود تا canonical، نقشهٔ سایت و داده‌های ساختاری درست باشند. اجرای محلی همچنان با `npm run dev` انجام می‌شود.
+این سایت در مخزن مستقل `aysahajipour/aysahajipour.github.io` منتشر می‌شود و به مخزن `mobina-coach` دست نمی‌زند. با هر push به شاخهٔ `main`، گردش‌کار `.github/workflows/deploy.yml` خروجی ایستای Next.js را می‌سازد و در `https://limestack.ir/` قرار می‌دهد. مقدار `NEXT_PUBLIC_SITE_URL` در زمان ساخت روی همین آدرس تنظیم می‌شود تا canonical، نقشهٔ سایت و داده‌های ساختاری درست باشند. اجرای محلی همچنان با `npm run dev` انجام می‌شود.
 
 برای بررسی خروجی پیش از انتشار در PowerShell:
 
 ```powershell
 $env:GITHUB_PAGES = "true"
-$env:NEXT_PUBLIC_SITE_URL = "https://aysahajipour.github.io"
+$env:NEXT_PUBLIC_SITE_URL = "https://limestack.ir"
 npm run build
 Remove-Item Env:GITHUB_PAGES
 Remove-Item Env:NEXT_PUBLIC_SITE_URL

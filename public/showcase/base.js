@@ -178,7 +178,7 @@
   /* Runs only on this site. A demo that was saved, copied or hosted elsewhere shows where the original
      lives instead. "__AISA_HOSTS__" becomes the site's host names at deploy (scripts/protect-demos.mjs). */
   const HOSTS = "__AISA_HOSTS__";
-  const hostList = Array.isArray(HOSTS) ? HOSTS : ["aysahajipour.github.io"];
+  const hostList = Array.isArray(HOSTS) ? HOSTS : ["limestack.ir", "www.limestack.ir", "aysahajipour.github.io"];
   function lockIfCopied() {
     const h = location.hostname;
     if (location.protocol !== "file:" && (h === "localhost" || h === "127.0.0.1" || hostList.includes(h))) return false;

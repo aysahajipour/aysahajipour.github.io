@@ -30,7 +30,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
-          NEXT_PUBLIC_SITE_URL: https://aysahajipour.github.io
+          NEXT_PUBLIC_SITE_URL: https://limestack.ir
           NEXT_PUBLIC_SUPABASE_URL: https://qmpkvzyjmegskzvqrmls.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_PlpcrslLbA-Um3dulTHo0w_lEd7UyKv
       - run: npm run smoke
