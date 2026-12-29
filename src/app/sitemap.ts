@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { guidesRead } from "@/lib/seo";
 import { projects } from "@/lib/projects";
 import { businessPages } from "@/lib/businessPages";
+import { guides } from "@/lib/guides";
 import { languageAlternates, localePath, locales } from "@/i18n";
 
 export const dynamic = "force-static";
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.flatMap(p => localized(`/work/${p.slug}/`, 0.8)),
     ...localized("/website/", 0.8, { lastModified: guidesRead }),
     ...businessPages.flatMap(b => localized(`/website/${b.slug}/`, 0.8, { lastModified: guidesRead })),
+    ...["/guide/", ...guides.map(g => `/guide/${g.slug}/`)].flatMap(p => localized(p, 0.7, { lastModified: guidesRead })),
     ...localized("/demo/", 0.7),
     ...localized("/free/", 0.7),
     ...localized("/price/", 0.7, { lastModified: guidesRead }),
