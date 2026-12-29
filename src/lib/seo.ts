@@ -45,10 +45,11 @@ export const packageOffer = (id: PackageId, path: string) => ({
 
 /** When the price and business guides were last read through. */
 export const guidesRead = "2026-12-28";
-export const guideByline = `نوشته‌ی ${author}، به‌روزرسانی ${new Date(guidesRead).toLocaleDateString(NUMBERS, { dateStyle: "long", timeZone: "UTC" })}`;
-export const guidePage = (path: string, name: string, description: string, image = "/opengraph-image.png") => ({
+export const bylineOf = (date: string) => `نوشته‌ی ${author}، به‌روزرسانی ${new Date(date).toLocaleDateString(NUMBERS, { dateStyle: "long", timeZone: "UTC" })}`;
+export const guideByline = bylineOf(guidesRead);
+export const guidePage = (path: string, name: string, description: string, image = "/opengraph-image.png", date = guidesRead) => ({
   "@type": "WebPage", "@id": `${address(path)}#page`, url: address(path), name, description, inLanguage: BCP47, author: personRef, publisher: personRef,
-  dateModified: guidesRead, primaryImageOfPage: `${site.url}${image}`, isPartOf: { "@id": `${site.url}/#website` },
+  dateModified: date, primaryImageOfPage: `${site.url}${image}`, isPartOf: { "@id": `${site.url}/#website` },
 });
 
 /** The sites that are online today, so a search or AI engine that only reads the home page knows what has been built. */
