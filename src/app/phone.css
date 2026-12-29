@@ -99,10 +99,6 @@
   html .studio-home :is(.v2-all-demos,.capabilities-cta){min-height:44px;font-size:15px}
   html .studio-home .v2-cur-toggle button{min-height:44px}
   html .studio-home :is(.v2-packages-calc a,.v2-footer .v2-wrap>a){min-height:44px}
-  /* Guides per business: chips, as on the price page, instead of a loose cloud of underlined words. */
-  html .studio-home .v2-business-links{gap:8px}
-  html .studio-home .v2-business-links>span{flex-basis:100%;margin-bottom:2px}
-  html .studio-home .v2-business-links a{min-height:44px;padding:0 14px;border:1px solid var(--ct-line);border-radius:10px;background:var(--ct-panel);color:var(--ct-text);font-size:15px;text-decoration:none}
 }
 /* One outline shape for second buttons. */
 html .studio-home .v2-hero .v2-ghost{min-height:52px;padding:0 20px;border:1px solid var(--ct-line);border-radius:12px;background:color-mix(in srgb,var(--ct-panel) 60%,transparent)}

@@ -8,13 +8,13 @@ import { HashLanding, LazyStudioEffects, RestAway } from "./LazyClient";
 import ProjectBrief from "./ProjectBrief";
 import SiteHeader from "./SiteHeader";
 import HeroBuild from "./HeroBuild";
+import HomeGuides from "./HomeGuides";
 import RealProjects from "./RealProjects";
 import ResumeSection from "./ResumeSection";
 import StarterPackages from "./StarterPackages";
 import Capabilities from "./Capabilities";
 import Testimonials from "./Testimonials";
 import { businessPages } from "@/lib/businessPages";
-import { guides } from "@/lib/guides";
 import { packagesFor, tierPrices, usdOf } from "@/lib/packages";
 import { allSkills, num } from "@/lib/skills";
 import { homeUi, sectionKickers, type SectionKey } from "@/lib/sections";
@@ -82,7 +82,7 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
       <section className="v2-hero v2-wrap" id="main-content"><div className="v2-hero-copy"><div className="v2-kicker" aria-hidden="true"><span className="v2-live-dot"/> {homeUi.heroKicker[lang]}</div><h1>{t.hero.titleA} <em>{t.hero.titleB}<span className="v2-cursor" aria-hidden="true"/></em></h1><p>{t.hero.introAfterName}</p><div className="v2-hero-buttons"><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18}/></a><a href="#projects" className="v2-ghost">{t.hero.seeWork} <ArrowDownLeft size={17}/></a></div><ul className="v2-hero-live">{([["AsllMarket", t.hero.liveMarket, "asllmarket"], ["VitMeet", t.hero.liveAssistant, "vitmeet"]] as const).map(([name, note, slug]) => <li key={slug}><Link prefetch={false} href={localePath(lang, `/work/${slug}/`)}><b dir="ltr">{name}</b> <span>{note}</span> <i>{t.hero.live}</i></Link></li>)}<li><a href={woodzy.url} target="_blank" rel="noopener"><b dir="ltr">{woodzy.name}</b> <span>{woodzy.note[lang]}</span> <i>{t.hero.live}</i></a></li></ul><p className="v2-hero-proof">{t.hero.reply}</p></div><div className="v2-hero-art"><HeroBuild lang={lang}/></div></section>
       <TechMarquee/>
     </div>
-    <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p><Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><div className="work-play">{stage}</div><nav className="v2-business-links" aria-label="راهنمای سایت هر کسب‌وکار"><span>امکانات و هزینه‌ی سایت برای:</span>{businessPages.map(b => <Link key={b.slug} prefetch={false} href={localePath(lang, `/website/${b.slug}/`)}>{b.name}</Link>)}</nav><nav className="v2-business-links" aria-labelledby="home-guides"><span id="home-guides">راهنمای قبل از سفارش:</span>{guides.map(g => <Link key={g.slug} prefetch={false} href={localePath(lang, `/guide/${g.slug}/`)}>{g.name}</Link>)}</nav></div></section></Suspense>
+    <Suspense><section className="v2-work" id="work"><div className="v2-wrap"><div className="v2-section-label"><span aria-hidden="true">{k("concepts")}</span><span>{t.work.label.replace("{n}", conceptCount)}</span></div><div className="v2-work-heading"><h2>{t.work.titleA} <em>{t.work.titleB}</em></h2><div className="v2-work-guide"><p>{t.work.guide.replace("{n}", conceptCount)}</p><Link prefetch={false} href={demoHref} className="v2-all-demos">{t.work.all} <ArrowUpLeft size={17}/></Link></div></div><div className="work-play">{stage}</div><HomeGuides lang={lang}/></div></section></Suspense>
     <Suspense><RealProjects lang={lang} kicker={k("projects")} after={<aside className="v2-mini-brief" aria-labelledby="mini-brief-title"><p><strong id="mini-brief-title">{homeUi.miniTitle[lang]}</strong><span>{homeUi.miniBody[lang]}</span></p><a href="#project-brief" className="v2-primary">{n.start} <ArrowDownLeft size={18} aria-hidden="true"/></a></aside>}/></Suspense>
     <Suspense><Capabilities lang={lang} t={t.capabilities} kicker={k("capabilities")}/></Suspense>
     <Suspense><StarterPackages lang={lang} kicker={k("pricing")}/></Suspense>
