@@ -236,14 +236,7 @@ function OrdersView({ orders, reads, initialStatus, onOpen }: { orders: Order[] 
   function exportCsv() {
     const head = ["id", "تاریخ", "عنوان", "نوع", "اندازه", "بودجه", "زمان", "وضعیت", "مشتری", "ایمیل", "تلفن", "امکانات", "توضیحات", "برآورد"];
     const rows = filtered.map(o => [o.id, fmtDate(o.created_at), o.title, shown(o.project_type), shown(o.package), shown(o.budget), shown(o.timeline), statusLabels[o.status], o.customer?.full_name, o.customer?.email, o.customer?.phone, o.features.map(shown).join(" | "), o.details, o.quote]);
-    // Customer text could start with = + - @ and run as a formula in Excel; prefix it with ' to keep it text.
-    const cell = (c: unknown) => { let v = String(c ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = `'${v}`; return `"${v.replace(/"/g, '""')}"`; };
-    const csv = [head, ...rows].map(r => r.map(cell).join(",")).join("\n");
-    const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url; a.download = `orders-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
-    // Revoking right away can cancel the download in some browsers.
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveCsv("orders", head, rows);
   }
 
   return <>
@@ -258,6 +251,18 @@ function OrdersView({ orders, reads, initialStatus, onOpen }: { orders: Order[] 
     </div>
     <section className="p-card"><AdminOrderTable orders={orders ? filtered : null} reads={reads} onOpen={onOpen} /></section>
   </>;
+}
+
+/** Hands the rows over as a file that Excel opens. */
+function saveCsv(name: string, head: string[], rows: unknown[][]) {
+  // Customer text could start with = + - @ and run as a formula in Excel; prefix it with ' to keep it text.
+  const cell = (c: unknown) => { let v = String(c ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = `'${v}`; return `"${v.replace(/"/g, '""')}"`; };
+  const csv = [head, ...rows].map(r => r.map(cell).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = `${name}-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  // Revoking right away can cancel the download in some browsers.
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function AdminOrderTable({ orders, reads, onOpen }: { orders: Order[] | null; reads: Reads; onOpen: (id: string) => void }) {
@@ -278,16 +283,23 @@ function AdminOrderTable({ orders, reads, onOpen }: { orders: Order[] | null; re
 function UsersView({ users, selfId, onRole }: { users: ProfileWithCount[] | null; selfId: string; onRole: (id: string, role: "admin" | "customer") => void }) {
   const [q, setQ] = useState("");
   const needle = searchKey(q);
-  const list = (users ?? []).filter(u => !needle || [u.full_name, u.email, u.phone].some(v => v && searchKey(v).includes(needle)));
+  const [smsOnly, setSmsOnly] = useState(false);
+  const agreed = (users ?? []).filter(u => u.sms_ok && u.phone).length;
+  const list = (users ?? []).filter(u => (!smsOnly || (u.sms_ok && u.phone)) && (!needle || [u.full_name, u.email, u.phone].some(v => v && searchKey(v).includes(needle))));
   return <>
-    <div className="p-page-head"><h1>کاربران</h1><p>{nr(users?.length ?? 0)} حساب ثبت‌شده</p></div>
-    <div className="p-toolbar"><label className="p-search"><Search size={17} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="جست‌وجوی نام، ایمیل یا تلفن…" aria-label="جست‌وجو" /></label></div>
+    <div className="p-page-head p-page-head-row"><div><h1>کاربران</h1><p>{nr(users?.length ?? 0)} حساب ثبت‌شده</p></div>
+      <button type="button" className="p-btn p-btn-ghost" disabled={!list.length} onClick={() => saveCsv("users", ["نام", "شماره‌ی موبایل", "ایمیل", "اجازه‌ی پیامک", "عضویت"], list.map(u => [u.full_name, u.phone, u.email, u.sms_ok ? "بله" : "نه", fmtDate(u.created_at)]))}><Download size={16} /> خروجی Excel (CSV)</button></div>
+    <div className="p-toolbar"><label className="p-search"><Search size={17} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="جست‌وجوی نام، ایمیل یا تلفن…" aria-label="جست‌وجو" /></label>
+      <div className="p-chips" role="group" aria-label="اجازه‌ی پیامک">
+        <button type="button" className={smsOnly ? "" : "on"} aria-pressed={!smsOnly} onClick={() => setSmsOnly(false)}>همه ({nr(users?.length ?? 0)})</button>
+        <button type="button" className={smsOnly ? "on" : ""} aria-pressed={smsOnly} onClick={() => setSmsOnly(true)}>اجازه‌ی پیامک داده‌اند ({nr(agreed)})</button>
+      </div></div>
     <section className="p-card">{!users ? <p className="p-muted">در حال بارگذاری…</p> : !list.length ? <Empty title="کاربری پیدا نشد" text="عبارت دیگری را جست‌وجو کن." /> :
       <div className="p-table-wrap"><table className="p-table p-table-static">
         <thead><tr><th>نام</th><th>تماس</th><th>سفارش‌ها</th><th>عضویت</th><th>نقش</th></tr></thead>
         <tbody>{list.map(u => <tr key={u.id}>
           <td><strong dir="auto">{u.full_name || "—"}</strong></td>
-          <td data-label="تماس"><span dir="ltr">{u.email}</span><small dir="ltr">{u.phone}</small></td>
+          <td data-label="تماس"><span dir="ltr">{u.email}</span><small dir="ltr">{u.phone}</small>{u.sms_ok && u.phone && <small>اجازه‌ی پیامک دارد</small>}</td>
           <td data-label="سفارش‌ها">{nr(u.order_count)}</td>
           <td data-label="عضویت">{fmtDay(u.created_at)}</td>
           <td>{u.role === "admin" ? <span className="p-role">مدیر</span> : <span className="p-role p-role-customer">مشتری</span>}

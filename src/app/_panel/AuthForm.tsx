@@ -9,7 +9,7 @@ import { looksLikePhone, PanelError, type Backend } from "@/lib/panel/types";
 import LanguageSwitcher from "../LanguageSwitcher";
 import Pic from "../Pic";
 import { demos, sampleFolder } from "@/lib/demos";
-import { clearUrlAuthError, DemoBanner, errorMessage, normalizeDigits, phoneOk, urlAuthError } from "./ui";
+import { cleanPhone, clearUrlAuthError, DemoBanner, errorMessage, normalizeDigits, phoneOk, realPhone, urlAuthError } from "./ui";
 import Turnstile from "./Turnstile";
 import "./auth.css";
 import { LANG, NUMBERS, to } from "@/i18n/edition";
@@ -28,6 +28,14 @@ function SiteWall({ admin }: { admin: boolean }) {
     <div className="au-sites" aria-hidden="true">{columns.map((slugs, k) => <div key={k}>{slugs.map(slug => <Pic key={slug} src={`/demos/wall/${sampleFolder(slug)}-site.webp`} srcSet={`/demos/wall/${sampleFolder(slug)}-site-s.webp 360w, /demos/wall/${sampleFolder(slug)}-site.webp 640w`} sizes="(max-width:820px) 120px, 330px" alt="" width={640} height={400} decoding="async" />)}</div>)}</div>
     <p>{admin ? "سفارش‌ها، پیام‌ها و آمار سایت" : "۱۰ سایت نمونه، آماده‌ی گشتن"}</p>
   </div>;
+}
+
+const PHONE_WRONG = "شماره‌ی موبایلت را کامل بنویس؛ مثل 09121234567.";
+const PHONE_SAMPLE = LANG === "fa" ? "0912 123 4567" : "+44 7700 900123";
+
+/** Never ticked beforehand: only people who tick it themselves may get text messages with offers. */
+function SmsConsent({ on, set }: { on: boolean; set: (on: boolean) => void }) {
+  return <label className="au-check"><input type="checkbox" checked={on} onChange={e => set(e.target.checked)} /><span>اجازه می‌دهم برایم پیامک بفرستید <small>اگر خواستی؛ هر وقت بگویی قطع می‌شود</small></span></label>;
 }
 
 /** 0 to 3: how hard the password would be to guess, by length and by the kinds of characters in it. */
@@ -53,11 +61,65 @@ export type AuthCardProps = {
 };
 
 /** The whole sign-in page: the form on one side, the wall of sample sites on the other. */
-export default function AuthForm({ admin = false, ...card }: Omit<AuthCardProps, "heading" | "headingId" | "aside" | "onStart" | "onDone">) {
+export default function AuthForm({ admin = false, phoneOnly, ...card }: Omit<AuthCardProps, "heading" | "headingId" | "aside" | "onStart" | "onDone"> & {
+  /** Signed in already: ask only for the mobile number, then call this. */
+  phoneOnly?: { onDone: () => void; onSkip: () => void };
+}) {
   return <main id="main-content" className="p-page au-page">
     <header className="au-head"><Link prefetch={false} href={to("/")} className="p-logo au-logo"><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحه‌ی اصلی</span></Link><LanguageSwitcher lang={LANG} label="زبان سایت"/></header>
-    <AuthCard {...card} admin={admin} heading="h1" aside={admin ? <Link prefetch={false} href={to("/account/")}>ورود مشتری‌ها</Link> : <Link prefetch={false} href={to("/")}>بازگشت به سایت</Link>} />
+    {phoneOnly ? <PhoneCard heading="h1" onDone={phoneOnly.onDone} aside={<button type="button" onClick={phoneOnly.onSkip}>فعلاً به پنلم بروم</button>} /> : <AuthCard {...card} admin={admin} heading="h1" aside={admin ? <Link prefetch={false} href={to("/account/")}>ورود مشتری‌ها</Link> : <Link prefetch={false} href={to("/")}>بازگشت به سایت</Link>} />}
   </main>;
+}
+
+/** For people who are signed in but left no mobile number (Google, or an account from before it was needed): one short question. */
+export function PhoneCard({ title, heading: Heading = "h2", headingId, onDone, aside }: Pick<AuthCardProps, "title" | "heading" | "headingId" | "onDone" | "aside">) {
+  const [phone, setPhone] = useState("");
+  const [sms, setSms] = useState(false);
+  // Until the profile has been read: the number may already be there, and then there is nothing to ask.
+  const [busy, setBusy] = useState(true);
+  const [error, setError] = useState("");
+  const [wrong, setWrong] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const finish = useRef(onDone);
+  useEffect(() => { finish.current = onDone; });
+
+  useEffect(() => {
+    let gone = false;
+    void (async () => {
+      try {
+        const api = await getBackend(), known = (await api.getProfile())?.phone ?? "";
+        if (gone) return;
+        if (realPhone(known)) { await api.updateProfile({ phone: cleanPhone(known) }); if (!gone) finish.current?.(); return; }
+      } catch { /* the form itself says so when it is sent */ }
+      if (!gone) setBusy(false);
+    })();
+    return () => { gone = true; };
+  }, []);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(""); setWrong(false);
+    if (!realPhone(phone)) { setError(PHONE_WRONG); setWrong(true); input.current?.focus(); return; }
+    setBusy(true);
+    try { await (await getBackend()).updateProfile({ phone: cleanPhone(phone), sms_ok: sms }); onDone?.(); }
+    catch (err) { setError(errorMessage(err)); setBusy(false); }
+  }
+
+  return <div className="au-card">
+    <form className="au-form" onSubmit={submit} noValidate>
+      <div className="au-inner">
+        <div className="au-top"><Heading id={headingId} className="au-title">{title ?? "فقط شماره‌ی موبایلت مانده"}</Heading><p>یک بار می‌نویسی و همه‌ی نمونه‌ها باز می‌شوند.</p></div>
+        <div className="au-field"><label htmlFor="ask-phone">شماره‌ی موبایل</label><span className="au-input"><input id="ask-phone" ref={input} type="tel" value={phone} onChange={e => { setPhone(e.target.value); setError(""); setWrong(false); }} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} required placeholder={PHONE_SAMPLE} aria-invalid={wrong || undefined} aria-describedby={wrong ? "ask-phone-error" : undefined} /></span>
+          {wrong && <small className="au-wrong" id="ask-phone-error" role="alert">{error}</small>}</div>
+        <SmsConsent on={sms} set={setSms} />
+        {error && !wrong && <p className="p-error" role="alert">{error}</p>}
+        <button type="submit" className="p-btn p-btn-primary au-submit" disabled={busy}>{busy ? "یک لحظه…" : "باز کردن نمونه‌ها"}</button>
+        <p className="au-terms">شماره‌ات طبق <Link prefetch={false} href={to("/privacy/")}>حریم خصوصی</Link> نزد خودم می‌ماند.</p>
+        <div className="au-links">{aside}</div>
+      </div>
+    </form>
+    <SiteWall admin={false} />
+  </div>;
 }
 
 /** Sign in, sign up or ask for a new password. Signing up takes two short steps: the address, then name and password. */
@@ -69,6 +131,7 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [sms, setSms] = useState(false);
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -138,7 +201,7 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
       return;
     }
     if (mode === "register" && name.trim().length < 2) return invalid("name", "نامت را بنویس (دست‌کم ۲ حرف).");
-    if (mode === "register" && !phoneOk(normalizeDigits(phone.trim()))) return invalid("phone", "شماره‌ی موبایل درست نیست؛ مثل 09121234567 بنویس یا خالی بگذار.");
+    if (mode === "register" && !realPhone(phone)) return invalid("phone", PHONE_WRONG);
     const byPhone = mode === "login" && looksLikePhone(email);
     if (byPhone && admin) return invalid("email", "پنل مدیریت برای امنیت با شماره باز نمی‌شود؛ ایمیلت را بنویس یا با گوگل وارد شو.");
     if (byPhone && !phoneOk(normalizeDigits(email.trim()))) return invalid("email", "شماره‌ی موبایل درست نیست؛ مثل 09121234567 بنویس.");
@@ -152,7 +215,7 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
       const api = await getBackend();
       if (mode === "login") { await api.signIn(email.trim(), password, token); setDone(true); onDone?.(); }
       else if (mode === "register") {
-        const { needsConfirm } = await api.signUp({ email: email.trim(), password, full_name: name.trim(), phone: normalizeDigits(phone.trim()).replace(/[\s-]/g, ""), captchaToken: token });
+        const { needsConfirm } = await api.signUp({ email: email.trim(), password, full_name: name.trim(), phone: cleanPhone(phone), sms_ok: sms, captchaToken: token });
         if (needsConfirm) {
           setNotice("لینک تأیید به ایمیلت فرستاده شد. بعد از تأیید، از همین صفحه وارد شو.");
           setResendTo(email.trim()); setCooldown(RESEND_COOLDOWN); setMode("login"); setStep(1);
@@ -231,7 +294,7 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
           </div>}
         {second && <>
           <div className="au-field"><label htmlFor="auth-name">نام</label><span className="au-input"><input id="auth-name" {...fieldProps("name")} value={name} onChange={edit(setName)} autoComplete="name" maxLength={80} required dir="auto" /></span>{fieldError("name")}</div>
-          <div className="au-field"><label htmlFor="auth-phone">موبایل <small>اگر خواستی</small></label><span className="au-input"><input id="auth-phone" {...fieldProps("phone")} type="tel" value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} placeholder="0912 123 4567" /></span>{fieldError("phone")}</div>
+          <div className="au-field"><label htmlFor="auth-phone">شماره‌ی موبایل</label><span className="au-input"><input id="auth-phone" {...fieldProps("phone")} type="tel" value={phone} onChange={edit(setPhone)} autoComplete="tel" inputMode="tel" dir="ltr" maxLength={30} required placeholder={PHONE_SAMPLE} /></span>{fieldError("phone")}</div>
         </>}
         {(mode === "login" || second) && <div className="au-field"><label htmlFor="auth-pass">رمز عبور</label>
           <span className="au-input"><input id="auth-pass" {...fieldProps("password", second ? "auth-pass-help" : undefined)} type={show ? "text" : "password"} value={password} onChange={edit(setPassword)} autoComplete={second ? "new-password" : "current-password"} dir="ltr" minLength={8} maxLength={72} required />
@@ -240,6 +303,7 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
           {second && <small className="au-strength" id="auth-pass-help" data-level={level}><i /><i /><i /><span>{strengthText[level]}</span></small>}
           {mode === "login" && panelMode === "supabase" && <button type="button" className="au-forgot" onClick={() => switchMode("forgot")}>رمز را فراموش کرده‌ای؟</button>}
         </div>}
+        {second && <SmsConsent on={sms} set={setSms} />}
         {turnstileSiteKey && !(mode === "register" && step === 1) && <Turnstile siteKey={turnstileSiteKey} round={captchaRound} onToken={setCaptchaToken} />}
         {error && !errorField && <p className="p-error" id="auth-error" role="alert">{error}</p>}
         {notice && <p className="p-notice" role="status"><MailCheck size={17} /> {notice}</p>}

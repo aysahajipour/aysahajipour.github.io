@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowRight, ArrowUpLeft, CheckCircle2, ClipboardList, KeyRound, LayoutDashboard, MessageCircle, Palette, PlusCircle, RefreshCw, UserRound } from "lucide-react";
 import { readOrderDraft } from "@/lib/panel/backend";
 import { AFTER_LOGIN_KEY } from "@/lib/panel/keys";
-import { rememberDemoReturn, takeDemoReturn } from "@/lib/demoAccess";
+import { canOpenDemos, rememberDemoReturn, takeDemoReturn } from "@/lib/demoAccess";
 import { site } from "@/lib/site";
 import { isUnread, type DemoDesign, type Order } from "@/lib/panel/types";
 import { DesignList } from "@/app/_panel/DesignList";
@@ -49,13 +49,18 @@ export default function AccountApp() {
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
   }, []);
 
+  /** The sample to go on to once the mobile number is there. */
+  const [waiting, setWaiting] = useState("");
+
   // Signed in (or just confirmed the e-mail): go back to the demo that asked for an account.
   // Otherwise an admin who signed in here (popup, phone or e-mail) lands in the admin panel.
   useEffect(() => {
     if (!profile || hasDraft) return;
     try { sessionStorage.removeItem(AFTER_LOGIN_KEY); } catch { /* ignore */ }
     const back = takeDemoReturn();
-    if (back) window.location.replace(back);
+    // Kept as well: a reload in between must not lose the way back.
+    if (back && !canOpenDemos()) { rememberDemoReturn(back); setWaiting(back); }
+    else if (back) window.location.replace(back);
     else if (profile.role === "admin") window.location.replace(to("/admin/"));
   }, [profile, hasDraft]);
 
@@ -92,6 +97,8 @@ export default function AccountApp() {
   if (!profile || !api) return <>{loading && <Loading wait />}<AuthForm api={api} key={wantsSignup ? "register" : "login"} initialMode={wantsSignup ? "register" : "login"}
     title={hasDraft ? "طرحت آماده است" : fromDemo ? "برای دیدن این نمونه عضو شو" : undefined}
     hello={hasDraft ? "طرحت را نگه داشته‌ام. وارد شو تا فرم سفارش با همان پر شود." : fromDemo ? "رایگان است و بعدش همان سایت باز می‌شود." : undefined} /></>;
+
+  if (waiting) return <AuthForm phoneOnly={{ onDone: () => { takeDemoReturn(); window.location.replace(waiting); }, onSkip: () => { takeDemoReturn(); setWaiting(""); } }} />;
 
   const open = orders?.filter(o => !["delivered", "cancelled"].includes(o.status)) ?? [];
   const current = openOrder;

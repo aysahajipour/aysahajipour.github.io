@@ -1,6 +1,7 @@
 import { panelEnabled, supabaseUrl } from "./panel/backend";
 import { safeDemoPath } from "./safePath";
 import { to } from "@/i18n/edition";
+import { realPhone } from "./phone";
 
 export { safeDemoPath };
 
@@ -23,13 +24,21 @@ export const supabaseSessionKey = (() => {
   try { return supabaseUrl ? `sb-${new URL(supabaseUrl).hostname.split(".")[0]}-auth-token` : ""; } catch { return ""; }
 })();
 
-/** Fast, synchronous check (no SDK): is there a stored Supabase session in this browser? */
-export function hasDemoSession(): boolean {
-  if (!demoGateEnabled) return true;
+type Session = { refresh_token?: string; access_token?: string; user?: { user_metadata?: { phone?: unknown } } };
+function session(): Session | null {
   try {
-    const raw = JSON.parse(localStorage.getItem(supabaseSessionKey) || "null") as { refresh_token?: string; access_token?: string } | null;
-    return Boolean(raw && raw.refresh_token && raw.access_token);
-  } catch { return false; }
+    const raw = JSON.parse(localStorage.getItem(supabaseSessionKey) || "null") as Session | null;
+    return raw && raw.refresh_token && raw.access_token ? raw : null;
+  } catch { return null; }
+}
+
+/** Fast, synchronous check (no SDK): is there a stored Supabase session in this browser? */
+export const hasDemoSession = (): boolean => !demoGateEnabled || Boolean(session());
+
+/** The sample sites also need a mobile number. Accounts made with Google, or before it was needed, are asked for it once. */
+export function canOpenDemos(): boolean {
+  if (!demoGateEnabled) return true;
+  return realPhone(String(session()?.user?.user_metadata?.phone ?? ""));
 }
 
 export function rememberDemoReturn(path: string) {

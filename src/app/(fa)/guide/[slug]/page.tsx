@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { businessPages } from "@/lib/businessPages";
 import { guides } from "@/lib/guides";
-import { address, breadcrumb, faqSchema, graph, guideByline, guidePage, guidesRead, pageMetadata, personRef } from "@/lib/seo";
+import { address, breadcrumb, faqSchema, graph, bylineOf, guidePage, guidesRead, pageMetadata, personRef } from "@/lib/seo";
 import { site } from "@/lib/site";
 import FreeNav from "../../free/FreeNav";
 import GuideLinks from "../GuideLinks";
@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params, g = guides.find(o => o.slug === slug);
   if (!g) notFound();
-  const path = `/guide/${g.slug}/`;
+  const path = `/guide/${g.slug}/`, date = g.date ?? guidesRead;
   const jsonLd = graph(
-    guidePage(path, g.title, g.description),
+    guidePage(path, g.title, g.description, undefined, date),
     { "@type": "Article", "@id": `${address(path)}#article`, headline: g.title, description: g.description, inLanguage: BCP47, author: personRef, publisher: personRef,
-      datePublished: guidesRead, dateModified: guidesRead, image: `${site.url}/opengraph-image.png`, mainEntityOfPage: { "@id": `${address(path)}#page` } },
+      datePublished: date, dateModified: date, image: `${site.url}/opengraph-image.png`, mainEntityOfPage: { "@id": `${address(path)}#page` } },
     breadcrumb(["راهنماها", "/guide/"], [g.name, path]),
     faqSchema(path, g.faq),
   );
@@ -43,13 +43,13 @@ export default async function GuidePage({ params }: Props) {
       <article className="site-body">
         <section>
           <p className="site-answer">{g.answer}</p>
-          <p className="site-caption">{guideByline}</p>
+          <p className="site-caption">{bylineOf(date)}</p>
         </section>
         {g.table && <section>
           <h2>مقایسه در یک نگاه</h2>
           <table className="site-table guide-table">
             <thead><tr>{g.table.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
-            <tbody>{g.table.rows.map(([topic, ...cells]) => <tr key={topic}><th scope="row">{topic}</th>{cells.map((c, i) => <td key={c} data-of={g.table!.head[i + 1]}>{c}</td>)}</tr>)}</tbody>
+            <tbody>{g.table.rows.map(([topic, ...cells]) => <tr key={topic}><th scope="row">{topic}</th>{cells.map((c, i) => <td key={i} data-of={g.table!.head[i + 1]}>{c}</td>)}</tr>)}</tbody>
           </table>
         </section>}
         {g.sections.map(([title, points]) => <section key={title}><h2>{title}</h2><ul className="guide-points">{points.map(p => <li key={p}>{p}</li>)}</ul></section>)}

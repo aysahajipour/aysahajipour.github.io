@@ -1,4 +1,4 @@
-import { demoGateEnabled, hasDemoSession, supabaseSessionKey } from "./demoAccess";
+import { canOpenDemos, demoGateEnabled, supabaseSessionKey } from "./demoAccess";
 import { demoSite, sampleFolder } from "./demos";
 import { supabaseAnonKey, supabaseUrl } from "./panel/backend";
 
@@ -31,7 +31,7 @@ export async function warmDemo(slug: string) {
     const res = await fetch(page);
     if (!res.ok) return;
     const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-    const member = demoGateEnabled && hasDemoSession();
+    const member = demoGateEnabled && canOpenDemos();
     const file = doc.documentElement.dataset.demoFile;
     const files: Promise<unknown>[] = [];
     doc.querySelectorAll<HTMLLinkElement>("link[rel=stylesheet]").forEach(l => files.push(ahead(l, page)));

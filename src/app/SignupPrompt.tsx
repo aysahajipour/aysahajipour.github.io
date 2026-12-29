@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { ACCOUNT_READY, ASK_ACCOUNT, type AccountRequest } from "@/lib/askAccount";
-import { hasDemoSession, rememberDemoReturn, takeDemoReturn } from "@/lib/demoAccess";
-import type { AuthCardProps } from "./_panel/AuthForm";
+import { canOpenDemos, hasDemoSession, rememberDemoReturn, takeDemoReturn } from "@/lib/demoAccess";
+import type { AuthCard, PhoneCard } from "./_panel/AuthForm";
 import { stylesReady } from "@/lib/stylesReady";
 import { useBackClose } from "./useBackClose";
 import "./signup-prompt.css";
@@ -13,11 +13,11 @@ const KEY = "signup-prompt-closed";
 /** Someone has signed in on this device before, so the window opens on "sign in". */
 const MEMBER_KEY = "had-account";
 
-type Ready = { Card: (props: AuthCardProps) => React.ReactNode };
+type Ready = { Card: typeof AuthCard; Phone: typeof PhoneCard };
 let ready: Promise<Ready> | null = null;
 /** The form is not part of the page: it loads only for visitors who are signed out. */
 function load(): Promise<Ready> {
-  ready ??= import("./_panel/AuthForm").then(form => ({ Card: form.AuthCard }));
+  ready ??= import("./_panel/AuthForm").then(form => ({ Card: form.AuthCard, Phone: form.PhoneCard }));
   ready.catch(() => { ready = null; });
   return ready;
 }
@@ -25,6 +25,7 @@ function load(): Promise<Ready> {
 /**
  * The sign-up window. It opens by itself soon after a signed-out visitor arrives (once per visit), and whenever
  * they try to open a sample site (askAccount). Signing in happens right here; a requested sample then opens.
+ * Someone who is signed in without a mobile number is asked only for that, and only when a sample is wanted.
  * `wanted` is the sample this page itself is about.
  */
 export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
@@ -32,18 +33,19 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
   const [parts, setParts] = useState<Ready | null>(null);
   const [request, setRequest] = useState<AccountRequest | null>(null);
   const [member, setMember] = useState(false);
+  const [phoneOnly, setPhoneOnly] = useState(false);
   const dialog = useRef<HTMLDivElement>(null);
   const page = useRef(wanted);
   useEffect(() => { page.current = wanted; });
   const before = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (hasDemoSession()) { try { localStorage.setItem(MEMBER_KEY, "1"); } catch { /* storage blocked */ } return; }
+    if (hasDemoSession()) { try { localStorage.setItem(MEMBER_KEY, "1"); } catch { /* storage blocked */ } if (canOpenDemos()) return; }
     let id = 0, gone = false;
     try { setMember(Boolean(localStorage.getItem(MEMBER_KEY))); } catch { /* storage blocked */ }
-    const show = (asked: AccountRequest | null) => Promise.all([load(), stylesReady()]).then(([p]) => { if (!gone) { setParts(p); setRequest(asked); setOpen(true); } });
+    const show = (asked: AccountRequest | null) => Promise.all([load(), stylesReady()]).then(([p]) => { if (!gone) { setParts(p); setRequest(asked); setPhoneOnly(hasDemoSession()); setOpen(true); } });
     const onAsk = (e: Event) => {
-      if (hasDemoSession()) return;
+      if (canOpenDemos()) return;
       e.preventDefault();
       window.clearTimeout(id);
       const asked = (e as CustomEvent<AccountRequest>).detail;
@@ -62,7 +64,8 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
     };
     let closed = false;
     try { closed = Boolean(sessionStorage.getItem(KEY)); } catch { closed = true; }
-    if (!closed) id = window.setTimeout(greet, 700);
+    // Signed in, only the number is missing: that is asked when a sample is wanted, not on arrival.
+    if (!closed && (page.current || !hasDemoSession())) id = window.setTimeout(greet, 700);
     return () => { gone = true; window.clearTimeout(id); window.removeEventListener(ASK_ACCOUNT, onAsk); window.removeEventListener("pageshow", onShow); };
   }, []);
 
@@ -96,6 +99,7 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
   function close() { setOpen(false); try { sessionStorage.setItem(KEY, "1"); } catch { /* storage blocked */ } }
   function done() {
     try { localStorage.setItem(MEMBER_KEY, "1"); } catch { /* storage blocked */ }
+    if (request && !canOpenDemos()) return setPhoneOnly(true);
     // The visitor goes there right now; left in place, it would later pull them out of their own panel.
     takeDemoReturn();
     window.dispatchEvent(new Event(ACCOUNT_READY));
@@ -105,15 +109,16 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
   }
 
   if (!open || !parts) return null;
-  const { Card } = parts;
+  const { Card, Phone } = parts;
+  const later = <button type="button" onClick={close}>فعلاً فقط سایت را می‌بینم</button>;
   return <div className="sp-backdrop" onPointerDown={e => { if (e.target === e.currentTarget) close(); }}>
     <div ref={dialog} tabIndex={-1} className="sp-dialog p-page" role="dialog" aria-modal="true" aria-labelledby="sp-title">
       <button type="button" className="sp-close" onClick={close} aria-label="بستن"><X size={22} aria-hidden="true"/></button>
-      <Card key={request?.next ?? ""} heading="h2" headingId="sp-title" initialMode={member ? "login" : "register"}
+      {phoneOnly ? <Phone headingId="sp-title" onDone={done} aside={later}/> : <Card key={request?.next ?? ""} heading="h2" headingId="sp-title" initialMode={member ? "login" : "register"}
         title={request ? member ? `وارد شو تا سایت ${request.name ?? "نمونه"} باز شود` : `عضو شو تا سایت ${request.name ?? "نمونه"} باز شود` : undefined}
         hello={request ? "رایگان است و بعدش همان سایت باز می‌شود." : undefined}
         onStart={() => { if (request) rememberDemoReturn(request.next); }} onDone={done}
-        aside={<button type="button" onClick={close}>فعلاً فقط سایت را می‌بینم</button>}/>
+        aside={later}/>}
     </div>
   </div>;
 }
