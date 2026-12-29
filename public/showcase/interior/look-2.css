@@ -24,3 +24,4 @@
 @media (max-width: 760px) { .strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .mat:nth-child(n+7) { display: none; } .mat-swatch { aspect-ratio: 5 / 4; } .projects .works .work { height: 340px; } .projects .works .work-media { height: 100%; aspect-ratio: auto; } }
 @media (max-width: 760px) { .hero-grid, .mix { grid-template-columns: minmax(0, 1fr); } .mix-out { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 14px 16px; } .mix-out > * { min-width: 0; } .mix-out .btn { white-space: normal; padding-inline: 12px; } }
 .mix-out img { object-fit: cover; border-radius: 16px; }
+@media (max-width: 760px) { .step { grid-template-columns: 60px minmax(0, 1fr); } .mix-out .btn { padding-block: 10px; border-radius: 24px; text-align: center; } }
