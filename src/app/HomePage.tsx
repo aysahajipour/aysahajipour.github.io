@@ -40,6 +40,10 @@ import "./studio-effects.css";
 import "./phone.css";
 import "./polish.css";
 
+/** On a slow line the pictures of the work section took their share from the scripts that make the page work, so they
+ *  start once the page has loaded, or as soon as the visitor scrolls. Without scripts they load as usual. */
+const picturesLater = `(function(d){d.dataset.pictures="later";function f(){delete d.dataset.pictures}addEventListener("load",f,{once:true});addEventListener("scroll",f,{once:true,passive:true})})(document.documentElement)`;
+
 /** `opening` (the sign-up window) and `stage` (the sample sites) come in from (fa)/page.tsx, so that their styles stay first. */
 export default function HomePage({ lang, opening, stage }: { lang: Locale; opening?: ReactNode; stage?: ReactNode }) {
   const t = getDictionary(lang);
@@ -71,6 +75,7 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
   return <main className="studio-home" id="top">
     {opening}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+    <script dangerouslySetInnerHTML={{ __html: picturesLater }} />
     <a className="skip-link" href="#main-content">{t.common.skip}</a>
     <div className="v2-dark-top">
       <SiteHeader lang={lang} onHome/>
