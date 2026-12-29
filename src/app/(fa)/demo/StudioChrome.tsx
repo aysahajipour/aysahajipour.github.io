@@ -43,9 +43,7 @@ export function TemplateGrid({ current, onPick }: { current?: Business; onPick?:
   </li>)}</ul>;
 }
 
-export function PickIntro() {
-  return <header className="studio-title">
-    <h1>کسب‌وکارت <em>کدام</em> است؟</h1>
-    <p>برای هر کدام سه طراحی کاملاً متفاوت آماده است. یکی را انتخاب کن تا هر سه را زنده ببینی.</p>
-  </header>;
+/** The title over the pictures of all ten kinds. */
+export function AllKinds() {
+  return <h2 className="fl-all">هر ۱۰ نوع سایت آماده</h2>;
 }

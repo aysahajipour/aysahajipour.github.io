@@ -26,9 +26,9 @@ function load(): Promise<Ready> {
  * The sign-up window. It opens by itself soon after a signed-out visitor arrives (once per visit), and whenever
  * they try to open a sample site (askAccount). Signing in happens right here; a requested sample then opens.
  * Someone who is signed in without a mobile number is asked only for that, and only when a sample is wanted.
- * `wanted` is the sample this page itself is about.
+ * `wanted` is the sample this page itself is about; `wait` is how long it stays away on arrival, in ms.
  */
-export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
+export default function SignupPrompt({ wanted, wait = 700 }: { wanted?: AccountRequest; wait?: number }) {
   const [open, setOpen] = useState(false);
   const [parts, setParts] = useState<Ready | null>(null);
   const [request, setRequest] = useState<AccountRequest | null>(null);
@@ -65,9 +65,9 @@ export default function SignupPrompt({ wanted }: { wanted?: AccountRequest }) {
     let closed = false;
     try { closed = Boolean(sessionStorage.getItem(KEY)); } catch { closed = true; }
     // Signed in, only the number is missing: that is asked when a sample is wanted, not on arrival.
-    if (!closed && (page.current || !hasDemoSession())) id = window.setTimeout(greet, 700);
+    if (!closed && (page.current || !hasDemoSession())) id = window.setTimeout(greet, wait);
     return () => { gone = true; window.clearTimeout(id); window.removeEventListener(ASK_ACCOUNT, onAsk); window.removeEventListener("pageshow", onShow); };
-  }, []);
+  }, [wait]);
 
   useEffect(() => {
     if (!open) return;
