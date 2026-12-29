@@ -288,5 +288,9 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       fail(error);
       return data as VisitStats;
     },
+    async adminOwnVisitor(visitorId) {
+      const { error } = await sb.rpc("admin_own_visitor", { p_visitor: visitorId });
+      if (!isOldSchema(error)) fail(error);
+    },
   };
 }

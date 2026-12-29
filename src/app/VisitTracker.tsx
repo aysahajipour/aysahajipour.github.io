@@ -12,11 +12,11 @@ import { usePathname } from "next/navigation";
  * names: the referrer is reduced to its host name. Calls go straight to two database functions with
  * fetch, so the Supabase SDK is not loaded on public pages.
  *
- * Not counted: the panels (/admin, /account), browsers driven by automation, and the site owner's own
- * browser once it has opened the admin panel (NO_TRACK_KEY, set by AdminApp).
+ * Not counted: the panels (/admin, /account), search engines and other robots, browsers driven by automation, and the site owner's own
+ * browser once it has opened the admin panel (NO_TRACK_KEY, set by AdminApp, which also has its earlier visits left out).
  */
 export const NO_TRACK_KEY = "aysa-no-track";
-const VISITOR_KEY = "aysa-visitor";
+export const VISITOR_KEY = "aysa-visitor";
 const SESSION_KEY = "aysa-visit";
 const SESSION_IDLE = 30 * 60 * 1000;
 const PING_EVERY = 60 * 1000;
@@ -26,7 +26,7 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 
 const uuid = () => typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID()
   : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (Number(c) ^ (Math.random() * 16) >> (Number(c) / 4)).toString(16));
-const isUuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v);
+export const isUuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v);
 
 function store(kind: "local" | "session") {
   try { return kind === "local" ? window.localStorage : window.sessionStorage; } catch { return null; }
@@ -81,11 +81,14 @@ function rpc(fn: string, body: Record<string, unknown>) {
   }).catch(() => { /* statistics are best-effort */ });
 }
 
+/** Google and others open the pages like a visitor when they index them. (Cubot is a phone brand.) */
+const isRobot = (agent: string) => /bot\b|crawl|spider|slurp|google-inspectiontool|googleother|lighthouse|headless/i.test(agent.replace(/cubot/gi, ""));
+
 function shouldSkip(path: string): boolean {
   // Not in development either: React runs effects twice there, and local testing is not a visit.
   if (!supabaseUrl || !anonKey || process.env.NODE_ENV !== "production") return true;
   if (/^(\/\w\w)?\/(admin|account)(\/|$)/.test(path)) return true;
-  if ((navigator as Navigator & { webdriver?: boolean }).webdriver) return true;
+  if ((navigator as Navigator & { webdriver?: boolean }).webdriver || isRobot(navigator.userAgent)) return true;
   try { if (window.localStorage.getItem(NO_TRACK_KEY) === "1") return true; } catch { /* ignore */ }
   return false;
 }
