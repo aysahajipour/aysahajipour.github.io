@@ -11,15 +11,12 @@ import "./work.css";
 
 const shots: Record<string, { src: string; width: number; height: number }> = {
   asllmarket: { src: "/work/asllmarket-1000.webp", width: 1000, height: 625 },
-  woodzyhome: { src: "/work/woodzyhome-shop.webp", width: 1100, height: 688 },
+  woodzyhome: { src: "/work/woodzyhome-shop.webp", width: 1100, height: 460 },
 };
 
-/** The furniture shop on a phone, at its colour studio: the same table goes through three finishes, as visitors can do there. */
-function ShopPhone() {
-  return <div className="rp-phone">
-    <Pic src="/work/woodzyhome-phone.webp" alt="" width={360} height={738} loading="lazy" decoding="async"/>
-    {["oak", "olive"].map(finish => <Pic key={finish} src={`/work/woodzyhome-phone-${finish}.webp`} alt="" width={360} height={526} loading="lazy" decoding="async"/>)}
-  </div>;
+/** The shop's first product stands in front of its window and turns all the way round, as it does in the shop: 24 views, one under the other. */
+function TurningTable() {
+  return <div className="rp-turn"><div><Pic src="/work/woodzyhome-turn.webp" alt="" width={560} height={7128} loading="lazy" decoding="async"/></div></div>;
 }
 
 /** A picture of the site where there is one; otherwise the parts of the system, one after another. */
@@ -32,7 +29,7 @@ function ProjectPicture({ slug, host, parts }: { slug: string; host?: string; pa
         : <ol>{parts?.map(part => <li key={part}>{part}</li>)}</ol>}
     </div>
     {slug === "vitmeet" && <div className="rp-toon"><ToonArt name="robot" sizes="(max-width:760px) 50vw, 340px"/></div>}
-    {slug === "woodzyhome" && <ShopPhone/>}
+    {slug === "woodzyhome" && <TurningTable/>}
   </div>;
 }
 
