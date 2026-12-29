@@ -146,7 +146,16 @@ export function AuthCard({ api: given, admin = false, title, hello, heading: Hea
   const [captchaRound, setCaptchaRound] = useState(0);
   const refs = { name: useRef<HTMLInputElement>(null), phone: useRef<HTMLInputElement>(null), email: useRef<HTMLInputElement>(null), password: useRef<HTMLInputElement>(null) };
 
-  useEffect(() => { const e = urlAuthError(); if (e) { setError(e); clearUrlAuthError(); } }, []);
+  // Only once Supabase has read the address: cleared earlier, its ?code= is lost and a sign-in with Google, an e-mail
+  // confirmation or a password link goes nowhere.
+  useEffect(() => {
+    let gone = false;
+    void getBackend().then(b => b.getProfile()).catch(() => null).then(signedIn => {
+      const e = gone || signedIn ? "" : urlAuthError();
+      if (e) { setError(e); clearUrlAuthError(); }
+    });
+    return () => { gone = true; };
+  }, []);
   useEffect(() => {
     if (cooldown <= 0) return;
     const timer = window.setTimeout(() => setCooldown(c => c - 1), 1000);
