@@ -39,3 +39,5 @@ b,strong{font-weight:700}
 pre,code,kbd,samp{font-family:var(--font-mono)}
 /* Persian needs a little more size than Latin at the small end. */
 html:root:is([lang=fa],[lang=ar]) .pn-item>span:last-child{font-size:13px}
+/* On the home page the side notes on the cards are read too, so in Persian and Arabic nothing there goes under 14px. */
+html:root:root:is([lang=fa],[lang=ar]) body .studio-home :is(.v2-kicker,.v2-hero-proof,.v2-hero-live i,.ps-kind-name small,.ps-sign small,.real-project-top>span,.real-project-live,.real-project-card>ul li,.v2-cur-toggle>*,.v2-cur-toggle button,.v2-package-price small,.v2-package-badge,.v2-package-base,.brief-option-text small,.brief-simple-hint){font-size:14px!important}

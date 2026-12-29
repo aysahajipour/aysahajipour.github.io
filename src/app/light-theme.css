@@ -576,8 +576,6 @@ html[data-theme=light] .v2-testimonial figcaption strong{color:var(--brand-ink)}
 html[data-theme=light] .v2-testimonial a:hover{color:var(--brand-cyan)}
 html[data-theme=light] .v2-packages-calc{color:var(--brand-muted)}
 html[data-theme=light] .v2-packages-calc a{color:var(--ct-lime)}
-html[data-theme=light] .v2-business-links{color:var(--brand-muted)}
-html[data-theme=light] .v2-business-links a{color:var(--ct-lime)}
 /* work.css */
 html[data-theme=light] .work-page{background:var(--brand-paper)}
 html[data-theme=light] .work-top{background:var(--brand-night);color:#18161f;border-bottom:1px solid #007ca342}
