@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import DemoBuilder from "./DemoBuilder";
 import DemoGate from "./DemoGate";
 import { address, breadcrumb, graph, pageMetadata, personRef } from "@/lib/seo";
-import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
+import FirstLook from "./FirstLook";
+import { AllKinds, StudioFrame, TemplateGrid } from "./StudioChrome";
 import { BCP47 } from "@/i18n/edition";
 
 const title = "ساخت دموی سایت";
@@ -21,7 +22,7 @@ const jsonLd = graph(
  * where the gate is off, this fallback takes that place.
  */
 function DemoIntro() {
-  return <StudioFrame step="pick" busy><section className="studio-page"><PickIntro /><TemplateGrid /></section></StudioFrame>;
+  return <StudioFrame step="pick" busy><section className="studio-page"><FirstLook /><AllKinds /><TemplateGrid /></section></StudioFrame>;
 }
 
 export default function DemoPage() {

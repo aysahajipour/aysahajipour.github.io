@@ -11,7 +11,7 @@ export const site = {
   phoneIntl: "+989352505353",
   github: "https://github.com/aysahajipour",
   karlancer: "https://www.karlancer.com/profile/932869",
-  instagram: "https://www.instagram.com/limestack.dev/",
+  instagram: "https://www.instagram.com/limestack.ir/",
   telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL || "",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/989352505353",
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/aisa-hajipour/",

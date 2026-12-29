@@ -1,4 +1,4 @@
-// Answers to the quiz and game posts on Instagram (@limestack.dev).
+// Answers to the quiz and game posts on Instagram (@limestack.ir).
 // Each id is a stable anchor (/challenges/#id) for story link stickers and DMs.
 export type Challenge = {
   id: string;

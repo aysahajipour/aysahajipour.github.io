@@ -6,7 +6,8 @@ import { ArrowLeft, Check, Copy, ExternalLink, Maximize2, Monitor, Smartphone, X
 import Pic from "../../Pic";
 import LivePreview from "./LivePreview";
 import DemoOrder from "./DemoOrder";
-import { PickIntro, StudioFrame, TemplateGrid, type Step } from "./StudioChrome";
+import FirstLook from "./FirstLook";
+import { AllKinds, StudioFrame, TemplateGrid, type Step } from "./StudioChrome";
 import { demoBySlug, demos, demoSite, lookShot } from "@/lib/demos";
 import { getBackend } from "@/lib/panel/backend";
 import { businesses, businessOrder, type Business } from "./demoContent";
@@ -158,7 +159,8 @@ export default function DemoBuilder() {
 
   return <StudioFrame step={step} onStep={go}>
     {step === "pick" && <section className="studio-page">
-      <PickIntro />
+      <FirstLook start={params.get("business") ? { business, look, name } : { name }} onOpen={c => { setBusiness(c.business); setLook(c.look); setName(c.name); go("edit"); }} />
+      <AllKinds />
       <TemplateGrid current={params.get("business") ? business : undefined} onPick={next => { if (next !== business) changeBusiness(next); go("edit"); }} />
     </section>}
 
