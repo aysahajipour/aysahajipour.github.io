@@ -8,6 +8,6 @@
 .lang-menu a[aria-current],.lang-inline a[aria-current]{background:#5ad7ff1f;color:#5ad7ff}
 .lang-code{font:700 12px/1 var(--font-mono);letter-spacing:.06em;color:#9baabf;min-width:22px}
 /* In the small headers the button stands at the end of the row, so its list opens inwards. */
-:is(.free-nav,.studio-header,.legal-tools,.au-head,.p-top-user) .lang-menu{inset-inline-start:auto;inset-inline-end:0}
+:is(.studio-header,.au-head,.p-top-user) .lang-menu{inset-inline-start:auto;inset-inline-end:0}
 .lang-inline{display:flex;flex-wrap:wrap;gap:6px}
 .lang-inline a{border:1px solid #3f4475;min-height:40px;padding:6px 12px}

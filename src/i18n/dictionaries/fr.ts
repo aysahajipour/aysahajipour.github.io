@@ -1,8 +1,9 @@
+import { brandName } from "@/lib/brand";
 import type { Dictionary } from "./fa";
 
 const fr: Dictionary = {
   meta: {
-    name: "limestack.dev",
+    name: brandName,
     titleSuffix: "Développeuse full-stack & IA freelance",
     description: "Développeuse full-stack et IA freelance : sites sur mesure, applications web, API, chatbots LLM et IA auto-hébergée, de l’idée à la production. Devis fixe.",
     jobTitle: "Développeuse web full-stack et IA",
@@ -12,7 +13,7 @@ const fr: Dictionary = {
   },
   common: {
     skip: "Aller au contenu",
-    homeAria: "limestack.dev – page d’accueil",
+    homeAria: "limestack – page d’accueil",
     mainNav: "Navigation principale",
     mobileNav: "Navigation mobile",
     openMenu: "Ouvrir le menu",

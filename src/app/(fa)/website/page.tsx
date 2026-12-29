@@ -2,7 +2,6 @@ import DemoCover from "../../DemoCover";
 import Link from "next/link";
 import { businessPages } from "@/lib/businessPages";
 import { address, breadcrumb, graph, pageMetadata, personRef } from "@/lib/seo";
-import FreeNav from "../free/FreeNav";
 import "../free/free.css";
 import "./website.css";
 import { BCP47, BETWEEN, DIR, LANG, to } from "@/i18n/edition";
@@ -22,9 +21,6 @@ export default function WebsiteIndex() {
   return (
     <main className="free" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <FreeNav>
-        <Link prefetch={false} href={to("/price/")}>محاسبه‌ی هزینه</Link>
-      </FreeNav>
       <header className="free-head">
         <h1>کسب‌وکار تو چه <em>سایتی</em> لازم دارد؟</h1>
         <p>سایت رستوران با سایت مطب فرق دارد. کارت را انتخاب کن تا ببینی چه امکاناتی واقعاً لازم داری، از کدام بسته شروع کنی و چه چیزهایی آماده کنی.</p>

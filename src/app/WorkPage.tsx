@@ -6,12 +6,11 @@ import { site } from "@/lib/site";
 import { getProject, projects, type Project } from "@/lib/projects";
 import { getDictionary, languageAlternates, localeMeta, localePath, type Locale } from "@/i18n";
 import Pic from "./Pic";
-import LanguageSwitcher from "./LanguageSwitcher";
-import ThemeToggle from "./ThemeToggle";
 import { resume } from "@/lib/resume";
 import { pick } from "@/lib/skills";
 import { pad2 } from "@/lib/sections";
 import { workDecisions, workUi } from "@/lib/workExtras";
+import { sharePicture } from "@/lib/share";
 import "./home-v2.css";
 import "./brand-theme.css";
 import "./work.css";
@@ -54,7 +53,7 @@ export function workMetadata(lang: Locale, slug: string): Metadata {
   const title = `${t.workPage.titlePrefix} ${project.name}`;
   const path = `/work/${project.slug}/`;
   const url = localePath(lang, path);
-  const image = project.ogImage || project.image?.src || "/opengraph-image.png";
+  const image = project.ogImage || project.image?.src || sharePicture(lang);
   const ogImage = { url: image, width: 1200, height: 630, alt: title };
   const description = metaDescription(text.summary);
   return {
@@ -80,7 +79,7 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
   const decisions = workDecisions[project.slug]?.[lang] ?? [];
   const outcomes = project.outcomes ?? [];
   const jsonLd = { "@context": "https://schema.org", "@graph": [
-    { "@type": "CreativeWork", "@id": `${pageUrl}#work`, name: project.name, description: text.summary, url: pageUrl, inLanguage: localeMeta[lang].bcp47, creator: { "@id": `${site.url}/#person` }, author: { "@id": `${site.url}/#person` }, image: { "@type": "ImageObject", url: `${site.url}${project.image?.src || project.ogImage || "/opengraph-image.png"}`, ...(project.image ? { width: 1600, height: 1000, caption: text.imageAlt } : { width: 1200, height: 630 }) }, about: project.stack.map(name => ({ "@type": "Thing", name })), keywords: project.stack.join(", "), ...(project.links ? { sameAs: project.links.map(l => l.url) } : project.url ? { sameAs: project.url } : {}) },
+    { "@type": "CreativeWork", "@id": `${pageUrl}#work`, name: project.name, description: text.summary, url: pageUrl, inLanguage: localeMeta[lang].bcp47, creator: { "@id": `${site.url}/#person` }, author: { "@id": `${site.url}/#person` }, image: { "@type": "ImageObject", url: `${site.url}${project.image?.src || project.ogImage || sharePicture(lang)}`, ...(project.image ? { width: 1600, height: 1000, caption: text.imageAlt } : { width: 1200, height: 630 }) }, about: project.stack.map(name => ({ "@type": "Thing", name })), keywords: project.stack.join(", "), ...(project.links ? { sameAs: project.links.map(l => l.url) } : project.url ? { sameAs: project.url } : {}) },
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: t.meta.name, item: `${site.url}${home}` },
       { "@type": "ListItem", position: 2, name: t.nav.projects, item: `${site.url}${home}#projects` },
@@ -89,14 +88,9 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
   ] };
   return <div className="studio-home work-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    <a className="skip-link" href="#main-content">{t.common.skip}</a>
-    <header className="work-top"><div className="v2-wrap work-top-inner">
-      <Link prefetch={false} href={home} className="v2-logo"><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span className="v2-logo-text" aria-hidden="true">limestack<b>.dev</b></span><span className="sr-only">{t.common.homeAria}</span></Link>
-      <nav aria-label={w.crumbsAria} className="work-crumbs"><Link prefetch={false} href={home}>{w.home}</Link><span aria-hidden="true">/</span><Link prefetch={false} href={`${home}#projects`}>{t.nav.projects}</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>
-      <ThemeToggle lang={lang}/><LanguageSwitcher lang={lang} path={`/work/${project.slug}/`} label={t.common.chooseLanguage}/>
-    </div></header>
     <main id="main-content">
       <section className="work-hero"><div className="v2-wrap">
+        <nav aria-label={w.crumbsAria} className="work-crumbs"><Link prefetch={false} href={home}>{w.home}</Link><span aria-hidden="true">/</span><Link prefetch={false} href={`${home}#projects`}>{t.nav.projects}</Link><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>
         <p className="work-kicker" aria-hidden="true"><span/> {x.kicker}{project.status.includes("Production") ? ` / ${x.live}` : ""}</p>
         <h1 dir="ltr">{project.name}</h1>
         <p className="work-summary">{text.summary}</p>

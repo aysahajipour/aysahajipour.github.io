@@ -15,11 +15,6 @@ html:root :is(html:has(.legal),body:has(.legal)){background:var(--ct-bg)}
 html:root:root main.legal{position:relative;background:none;color:var(--ct-text)}
 html:root body:has(.legal){background:var(--look-ground),var(--ct-bg)}
 html:root .legal a{color:var(--ct-lime)}
-/* Header of the text pages, as on the other simple pages */
-.legal .legal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--ct-line)}
-.legal-tools{display:flex;align-items:center;gap:8px}
-.legal .legal-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ct-text);font:600 16px var(--font-mono);text-decoration:none;direction:ltr}
-.legal-brand i{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--ct-lime);border-radius:10px;color:var(--ct-lime);font-size:13px;font-style:normal}.legal-brand b{color:var(--ct-lime)}
 .legal section{margin-top:16px;padding:4px 22px 16px;border:1px solid var(--ct-line);border-radius:16px;background:color-mix(in srgb,var(--ct-panel) 80%,transparent)}
 .legal section h2{margin-top:14px}
 html:root .theme-toggle{border-color:var(--ct-line);color:var(--ct-text)}html:root .theme-toggle:hover{border-color:var(--ct-lime);color:var(--ct-lime)}

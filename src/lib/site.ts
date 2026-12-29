@@ -1,8 +1,10 @@
+import { brandName } from "./brand";
+
 export const site = {
   name: "آیسا حاجی‌پور",
   nameEn: "Aisa Hajipour",
   nameAr: "آيسا حاجي بور",
-  shortName: "limestack.dev",
+  shortName: brandName,
   description:
     "طراحی سایت اختصاصی و وب‌اپلیکیشن با React و Next.js؛ توسعهٔ API، اتصال هوش مصنوعی، بهینه‌سازی سرعت و سئوی فنی برای کسب‌وکارها.",
   url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3000",

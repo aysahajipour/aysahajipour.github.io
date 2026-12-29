@@ -1,5 +1,6 @@
 "use client";
 
+import { brandEnd } from "@/lib/brand";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, MailCheck, PencilLine, RefreshCw } from "lucide-react";
@@ -66,7 +67,7 @@ export default function AuthForm({ admin = false, phoneOnly, ...card }: Omit<Aut
   phoneOnly?: { onDone: () => void; onSkip: () => void };
 }) {
   return <main id="main-content" className="p-page au-page">
-    <header className="au-head"><Link prefetch={false} href={to("/")} className="p-logo au-logo"><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحه‌ی اصلی</span></Link><LanguageSwitcher lang={LANG} label="زبان سایت"/></header>
+    <header className="au-head"><Link prefetch={false} href={to("/")} className="p-logo au-logo"><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>{brandEnd}</b></span><span className="p-sr"> · صفحه‌ی اصلی</span></Link><LanguageSwitcher lang={LANG} label="زبان سایت"/></header>
     {phoneOnly ? <PhoneCard heading="h1" onDone={phoneOnly.onDone} aside={<button type="button" onClick={phoneOnly.onSkip}>فعلاً به پنلم بروم</button>} /> : <AuthCard {...card} admin={admin} heading="h1" aside={admin ? <Link prefetch={false} href={to("/account/")}>ورود مشتری‌ها</Link> : <Link prefetch={false} href={to("/")}>بازگشت به سایت</Link>} />}
   </main>;
 }

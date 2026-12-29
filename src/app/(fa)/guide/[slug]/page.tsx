@@ -5,12 +5,12 @@ import { businessPages } from "@/lib/businessPages";
 import { guides } from "@/lib/guides";
 import { address, breadcrumb, faqSchema, graph, bylineOf, guidePage, guidesRead, pageMetadata, personRef } from "@/lib/seo";
 import { site } from "@/lib/site";
-import FreeNav from "../../free/FreeNav";
 import GuideLinks from "../GuideLinks";
 import "../../free/free.css";
 import "../../website/website.css";
 import "../guide.css";
 import { BCP47, DIR, LANG, to } from "@/i18n/edition";
+import { sharePicture } from "@/lib/share";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,16 +29,13 @@ export default async function GuidePage({ params }: Props) {
   const jsonLd = graph(
     guidePage(path, g.title, g.description, undefined, date),
     { "@type": "Article", "@id": `${address(path)}#article`, headline: g.title, description: g.description, inLanguage: BCP47, author: personRef, publisher: personRef,
-      datePublished: date, dateModified: date, image: `${site.url}/opengraph-image.png`, mainEntityOfPage: { "@id": `${address(path)}#page` } },
+      datePublished: date, dateModified: date, image: `${site.url}${sharePicture(LANG)}`, mainEntityOfPage: { "@id": `${address(path)}#page` } },
     breadcrumb(["راهنماها", "/guide/"], [g.name, path]),
     faqSchema(path, g.faq),
   );
   return (
     <main className="free" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <FreeNav>
-        <Link prefetch={false} href={to("/guide/")}>همه‌ی راهنماها</Link>
-      </FreeNav>
       <header className="free-head"><h1 className="site-title">{g.h1[0]} <em>{g.h1[1]}</em></h1></header>
       <article className="site-body">
         <section>

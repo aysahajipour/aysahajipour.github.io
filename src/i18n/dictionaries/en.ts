@@ -1,8 +1,9 @@
+import { brandName } from "@/lib/brand";
 import type { Dictionary } from "./fa";
 
 const en: Dictionary = {
   meta: {
-    name: "limestack.dev",
+    name: brandName,
     titleSuffix: "Full-Stack & AI Engineer for Hire",
     description: "Freelance full-stack and AI engineer: custom websites, web apps, APIs, LLM chatbots and self-hosted AI, built and run end to end. Remote, fixed quotes.",
     jobTitle: "Backend & AI Infrastructure Engineer, Full-Stack Developer",
@@ -12,7 +13,7 @@ const en: Dictionary = {
   },
   common: {
     skip: "Skip to content",
-    homeAria: "limestack.dev – home page",
+    homeAria: "limestack – home page",
     mainNav: "Main navigation",
     mobileNav: "Mobile navigation",
     openMenu: "Open menu",
@@ -278,7 +279,7 @@ const en: Dictionary = {
       { title: "Track progress", text: "Every status change and message stays in one place." },
     ],
   },
-  footer: { rights: "Designed, built and maintained by limestack.dev.", top: "Back to top ↑" , privacy: "Privacy", terms: "Terms" },
+  footer: { rights: "Designed, built and maintained with care.", top: "Back to top ↑" , privacy: "Privacy", terms: "Terms" },
   notFound: {
     title: "Page not found",
     headingA: "This page",

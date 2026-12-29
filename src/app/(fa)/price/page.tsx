@@ -4,7 +4,6 @@ import { address, breadcrumb, faqSchema, graph, guideByline, guidePage, packageO
 import { site } from "@/lib/site";
 import PackageTable from "../website/PackageTable";
 import PriceCalculator from "./PriceCalculator";
-import FreeNav from "../free/FreeNav";
 import GuideLinks from "../guide/GuideLinks";
 import "../free/free.css";
 import "../website/website.css";
@@ -41,9 +40,6 @@ export default function PricePage() {
   return (
     <main className="free price" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <FreeNav>
-        <Link prefetch={false} href={to("/free/")}>چیت‌شیت‌های رایگان</Link>
-      </FreeNav>
       <header className="free-head">
         <span className="free-kicker">۴ سؤال · ۳۰ ثانیه · رایگان</span>
         <h1>هزینه‌ی <em>سایتت</em> را حساب کن</h1>

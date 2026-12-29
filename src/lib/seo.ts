@@ -3,6 +3,7 @@ import { getDictionary, languageAlternates, localePath, type Locale } from "@/i1
 import { BCP47, LANG, LTR, NUMBERS, OG, to } from "@/i18n/edition";
 import { packages, tierPrices, usdOf, type PackageId } from "./packages";
 import { projects } from "./projects";
+import { sharePicture } from "./share";
 import { site } from "./site";
 import { woodzy } from "./woodzy";
 
@@ -10,7 +11,7 @@ import { woodzy } from "./woodzy";
 export const address = (path: string) => `${site.url}${to(path)}`;
 
 /** Title, description, addresses in every language and the share picture of a content page. */
-export function pageMetadata({ path, title, description, image = "/opengraph-image.png", size = [1200, 630] }: { path: string; title: string; description: string; image?: string; size?: [number, number] }): Metadata {
+export function pageMetadata({ path, title, description, image = sharePicture(LANG), size = [1200, 630] }: { path: string; title: string; description: string; image?: string; size?: [number, number] }): Metadata {
   return {
     title,
     description,
@@ -47,7 +48,7 @@ export const packageOffer = (id: PackageId, path: string) => ({
 export const guidesRead = "2026-12-28";
 export const bylineOf = (date: string) => `نوشته‌ی ${author}، به‌روزرسانی ${new Date(date).toLocaleDateString(NUMBERS, { dateStyle: "long", timeZone: "UTC" })}`;
 export const guideByline = bylineOf(guidesRead);
-export const guidePage = (path: string, name: string, description: string, image = "/opengraph-image.png", date = guidesRead) => ({
+export const guidePage = (path: string, name: string, description: string, image = sharePicture(LANG), date = guidesRead) => ({
   "@type": "WebPage", "@id": `${address(path)}#page`, url: address(path), name, description, inLanguage: BCP47, author: personRef, publisher: personRef,
   dateModified: date, primaryImageOfPage: `${site.url}${image}`, isPartOf: { "@id": `${site.url}/#website` },
 });

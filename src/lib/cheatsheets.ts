@@ -190,7 +190,7 @@ const sheetItems: Record<string, readonly CheatSheetItem[]> = {
   [
    "URL",
    "بلیت: مقصدت کجاست",
-   "limestack.dev"
+   "limestack.ir"
   ],
   [
    "DNS",

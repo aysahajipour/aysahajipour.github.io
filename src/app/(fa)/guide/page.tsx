@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { guides } from "@/lib/guides";
 import { address, breadcrumb, graph, pageMetadata, personRef } from "@/lib/seo";
-import FreeNav from "../free/FreeNav";
 import "../free/free.css";
 import "../website/website.css";
 import "./guide.css";
@@ -22,9 +21,6 @@ export default function GuideIndex() {
   return (
     <main className="free" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <FreeNav>
-        <Link prefetch={false} href={to("/website/")}>همه‌ی کسب‌وکارها</Link>
-      </FreeNav>
       <header className="free-head">
         <h1>{title}</h1>
         <p>هر راهنما با جواب کوتاه شروع می‌شود و بعد دلیلش را می‌گوید.</p>

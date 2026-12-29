@@ -1,6 +1,7 @@
 "use client";
 
 export { cleanPhone, normalizeDigits, phoneOk, realPhone } from "@/lib/phone";
+import { brandEnd } from "@/lib/brand";
 import LanguageSwitcher from "../LanguageSwitcher";
 import ThemeToggle from "../ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
@@ -153,7 +154,7 @@ export function Shell<T extends string>({ title, kicker, profile, nav, active, o
   }, []);
   return <div className="p-page">
     <header className="p-top">
-      <Link prefetch={false} href={to("/")} className="p-logo" ><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span><span className="p-sr"> · صفحه‌ی اصلی</span></Link>
+      <Link prefetch={false} href={to("/")} className="p-logo" ><span className="p-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>{brandEnd}</b></span><span className="p-sr"> · صفحه‌ی اصلی</span></Link>
       <div className="p-top-user"><LanguageSwitcher lang={LANG} label="زبان سایت"/><ThemeToggle lang={LANG}/><span className="p-avatar" aria-hidden="true">{(profile.full_name || profile.email).slice(0, 1)}</span><span><strong>{profile.full_name || "کاربر"}</strong><small dir="ltr">{profile.email}</small></span>
         <button type="button" className="p-top-signout" onClick={onSignOut} aria-label="خروج از حساب" title="خروج"><LogOut size={18} /></button></div>
     </header>
