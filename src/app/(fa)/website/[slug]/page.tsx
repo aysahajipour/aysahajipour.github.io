@@ -9,6 +9,7 @@ import Pic from "../../../Pic";
 import OrderLink from "../OrderLink";
 import PackageTable from "../PackageTable";
 import FreeNav from "../../free/FreeNav";
+import GuideLinks from "../../guide/GuideLinks";
 import "../../free/free.css";
 import "../website.css";
 import { BETWEEN, DIR, LANG, listed, to } from "@/i18n/edition";
@@ -85,6 +86,7 @@ export default async function BusinessWebsitePage({ params }: Props) {
         <section><h2>قبل از شروع این‌ها را آماده کن</h2><ul className="site-prepare">{b.prepare.map(p => <li key={p}>{p}</li>)}</ul></section>
         <section className="site-faq"><h2>سؤال‌های رایج</h2>{b.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
         <nav aria-labelledby="more-sites"><h2 id="more-sites">راهنمای کسب‌وکارهای دیگر</h2><ul className="site-more">{businessPages.filter(o => o.slug !== b.slug).map(o => <li key={o.slug}><Link prefetch={false} href={to(`/website/${o.slug}/`)}>{o.name}</Link></li>)}</ul></nav>
+        <GuideLinks title="راهنمای قبل از سفارش"/>
       </div>
       <section className="free-cta">
         <h2>بگو سایتت باید چه کاری بکند</h2>

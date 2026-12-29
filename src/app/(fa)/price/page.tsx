@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import PackageTable from "../website/PackageTable";
 import PriceCalculator from "./PriceCalculator";
 import FreeNav from "../free/FreeNav";
+import GuideLinks from "../guide/GuideLinks";
 import "../free/free.css";
 import "../website/website.css";
 import "./price.css";
@@ -59,6 +60,7 @@ export default function PricePage() {
         <section><h2>چه چیزی قیمت را بالا و پایین می‌برد؟</h2><div className="site-needs">{factors.map(([h, t]) => <div key={h}><h3>{h}</h3><p>{t}</p></div>)}</div></section>
         <section className="site-faq"><h2>سؤال‌های رایج درباره‌ی هزینه</h2>{faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
         <nav aria-labelledby="price-by-business"><h2 id="price-by-business">راهنمای هر کسب‌وکار</h2><ul className="site-more">{businessPages.map(b => <li key={b.slug}><Link prefetch={false} href={to(`/website/${b.slug}/`)}>{b.name}</Link></li>)}</ul></nav>
+        <GuideLinks title="راهنمای قبل از سفارش"/>
       </div>
       <section className="free-cta">
         <h2>قیمت قطعی می‌خواهی؟</h2>

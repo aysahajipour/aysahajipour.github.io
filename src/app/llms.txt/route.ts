@@ -1,6 +1,8 @@
 import { site } from "@/lib/site";
 import { cheatSheets } from "@/lib/cheatsheets";
 import { businessPages } from "@/lib/businessPages";
+import { guides } from "@/lib/guides";
+import { guides as englishGuides } from "@/editions/en/lib/guides";
 import { businessPages as englishPages } from "@/editions/en/lib/businessPages";
 import { demos } from "@/editions/en/lib/demos";
 import { getDictionary } from "@/i18n";
@@ -66,6 +68,8 @@ C#, ASP.NET Core 8, Python, FastAPI, Go, Node.js, TypeScript, React, Next.js, Po
 - [Website cost and price calculator](${u("/en/price/")}): starting prices, what changes the price, FAQ.
 - [Website guides by business type](${u("/en/website/")}): needed features, fitting package, starting price and preparation list:
 ${englishPages.map((b, i) => `  - [${b.title}](${u(`/en/website/${b.slug}/`)}) · [${businessPages[i].title}](${u(`/website/${b.slug}/`)})`).join("\n")}
+- [Guides before ordering a website](${u("/en/guide/")}):
+${englishGuides.map((g, i) => `  - [${g.title}](${u(`/en/guide/${g.slug}/`)}) · [${guides[i].title}](${u(`/guide/${g.slug}/`)})`).join("\n")}
 - [Live demo studio](${u("/en/demo/")}): build a live preview of a restaurant, clinic, online shop, real-estate, hotel, fitness, beauty salon, law firm, interior design or education website. 10 kinds of business, 3 different designs each (30 in total), with the visitor's own business name on it. Free account needed to open a sample. Designs:
 ${demos.map(d => `  - ${d.slug}: ${d.looks.map(l => l.name).join(", ")}`).join("\n")}
 - [Free programming cheat sheets](${u("/en/free/")}): ${cheatSheets.length} downloadable sheets (terminal, Git, Python strings, Regex, Docker, Flexbox, HTTP, SQL JOINs, APIs, networking, data structures, OOP, frontend interview questions, frontend roadmap), each with a text version.

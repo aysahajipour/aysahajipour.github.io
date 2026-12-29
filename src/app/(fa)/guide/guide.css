@@ -1,0 +1,13 @@
+/* Guides before ordering (/guide/): the shared look comes from free.css and website.css. */
+.guide-cards{list-style:none;margin:0 auto;padding:0;max-width:960px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.guide-cards a{display:block;height:100%;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-decoration:none}
+.guide-cards a:hover{border-color:var(--lime)}
+.guide-cards a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.guide-cards h2{margin:0 0 6px;font-size:1.25rem;line-height:1.7}
+.guide-cards p{margin:0;color:var(--muted);font-size:1rem}
+.guide-points{margin:0;padding:4px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);list-style:none}
+.guide-points li{display:flex;align-items:baseline;gap:12px;padding:11px 0}
+.guide-points li+li{border-top:1px solid var(--line)}
+.guide-points li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime);transform:translateY(-2px)}
+.site-table.guide-table td:nth-child(n){color:var(--ink);font-weight:400;font-size:1rem;white-space:normal}
+@media(max-width:640px){.guide-table td::before{content:attr(data-of) ": ";color:var(--muted)}}
