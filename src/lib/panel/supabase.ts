@@ -123,15 +123,16 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
       if (!user) return null;
       const res = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
       fail(res.error);
-      return (res.data as Profile | null) ?? { id: user.id, email: user.email ?? "", full_name: "", phone: "", role: "customer", created_at: user.created_at };
+      const row = (res.data as Profile | null) ?? { id: user.id, email: user.email ?? "", full_name: "", phone: "", role: "customer", created_at: user.created_at };
+      return { ...row, sms_ok: row.sms_ok ?? Boolean(user.user_metadata?.sms_ok) };
     },
     onAuthChange(cb) {
       const { data } = sb.auth.onAuthStateChange(() => cb());
       return () => data.subscription.unsubscribe();
     },
-    async signUp({ email, password, full_name, phone, captchaToken }) {
+    async signUp({ email, password, full_name, phone, sms_ok, captchaToken }) {
       comeBack();
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, phone }, emailRedirectTo: accountUrl, ...captcha(captchaToken) } });
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, phone, sms_ok }, emailRedirectTo: accountUrl, ...captcha(captchaToken) } });
       fail(error);
       // With "Confirm email" on, Supabase answers an existing address with a fake user that has no
       // identities (so addresses cannot be probed) and sends no email: say so instead of "check your inbox".
@@ -169,7 +170,12 @@ export function createSupabaseBackend(url: string, key: string, accountUrl: stri
     },
     async requestPasswordReset(email, captchaToken) { comeBack(); fail((await sb.auth.resetPasswordForEmail(email, { redirectTo: accountUrl, ...captcha(captchaToken) })).error); },
     async updatePassword(password) { fail((await sb.auth.updateUser({ password })).error); },
-    async updateProfile(patch) { fail((await sb.from("profiles").update(patch).eq("id", await uid())).error); },
+    async updateProfile({ sms_ok, ...patch }) {
+      fail((await sb.from("profiles").update(patch).eq("id", await uid())).error);
+      // Also in the sign-in itself: the pages read the number from the stored session (hasPhone in demoAccess.ts), and the
+      // database copies the consent from here into the profile (2026-12-29-sms-consent.sql).
+      if (patch.phone !== undefined || sms_ok !== undefined) fail((await sb.auth.updateUser({ data: { ...(patch.phone !== undefined && { phone: patch.phone }), ...(sms_ok !== undefined && { sms_ok }) } })).error);
+    },
 
     async myOrders() {
       const me = await uid();

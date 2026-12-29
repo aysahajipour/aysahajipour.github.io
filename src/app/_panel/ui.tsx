@@ -1,6 +1,6 @@
 "use client";
 
-export { normalizeDigits, phoneOk } from "@/lib/phone";
+export { cleanPhone, normalizeDigits, phoneOk, realPhone } from "@/lib/phone";
 import LanguageSwitcher from "../LanguageSwitcher";
 import ThemeToggle from "../ThemeToggle";
 import { useCallback, useEffect, useState } from "react";

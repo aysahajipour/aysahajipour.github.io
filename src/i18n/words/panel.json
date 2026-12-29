@@ -474,5 +474,18 @@
   "پروژه تحویل شد.": ["The project is delivered.","Le projet est livré.","تم تسليم المشروع."],
   "این سفارش لغو شده است.": ["This order is cancelled.","Cette commande est annulée.","هذا الطلب ملغى."],
   "پیگیری شد": ["Followed up","Suivie","تمت المتابعة"],
-  "بسته شد": ["Closed","Fermée","مغلق"]
+  "بسته شد": ["Closed","Fermée","مغلق"],
+  "اجازه می‌دهم برایم پیامک بفرستید": ["You may send me text messages","Vous pouvez m’envoyer des SMS","أوافق على استلام رسائل نصية"],
+  "اجازه‌ی پیامک": ["Text consent","Accord SMS","الموافقة على الرسائل"],
+  "اجازه‌ی پیامک داده‌اند ({0})": ["Agreed to texts ({0})","Ont accepté les SMS ({0})","وافقوا على الرسائل ({0})"],
+  "اجازه‌ی پیامک دارد": ["Agreed to texts","SMS acceptés","وافق على الرسائل"],
+  "اگر خواستی؛ هر وقت بگویی قطع می‌شود": ["Optional; stops whenever you say","Facultatif ; s’arrête dès que vous le dites","اختياري، ويتوقف متى طلبت"],
+  "باز کردن نمونه‌ها": ["Open the samples","Ouvrir les exemples","فتح النماذج"],
+  "شماره‌ات طبق {0} نزد خودم می‌ماند.": ["Your number stays with me, as the {0} explains.","Votre numéro reste chez moi, comme l’explique la page {0}.","يبقى رقمك لديّ وفق {0}."],
+  "شماره‌ی موبایل": ["Mobile number","Numéro de mobile","رقم الجوال"],
+  "شماره‌ی موبایلت را کامل بنویس؛ مثل 09121234567.": ["Enter your full mobile number with the country code, like +44 7700 900123.","Saisissez votre numéro de mobile complet avec l’indicatif, comme +33 6 12 34 56 78.","اكتب رقم جوالك كاملًا مع رمز الدولة، مثل ‎+971 50 123 4567."],
+  "فعلاً به پنلم بروم": ["Go to my panel for now","Aller à mon espace pour l’instant","إلى لوحتي الآن"],
+  "فقط شماره‌ی موبایلت مانده": ["Only your mobile number is missing","Il ne manque que votre numéro de mobile","لم يبقَ سوى رقم جوالك"],
+  "نوشتن شماره": ["Enter my number","Indiquer mon numéro","كتابة الرقم"],
+  "یک بار می‌نویسی و همه‌ی نمونه‌ها باز می‌شوند.": ["You enter it once and every sample opens.","Vous l’indiquez une fois et tous les exemples s’ouvrent.","تكتبه مرة واحدة وتُفتح جميع النماذج."]
 }
