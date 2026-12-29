@@ -10,6 +10,7 @@ import { resume } from "@/lib/resume";
 import { pick } from "@/lib/skills";
 import { pad2 } from "@/lib/sections";
 import { workDecisions, workUi } from "@/lib/workExtras";
+import { sharePicture } from "@/lib/share";
 import "./home-v2.css";
 import "./brand-theme.css";
 import "./work.css";
@@ -52,7 +53,7 @@ export function workMetadata(lang: Locale, slug: string): Metadata {
   const title = `${t.workPage.titlePrefix} ${project.name}`;
   const path = `/work/${project.slug}/`;
   const url = localePath(lang, path);
-  const image = project.ogImage || project.image?.src || "/opengraph-image.png";
+  const image = project.ogImage || project.image?.src || sharePicture(lang);
   const ogImage = { url: image, width: 1200, height: 630, alt: title };
   const description = metaDescription(text.summary);
   return {
@@ -78,7 +79,7 @@ export default function WorkPage({ lang, slug }: { lang: Locale; slug: string })
   const decisions = workDecisions[project.slug]?.[lang] ?? [];
   const outcomes = project.outcomes ?? [];
   const jsonLd = { "@context": "https://schema.org", "@graph": [
-    { "@type": "CreativeWork", "@id": `${pageUrl}#work`, name: project.name, description: text.summary, url: pageUrl, inLanguage: localeMeta[lang].bcp47, creator: { "@id": `${site.url}/#person` }, author: { "@id": `${site.url}/#person` }, image: { "@type": "ImageObject", url: `${site.url}${project.image?.src || project.ogImage || "/opengraph-image.png"}`, ...(project.image ? { width: 1600, height: 1000, caption: text.imageAlt } : { width: 1200, height: 630 }) }, about: project.stack.map(name => ({ "@type": "Thing", name })), keywords: project.stack.join(", "), ...(project.links ? { sameAs: project.links.map(l => l.url) } : project.url ? { sameAs: project.url } : {}) },
+    { "@type": "CreativeWork", "@id": `${pageUrl}#work`, name: project.name, description: text.summary, url: pageUrl, inLanguage: localeMeta[lang].bcp47, creator: { "@id": `${site.url}/#person` }, author: { "@id": `${site.url}/#person` }, image: { "@type": "ImageObject", url: `${site.url}${project.image?.src || project.ogImage || sharePicture(lang)}`, ...(project.image ? { width: 1600, height: 1000, caption: text.imageAlt } : { width: 1200, height: 630 }) }, about: project.stack.map(name => ({ "@type": "Thing", name })), keywords: project.stack.join(", "), ...(project.links ? { sameAs: project.links.map(l => l.url) } : project.url ? { sameAs: project.url } : {}) },
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: t.meta.name, item: `${site.url}${home}` },
       { "@type": "ListItem", position: 2, name: t.nav.projects, item: `${site.url}${home}#projects` },
