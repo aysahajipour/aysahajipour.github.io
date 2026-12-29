@@ -10,6 +10,7 @@ import "../../free/free.css";
 import "../../website/website.css";
 import "../guide.css";
 import { BCP47, DIR, LANG, to } from "@/i18n/edition";
+import { sharePicture } from "@/lib/share";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,7 +29,7 @@ export default async function GuidePage({ params }: Props) {
   const jsonLd = graph(
     guidePage(path, g.title, g.description, undefined, date),
     { "@type": "Article", "@id": `${address(path)}#article`, headline: g.title, description: g.description, inLanguage: BCP47, author: personRef, publisher: personRef,
-      datePublished: date, dateModified: date, image: `${site.url}/opengraph-image.png`, mainEntityOfPage: { "@id": `${address(path)}#page` } },
+      datePublished: date, dateModified: date, image: `${site.url}${sharePicture(LANG)}`, mainEntityOfPage: { "@id": `${address(path)}#page` } },
     breadcrumb(["راهنماها", "/guide/"], [g.name, path]),
     faqSchema(path, g.faq),
   );

@@ -4,6 +4,7 @@ import { graph } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { languageAlternates, localeMeta, localePath, type Locale } from "@/i18n";
 import { legal, legalUi, type LegalKind } from "./content";
+import { sharePicture } from "@/lib/share";
 import "./legal.css";
 
 export function legalMetadata(kind: LegalKind, lang: Locale): Metadata {
@@ -13,7 +14,7 @@ export function legalMetadata(kind: LegalKind, lang: Locale): Metadata {
     title: doc.metaTitle,
     description: doc.description,
     alternates: { canonical: localePath(lang, path), languages: languageAlternates(path) },
-    openGraph: { type: "website", locale: localeMeta[lang].og, url: localePath(lang, path), title: doc.title, description: doc.description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
+    openGraph: { type: "website", locale: localeMeta[lang].og, url: localePath(lang, path), title: doc.title, description: doc.description, images: [{ url: sharePicture(lang), width: 1200, height: 630 }] },
   };
 }
 

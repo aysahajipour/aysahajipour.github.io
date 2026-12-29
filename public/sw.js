@@ -1,13 +1,13 @@
 // Keeps the site's files on the visitor's device. GitHub Pages lets browsers keep a file for ten minutes only, so
 // without this every later visit asks for everything again over a slow line.
 // - Pages always come from the network, so a new version shows at once; the kept copy is used only when the network
-//   fails, answers with a server error or has not answered after a few seconds.
+//   fails, answers with a server error or has not answered after a second and a half.
 // - Built files (/_next/static/) have a new name in every version, so the kept copy is always right.
 // - Pictures and fonts come from the device and are checked again in the background once a day.
 // The panels and the sample sites are left alone: they decide themselves who may see what.
 const FILES = "files-1", PAGES = "pages-1";
 const MOST = { [FILES]: 320, [PAGES]: 30 };
-const DAY = 864e5, PATIENCE = 4000;
+const DAY = 864e5, PATIENCE = 1500;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", event => event.waitUntil((async () => {

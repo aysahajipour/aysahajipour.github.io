@@ -22,6 +22,7 @@ import { woodzy } from "@/lib/woodzy";
 import { testimonials } from "@/lib/testimonials";
 import { panelEnabled } from "@/lib/panel/backend";
 import TechMarquee from "./TechMarquee";
+import { sharePicture } from "@/lib/share";
 import "./order-callout.css";
 import "./home-v2.css";
 import "./hero-code.css";
@@ -39,6 +40,10 @@ import "./studio-effects.css";
 import "./phone.css";
 import "./polish.css";
 
+/** On a slow line the pictures of the work section took their share from the scripts that make the page work, so they
+ *  start once the page has loaded, or as soon as the visitor scrolls. Without scripts they load as usual. */
+const picturesLater = `(function(d){d.dataset.pictures="later";function f(){delete d.dataset.pictures}addEventListener("load",f,{once:true});addEventListener("scroll",f,{once:true,passive:true})})(document.documentElement)`;
+
 /** `opening` (the sign-up window) and `stage` (the sample sites) come in from (fa)/page.tsx, so that their styles stay first. */
 export default function HomePage({ lang, opening, stage }: { lang: Locale; opening?: ReactNode; stage?: ReactNode }) {
   const t = getDictionary(lang);
@@ -50,8 +55,8 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
   const money = lang === "fa" ? "IRR" : "USD";
   const pk = packagesFor(lang);
   const structuredData = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Person", "@id": person, name: lang === "fa" ? site.name : site.nameEn, alternateName: [...new Set([site.nameEn, site.name, "Aysa Hajipour", "aysahajipour"])].filter(n => n !== (lang === "fa" ? site.name : site.nameEn)), givenName: "Aisa", familyName: "Hajipour", url: `${site.url}/`, mainEntityOfPage: home, image: `${site.url}/opengraph-image.png`, email: `mailto:${site.email}`, telephone: site.phoneIntl, sameAs, jobTitle: t.meta.jobTitle, description: t.meta.description, knowsLanguage: site.languages, address: { "@type": "PostalAddress", addressCountry: "IR" }, workLocation: { "@type": "Place", name: "Remote" }, knowsAbout: ["Web development", "Full-stack development", "Backend development", "React", "Next.js", "TypeScript", "Node.js", "C#", "ASP.NET Core", "Python", "FastAPI", "Go", "PostgreSQL", "Redis", "Docker", "Linux", "REST API development", "Large language models", "vLLM", "Retrieval-augmented generation", "LLM integration", "AI infrastructure", "Prometheus", "Technical SEO", "Core Web Vitals", ...allSkills.map(k => k.name)].filter((v, i, a) => a.indexOf(v) === i) },
-    { "@type": "ProfessionalService", "@id": `${site.url}/#service`, name: `${t.meta.name} — ${t.meta.serviceName}`, url: `${site.url}/`, image: `${site.url}/opengraph-image.png`, description: t.meta.description, founder: { "@id": person }, email: site.email, telephone: site.phoneIntl, areaServed: [{ "@type": "Country", name: "Iran" }, { "@type": "Place", name: "Worldwide" }], knowsLanguage: site.languages, priceRange: "$$", address: { "@type": "PostalAddress", addressCountry: "IR" }, sameAs,
+    { "@type": "Person", "@id": person, name: lang === "fa" ? site.name : site.nameEn, alternateName: [...new Set([site.nameEn, site.name, "Aysa Hajipour", "aysahajipour"])].filter(n => n !== (lang === "fa" ? site.name : site.nameEn)), givenName: "Aisa", familyName: "Hajipour", url: `${site.url}/`, mainEntityOfPage: home, image: `${site.url}${sharePicture(lang)}`, email: `mailto:${site.email}`, telephone: site.phoneIntl, sameAs, jobTitle: t.meta.jobTitle, description: t.meta.description, knowsLanguage: site.languages, address: { "@type": "PostalAddress", addressCountry: "IR" }, workLocation: { "@type": "Place", name: "Remote" }, knowsAbout: ["Web development", "Full-stack development", "Backend development", "React", "Next.js", "TypeScript", "Node.js", "C#", "ASP.NET Core", "Python", "FastAPI", "Go", "PostgreSQL", "Redis", "Docker", "Linux", "REST API development", "Large language models", "vLLM", "Retrieval-augmented generation", "LLM integration", "AI infrastructure", "Prometheus", "Technical SEO", "Core Web Vitals", ...allSkills.map(k => k.name)].filter((v, i, a) => a.indexOf(v) === i) },
+    { "@type": "ProfessionalService", "@id": `${site.url}/#service`, name: `${t.meta.name} — ${t.meta.serviceName}`, url: `${site.url}/`, image: `${site.url}${sharePicture(lang)}`, description: t.meta.description, founder: { "@id": person }, email: site.email, telephone: site.phoneIntl, areaServed: [{ "@type": "Country", name: "Iran" }, { "@type": "Place", name: "Worldwide" }], knowsLanguage: site.languages, priceRange: "$$", address: { "@type": "PostalAddress", addressCountry: "IR" }, sameAs,
       ...(pk ? { makesOffer: pk.items.map(item => ({ "@type": "Offer", name: item.name, description: item.summary, url: `${home}#pricing`, priceCurrency: money, priceSpecification: { "@type": "PriceSpecification", minPrice: lang === "fa" ? tierPrices[item.id] * 10 : usdOf(item.id), priceCurrency: money }, itemOffered: { "@type": "Service", name: item.name, provider: { "@id": person } } })) } : {}),
       hasOfferCatalog: { "@type": "OfferCatalog", name: t.meta.servicesCatalog, itemListElement: t.schemaServices.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.description, provider: { "@id": person } } })) } },
     { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.shortName, alternateName: [site.name, site.nameEn], url: `${site.url}/`, inLanguage: ["fa-IR", "en", "fr", "ar"], publisher: { "@id": person }, about: { "@id": person } },
@@ -70,6 +75,7 @@ export default function HomePage({ lang, opening, stage }: { lang: Locale; openi
   return <main className="studio-home" id="top">
     {opening}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+    <script dangerouslySetInnerHTML={{ __html: picturesLater }} />
     <a className="skip-link" href="#main-content">{t.common.skip}</a>
     <div className="v2-dark-top">
       <SiteHeader lang={lang} onHome/>
