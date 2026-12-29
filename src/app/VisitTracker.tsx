@@ -13,10 +13,10 @@ import { usePathname } from "next/navigation";
  * fetch, so the Supabase SDK is not loaded on public pages.
  *
  * Not counted: the panels (/admin, /account), browsers driven by automation, and the site owner's own
- * browser once it has opened the admin panel (NO_TRACK_KEY, set by AdminApp).
+ * browser once it has opened the admin panel (NO_TRACK_KEY, set by AdminApp, which also has its earlier visits left out).
  */
 export const NO_TRACK_KEY = "aysa-no-track";
-const VISITOR_KEY = "aysa-visitor";
+export const VISITOR_KEY = "aysa-visitor";
 const SESSION_KEY = "aysa-visit";
 const SESSION_IDLE = 30 * 60 * 1000;
 const PING_EVERY = 60 * 1000;
@@ -26,7 +26,7 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 
 const uuid = () => typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID()
   : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (Number(c) ^ (Math.random() * 16) >> (Number(c) / 4)).toString(16));
-const isUuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v);
+export const isUuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v);
 
 function store(kind: "local" | "session") {
   try { return kind === "local" ? window.localStorage : window.sessionStorage; } catch { return null; }

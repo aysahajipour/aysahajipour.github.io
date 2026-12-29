@@ -9,7 +9,7 @@ import OrderThread from "@/app/_panel/OrderThread";
 import { OrderFacts } from "@/app/_panel/OrderDetails";
 import LeadsView from "./LeadsView";
 import VisitStatsView, { fmtDuration } from "./VisitStatsView";
-import { NO_TRACK_KEY } from "@/app/VisitTracker";
+import { isUuid, NO_TRACK_KEY, VISITOR_KEY } from "@/app/VisitTracker";
 import { clearViewHash, DemoBanner, Empty, errorMessage, fmtDate, fmtDay, Loading, normalizeDigits, Offline, Shell, shortId, StatusBadge, UnreadDot, useHashView, usePanel, usePolling } from "@/app/_panel/ui";
 import { shown } from "@/lib/panel/orderOptions";
 import { DIR, nr, to } from "@/i18n/edition";
@@ -35,8 +35,16 @@ export default function AdminApp() {
   const [visits, setVisits] = useState<VisitStats | null>(null);
   const [error, setError] = useState("");
   const isAdmin = profile?.role === "admin";
-  // The owner's own browsing is not a visit: stop counting this browser once an admin has signed in here.
-  useEffect(() => { if (isAdmin) try { localStorage.setItem(NO_TRACK_KEY, "1"); } catch { /* storage blocked */ } }, [isAdmin]);
+  // The owner's own browsing is not a visit: stop counting this browser once an admin has signed in here,
+  // and leave out what it was counted for before.
+  useEffect(() => {
+    if (!isAdmin) return;
+    try {
+      localStorage.setItem(NO_TRACK_KEY, "1");
+      const id = localStorage.getItem(VISITOR_KEY);
+      if (isUuid(id)) void api?.adminOwnVisitor?.(id).catch(() => { /* tried again the next time the panel opens */ });
+    } catch { /* storage blocked */ }
+  }, [api, isAdmin]);
 
   const load = useCallback(async () => {
     if (!api || !isAdmin) return;

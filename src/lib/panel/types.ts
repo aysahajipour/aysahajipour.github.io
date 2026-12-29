@@ -106,6 +106,8 @@ export interface VisitStats {
   bounce_rate: number;
   online_now: number;
   today_visitors: number;
+  /** The owner's browsers left out of all of this; missing until supabase/2026-12-29b-own-visits.sql has been run. */
+  own_browsers?: number;
   daily: { day: string; visitors: number; views: number }[];
   pages: { path: string; views: number; visitors: number; avg_seconds: number }[];
   /** host "" means typed in, a bookmark or an app that hides where the visitor came from. */
@@ -170,6 +172,8 @@ export interface Backend {
   adminSetRole(userId: string, role: Role): Promise<void>;
   /** Visit statistics for the last `days` days; null until supabase/visit-stats.sql has been run. */
   adminVisitStats?(days: number): Promise<VisitStats | null>;
+  /** Leaves this browser's visits, earlier ones too, out of the statistics. */
+  adminOwnVisitor?(visitorId: string): Promise<void>;
   /** Requests from the public order form; null until supabase/leads.sql has been run. */
   adminLeads?(): Promise<Lead[] | null>;
   adminSetLeadStatus?(id: string, status: LeadStatus): Promise<void>;
