@@ -1,0 +1,63 @@
+/* The first thing on /demo/ (FirstLook.tsx): three real designs of one kind of site, the chosen one in front. */
+.fl{display:grid;gap:12px}
+.fl>*{min-width:0}
+.studio .fl .studio-title{margin:0}
+.fl-kinds{display:flex;gap:4px;margin-inline:-16px;padding:2px 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.fl-kinds::-webkit-scrollbar{display:none}
+.fl-kinds button{display:grid;flex:0 0 auto;min-width:76px;justify-items:center;align-content:start;gap:6px;padding:6px 4px;border:0;border-radius:12px;background:none;color:var(--ct-muted);font:inherit;font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;cursor:pointer}
+.fl-kinds .dc-face{width:52px;height:52px;box-shadow:0 0 0 2px var(--ct-bg),0 0 0 3px var(--ct-line);transition:box-shadow .25s}
+.fl-kinds [aria-pressed=true]{color:var(--ct-text)}
+.fl-kinds [aria-pressed=true] .dc-face{box-shadow:0 0 0 2px var(--ct-bg),0 0 0 5px var(--ct-lime)}
+.fl-name input{width:100%;min-height:50px;padding:10px 16px;border:1px solid var(--ct-line);border-radius:12px;background:var(--ct-panel);color:var(--ct-text);font:inherit;font-size:16px}
+.fl-name input::placeholder{color:var(--ct-muted);opacity:1}
+
+.fl-stage{position:relative;height:min(86vw,360px);margin-inline:-16px;overflow:hidden;touch-action:pan-y}
+.fl-card{position:absolute;inset-block-start:4px;inset-inline:0;width:min(56vw,226px);margin:auto;padding:0;overflow:hidden;border:0;border-radius:20px;background:var(--ct-raised);box-shadow:0 0 0 1px var(--ct-line),0 22px 44px -18px #000a;color:var(--ct-text);font:inherit;cursor:pointer;transform:translateX(calc(var(--o)*78%)) scale(calc(1 - .16*var(--o)*var(--o)));filter:brightness(calc(1 - .45*var(--o)*var(--o)))}
+.fl-card[data-place="0"]{z-index:2}
+.fl-card img{display:block;width:100%;height:auto}
+.fl-bar{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;background:var(--ct-panel);border-bottom:1px solid var(--ct-line)}
+.fl-bar i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ct-lime)}
+.fl-bar b{overflow:hidden;font-size:14px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.fl-phone{display:none}
+.fl-foot{display:grid;grid-template-columns:1fr 44px;align-items:center;gap:12px}
+.studio .fl-about{display:grid;min-height:50px;align-content:center}
+.fl-about strong{font-size:17px;line-height:1.5}
+.fl-about span{color:var(--ct-muted);font-size:14px;line-height:1.7}
+.fl-pause{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--ct-line);border-radius:50%;background:none;color:var(--ct-muted);cursor:pointer}
+.fl-foot .studio-main{grid-column:1/-1;order:-1}
+.studio .fl-all{margin:44px 0 16px;font-size:20px;line-height:1.5}
+
+@media(min-width:761px){
+  .fl-stage{height:min(52vw,560px)}
+  .fl-card{width:min(64%,640px);border-radius:16px;transform:translateX(calc(var(--o)*42%)) scale(calc(1 - .2*var(--o)*var(--o)))}
+  /* The front card shows its phone beside it, so nothing is cut off there. */
+  .fl-card[data-place="0"]{overflow:visible}
+  .fl-card>.fl-bar{border-radius:16px 16px 0 0}
+  .fl-card>.pic img{border-radius:0 0 16px 16px}
+  .fl-phone{position:absolute;inset-block-end:-46px;inset-inline-end:-34px;display:block;width:23%;overflow:hidden;border:4px solid #0d0e1a;border-radius:20px;box-shadow:0 0 0 1px var(--ct-line),0 24px 40px -16px #000b}
+  .fl-foot{grid-template-columns:auto 44px auto;justify-content:start;gap:18px}
+  .fl-foot .studio-main{grid-column:auto;order:0}
+}
+@media(min-width:1001px){
+  .fl{grid-template-columns:minmax(330px,400px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:20px 44px;align-items:start}
+  .fl>*{grid-column:1}
+  .studio .fl .studio-title{margin:0}
+  .fl{--t-tool:32px}
+  .fl-stage{grid-column:2;grid-row:1/5;align-self:center;height:min(37vw,560px);margin:0;overflow:visible}
+  .fl-card{inset-block-start:24px;width:min(78%,660px);transform:translateX(calc(var(--o)*22%)) translateY(calc(var(--o)*var(--o)*-24px)) scale(calc(1 - .14*var(--o)*var(--o)))}
+  .fl-kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;gap:8px 4px;overflow:visible}
+  .fl-foot{grid-template-columns:1fr 44px}
+  .fl-foot .studio-main{grid-column:1/-1}
+  .fl-kinds button{white-space:normal;min-width:0}
+  .studio .fl-all{margin-top:64px}
+}
+@media(hover:hover){.fl-kinds button:hover{color:var(--ct-text)}.fl-pause:hover{color:var(--ct-text);border-color:var(--ct-lime)}}
+@media(prefers-reduced-motion:no-preference){
+  .fl-card{transition:transform .75s cubic-bezier(.2,.85,.2,1),filter .75s;animation:fl-in .7s cubic-bezier(.2,.85,.2,1) backwards}
+  .fl-card>.pic{display:block;overflow:hidden}
+  .fl-phone{animation:fl-phone .7s .18s cubic-bezier(.2,.85,.2,1) backwards}
+  .fl-bar b{animation:fl-name .35s cubic-bezier(.2,.85,.2,1)}
+  @keyframes fl-in{from{transform:translateX(calc(var(--o)*30%)) translateY(26px) scale(.8);opacity:0}}
+  @keyframes fl-phone{from{transform:translateY(40px);opacity:0}}
+  @keyframes fl-name{from{transform:translateY(8px);opacity:0}}
+}

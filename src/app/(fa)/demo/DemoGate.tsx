@@ -9,10 +9,14 @@ import PlayStage from "../../PlayStage";
 import SignupPrompt from "../../SignupPrompt";
 import { ACCOUNT_READY, askAccount } from "@/lib/askAccount";
 import { demoBySlug, demos, lookShot } from "@/lib/demos";
-import { PickIntro, StudioFrame, TemplateGrid } from "./StudioChrome";
+import FirstLook, { choiceUrl, type FirstChoice } from "./FirstLook";
+import { AllKinds, StudioFrame, TemplateGrid } from "./StudioChrome";
 import "./studio.css";
 import "./demo-gate.css";
 import { to } from "@/i18n/edition";
+
+/** The sign-up window lets the visitor see the first designs before it opens by itself, in ms. */
+const LOOK_FIRST = 9000;
 
 type State = "checking" | "open" | "locked";
 
@@ -60,7 +64,12 @@ function DemoTeaser({ checking }: { checking: boolean }) {
     setMember(hasDemoSession());
     setChosen(demoBySlug(new URLSearchParams(window.location.search).get("business") ?? ""));
   }, []);
-  if (!chosen) return <StudioFrame step="pick" busy={checking}><section className="studio-page"><PickIntro /><TemplateGrid />{!checking && <SignupPrompt />}</section></StudioFrame>;
+  /** What the visitor chose on the first screen; the window that opens by itself then speaks of that site. */
+  const [liked, setLiked] = useState<FirstChoice | undefined>();
+  if (!chosen) return <StudioFrame step="pick" busy={checking}><section className="studio-page">
+    <FirstLook onChange={setLiked} /><AllKinds /><TemplateGrid />
+    {!checking && <SignupPrompt wait={LOOK_FIRST} wanted={liked && { next: choiceUrl(liked), name: liked.name || demoBySlug(liked.business)?.name }} />}
+  </section></StudioFrame>;
 
   const signup = demoSignupHref(here);
   const wanted = { next: here, name: chosen.name };
