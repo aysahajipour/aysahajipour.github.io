@@ -7,6 +7,8 @@ export type Profile = {
   phone: string;
   role: Role;
   created_at: string;
+  /** Agreed to get text messages with offers and follow-ups (supabase/2026-12-29-sms-consent.sql). */
+  sms_ok?: boolean;
 };
 
 export const orderStatuses = ["new", "reviewing", "quoted", "in_progress", "delivered", "cancelled"] as const;
@@ -128,7 +130,7 @@ export interface Backend {
   isRecovery?(): boolean;
   endRecovery?(): void;
   /** `captchaToken`: a CAPTCHA answer, only when the site has one configured (see turnstileSiteKey). */
-  signUp(input: { email: string; password: string; full_name: string; phone: string; captchaToken?: string }): Promise<{ needsConfirm: boolean }>;
+  signUp(input: { email: string; password: string; full_name: string; phone: string; sms_ok: boolean; captchaToken?: string }): Promise<{ needsConfirm: boolean }>;
   /** `login` is an email, or a mobile number saved in the profile (see supabase/phone-login-and-designs.sql). */
   signIn(login: string, password: string, captchaToken?: string): Promise<void>;
   /** Sends the sign-up confirmation email again; only offered when the backend sends emails. */
@@ -138,7 +140,7 @@ export interface Backend {
   signOut(): Promise<void>;
   requestPasswordReset(email: string, captchaToken?: string): Promise<void>;
   updatePassword(password: string): Promise<void>;
-  updateProfile(patch: Pick<Profile, "full_name" | "phone">): Promise<void>;
+  updateProfile(patch: Partial<Pick<Profile, "full_name" | "phone" | "sms_ok">>): Promise<void>;
 
   myOrders(): Promise<Order[]>;
   createOrder(order: NewOrder): Promise<Order>;

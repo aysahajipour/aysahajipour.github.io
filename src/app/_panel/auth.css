@@ -76,3 +76,8 @@ html:root .au-chip input{flex:1;min-width:0;min-height:50px;padding:0;border:0;b
   @keyframes au-step{from{opacity:0;translate:-18px 0}}
 }
 .au-field .au-wrong{margin-top:6px;color:color-mix(in srgb,var(--p-pink) 78%,var(--p-ink));font-size:14px;font-weight:600;line-height:1.7}
+
+/* Consent to text messages: a full-width line that is easy to hit, the box itself small and clear. */
+.au-check,.p-check{display:flex;align-items:flex-start;gap:12px;padding:6px 0;color:var(--p-ink);font-size:15px;font-weight:600;line-height:1.8;cursor:pointer}
+.au-check small{display:block;color:var(--p-muted);font-size:14px;font-weight:500}
+html:root :is(.au-check,.p-check) input{flex:none;width:22px;height:22px;min-height:0;margin:3px 0 0;padding:0;accent-color:#7c4dff;cursor:pointer}

@@ -17,7 +17,7 @@ registerHooks({
 
 const { demoColours } = await import("../src/lib/demoColours.ts");
 const { demos } = await import("../src/lib/demos.ts");
-const { normalizeDigits, phoneOk } = await import("../src/lib/phone.ts");
+const { cleanPhone, normalizeDigits, phoneOk, realPhone } = await import("../src/lib/phone.ts");
 const { playDemos } = await import("../src/lib/playDemos.ts");
 const { safeDemoPath } = await import("../src/lib/safePath.ts");
 const { orderBudgets } = await import("../src/lib/panel/orderOptions.ts");
@@ -33,6 +33,12 @@ test("phone numbers in Persian, Arabic and Latin digits", () => {
   assert.equal(normalizeDigits("۰۹۱۲ ٣٤٥"), "0912 345");
   for (const good of ["", "09123456789", "+98 912 345 6789", "0098-9123456789", "+33612345678"]) assert.ok(phoneOk(good), good);
   for (const bad of ["0912345", "12345678901234", "0912345678a"]) assert.ok(!phoneOk(bad), bad);
+});
+
+test("the sample sites need a number that can really be reached", () => {
+  assert.equal(cleanPhone(" ۰۹۱۲-۳۴۵ ۶۷۸۹ "), "09123456789");
+  for (const good of ["۰۹۱۲۳۴۵۶۷۸۹", "+98 912 345 6789", "+44 7700 900123"]) assert.ok(realPhone(good), good);
+  for (const bad of ["", "   ", "0912", "undefined"]) assert.ok(!realPhone(bad), bad);
 });
 
 test("neighbouring sample cards never share a colour, in one order on every page", () => {

@@ -25,6 +25,15 @@
   const HOME = lang === "fa" ? "/" : "/" + lang + "/";
   const t = TEXT[lang];
 
+  /* Signed in, but no mobile number yet: title, text and button. */
+  const PHONE = {
+    fa: ["فقط شماره‌ی موبایلت مانده", "یک بار می‌نویسی و همه‌ی نمونه‌ها باز می‌شوند.", "نوشتن شماره"],
+    en: ["Only your mobile number is missing", "You enter it once and every sample opens.", "Enter my number"],
+    fr: ["Il ne manque que votre numéro de mobile", "Vous l’indiquez une fois et tous les exemples s’ouvrent.", "Indiquer mon numéro"],
+    ar: ["لم يبقَ سوى رقم جوالك", "تكتبه مرة واحدة وتُفتح جميع النماذج.", "كتابة الرقم"],
+  }[lang];
+  const hasPhone = (session) => String(((session.user || {}).user_metadata || {}).phone || "").replace(/\D/g, "").length >= 10;
+
   function readSession() {
     try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch (e) { return null; }
   }
@@ -97,6 +106,11 @@
     card(t[0], t[1], [[t[2], HOME + "account/?signup=1&next=" + next, "demo-gate-main"], [t[3], HOME + "account/?next=" + next, "demo-gate-alt"]]);
   }
 
+  function numberMissing() {
+    if (inFrame) return tell("aisa-locked");
+    card(PHONE[0], PHONE[1], [[PHONE[2], HOME + "account/?next=" + next, "demo-gate-main"]]);
+  }
+
   function failed() {
     if (inFrame) return tell("aisa-failed");
     card(t[6], t[7], [[t[8], location.pathname + location.search, "demo-gate-main"], [t[3], HOME + "account/?next=" + next, "demo-gate-alt"]]);
@@ -129,6 +143,7 @@
   async function open() {
     const session = readSession();
     if (!session || !session.refresh_token || !slug) return locked();
+    if (!hasPhone(session)) return numberMissing();
     const copy = await kept();
     if (copy) return show(copy);
     let token;

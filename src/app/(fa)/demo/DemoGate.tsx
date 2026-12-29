@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Check, LogIn, UserPlus } from "lucide-react";
 import { getBackend } from "@/lib/panel/backend";
-import { demoGateEnabled, demoSignupHref, hasDemoSession } from "@/lib/demoAccess";
+import { demoGateEnabled, demoSignupHref, canOpenDemos, hasDemoSession } from "@/lib/demoAccess";
 import Pic from "../../Pic";
 import PlayStage from "../../PlayStage";
 import SignupPrompt from "../../SignupPrompt";
@@ -24,14 +24,14 @@ export default function DemoGate({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(demoGateEnabled ? "checking" : "open");
 
   // A visitor with a session here sees the builder at once; the check below only takes it away if the account is gone.
-  useLayoutEffect(() => { if (demoGateEnabled && hasDemoSession()) setState("open"); }, []);
+  useLayoutEffect(() => { if (demoGateEnabled && canOpenDemos()) setState("open"); }, []);
   useEffect(() => {
     if (!demoGateEnabled) return;
     let off = () => {};
     const check = async () => {
       let ok = false;
       // No answer from the server is not a sign-out: a visitor who has a session here keeps working.
-      try { ok = Boolean(await (await getBackend()).getProfile()); } catch { ok = hasDemoSession(); }
+      try { ok = Boolean(await (await getBackend()).getProfile()) && canOpenDemos(); } catch { ok = canOpenDemos(); }
       setState(ok ? "open" : "locked");
     };
     void check();
@@ -53,8 +53,11 @@ export default function DemoGate({ children }: { children: ReactNode }) {
 function DemoTeaser({ checking }: { checking: boolean }) {
   const [here, setHere] = useState(to("/demo/"));
   const [chosen, setChosen] = useState<(typeof demos)[number] | undefined>();
+  /** Signed in already; only the mobile number is missing. */
+  const [member, setMember] = useState(false);
   useLayoutEffect(() => {
     setHere(window.location.pathname + window.location.search);
+    setMember(hasDemoSession());
     setChosen(demoBySlug(new URLSearchParams(window.location.search).get("business") ?? ""));
   }, []);
   if (!chosen) return <StudioFrame step="pick" busy={checking}><section className="studio-page"><PickIntro /><TemplateGrid />{!checking && <SignupPrompt />}</section></StudioFrame>;
@@ -75,15 +78,15 @@ function DemoTeaser({ checking }: { checking: boolean }) {
       </a></li>)}
     </ul>
     <div className="demo-lock-card" inert={checking} style={checking ? { visibility: "hidden" } : undefined}>
-      <h2>برای باز کردنش رایگان ثبت‌نام کن</h2>
-      <p>کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی.</p>
+      <h2>{member ? "فقط شماره‌ی موبایلت مانده" : "برای باز کردنش رایگان ثبت‌نام کن"}</h2>
+      <p>{member ? "یک بار می‌نویسی و همه‌ی نمونه‌ها باز می‌شوند." : "کمتر از یک دقیقه طول می‌کشد و بعدش به همین‌جا برمی‌گردی."}</p>
       <ul>
         <li><Check size={17} aria-hidden="true" /> سه طراحی متفاوتش را زنده می‌بینی و می‌گردی</li>
         <li><Check size={17} aria-hidden="true" /> اسم خودت را رویش می‌بینی</li>
         <li><Check size={17} aria-hidden="true" /> اگر پسندیدی، همان را سفارش می‌دهی</li>
       </ul>
-      <a href={signup} onClick={ask} className="studio-main"><UserPlus size={18} aria-hidden="true" /> ثبت‌نام رایگان</a>
-      <a href={login} onClick={ask} className="studio-alt"><LogIn size={18} aria-hidden="true" /> حساب دارم</a>
+      <a href={member ? login : signup} onClick={ask} className="studio-main"><UserPlus size={18} aria-hidden="true" /> {member ? "نوشتن شماره" : "ثبت‌نام رایگان"}</a>
+      {!member && <a href={login} onClick={ask} className="studio-alt"><LogIn size={18} aria-hidden="true" /> حساب دارم</a>}
     </div>
     <PlayStage only={chosen.slug} />
     {!checking && <SignupPrompt wanted={wanted} />}

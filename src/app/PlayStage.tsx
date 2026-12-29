@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import Link from "next/link";
 import { ArrowUpLeft, Bell, ChevronLeft, ChevronRight, Lock, Palette, RotateCcw, X } from "lucide-react";
 import { ACCOUNT_READY, askAccount } from "@/lib/askAccount";
-import { hasDemoSession } from "@/lib/demoAccess";
+import { canOpenDemos } from "@/lib/demoAccess";
 import { demoBySlug, demoSite, lookShot, sampleFolder } from "@/lib/demos";
 import { playBySlug, playDemos, playPic, tones, type PlayDemo, type PlayItem } from "@/lib/playDemos";
 import { listed, LTR, nr, to } from "@/i18n/edition";
@@ -282,7 +282,7 @@ export default function PlayStage({ only }: { only?: string }) {
   const passing = tour && !only && slug !== playDemos[0].slug;
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const check = () => setLocked(!hasDemoSession());
+    const check = () => setLocked(!canOpenDemos());
     check();
     window.addEventListener(ACCOUNT_READY, check);
     return () => window.removeEventListener(ACCOUNT_READY, check);

@@ -65,11 +65,11 @@ export function createLocalBackend(): Backend {
       return account ? strip(account) : null;
     },
     onAuthChange(cb) { listeners.add(cb); return () => { listeners.delete(cb); }; },
-    async signUp({ email, password, full_name, phone }) {
+    async signUp({ email, password, full_name, phone, sms_ok }) {
       const db = await load();
       const normalized = email.trim().toLowerCase();
       if (db.accounts.some(a => a.email === normalized)) throw new PanelError("با این ایمیل قبلاً ثبت‌نام شده است. وارد شو.");
-      const account: Account = { id: id(), email: normalized, full_name, phone, role: "customer", created_at: now(), password: await hash(password) };
+      const account: Account = { id: id(), email: normalized, full_name, phone, sms_ok, role: "customer", created_at: now(), password: await hash(password) };
       db.accounts.push(account);
       db.session = account.id;
       save(db); emit();
