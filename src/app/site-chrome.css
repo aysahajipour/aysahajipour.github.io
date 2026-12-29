@@ -1,0 +1,54 @@
+/* The header (.sh) and footer (.sf) of every page. Colours come from the shared tokens, so day and night follow by themselves. */
+html:root .brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;direction:ltr;color:var(--ct-text);font:700 15px/1 var(--font-mono);letter-spacing:-.01em;text-decoration:none}
+.brand-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid var(--ct-lime);border-radius:10px;color:var(--ct-lime);font-size:13px;letter-spacing:-.04em}
+.brand b{color:var(--ct-lime);font-weight:700}
+.sh{position:relative;z-index:50;color:var(--ct-text);font-family:var(--font-body)}
+.sh a,.sf a{text-decoration:none}
+.sh-in,.sf-in{width:min(100% - 80px,1360px);margin-inline:auto}
+.sh-in{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,2vw,30px);min-height:88px;border-bottom:1px solid var(--ct-line)}
+.sh-nav{display:flex;align-items:center;gap:clamp(14px,1.8vw,32px);font-size:14px}
+.sh-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ct-text);white-space:nowrap;transition:color .2s}
+.sh-nav a:hover{color:var(--ct-lime)}
+.sh-tools{display:flex;align-items:center;gap:8px}
+html:root .sh-tools :is(.mm-trigger,.lang-switch>summary,.theme-toggle,.sound-toggle,.sh-account){height:44px!important;min-height:44px!important;min-width:44px;border:1px solid var(--ct-line)!important;border-radius:10px!important;background:transparent;color:var(--ct-text);box-shadow:none}
+html:root .sh-tools :is(.mm-trigger,.lang-switch>summary,.theme-toggle,.sound-toggle,.sh-account):hover{border-color:var(--ct-lime)!important;color:var(--ct-lime)}
+.sh-account{display:inline-flex;align-items:center;justify-content:center}
+html:root .sh .sh-order{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border-radius:10px;background:linear-gradient(100deg,#d13a8e,#7c4dff 75%);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.sh .lang-menu{inset-inline-start:auto;inset-inline-end:0}
+.sh .v2-mobile-nav{display:none}
+@media(max-width:1279px){.sh .sh-nav{display:none}.sh .v2-mobile-nav{display:block}}
+@media(max-width:1399px){html[lang=fr] .sh .sh-nav{display:none}html[lang=fr] .sh .v2-mobile-nav{display:block}}
+@media(max-width:1023px){.sh-in,.sf-in{width:min(100% - 32px,680px)}.sh-in{min-height:76px}html:root .sh .sound-toggle{display:none}}
+@media(max-width:640px){html:root .sh :is(.sh-order,.sh-account){display:none}.brand-name{font-size:13px}}
+@media(max-width:350px){.sh .brand-name{display:none}}
+
+.sf{border-top:1px solid var(--ct-line);background:color-mix(in srgb,var(--ct-panel) 55%,var(--ct-bg));color:var(--ct-muted);font-family:var(--font-body);font-size:14px;line-height:1.8}
+.sf ul{list-style:none;margin:0;padding:0}
+.sf p{margin:0}
+.sf-in{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px 40px;padding-block:52px 24px}
+.sf-about p{max-width:30ch;margin-top:12px}
+.sf-title.sf-title{margin-bottom:6px;color:var(--ct-text);font-size:14px;font-weight:700}
+.sf a:not(.brand){display:inline-flex;align-items:center;min-height:36px;color:var(--ct-muted);transition:color .2s}
+.sf a:not(.brand):hover{color:var(--ct-lime)}
+.sf-profiles{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+html:root .sf .sf-profiles a{min-height:40px;padding:0 16px;border:1px solid var(--ct-line);border-radius:10px;color:var(--ct-text)}
+html:root .sf .sf-profiles a:hover{border-color:var(--ct-lime);color:var(--ct-lime)}
+.sf-end{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-top:16px;border-top:1px solid var(--ct-line);font-size:13px}
+.sf-end>:last-child{margin-inline-start:auto}
+@media(max-width:1023px){
+  .sf-in{grid-template-columns:1fr 1fr;gap:26px 20px;padding-top:36px}
+  :is(.sf-about,.sf-contact){grid-column:1/-1}
+  .sf-about p{max-width:none}
+  .sf a:not(.brand){min-height:44px}
+  html:root .sf .sf-profiles a{min-height:44px}
+  .sf-contact ul{display:flex;flex-wrap:wrap;gap:0 24px}
+  /* The footer runs down behind the bottom menu, so no strip of another colour shows under it. */
+  html:root body:has(>.pn):has(>.sf){padding-bottom:0}
+  html:root body>.sf{padding-bottom:var(--pn-h,0px)}
+  .sf-end{gap:0 20px}
+}
+@media(max-width:640px){
+  .sf-profiles{gap:6px}
+  html:root .sf .sf-profiles a{padding:0 11px}
+  .sf-end>span{flex-basis:100%;order:1}
+}

@@ -3,7 +3,6 @@ import Pic from "../../Pic";
 import { site } from "@/lib/site";
 import { cheatSheets } from "@/lib/cheatsheets";
 import SheetLinks from "./SheetLinks";
-import FreeNav from "./FreeNav";
 import "./free.css";
 import { address, pageMetadata } from "@/lib/seo";
 import { BCP47, DIR, LANG, LTR, to } from "@/i18n/edition";
@@ -55,11 +54,6 @@ export default function FreePage() {
   return (
     <main className="free" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <FreeNav>
-        <Link prefetch={false} href={to("/challenges/")}>چالش‌ها</Link>
-        <Link prefetch={false} href={to("/code/")}>کدها</Link>
-        {site.instagram && <a className="free-nav-extra" href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
-      </FreeNav>
       <header className="free-head">
         <span className="free-kicker">رایگان · فارسی · قابل دانلود</span>
         <h1>چیت‌شیت‌های <em>برنامه‌نویسی</em></h1>

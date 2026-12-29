@@ -1,19 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowUpLeft, BriefcaseBusiness, CircleHelp, Cpu, FileText, LayoutGrid, Mail, Menu, MessageCircle, MonitorPlay, Route, Tag, UserRound, Wrench, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowUpLeft, BookOpen, BriefcaseBusiness, CircleHelp, Cpu, FileText, LayoutGrid, Mail, Menu, MessageCircle, MonitorPlay, Route, Tag, UserRound, Wrench, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { useBackClose } from "./useBackClose";
+import Brand from "./Brand";
 import LanguageSwitcher from "./LanguageSwitcher";
 import "./mobile-menu.css";
 
-const icons = { projects: BriefcaseBusiness, demos: MonitorPlay, services: Wrench, capabilities: Cpu, resume: FileText, approach: Route, about: UserRound, contact: Mail, chat: MessageCircle, grid: LayoutGrid, price: Tag, faq: CircleHelp };
+const icons = { projects: BriefcaseBusiness, demos: MonitorPlay, services: Wrench, capabilities: Cpu, resume: FileText, approach: Route, about: UserRound, contact: Mail, chat: MessageCircle, grid: LayoutGrid, price: Tag, faq: CircleHelp, guide: BookOpen };
 export type MenuIcon = keyof typeof icons;
 export type MenuGroup = { title: string; items: { href: string; label: string; icon: MenuIcon }[] };
 
-type Labels = { open: string; close: string; nav: string; ready: string; start: string; account: string; chooseLanguage: string };
+type Labels = { home: string; open: string; close: string; nav: string; ready: string; start: string; account: string; chooseLanguage: string };
 
 /** Slide-in menu for screens where the header links don't fit. Rendered in a portal so it sits above everything. */
 export default function MobileMenu({ lang, groups, labels, orderHref, accountHref }: { lang: Locale; groups: MenuGroup[]; labels: Labels; orderHref: string; accountHref?: string }) {
@@ -51,17 +53,29 @@ export default function MobileMenu({ lang, groups, labels, orderHref, accountHre
     return () => { window.clearTimeout(t); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); unlock(); };
   }, [open, close]);
 
-  useBackClose(open, close);
+  const leave = useBackClose(open, close);
+  const router = useRouter();
 
   // Unlock scrolling before the browser follows an in-page link, so the jump works.
-  const onLink = () => close(false);
+  // A link to another page takes the place of the menu's own history entry; without that, closing the menu went "back" and cancelled the link.
+  const onLink = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const to = new URL(e.currentTarget.href), here = window.location;
+    if (to.origin !== here.origin || to.pathname !== here.pathname) {
+      e.preventDefault();
+      leave();
+      if (to.origin === here.origin) router.replace(to.pathname + to.search + to.hash);
+      else here.replace(to.href);
+    }
+    close(false);
+  };
 
   let n = 0;
   const layer = <div className={`mm-layer${open ? " is-open" : ""}`} aria-hidden={!open} inert={!open}>
     <div className="mm-backdrop" onClick={() => close()} />
     <div ref={panel} className="mm-panel" role="dialog" aria-modal="true" aria-label={labels.nav} id="mobile-menu-panel">
       <div className="mm-head">
-        <Link prefetch={false} href={lang === "fa" ? "/" : `/${lang}/`} className="v2-logo mm-logo" onClick={onLink}><span className="v2-logo-mark" aria-hidden="true">&lt;/&gt;</span><span>limestack<b>.dev</b></span></Link>
+        <Brand lang={lang} label={labels.home} onClick={onLink}/>
         <button ref={closeBtn} type="button" className="mm-close" onClick={() => close()} aria-label={labels.close}><X size={22} aria-hidden="true" /></button>
       </div>
       <nav className="mm-body" aria-label={labels.nav}>
@@ -78,7 +92,7 @@ export default function MobileMenu({ lang, groups, labels, orderHref, accountHre
             </li>;
           })}</ul>
         </section>)}
-        <div className="mm-lang"><LanguageSwitcher lang={lang} path="/" label={labels.chooseLanguage} variant="inline" /></div>
+        <div className="mm-lang"><LanguageSwitcher lang={lang} label={labels.chooseLanguage} variant="inline" /></div>
       </nav>
       <div className="mm-foot">
         <p>{labels.ready}</p>

@@ -1,5 +1,5 @@
 html:has(.legal),body:has(.legal){background:#0d0e1a}
-.legal{max-width:760px;margin:0 auto;padding:56px 22px 80px;line-height:2;color:#f1f7ff;background:#0d0e1a;min-height:100vh}
+.legal{max-width:760px;margin:0 auto;padding:24px 22px 80px;line-height:2;color:#f1f7ff;background:#0d0e1a;min-height:80vh}
 .legal a{color:#5ad7ff;text-decoration:underline;text-underline-offset:3px}
 .legal>nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 

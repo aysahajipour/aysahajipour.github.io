@@ -1,0 +1,11 @@
+import type { Locale } from "@/i18n/config";
+
+type Words = Record<"guides" | "more" | "about" | "site" | "learn" | "contact" | "tryDemo" | "price" | "business" | "sheets" | "challenges" | "whatsapp" | "telegram" | "instagram" | "linkedin" | "github" | "karlancer", string>;
+
+/** Words of the header and footer that the dictionaries do not have. */
+export const siteWords: Record<Locale, Words> = {
+  fa: { guides: "راهنما", more: "بیشتر", about: "طراحی سایت و نرم‌افزار برای کسب‌وکارها، با قیمت مشخص پیش از شروع.", site: "خدمات", learn: "راهنما و آموزش", contact: "تماس", tryDemo: "ساخت دموی سایت", price: "محاسبه‌ی قیمت", business: "سایت هر کسب‌وکار", sheets: "چیت‌شیت‌های رایگان", challenges: "چالش‌های کد", whatsapp: "واتساپ", telegram: "تلگرام", instagram: "اینستاگرام", linkedin: "لینکدین", github: "گیت‌هاب", karlancer: "کارلنسر" },
+  en: { guides: "Guides", more: "More", about: "Websites and software for businesses, with a fixed price before work starts.", site: "Services", learn: "Guides and learning", contact: "Contact", tryDemo: "Try a demo site", price: "Price calculator", business: "Sites by business", sheets: "Free cheat sheets", challenges: "Code challenges", whatsapp: "WhatsApp", telegram: "Telegram", instagram: "Instagram", linkedin: "LinkedIn", github: "GitHub", karlancer: "Karlancer" },
+  fr: { guides: "Guides", more: "Plus", about: "Sites et logiciels pour les entreprises, à prix fixé avant le début.", site: "Services", learn: "Guides et ressources", contact: "Contact", tryDemo: "Essayer une démo", price: "Calculer le prix", business: "Sites par métier", sheets: "Fiches gratuites", challenges: "Défis de code", whatsapp: "WhatsApp", telegram: "Telegram", instagram: "Instagram", linkedin: "LinkedIn", github: "GitHub", karlancer: "Karlancer" },
+  ar: { guides: "الأدلة", more: "المزيد", about: "مواقع وبرمجيات للشركات، بسعر محدد قبل البدء.", site: "الخدمات", learn: "أدلة وتعلّم", contact: "التواصل", tryDemo: "جرّب موقعًا تجريبيًا", price: "حساب السعر", business: "مواقع حسب النشاط", sheets: "ملخصات مجانية", challenges: "تحديات برمجية", whatsapp: "واتساب", telegram: "تيليجرام", instagram: "إنستغرام", linkedin: "لينكد إن", github: "GitHub", karlancer: "Karlancer" },
+};

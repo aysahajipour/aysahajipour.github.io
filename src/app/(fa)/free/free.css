@@ -5,16 +5,7 @@ html[data-theme=light]:has(.free),html[data-theme=light] body:has(.free){backgro
 .free{--ink:#eef0ff;--muted:#aeb4d6;--line:#30345a;--bg:#0d0e1a;--panel:#151728;--raised:#1e2138;--lime:#5ad7ff;--amber:#b794ff;--fill:#5ad7ff;--on:#0d0e1a;
   max-width:1120px;margin:0 auto;padding:22px 20px 80px;color:var(--ink);font-family:"Estedad Variable",Estedad,system-ui,sans-serif;line-height:1.9}
 .free a{color:inherit}
-.free-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.free-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
-.free-nav-links{display:flex;align-items:center;gap:20px}
-.free-nav-links a:hover{color:var(--lime)}
-.free-logo{gap:12px;direction:ltr;font-family:var(--font-mono);font-size:15px}
-.free-logo i{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--lime);border-radius:10px;color:var(--lime);font-size:13px;font-style:normal;letter-spacing:-.04em}
-.free-logo b{color:var(--lime)}
-@media(max-width:480px){.free-nav-links{gap:14px;font-size:14px}.free-nav-extra.free-nav-extra{display:none}.free-logo{gap:8px;font-size:13px}}
 /* On a phone the mark stands for the name: links, language and day/night need the row. */
-@media(max-width:480px){.free-logo span{display:none}}
 .free a{color:inherit}
 .free-head{text-align:center;padding:36px 0 28px}
 .free-kicker{display:inline-block;color:var(--amber);font-weight:700;font-size:.9375rem}
@@ -86,8 +77,6 @@ html:not([data-theme=light]) .free-head h1 em{background:linear-gradient(100deg,
 html:not([data-theme=light]) body:has(.free){background:radial-gradient(70% 420px at 85% 0,#5ad7ff24,transparent),radial-gradient(70% 460px at 10% 120px,#ff7ac31f,transparent),#0d0e1a}
 /* One size for small print and for taps. */
 .free-tag{font-size:.8125rem}.free-meta{font-size:.875rem}
-.free-nav-links a{min-width:44px;justify-content:center}
-@media(max-width:480px){.free-nav-links{gap:8px}}
 /* The last word of every simple page: the two lights of the opening, and a tap that answers. Prices and right answers are mint. */
 .free{--good:#6ff2c0;--bad:#ff7ac3}html[data-theme=light] .free{--good:#07775a;--bad:#bd1f78}
 .free-cta{border-color:color-mix(in srgb,var(--amber) 45%,var(--line));background:radial-gradient(70% 130% at 100% 0,color-mix(in srgb,#7c4dff 26%,transparent),transparent),radial-gradient(60% 120% at 0 100%,color-mix(in srgb,#d13a8e 20%,transparent),transparent),var(--panel)}

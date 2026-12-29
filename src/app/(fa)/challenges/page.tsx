@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { address, breadcrumb, graph, pageMetadata, personRef } from "@/lib/seo";
-import { site } from "@/lib/site";
 import { challenges } from "@/lib/challenges";
 import ChallengeList from "./ChallengeList";
-import FreeNav from "../free/FreeNav";
 import "../free/free.css";
 import "./challenges.css";
 import { BCP47, DIR, LANG, nr, to } from "@/i18n/edition";
@@ -32,10 +30,6 @@ export default function ChallengesPage() {
   return (
     <main className="free chl" dir={DIR} lang={LANG}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <FreeNav>
-        <Link prefetch={false} href={to("/free/")}>چیت‌شیت‌های رایگان</Link>
-        {site.instagram && <a className="free-nav-extra" href={site.instagram} target="_blank" rel="noopener noreferrer">اینستاگرام</a>}
-      </FreeNav>
       <header className="free-head">
         <span className="free-kicker">{nr(challenges.length)} چالش · با جواب و توضیح</span>
         <h1>چالش‌های <em>برنامه‌نویسی</em></h1>

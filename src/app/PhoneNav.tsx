@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, House, MonitorPlay, SquarePen, Tag, type LucideIcon } from "lucide-react";
 import { localePath, type Locale } from "@/i18n/config";
+import { hasOwnNavigation } from "@/lib/ownNavigation";
 import "./phone-nav.css";
 
 type Item = { id: string; label: string; href: string; icon: LucideIcon; main?: boolean };
@@ -18,9 +19,6 @@ const words: Record<Locale, { nav: string; home: string; work: string; order: st
 
 /** Home page sections, in page order, and the tab each one lights up. */
 const sectionTab: [string, string][] = [["main-content", "home"], ["work", "work"], ["projects", "work"], ["capabilities", ""], ["pricing", "price"], ["resume", ""], ["project-brief", "order"], ["faq", ""], ["contact", ""]];
-
-/** Pages with their own steps, sign-in or tools keep the whole screen. */
-const ownNavigation = /^(\/\w\w)?\/(demo|account|admin)(\/|$)/;
 
 /** The same five places at the bottom of every page on phones and tablets, so a visitor always knows where they are. */
 export default function PhoneNav({ lang }: { lang: Locale }) {
@@ -50,7 +48,7 @@ export default function PhoneNav({ lang }: { lang: Locale }) {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, [onHome]);
 
-  if (ownNavigation.test(path)) return null;
+  if (hasOwnNavigation(path)) return null;
 
   const t = words[lang];
   const items: Item[] = [

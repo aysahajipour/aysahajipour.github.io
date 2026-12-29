@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 /** Things that come up from below, one after another. The rest of a page's cards are found by shape (see `rows`). */
-const HOME = ".v2-package,.ps-tabs button,.ps-stage,.ps-site,.ps-foot,.nb-need,.nb-scene,.nb-price,.v2-mini-brief,.brief-simple-form,.v2-faq-list details,.v2-contact-info a";
+const HOME = ".v2-package,.ps-tabs button,.ps-stage,.ps-site,.ps-foot,.nb-need,.nb-scene,.nb-price,.v2-mini-brief,.brief-simple-form,.v2-faq-list details";
 const OTHER = ".free-tile,.free-card,.calc-step,.calc-result,.site-cards>*,.site-needs>*,.site-list>*,.site-prepare>*,.site-faq details,.site-table,.site-hero img,.code-file,.work-stack li";
 const HEADS = "main h2,.studio-home h2";
 /** Up, a little past the place, and back: the way a card lands on a phone. */
