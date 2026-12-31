@@ -20,7 +20,7 @@ export function fmtDuration(total: number): string {
 
 const langNames: Record<string, string> = { fa: "فارسی", en: "انگلیسی", fr: "فرانسوی", ar: "عربی" };
 const deviceNames: Record<string, string> = { mobile: "موبایل", tablet: "تبلت", desktop: "کامپیوتر" };
-const pageNames: Record<string, string> = { "": "صفحه‌ی اصلی", "demo": "دموساز", "privacy": "حریم خصوصی", "terms": "شرایط استفاده", "free": "چیت‌شیت‌ها", "price": "محاسبه‌ی هزینه", "website": "راهنمای کسب‌وکارها", "guide": "راهنماها", "code": "کد ریل‌ها", "challenges": "چالش‌ها" };
+const pageNames: Record<string, string> = { "": "صفحه‌ی اصلی", "demo": "دموساز", "privacy": "حریم خصوصی", "terms": "شرایط استفاده", "free": "چیت‌شیت‌ها", "price": "محاسبه‌ی هزینه", "website": "راهنمای کسب‌وکارها", "guide": "راهنماها", "code": "کد ریل‌ها", "challenges": "چالش‌ها", "indian-masala": "دموی مشتری: رستوران Indian Masala" };
 
 /** "/en/work/shop/" → "Work: shop (English)". */
 export function pageLabel(path: string): string {
