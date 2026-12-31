@@ -62,7 +62,7 @@ export function rootMetadata(lang: Locale): Metadata {
   };
 }
 
-export const rootViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: THEME_BAR.light }, { media: "(prefers-color-scheme: dark)", color: THEME_BAR.dark }], colorScheme: "light dark" };
+export const rootViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: THEME_BAR.dark, colorScheme: "dark" };
 
 export default function RootShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   // Persian and Arabic pages need the Estedad Arabic-script file for their first paint; React emits one <link rel=preload>.
